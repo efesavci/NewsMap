@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://www.independent.co.uk/news/world",
+  "topicSelectors": [],
+  "articleSelectors": [
+    "a[href~=^(?:https://www\\.independent\\.co\\.uk)?/news/world/[^?#]+-b\\d+\\.html]"
+  ],
+  "articleTitle": "h1",
+  "articleTime": "meta[property=article:published_time], time[datetime]",
+  "articleBody": "#main p, article p",
+  "maxDepth": 0
+}

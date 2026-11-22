@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://www.france24.com/en/",
+  "topicSelectors": [],
+  "articleSelectors": [
+    "a[href~=^(?:https://www\\.france24\\.com)?/en/(?:[a-z-]+/)?\\d{8}-[^/?#]+]"
+  ],
+  "articleTitle": "h1",
+  "articleTime": "meta[property=article:published_time], time[datetime]",
+  "articleBody": ".t-content__body p",
+  "maxDepth": 0
+}

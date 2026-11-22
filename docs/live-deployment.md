@@ -8,7 +8,7 @@ The current website remains the dated feedback preview with browser-local saves 
 ## What this deploys
 
 - Java 21 API, account sessions, SQLite profiles and saved-story libraries.
-- CPU Python news pipeline, scheduled every two hours at 00:00, 02:00, …, 22:00 UTC.
+- CPU Python news pipeline, scheduled on the hour and half-hour UTC.
 - Persistent volumes for profiles/crawl history/pending batches, event state, and downloaded models.
 - Optional Caddy reverse proxy with automatic HTTPS and persistent certificates.
 - Web health check, restart policy, bounded container logs, and a private backup command.

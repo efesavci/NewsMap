@@ -6,6 +6,9 @@ public enum HotspotCategory {
     TECHNOLOGY("Technology"),
     HEALTH("Health"),
     WAR("War"),
+    CRIME("Crime"),
+    ENVIRONMENT("Environment"),
+    SPORTS("Sports"),
     OTHER("Other");
 
 

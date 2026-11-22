@@ -14,7 +14,6 @@ import java.util.*;
 
 import main.newsmap.web.dto.HotspotDTO;
 import main.newsmap.web.dto.HotspotDTO.ArticleDTO;
-import main.newsmap.model.HotspotCategory;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ClusterInspector {
@@ -151,7 +150,7 @@ public class ClusterInspector {
             // Generate location using GeoTagger based on the first article (or all articles)
             GeoTagger.Location loc = GeoTagger.guessLocation(articles);
 
-            String category = guessCategory(articles).name();
+            String category = ClusterTopics.classify(articles.stream().map(ArticleDTO::title).toList()).name();
 
             hotspots.add(new HotspotDTO(
                     loc.lat(),
@@ -165,35 +164,5 @@ public class ClusterInspector {
         }
 
         return hotspots;
-    }
-
-    private static HotspotCategory guessCategory(List<ArticleDTO> articles) {
-        String text = articles.stream()
-                .map(ArticleDTO::title)
-                .map(String::toLowerCase)
-                .reduce("", (left, right) -> left + " " + right);
-
-        Map<HotspotCategory, List<String>> keywords = Map.of(
-                HotspotCategory.TECHNOLOGY, List.of("ai", "technology", "tech", "software", "computer", "chip", "spacex", "satellite", "internet"),
-                HotspotCategory.BUSINESS, List.of("business", "economy", "economic", "market", "trade", "stock", "company", "debt", "bank", "price", "jobs"),
-                HotspotCategory.HEALTH, List.of("health", "medical", "hospital", "disease", "virus", "outbreak", "ebola", "covid", "vaccine", "polio"),
-                HotspotCategory.WAR, List.of("war", "missile", "military", "airstrike", "weapon", "troops", "ceasefire", "armed conflict", "invasion"),
-                HotspotCategory.POLITICS, List.of("politics", "election", "parliament", "president", "minister", "government", "congress", "senate", "law", "bill")
-        );
-
-        HotspotCategory best = HotspotCategory.OTHER;
-        int bestScore = 0;
-        for (Map.Entry<HotspotCategory, List<String>> entry : keywords.entrySet()) {
-            int score = 0;
-            for (String keyword : entry.getValue()) {
-                var matcher = java.util.regex.Pattern.compile("\\b" + java.util.regex.Pattern.quote(keyword) + "\\b").matcher(text);
-                while (matcher.find()) score++;
-            }
-            if (score > bestScore) {
-                best = entry.getKey();
-                bestScore = score;
-            }
-        }
-        return best;
     }
 }

@@ -11,7 +11,7 @@ services:
       - path: ./openrouter.env.local
         required: false
     environment:
-      NEWSMAP_PIPELINE_CRON: "0 0 */2 * * *"
+      NEWSMAP_PIPELINE_CRON: "0 */30 * * * *"
       NEWSMAP_SECURE_COOKIES: "true"
       NEWSMAP_FRONTEND_ORIGIN: "${NEWSMAP_FRONTEND_ORIGIN:-https://newsmap-supdewdz.vercel.app}"
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=25.0"

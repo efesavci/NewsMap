@@ -158,10 +158,11 @@ function EventGroup({ group, stacked, onFollow, onQualityFeedback, onSave, saved
   );
 }
 
-export default function HotspotSidebar({ hotspot, onClose, onFollow, onQualityFeedback, onSave, savedIds }) {
+function HotspotSidebarContent({ hotspot, onClose, onFollow, onQualityFeedback, onSave, savedIds }) {
   const isOpen = !!hotspot;
   const eventGroups = hotspot?.containedHotspots || [hotspot];
   const stacked = !!hotspot?.locationStack;
+  const [visibleEvents, setVisibleEvents] = useState(20);
 
   return (
     <aside className={`sidebar ${isOpen ? 'open' : ''}`} aria-label="Event details">
@@ -175,7 +176,7 @@ export default function HotspotSidebar({ hotspot, onClose, onFollow, onQualityFe
               </div>
               {!stacked && (
                 <div className="event-location">
-                  {hotspot.location} · {hotspot.locationMethod === 'openrouter'
+                  {hotspot.location} · {['openrouter', 'local-model'].includes(hotspot.locationMethod)
                     ? `AI-assigned · ${(hotspot.locationScope || 'unknown').toLowerCase()} level`
                     : `${Math.round(hotspot.locationConfidence * 100)}% location confidence`}
                 </div>
@@ -187,12 +188,22 @@ export default function HotspotSidebar({ hotspot, onClose, onFollow, onQualityFe
           </div>
 
           <div className="sidebar-content">
-            {eventGroups.map(group => (
+            {eventGroups.slice(0, visibleEvents).map(group => (
               <EventGroup group={group} stacked={stacked} onFollow={onFollow} onQualityFeedback={onQualityFeedback} onSave={onSave} savedIds={savedIds} key={group.eventId || group.eventTitle} />
             ))}
+            {eventGroups.length > visibleEvents && (
+              <button type="button" className="account-trigger" onClick={() => setVisibleEvents(count => count + 20)}>
+                Show more events ({eventGroups.length - visibleEvents} remaining)
+              </button>
+            )}
           </div>
         </>
       )}
     </aside>
   );
+}
+
+export default function HotspotSidebar(props) {
+  const { hotspot } = props;
+  return <HotspotSidebarContent key={hotspot?.eventId ?? 'closed'} {...props} />;
 }

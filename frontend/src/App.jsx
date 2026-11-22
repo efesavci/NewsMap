@@ -15,6 +15,11 @@ import { previewMode } from './previewApi';
 const API_BASE = '';
 axios.defaults.withCredentials = true;
 
+function hasMapLocation(event) {
+  return event.locationMethod !== 'unresolved' && Number.isFinite(event.lat) && Number.isFinite(event.lon)
+    && (event.lat !== 0 || event.lon !== 0);
+}
+
 function eventToHotspot(event, radar = {}) {
   return {
     eventId: event.id,
@@ -275,15 +280,13 @@ function App() {
       .filter(hotspot => {
         // Only keep hotspots that have at least one valid article
         if (hotspot.articles.length === 0) return false;
-        // (0,0) is the backend sentinel for an unresolved/global story, not a
-        // valid map position. Never render it in the Gulf of Guinea.
-        if (hotspot.locationMethod === 'unresolved' || hotspot.lat == null || hotspot.lon == null ||
-            (hotspot.lat === 0 && hotspot.lon === 0)) return false;
         // Filter by category
         if (selectedCategory !== 'ALL' && hotspot.category !== selectedCategory) return false;
         return true;
       });
   }, [allHotspots, hoursRange, selectedCategory, feedTime, now]);
+
+  const mapped = useMemo(() => filteredHotspots.filter(hasMapLocation), [filteredHotspots]);
 
   if (account === undefined) {
     return <main className="auth-loading-screen"><i /><span>Resolving your NewsMap</span></main>;
@@ -309,7 +312,7 @@ function App() {
           <span className="brand-kicker"><i /> {previewMode ? 'Event atlas preview' : 'Live event atlas'}</span>
           <span className="app-logo">NEWSMAP</span>
           <span className="header-scope">
-            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {filteredHotspots.length} signals
+            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {mapped.length} signals
           </span>
         </div>
         <div className="view-switch" aria-label="Map view">
@@ -365,7 +368,7 @@ function App() {
       />
 
       <NewsGlobe 
-        hotspots={filteredHotspots} 
+        hotspots={mapped} 
         onSelectHotspot={(hotspot) => setSelectedHotspot(hotspot)} 
       />
 

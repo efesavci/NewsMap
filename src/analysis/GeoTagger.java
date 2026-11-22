@@ -340,6 +340,7 @@ public class GeoTagger {
             new PlaceCandidate(23.6345, -102.5528, "Mexico", "mexico", "mexican"),
             new PlaceCandidate(56.1304, -106.3468, "Canada", "canada", "canadian"),
             new PlaceCandidate(-25.2744, 133.7751, "Australia", "australia", "australian"),
+            new PlaceCandidate(9.0579, 7.4951, "Abuja, Nigeria", "abuja"),
             new PlaceCandidate(9.0820, 8.6753, "Nigeria", "nigeria", "nigerian"),
             new PlaceCandidate(36.2048, 138.2529, "Japan", "japan", "japanese"),
             new PlaceCandidate(39.8283, -98.5795, "United States", "us", "usa", "united states", "american", "trump", "white house", "congress", "senate"),

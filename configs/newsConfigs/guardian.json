@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://www.theguardian.com/world",
+  "topicSelectors": [],
+  "articleSelectors": [
+    "a[href~=^(?:https://www\\.theguardian\\.com)?/world/20[0-9]{2}/[a-z]{3}/[0-9]{2}/[^/?#]+]"
+  ],
+  "articleTitle": "h1",
+  "articleTime": "meta[property=article:published_time], time[datetime]",
+  "articleBody": "[id=maincontent] p, article p",
+  "maxDepth": 0
+}

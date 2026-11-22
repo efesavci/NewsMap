@@ -13,7 +13,6 @@ import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import analysis.enrichment.OpenRouterEnricher;
 
 /** Adds product-facing location and category fields to the persistent event projection. */
@@ -24,15 +23,21 @@ public final class EventLocationEnricher {
     private EventLocationEnricher() {}
 
     public static void enrichAndSave() {
-        if (!Files.exists(EVENTS_FILE)) return;
+        if (Files.exists(EVENTS_FILE)) enrichAndSave(EVENTS_FILE);
+    }
+
+    public static void enrichAndSave(Path input) {
 
         try {
-            ObjectNode feed = (ObjectNode) MAPPER.readTree(EVENTS_FILE.toFile());
+            ObjectNode feed = (ObjectNode) MAPPER.readTree(input.toFile());
             ArrayNode events = (ArrayNode) feed.path("events");
             int resolved = 0;
 
             for (JsonNode node : events) {
                 ObjectNode event = (ObjectNode) node;
+                if (input.equals(EVENTS_FILE) && "local-model".equals(event.path("locationMethod").asText())) {
+                    continue;
+                }
                 List<ArticleDTO> articles = articlesFrom(event.path("articles"));
                 GeoTagger.Location location = GeoTagger.guessLocation(articles);
                 event.put("lat", location.lat());
@@ -94,31 +99,9 @@ public final class EventLocationEnricher {
     }
 
     private static String categorize(JsonNode event, List<ArticleDTO> articles) {
-        StringBuilder text = new StringBuilder(event.path("title").asText());
-        articles.forEach(article -> text.append(' ').append(article.title()));
-        String value = text.toString().toLowerCase(Locale.ROOT);
-
-        if (contains(value, "war", "military", "missile", "airstrike", "attack", "ceasefire",
-                "gaza", "ukraine", "iran", "israel", "army", "troops")) return "WAR";
-        if (contains(value, "election", "president", "government", "parliament", "congress",
-                "senate", "minister", "trump", "court", "law", "sanction")) return "POLITICS";
-        if (contains(value, "ai", "artificial intelligence", "technology", "software", "cyber",
-                "chip", "spacex", "nasa", "robot")) return "TECHNOLOGY";
-        if (contains(value, "market", "company", "business", "economy", "trade", "bank",
-                "tariff", "stock", "oil", "finance")) return "BUSINESS";
-        if (contains(value, "health", "hospital", "disease", "virus", "vaccine", "medical",
-                "cancer", "drug", "patient")) return "HEALTH";
-        return "OTHER";
-    }
-
-    private static boolean contains(String text, String... terms) {
-        for (String term : terms) {
-            if (term.length() <= 3) {
-                if (text.matches(".*\\b" + java.util.regex.Pattern.quote(term) + "\\b.*")) return true;
-            } else if (text.contains(term)) {
-                return true;
-            }
-        }
-        return false;
+        var headlines = new ArrayList<String>();
+        headlines.add(event.path("title").asText());
+        articles.forEach(article -> headlines.add(article.title()));
+        return ClusterTopics.classify(headlines).name();
     }
 }

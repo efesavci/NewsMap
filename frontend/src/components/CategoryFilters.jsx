@@ -1,4 +1,4 @@
-const CATEGORIES = ['ALL', 'POLITICS', 'WAR', 'TECHNOLOGY', 'BUSINESS', 'HEALTH', 'OTHER'];
+const CATEGORIES = ['ALL', 'POLITICS', 'WAR', 'TECHNOLOGY', 'BUSINESS', 'HEALTH', 'CRIME', 'ENVIRONMENT', 'SPORTS', 'OTHER'];
 
 export default function CategoryFilters({ selectedCategory, setSelectedCategory }) {
   return (

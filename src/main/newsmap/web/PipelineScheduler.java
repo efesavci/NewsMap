@@ -38,10 +38,11 @@ public class PipelineScheduler {
     @EventListener(ApplicationReadyEvent.class)
     public void onStartup() {
         // Resume pending input on restart even if no new URLs can be fetched.
+        pipelineRuns.recoverInterruptedRuns();
         runPipelineAsync("STARTUP");
     }
 
-    @Scheduled(cron = "${newsmap.pipeline.cron:0 0 */2 * * *}", zone = "${newsmap.pipeline.zone:UTC}")
+    @Scheduled(cron = "${newsmap.pipeline.cron:0 */30 * * * *}", zone = "${newsmap.pipeline.zone:UTC}")
     public void runScheduled() {
         System.out.println("[PipelineScheduler] Running scheduled incremental news gathering pipeline...");
         runPipelineAsync("SCHEDULED");
@@ -97,6 +98,9 @@ public class PipelineScheduler {
             }
             if (failure != null) throw failure;
             if (completed == 0) {
+                if (!System.getenv().getOrDefault("NEWSMAP_LOCAL_MODEL", "").isBlank()) {
+                    analysis.EventLocationEnricher.enrichAndSave();
+                }
                 pipelineRuns.finish(runId, "NO_CHANGES", crawlResult, eventSnapshot(), null);
                 return;
             }
@@ -125,9 +129,9 @@ public class PipelineScheduler {
         }
         runPythonScript("embedding_service.cli.match_events",
                 "--input-h5", batch.embeddings().toAbsolutePath().toString(),
-                "--state-db", "outputs/events.db", "--output-json", "outputs/events.json",
+                "--state-db", "outputs/events.db", "--output-json", "outputs/events-pending.json",
                 "--threshold", "0.82", "--active-window-hours", "336");
-        analysis.EventLocationEnricher.enrichAndSave();
+        analysis.EventLocationEnricher.enrichAndSave(Path.of("embeddings-service/outputs/events-pending.json"));
         notifications.refreshAllUsers();
         // UMAP/HDBSCAN remains available through its CLI for offline quality analysis.
     }

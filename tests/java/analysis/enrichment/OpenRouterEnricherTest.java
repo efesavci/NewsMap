@@ -40,11 +40,55 @@ class OpenRouterEnricherTest {
             assertFalse(request.uri().toString().contains("synthetic-test-key"));
             return new OpenRouterEnricher.Reply(200,reply(result())); };
         var first=event(); assertTrue(new OpenRouterEnricher(CONFIG,store,transport).enrich(first));
-        assertEquals(39.4699,first.path("lat").asDouble(),0.0001);
-        assertEquals("CITY",first.path("locationScope").asText()); assertTrue(first.path("locationConfidence").isNull());
+        var valencia = new PlaceCatalog().lookup("Valencia", "ES", "CITY");
+        assertEquals("CITY", first.path("locationScope").asText());
+        assertEquals(valencia.lat(), first.path("lat").asDouble());
+        assertEquals(valencia.lon(), first.path("lon").asDouble());
+        assertTrue(first.path("locationConfidence").isNull());
         assertEquals("flooding",first.path("tags").get(0).asText());
         var second=event(); assertTrue(new OpenRouterEnricher(CONFIG,new EnrichmentStore(directory.resolve("enrichment.db")),transport).enrich(second));
         assertEquals(1,calls.get()); assertEquals(0.0001,store.spent(),0.000001);
+    }
+    String localReply(ObjectNode answer) {
+        var response=JSON.createObjectNode().put("done",true).put("done_reason","stop");
+        response.putObject("message").put("content",answer.toString());
+        return response.toString();
+    }
+
+    @Test void localModelPinsAbujaFromReportingAndReusesAnswer() throws Exception {
+        String title = "Police investigate hospital theft in Abuja";
+        var event = event();
+        ((ObjectNode) event.path("articles").get(0)).put("title",title);
+        var answer = result().put("placeName","Abuja").put("countryCode","NG");
+        ((ObjectNode) answer.path("evidence").get(0)).put("quote","A hospital theft occurred in Abuja");
+        var calls = new AtomicInteger();
+        var store = new EnrichmentStore(directory.resolve("local.db"));
+        var enricher = new OpenRouterEnricher(Map.of("NEWSMAP_LOCAL_MODEL","test-model"),store,request -> {
+            assertEquals("http://127.0.0.1:11434/api/chat",request.uri().toString());
+            assertTrue(request.headers().firstValue("Authorization").isEmpty());
+            calls.incrementAndGet();
+            return new OpenRouterEnricher.Reply(200,localReply(answer));
+        });
+        assertTrue(enricher.enrich(event));
+        assertEquals("CITY",event.path("locationScope").asText());
+        assertEquals("Abuja, Nigeria",event.path("location").asText());
+        assertEquals(9.06,event.path("lat").asDouble(),0.1);
+        assertEquals(7.50,event.path("lon").asDouble(),0.1);
+        assertTrue(enricher.enrich(event));
+        assertEquals(1,calls.get());
+        assertEquals(0,store.spent());
+    }
+    @Test void invalidLocalAnswerDoesNotBlockNextCluster() throws Exception {
+        var calls=new AtomicInteger();
+        var store=new EnrichmentStore(directory.resolve("continue.db"));
+        var enricher=new OpenRouterEnricher(Map.of("NEWSMAP_LOCAL_MODEL","test-model"),store,request -> {
+            var answer=result();
+            if (calls.incrementAndGet()==1) answer.put("placeName","Paris").put("countryCode","FR");
+            return new OpenRouterEnricher.Reply(200,localReply(answer));
+        });
+        assertFalse(enricher.enrich(event()));
+        assertTrue(enricher.enrich(event().put("id","second")));
+        assertEquals(2,calls.get());
     }
     @Test void rejectsFabricatedEvidenceAndStopsFurtherCallsForThePass() throws Exception {
         var store=new EnrichmentStore(directory.resolve("invalid.db")); var calls=new AtomicInteger();
@@ -90,6 +134,8 @@ class OpenRouterEnricherTest {
         assertThrows(IllegalArgumentException.class,()->enricher.validate(missing,input));
         var wrong=result(); wrong.put("placeName","Paris").put("countryCode","FR");
         assertThrows(IllegalArgumentException.class,()->enricher.validate(wrong,input));
+        var accented = result().put("placeName", "València");
+        assertNotNull(enricher.validate(accented, input));
         var global=result(); global.put("scope","GLOBAL").putNull("placeName").putNull("countryCode");
         assertNotNull(enricher.validate(global,input));
     }

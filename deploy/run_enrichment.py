@@ -8,14 +8,14 @@ import sys
 root = Path(__file__).resolve().parents[1]
 config = root / 'deploy/openrouter.env.local'
 environment = dict(os.environ)
-allowed = {'OPENROUTER_API_KEY', 'NEWSMAP_ENRICHMENT_MODEL', 'NEWSMAP_ENRICHMENT_BUDGET_USD', 'NEWSMAP_ENRICHMENT_MAX_EVENTS_PER_RUN'}
+allowed = {'NEWSMAP_LOCAL_MODEL', 'OPENROUTER_API_KEY', 'NEWSMAP_ENRICHMENT_MODEL', 'NEWSMAP_ENRICHMENT_BUDGET_USD', 'NEWSMAP_ENRICHMENT_MAX_EVENTS_PER_RUN'}
 if config.exists():
     for line in config.read_text().splitlines():
         if not line.strip() or line.lstrip().startswith('#'): continue
         name, separator, value = line.partition('=')
         if separator and name.strip() in allowed: environment[name.strip()] = value.strip()
-if not environment.get('OPENROUTER_API_KEY', '').strip():
-    sys.exit('Add your key to deploy/openrouter.env.local; do not paste it into chat.')
+if not any(environment.get(k, '').strip() for k in ('OPENROUTER_API_KEY', 'NEWSMAP_LOCAL_MODEL')):
+    sys.exit('Set NEWSMAP_LOCAL_MODEL or OPENROUTER_API_KEY in deploy/openrouter.env.local.')
 jar = root / 'target/newsmap-1.0-SNAPSHOT.jar'
 if not jar.exists(): sys.exit('Build the backend package before running enrichment.')
 # No key in process arguments, logs, browser code or shell history.
