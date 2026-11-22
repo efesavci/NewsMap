@@ -306,7 +306,7 @@ function App() {
 
   return (
     <div className="app-container">
-      {previewMode && <div className="preview-banner">Feedback preview · Snapshot: {feedTime ? new Date(feedTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'loading…'} · Follows and reviews stay in this browser · No live updates</div>}
+      {previewMode && <div className="preview-banner">Feedback preview · Live feed unavailable</div>}
       <div className="app-header">
         <div className="brand-block">
           <span className="brand-kicker"><i /> {previewMode ? 'Event atlas preview' : 'Live event atlas'}</span>

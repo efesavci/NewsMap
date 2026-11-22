@@ -3,7 +3,7 @@
 The frontend is already at https://newsmap-supdewdz.vercel.app/.
 The backend package is ready for a single always-on Linux Docker host. No server
 has been purchased or provisioned, and live fetching is not active on Vercel yet.
-The current website remains the dated feedback preview with browser-local saves (refreshed on 5 November 2026).
+The static feedback preview has an empty globe. The live build requires a backend.
 
 ## What this deploys
 

@@ -1,19 +1,13 @@
 // A browser-local preview, isolated from the real account and pipeline APIs.
 import axios from 'axios';
 export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true';
-let feed;
 const key = 'newsmap-preview-v1';
 const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
 let state;
 try { state = JSON.parse(localStorage.getItem(key)) || fresh(); } catch { state = fresh(); }
-state.savedEvents ??= [];
-const snapshotFeed = () => {
-  feed ??= fetch('/preview/events.json').then(response => {
-    if (!response.ok) throw new Error('Preview snapshot unavailable');
-    return response.json();
-  });
-  return feed;
-};
+// Discard saved copies of the retired demo snapshot from older preview sessions.
+state.savedEvents = [];
+const emptyFeed = { generatedAt: null, events: [] };
 const save = () => localStorage.setItem(key, JSON.stringify(state));
 const account = () => ({ userId: 'preview', displayName: 'Guest' });
 const matches = (event, follow) => follow.type === 'EVENT' ? event.id === follow.value
@@ -38,7 +32,7 @@ if (previewMode) {
     else if (/^\/api\/users\/preview\/saved-events(?:\/|$)/.test(path)) {
       const eventId = decodeURIComponent(path.split('/')[5] || '');
       if (method === 'put') {
-        const snapshot = await snapshotFeed();
+        const snapshot = emptyFeed;
         const event = snapshot.events.find(item => item.id === eventId);
         if (!event) throw new Error('Event not found');
         if (!state.savedEvents.some(item => item.eventId === eventId))
@@ -63,7 +57,7 @@ if (previewMode) {
       save();
       data ??= state;
     } else if (path === '/api/events' || path.startsWith('/api/events/') || path === '/api/radar') {
-      const snapshot = await snapshotFeed();
+      const snapshot = emptyFeed;
       if (path === '/api/radar') data = { generatedAt: snapshot.generatedAt, items: snapshot.events.flatMap(event => {
         const follows = state.follows.filter(f => matches(event, f));
         return follows.length ? [{ event, score: follows.length, reasons: follows.map(f => `Following ${f.value}`) }] : []; }) };
