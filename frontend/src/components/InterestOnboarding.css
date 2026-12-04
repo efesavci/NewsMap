@@ -1,4 +1,4 @@
-.interest-shell { min-height: 100vh; box-sizing: border-box; padding: 32px 45px 45px; background: radial-gradient(circle at 72% 28%,rgba(185,217,139,.07),transparent 24%),#080b0f; color: #eee9df; }
+.interest-shell { height: 100vh; height: 100dvh; overflow-y: auto; box-sizing: border-box; padding: 32px 45px 45px; background: radial-gradient(circle at 72% 28%,rgba(185,217,139,.07),transparent 24%),#080b0f; color: #eee9df; }
 .interest-shell > header { display: flex; justify-content: space-between; color: #676c69; font-family: ui-monospace,"SFMono-Regular",Menlo,monospace; font-size: .56rem; letter-spacing: .16em; }
 .interest-shell > header span { color: #eee9df; font-weight: 700; letter-spacing: .24em; }
 .interest-shell > section { width: min(960px,100%); margin: 10vh auto 0; }
@@ -22,3 +22,19 @@
 .interest-continue:disabled { opacity: .35; cursor: not-allowed; }
 .interest-error { margin-top: 15px; color: #f3a08a; font-size: .65rem; }
 @media (max-width:800px) { .interest-shell { padding: 25px; } .interest-shell > section { margin-top: 7vh; } .interest-grid { grid-template-columns: 1fr; } .interest-grid button { min-height: 92px; border-right: 0; border-bottom: 1px solid rgba(238,233,223,.08); } .interest-grid button strong { margin-top: 14px; } }
+
+@media (max-width: 480px) {
+  .interest-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .interest-actions button {
+    min-height: 44px;
+  }
+
+  .interest-continue {
+    min-width: 0;
+    width: 100%;
+  }
+}
