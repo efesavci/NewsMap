@@ -6,6 +6,8 @@ export default function NotificationPanel({
   unreadCount,
   preferences,
   follows,
+  radarFeedback = [],
+  onRemoveRadarFeedback,
   onOpen,
   onMarkAllRead,
   onSavePreferences,
@@ -141,6 +143,33 @@ export default function NotificationPanel({
                       <option value="MUTED">Muted</option>
                     </select>
                   </label>
+                );
+              })}
+            </div>
+
+            <div className="follow-alerts">
+              <div className="follow-alerts-heading">
+                <strong>Muted on My Radar</strong>
+                <span>Muted subjects never appear; "show less" ranks them lower.</span>
+              </div>
+              {radarFeedback.length === 0 ? (
+                <span className="follow-alerts-empty">Mute an event or entity from its details panel to hide it here.</span>
+              ) : radarFeedback.map(item => {
+                const key = `${item.type}:${item.value}`;
+                return (
+                  <div className="follow-alert-row" key={key}>
+                    <span>
+                      <small>{item.action === 'MUTE' ? 'MUTED' : 'SHOWING LESS'} · {item.type}</small>
+                      <strong>{item.value}</strong>
+                    </span>
+                    <button type="button" className="radar-unmute" disabled={savingFollow === key}
+                      onClick={async () => {
+                        setSavingFollow(key);
+                        try { await onRemoveRadarFeedback(item.type, item.value); } finally { setSavingFollow(''); }
+                      }}>
+                      {item.action === 'MUTE' ? 'Unmute' : 'Reset'}
+                    </button>
+                  </div>
                 );
               })}
             </div>

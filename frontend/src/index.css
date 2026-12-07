@@ -1727,3 +1727,26 @@ body {
 
 .location-evidence { margin: 10px 0 18px; padding: 8px 12px; border-left: 2px solid #a6b47d; color: #b5c1c8; font-size: 12px; line-height: 1.6; }
 
+
+.radar-tuning button {
+  border-color: rgba(226, 140, 120, 0.22);
+  background: rgba(226, 140, 120, 0.06);
+  color: #dcb2a6;
+}
+
+.radar-tuning-status {
+  margin: 6px 0 0;
+  color: #9fa39f;
+  font-size: 0.62rem;
+}
+
+.radar-unmute {
+  padding: 6px 9px;
+  border: 1px solid var(--desk-line);
+  border-radius: 7px;
+  background: #101316;
+  color: #aeb2ae;
+  font: inherit;
+  font-size: 0.6rem;
+  cursor: pointer;
+}

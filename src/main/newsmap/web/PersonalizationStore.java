@@ -6,6 +6,7 @@ import main.newsmap.web.dto.PersonalizationDTO.NotificationDTO;
 import main.newsmap.web.dto.PersonalizationDTO.NotificationPreferencesDTO;
 import main.newsmap.web.dto.PersonalizationDTO.NotificationPreferencesRequest;
 import main.newsmap.web.dto.PersonalizationDTO.ProfileDTO;
+import main.newsmap.web.dto.PersonalizationDTO.RadarFeedbackDTO;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;
@@ -28,7 +29,8 @@ import java.util.UUID;
 public class PersonalizationStore {
     public record NotificationWriteResult(String notificationId, boolean created, boolean outboxEligible) {}
 
-    private static final Path DATABASE = Path.of("data/personalization.db");
+    private static final Set<String> RADAR_FEEDBACK_ACTIONS = Set.of("MUTE", "LESS");
+    private final Path database;
     private static final Set<String> FOLLOW_TYPES = Set.of(
             "CATEGORY", "LOCATION", "ENTITY", "SOURCE", "EVENT"
     );
@@ -36,8 +38,13 @@ public class PersonalizationStore {
     private static final Set<String> FOLLOW_NOTIFICATION_LEVELS = Set.of("ALL", "IMPORTANT", "MUTED");
 
     public PersonalizationStore() {
+        this(Path.of("data/personalization.db"));
+    }
+
+    PersonalizationStore(Path database) {
+        this.database = database.toAbsolutePath();
         try {
-            Files.createDirectories(DATABASE.getParent());
+            Files.createDirectories(this.database.getParent());
             try (Connection connection = open()) {
                 connection.createStatement().executeUpdate("""
                         CREATE TABLE IF NOT EXISTS users (
@@ -112,6 +119,16 @@ public class PersonalizationStore {
                         CREATE INDEX IF NOT EXISTS idx_outbox_ready
                         ON notification_outbox (status, available_at, user_id)
                         """);
+                connection.createStatement().executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS radar_feedback (
+                            user_id TEXT NOT NULL REFERENCES users(user_id),
+                            feedback_type TEXT NOT NULL,
+                            value TEXT NOT NULL COLLATE NOCASE,
+                            action TEXT NOT NULL,
+                            created_at TEXT NOT NULL,
+                            PRIMARY KEY (user_id, feedback_type, value)
+                        )
+                        """);
                 ensureColumn(connection, "notifications", "priority", "TEXT NOT NULL DEFAULT 'NORMAL'");
                 ensureColumn(connection, "notifications", "outbox_eligible", "INTEGER NOT NULL DEFAULT 0");
                 ensureColumn(connection, "follows", "notification_level", "TEXT NOT NULL DEFAULT 'ALL'");
@@ -135,7 +152,8 @@ public class PersonalizationStore {
                 return new ProfileDTO(
                         userId, result.getString("display_name"), result.getString("created_at"),
                         result.getInt("onboarding_complete") == 1,
-                        listFollows(connection, userId)
+                        listFollows(connection, userId),
+                        listRadarFeedback(connection, userId)
                 );
             }
         } catch (Exception e) {
@@ -216,6 +234,55 @@ public class PersonalizationStore {
             statement.executeUpdate();
         } catch (Exception e) {
             throw new IllegalStateException("Could not remove follow", e);
+        }
+        return getProfile(userId);
+    }
+
+    /**
+     * Records negative Radar feedback for a subject. A subject holds one action at a time,
+     * so muting something previously marked "show less" (or the reverse) replaces it.
+     */
+    public synchronized ProfileDTO addRadarFeedback(String userId, String rawType, String rawValue, String rawAction) {
+        validateUserId(userId);
+        String type = normalizeType(rawType);
+        String value = normalizeValue(rawValue);
+        String action = normalizeRadarFeedbackAction(rawAction);
+        ensureUser(userId);
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement("""
+                     INSERT INTO radar_feedback (user_id, feedback_type, value, action, created_at)
+                     VALUES (?, ?, ?, ?, ?)
+                     ON CONFLICT(user_id, feedback_type, value) DO UPDATE SET
+                         action = excluded.action,
+                         created_at = CASE WHEN radar_feedback.action = excluded.action
+                             THEN radar_feedback.created_at ELSE excluded.created_at END
+                     """)) {
+            statement.setString(1, userId);
+            statement.setString(2, type);
+            statement.setString(3, value);
+            statement.setString(4, action);
+            statement.setString(5, Instant.now().toString());
+            statement.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not save radar feedback", e);
+        }
+        return getProfile(userId);
+    }
+
+    public synchronized ProfileDTO removeRadarFeedback(String userId, String rawType, String rawValue) {
+        validateUserId(userId);
+        String type = normalizeType(rawType);
+        String value = normalizeValue(rawValue);
+        ensureUser(userId);
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(
+                     "DELETE FROM radar_feedback WHERE user_id = ? AND feedback_type = ? AND value = ?")) {
+            statement.setString(1, userId);
+            statement.setString(2, type);
+            statement.setString(3, value);
+            statement.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not remove radar feedback", e);
         }
         return getProfile(userId);
     }
@@ -583,6 +650,25 @@ public class PersonalizationStore {
         }
     }
 
+    private List<RadarFeedbackDTO> listRadarFeedback(Connection connection, String userId) throws Exception {
+        List<RadarFeedbackDTO> feedback = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT feedback_type, value, action, created_at FROM radar_feedback
+                WHERE user_id = ? ORDER BY action, feedback_type, value
+                """)) {
+            statement.setString(1, userId);
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    feedback.add(new RadarFeedbackDTO(
+                            result.getString("feedback_type"), result.getString("value"),
+                            result.getString("action"), result.getString("created_at")
+                    ));
+                }
+            }
+        }
+        return feedback;
+    }
+
     private List<FollowDTO> listFollows(Connection connection, String userId) throws Exception {
         List<FollowDTO> follows = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement("""
@@ -642,7 +728,7 @@ public class PersonalizationStore {
     }
 
     private Connection open() throws Exception {
-        return DriverManager.getConnection("jdbc:sqlite:" + DATABASE.toAbsolutePath());
+        return DriverManager.getConnection("jdbc:sqlite:" + database);
     }
 
     private static void ensureColumn(Connection connection, String table, String column, String definition)
@@ -676,6 +762,14 @@ public class PersonalizationStore {
             throw new IllegalArgumentException("Follow value must be between 1 and 200 characters");
         }
         return normalized;
+    }
+
+    private static String normalizeRadarFeedbackAction(String value) {
+        String action = value == null ? "" : value.trim().toUpperCase(Locale.ROOT);
+        if (!RADAR_FEEDBACK_ACTIONS.contains(action)) {
+            throw new IllegalArgumentException("Radar feedback action must be MUTE or LESS");
+        }
+        return action;
     }
 
     private static String normalizeNotificationPriority(String value) {
