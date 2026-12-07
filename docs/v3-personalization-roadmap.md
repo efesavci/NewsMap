@@ -30,6 +30,8 @@ Before public deployment, replace the local profile bridge with authenticated id
 - Add negative feedback: mute event, mute entity, and “show less like this”.
 - Acceptance: every ranked item has at least one inspectable reason; blocked/muted subjects never leak into results.
 
+Negative feedback is implemented. `POST /api/users/{userId}/radar-feedback` stores `MUTE` or `LESS` for an event, entity, category, location, or source, and `DELETE` with `type` and `value` undoes it. Muted subjects are removed before ranking and win over every follow, including a direct event follow. "Show less like this" keeps the event but subtracts a fixed penalty and adds a "Showing less …" reason. Feedback is stored per user in `radar_feedback` and returned on the profile. Muting only affects the Radar feed; notifications still follow per-follow notification levels.
+
 ## V3.3 — Notification policy and inbox
 
 Status: first in-app slice implemented.

@@ -35,6 +35,7 @@ function eventToHotspot(event, radar = {}) {
     category: event.category || 'OTHER',
     confidence: event.confidence,
     sources: event.sources,
+    entities: event.entities || [],
     updates: event.updates || [],
     radarScore: radar.score,
     radarReasons: radar.reasons || [],
@@ -210,6 +211,21 @@ function App() {
     return response.data;
   }, [userId]);
 
+  const addRadarFeedback = useCallback(async (type, value, action) => {
+    const response = await axios.post(`${API_BASE}/api/users/${encodeURIComponent(userId)}/radar-feedback`, { type, value, action });
+    setProfile(response.data);
+    if (action === 'MUTE' && viewMode === 'RADAR') setSelectedHotspot(null);
+    setRefreshKey(key => key + 1);
+  }, [userId, viewMode]);
+
+  const removeRadarFeedback = useCallback(async (type, value) => {
+    const response = await axios.delete(`${API_BASE}/api/users/${encodeURIComponent(userId)}/radar-feedback`, {
+      params: { type, value },
+    });
+    setProfile(response.data);
+    setRefreshKey(key => key + 1);
+  }, [userId]);
+
   const submitQualityFeedback = useCallback(async (eventId, articleId, verdict) => {
     await axios.post(`${API_BASE}/api/event-quality/feedback`, { eventId, articleId, verdict });
   }, []);
@@ -356,6 +372,8 @@ function App() {
         unreadCount={unreadCount}
         preferences={notificationPreferences}
         follows={profile?.follows || []}
+        radarFeedback={profile?.radarFeedback || []}
+        onRemoveRadarFeedback={removeRadarFeedback}
         onOpen={openNotification}
         onMarkAllRead={markAllRead}
         onSavePreferences={saveNotificationPreferences}
@@ -381,6 +399,7 @@ function App() {
         hotspot={selectedHotspot} 
         onClose={() => setSelectedHotspot(null)} 
         onFollow={follow}
+        onRadarFeedback={addRadarFeedback}
         onQualityFeedback={submitQualityFeedback}
         onSave={saveEvent}
         savedIds={savedEvents.map(item => item.eventId)}

@@ -2,7 +2,7 @@
 import axios from 'axios';
 export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true';
 const key = 'newsmap-preview-v1';
-const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
+const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], radarFeedback: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
 let state;
 try { state = JSON.parse(localStorage.getItem(key)) || fresh(); } catch { state = fresh(); }
 // Discard saved copies of the retired demo snapshot from older preview sessions.
@@ -13,7 +13,8 @@ const account = () => ({ userId: 'preview', displayName: 'Guest' });
 const matches = (event, follow) => follow.type === 'EVENT' ? event.id === follow.value
   : follow.type === 'CATEGORY' ? event.category === follow.value
   : follow.type === 'LOCATION' ? event.location === follow.value
-  : follow.type === 'SOURCE' ? event.sources.includes(follow.value) : false;
+  : follow.type === 'SOURCE' ? event.sources.includes(follow.value)
+  : follow.type === 'ENTITY' ? (event.entities || []).includes(follow.value) : false;
 
 if (previewMode) {
   const networkAdapter = axios.getAdapter(axios.defaults.adapter);
@@ -48,6 +49,10 @@ if (previewMode) {
         state.follows = body.categories.map(value => ({ type: 'CATEGORY', value, notificationLevel: 'NORMAL' }));
       } else if (path.endsWith('/follows')) {
         if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'NORMAL' });
+      } else if (path.endsWith('/radar-feedback')) {
+        const target = method === 'delete' ? config.params : body;
+        state.radarFeedback = (state.radarFeedback || []).filter(f => !(f.type === target.type && f.value === target.value));
+        if (method === 'post') state.radarFeedback.push({ type: body.type, value: body.value, action: body.action });
       } else if (path.endsWith('/follows/notification-level')) {
         state.follows = state.follows.map(f => f.type === body.type && f.value === body.value ? { ...f, notificationLevel: body.notificationLevel } : f);
       } else if (path.endsWith('/notification-preferences')) {
@@ -59,6 +64,8 @@ if (previewMode) {
     } else if (path === '/api/events' || path.startsWith('/api/events/') || path === '/api/radar') {
       const snapshot = emptyFeed;
       if (path === '/api/radar') data = { generatedAt: snapshot.generatedAt, items: snapshot.events.flatMap(event => {
+        const feedback = state.radarFeedback || [];
+        if (feedback.some(f => f.action === 'MUTE' && matches(event, f))) return [];
         const follows = state.follows.filter(f => matches(event, f));
         return follows.length ? [{ event, score: follows.length, reasons: follows.map(f => `Following ${f.value}`) }] : []; }) };
       else if (path === '/api/events') data = snapshot;
