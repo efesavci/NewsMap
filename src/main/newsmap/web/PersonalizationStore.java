@@ -15,6 +15,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;
 import java.time.ZoneId;
@@ -28,7 +29,8 @@ import java.util.UUID;
 public class PersonalizationStore {
     public record NotificationWriteResult(String notificationId, boolean created, boolean outboxEligible) {}
 
-    private static final Path DATABASE = Path.of("data/personalization.db");
+    private static final Path DEFAULT_DATABASE = Path.of("data/personalization.db");
+    private final Path database;
     private static final Set<String> FOLLOW_TYPES = Set.of(
             "CATEGORY", "LOCATION", "ENTITY", "SOURCE", "EVENT"
     );
@@ -36,8 +38,13 @@ public class PersonalizationStore {
     private static final Set<String> FOLLOW_NOTIFICATION_LEVELS = Set.of("ALL", "IMPORTANT", "MUTED");
 
     public PersonalizationStore() {
+        this(DEFAULT_DATABASE);
+    }
+
+    PersonalizationStore(Path database) {
+        this.database = database.toAbsolutePath();
         try {
-            Files.createDirectories(DATABASE.getParent());
+            Files.createDirectories(this.database.getParent());
             try (Connection connection = open()) {
                 connection.createStatement().executeUpdate("""
                         CREATE TABLE IF NOT EXISTS users (
@@ -379,8 +386,9 @@ public class PersonalizationStore {
         validateUserId(userId);
         ensureUser(userId);
         String status = rawStatus == null ? "PENDING" : rawStatus.trim().toUpperCase(Locale.ROOT);
-        if (!Set.of("PENDING", "DELIVERED", "FAILED", "ALL").contains(status)) {
-            throw new IllegalArgumentException("Outbox status must be PENDING, DELIVERED, FAILED, or ALL");
+        if (!Set.of("PENDING", "SENDING", "DELIVERED", "SKIPPED", "FAILED", "ALL").contains(status)) {
+            throw new IllegalArgumentException(
+                    "Outbox status must be PENDING, SENDING, DELIVERED, SKIPPED, FAILED, or ALL");
         }
         String sql = "SELECT * FROM notification_outbox WHERE user_id = ?" +
                 ("ALL".equals(status) ? "" : " AND status = ?") +
@@ -397,6 +405,173 @@ public class PersonalizationStore {
             throw new IllegalStateException("Could not read delivery outbox", e);
         }
         return bundles;
+    }
+
+    /**
+     * Claims due outbox bundles for delivery. A claimed bundle moves to SENDING with a lease that
+     * expires at {@code now + lease}; a worker that dies mid-send leaves the bundle reclaimable once
+     * the lease passes. Claiming also releases the bundle's open aggregation key, so changes that
+     * arrive while a send is in flight start a new bundle instead of mutating one being delivered.
+     * Each claim counts as one attempt, and the returned attempt count is the lease token that the
+     * completion methods below require.
+     */
+    public synchronized List<DeliveryBundleDTO> claimDueDeliveryBundles(Instant now, int limit, Duration lease) {
+        if (limit < 1) return List.of();
+        String nowText = now.toString();
+        String leaseUntil = now.plus(lease).toString();
+        List<DeliveryBundleDTO> claimed = new ArrayList<>();
+        try (Connection connection = open()) {
+            connection.setAutoCommit(false);
+            try {
+                List<String> ids = new ArrayList<>();
+                try (PreparedStatement select = connection.prepareStatement("""
+                        SELECT bundle_id FROM notification_outbox
+                        WHERE status IN ('PENDING', 'SENDING') AND julianday(available_at) <= julianday(?)
+                        ORDER BY CASE priority WHEN 'HIGH' THEN 0 ELSE 1 END, julianday(available_at), created_at
+                        LIMIT ?
+                        """)) {
+                    select.setString(1, nowText);
+                    select.setInt(2, limit);
+                    try (ResultSet result = select.executeQuery()) {
+                        while (result.next()) ids.add(result.getString("bundle_id"));
+                    }
+                }
+                try (PreparedStatement update = connection.prepareStatement("""
+                        UPDATE notification_outbox SET
+                            status = 'SENDING', open_key = NULL, attempt_count = attempt_count + 1,
+                            available_at = ?, updated_at = ?
+                        WHERE bundle_id = ?
+                        """);
+                     PreparedStatement read = connection.prepareStatement(
+                             "SELECT * FROM notification_outbox WHERE bundle_id = ?")) {
+                    for (String id : ids) {
+                        update.setString(1, leaseUntil);
+                        update.setString(2, nowText);
+                        update.setString(3, id);
+                        update.executeUpdate();
+                        read.setString(1, id);
+                        try (ResultSet result = read.executeQuery()) {
+                            if (result.next()) claimed.add(deliveryBundleFrom(result));
+                        }
+                    }
+                }
+                connection.commit();
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not claim delivery bundles", e);
+        }
+        return claimed;
+    }
+
+    /** Marks a claimed bundle as delivered. Returns false if the lease was lost to another worker. */
+    public synchronized boolean markDeliveryDelivered(String bundleId, int attempt, Instant now, String detail) {
+        return finishClaim(bundleId, attempt, """
+                UPDATE notification_outbox SET status = 'DELIVERED', delivered_at = ?, last_error = ?,
+                    updated_at = ?
+                WHERE bundle_id = ? AND status = 'SENDING' AND attempt_count = ?
+                """, now.toString(), detail, now.toString());
+    }
+
+    /** Closes a claimed bundle without sending, for example because preferences changed. */
+    public synchronized boolean markDeliverySkipped(String bundleId, int attempt, Instant now, String reason) {
+        return finishClaim(bundleId, attempt, """
+                UPDATE notification_outbox SET status = 'SKIPPED', last_error = ?, updated_at = ?
+                WHERE bundle_id = ? AND status = 'SENDING' AND attempt_count = ?
+                """, reason, now.toString());
+    }
+
+    /** Gives up on a claimed bundle after a permanent failure or exhausted retries. */
+    public synchronized boolean markDeliveryFailed(String bundleId, int attempt, Instant now, String error) {
+        return finishClaim(bundleId, attempt, """
+                UPDATE notification_outbox SET status = 'FAILED', last_error = ?, updated_at = ?
+                WHERE bundle_id = ? AND status = 'SENDING' AND attempt_count = ?
+                """, error, now.toString());
+    }
+
+    /** Returns a claimed bundle to PENDING after a retryable failure. The attempt stays counted. */
+    public synchronized boolean scheduleDeliveryRetry(
+            String bundleId, int attempt, Instant now, Instant retryAt, String error
+    ) {
+        return finishClaim(bundleId, attempt, """
+                UPDATE notification_outbox SET status = 'PENDING', last_error = ?, available_at = ?,
+                    updated_at = ?
+                WHERE bundle_id = ? AND status = 'SENDING' AND attempt_count = ?
+                """, error, retryAt.toString(), now.toString());
+    }
+
+    /**
+     * Returns a claimed bundle to PENDING without counting the claim as an attempt, for example
+     * when quiet hours or a rate limit postpone it. Nothing was sent, so the attempt is refunded.
+     */
+    public synchronized boolean deferDelivery(String bundleId, int attempt, Instant now, Instant availableAt) {
+        return finishClaim(bundleId, attempt, """
+                UPDATE notification_outbox SET status = 'PENDING', available_at = ?, updated_at = ?,
+                    attempt_count = attempt_count - 1
+                WHERE bundle_id = ? AND status = 'SENDING' AND attempt_count = ?
+                """, availableAt.toString(), now.toString());
+    }
+
+    /** Delivery timestamps for a user's bundles delivered after {@code since}, oldest first. */
+    public synchronized List<Instant> listDeliveredAtSince(String userId, Instant since) {
+        validateUserId(userId);
+        List<Instant> times = new ArrayList<>();
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement("""
+                     SELECT delivered_at FROM notification_outbox
+                     WHERE user_id = ? AND status = 'DELIVERED' AND julianday(delivered_at) > julianday(?)
+                     ORDER BY julianday(delivered_at)
+                     """)) {
+            statement.setString(1, userId);
+            statement.setString(2, since.toString());
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) times.add(Instant.parse(result.getString("delivered_at")));
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not read delivery history", e);
+        }
+        return times;
+    }
+
+    /** Reads the given notifications for one user, oldest event change first. */
+    public synchronized List<NotificationDTO> listNotificationsByIds(String userId, List<String> notificationIds) {
+        validateUserId(userId);
+        if (notificationIds == null || notificationIds.isEmpty()) return List.of();
+        String placeholders = String.join(", ", notificationIds.stream().map(id -> "?").toList());
+        String sql = "SELECT * FROM notifications WHERE user_id = ? AND notification_id IN (" + placeholders + ")" +
+                " ORDER BY event_updated_at, created_at";
+        List<NotificationDTO> notifications = new ArrayList<>();
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, userId);
+            for (int i = 0; i < notificationIds.size(); i++) statement.setString(i + 2, notificationIds.get(i));
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) notifications.add(notificationFrom(result));
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not read bundled notifications", e);
+        }
+        return notifications;
+    }
+
+    private boolean finishClaim(String bundleId, int attempt, String sql, String... leadingValues) {
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            int index = 1;
+            for (String value : leadingValues) statement.setString(index++, truncate(value));
+            statement.setString(index++, bundleId);
+            statement.setInt(index, attempt);
+            return statement.executeUpdate() == 1;
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not update delivery bundle", e);
+        }
+    }
+
+    private static String truncate(String value) {
+        if (value == null || value.length() <= 1000) return value;
+        return value.substring(0, 1000);
     }
 
     public synchronized List<NotificationDTO> listNotifications(String userId, boolean unreadOnly) {
@@ -642,7 +817,7 @@ public class PersonalizationStore {
     }
 
     private Connection open() throws Exception {
-        return DriverManager.getConnection("jdbc:sqlite:" + DATABASE.toAbsolutePath());
+        return DriverManager.getConnection("jdbc:sqlite:" + database);
     }
 
     private static void ensureColumn(Connection connection, String table, String column, String definition)
