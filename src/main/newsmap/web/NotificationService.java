@@ -9,10 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -60,27 +56,7 @@ public class NotificationService {
 
     private Instant deliveryAvailableAt(NotificationPreferencesDTO preferences, String priority) {
         Instant bundledAt = Instant.now().plus(Duration.ofMinutes(5));
-        if ("HIGH".equals(priority) || !preferences.quietHoursEnabled()) return bundledAt;
-
-        ZoneId zone = ZoneId.of(preferences.timezone());
-        ZonedDateTime local = bundledAt.atZone(zone);
-        LocalTime start = LocalTime.parse(preferences.quietStart());
-        LocalTime end = LocalTime.parse(preferences.quietEnd());
-        if (!withinQuietHours(local.toLocalTime(), start, end)) return bundledAt;
-
-        LocalDate endDate = local.toLocalDate();
-        if (start.isAfter(end) && !local.toLocalTime().isBefore(start)) {
-            endDate = endDate.plusDays(1);
-        }
-        ZonedDateTime quietEnd = ZonedDateTime.of(endDate, end, zone);
-        if (!quietEnd.isAfter(local)) quietEnd = quietEnd.plusDays(1);
-        return quietEnd.toInstant();
-    }
-
-    private boolean withinQuietHours(LocalTime value, LocalTime start, LocalTime end) {
-        if (start.equals(end)) return true;
-        if (start.isBefore(end)) return !value.isBefore(start) && value.isBefore(end);
-        return !value.isBefore(start) || value.isBefore(end);
+        return QuietHours.nextAllowedAt(preferences, priority, bundledAt);
     }
 
     public void refreshAllUsers() {

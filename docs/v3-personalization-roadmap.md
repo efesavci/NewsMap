@@ -44,14 +44,16 @@ Status: first in-app slice implemented.
 
 Current implementation persists one deduplicated inbox item per user and event update. It ignores updates that predate the matching follow, alerts broad interests only for new events, reopening, or a newly independent source, and gives direct event follows finer status/report updates. Read and unread state survives backend restarts. Event changes carry `NORMAL` or `HIGH` priority; reopening and newly independent-source changes are high priority. Users can set each follow to all updates, important only, or muted, and can persist alert enablement, global minimum priority, quiet hours, and timezone from the inbox settings view.
 
-Eligible changes now enter a durable outbox. One open digest bundle is maintained per user and event, repeated changes extend its five-minute aggregation window, global priority thresholds are applied before queueing, and quiet hours defer normal-priority bundles. High-priority bundles remain urgent. The next increment is a delivery worker with retries and channel-specific email or web-push adapters.
+Eligible changes now enter a durable outbox. One open digest bundle is maintained per user and event, repeated changes extend its five-minute aggregation window, global priority thresholds are applied before queueing, and quiet hours defer normal-priority bundles. High-priority bundles remain urgent.
+
+A delivery worker (`NotificationDeliveryWorker`, off unless `NEWSMAP_DELIVERY_ENABLED=true`) now drains the outbox. It claims due bundles with a lease (high priority first), re-checks delivery enablement, minimum priority, quiet hours and a per-user hourly cap at send time, skips bundles already read in the app, and hands the rest to a channel adapter. Transient failures retry with exponential backoff up to a maximum attempt count; permanent failures, such as hard bounces, are not retried. Every bundle ends in an audit state: `DELIVERED`, `SKIPPED` or `FAILED`, with the reason in `last_error`. The first adapter is a plain-text email digest over SMTP (`EmailDeliveryChannel`, off unless `NEWSMAP_EMAIL_ENABLED=true`). Web push is next.
 
 ## V3.4 — Delivery channels
 
 - Start with in-app notifications and daily briefing.
 - Add email after unsubscribe, bounce handling, and rate controls exist.
 - Add web push only after opt-in UX and per-device revocation are ready.
-- Use an outbox table so delivery failures never lose notification intent. Status: durable intent and bundle storage implemented; delivery worker pending.
+- Use an outbox table so delivery failures never lose notification intent. Status: durable intent, bundle storage and a delivery worker with retries and an email adapter implemented. Still needed before turning email on publicly: a signed one-click unsubscribe endpoint (the `List-Unsubscribe` header currently points at the preferences page) and bounce/complaint webhooks from the mail provider that disable delivery for bad addresses.
 - Acceptance: retries are idempotent, user preferences are enforced at send time, and every delivery has an audit state.
 
 ## V3.5 — Learning and privacy

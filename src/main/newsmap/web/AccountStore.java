@@ -19,12 +19,18 @@ import java.util.regex.Pattern;
 
 @Component
 public class AccountStore {
-    private static final Path DATABASE = Path.of("data/personalization.db");
+    private static final Path DEFAULT_DATABASE = Path.of("data/personalization.db");
+    private final Path database;
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     public AccountStore() {
+        this(DEFAULT_DATABASE);
+    }
+
+    AccountStore(Path database) {
+        this.database = database.toAbsolutePath();
         try {
-            Files.createDirectories(DATABASE.getParent());
+            Files.createDirectories(this.database.getParent());
             try (Connection connection = open()) {
                 connection.createStatement().executeUpdate("PRAGMA foreign_keys = ON");
                 connection.createStatement().executeUpdate("""
@@ -154,7 +160,7 @@ public class AccountStore {
     }
 
     private Connection open() throws Exception {
-        return DriverManager.getConnection("jdbc:sqlite:" + DATABASE.toAbsolutePath());
+        return DriverManager.getConnection("jdbc:sqlite:" + database);
     }
 
     private String normalizeEmail(String rawEmail) {
