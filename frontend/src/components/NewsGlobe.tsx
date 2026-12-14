@@ -14,10 +14,21 @@ export interface Hotspot {
 
 interface NewsGlobeProps {
   hotspots: Hotspot[];
+  onUnavailable: () => void;
   onSelectHotspot: (spot: Hotspot) => void;
 }
 
-export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps) {
+export default function NewsGlobe({ hotspots, onSelectHotspot, onUnavailable }: NewsGlobeProps) {
+  const ready = useRef(false);
+  React.useEffect(() => {
+    const timeout = window.setTimeout(() => { if (!ready.current) onUnavailable(); }, 15000);
+    const canvas = globeEl.current?.renderer()?.domElement;
+    canvas?.addEventListener('webglcontextlost', onUnavailable);
+    return () => {
+      clearTimeout(timeout);
+      canvas?.removeEventListener('webglcontextlost', onUnavailable);
+    };
+  }, [onUnavailable]);
   const globeEl = useRef<any>(null);
 
   // Camera Controller — debounced
@@ -56,7 +67,8 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
   const handleGlobeReady = useCallback(() => {
     if (!globeEl.current) return;
 
-    globeEl.current.pointOfView({ altitude: 1.5 });
+    ready.current = true;
+    globeEl.current.pointOfView({ lat: 24, lng: 18, altitude: 1.5 });
 
     const controls = globeEl.current.controls();
     controls.enableDamping = true;
@@ -129,6 +141,7 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
 
   return (
     <div className="map-container" style={{ cursor: 'grab' }}>
+      <a className="map-switch" href="?map=2d">2D map</a>
       <Globe
         ref={globeEl}
         backgroundColor="#080b0f"
