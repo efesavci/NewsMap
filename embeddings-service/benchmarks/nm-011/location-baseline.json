@@ -1,0 +1,5 @@
+{
+  "note": "Regression guard for LocationBenchmarkTest. Raise minCorrect or lower maxWrongOrSpurious when GeoTagger improves.",
+  "minCorrect": 5,
+  "maxWrongOrSpurious": 5
+}

@@ -1,0 +1,6 @@
+{
+  "note": "Regression guard for the Jina replay, set from the first run on 2026-12-14. Lower these when matching improves.",
+  "maxFalseMergePairs": 1,
+  "maxFalseSplitPairs": 17,
+  "maxStableIdMismatches": 1
+}

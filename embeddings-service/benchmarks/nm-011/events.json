@@ -1,0 +1,830 @@
+{
+  "version": 1,
+  "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names are real. Sources use the reserved .example domain.",
+  "description": "NM-011 labeled benchmark for persistent event matching and event location. Articles with the same event key belong to one event. The expected stable ID of an event is stable_event_id(id of its earliest article).",
+  "events": [
+    {
+      "key": "E01",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Four outlets describe one flood with different wording.",
+      "location": {
+        "name": "Valencia, Spain",
+        "lat": 39.4699,
+        "lon": -0.3763,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Spain"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e01-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-03T06:10:00Z",
+          "title": "Flash floods sweep through Valencia after overnight downpour",
+          "excerpt": "Streets in the eastern Spanish city were submerged after more than 200 mm of rain fell in six hours, emergency services said."
+        },
+        {
+          "id": "e01-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-11-03T07:45:00Z",
+          "title": "Torrential rain leaves Valencia streets underwater",
+          "excerpt": "Residents of Valencia were told to stay indoors as rivers burst their banks following a night of record rainfall."
+        },
+        {
+          "id": "e01-3",
+          "source": "coastpost.example",
+          "publishedAt": "2026-11-03T09:20:00Z",
+          "title": "Spain's east coast hit by record rainfall, rescuers reach stranded drivers",
+          "excerpt": "Rescue teams in the Valencia region pulled motorists from cars trapped by fast-moving water."
+        },
+        {
+          "id": "e01-4",
+          "source": "metrodaily.example",
+          "publishedAt": "2026-11-03T13:05:00Z",
+          "title": "Valencia flooding: schools shut and trains halted",
+          "excerpt": "Regional authorities closed schools and suspended commuter rail as clean-up began in flooded districts of Valencia."
+        }
+      ]
+    },
+    {
+      "key": "E02",
+      "tags": [
+        "paraphrase",
+        "place-not-in-gazetteer"
+      ],
+      "note": "Port strike reported with and without the city name.",
+      "location": {
+        "name": "Rotterdam, Netherlands",
+        "lat": 51.9244,
+        "lon": 4.4777,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Netherlands"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e02-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-04T05:00:00Z",
+          "title": "Dockworkers walk out at Rotterdam port over automation plans",
+          "excerpt": "Container handling at Europe's largest port stopped as unions began a 48-hour strike against new automated cranes."
+        },
+        {
+          "id": "e02-2",
+          "source": "tradeweekly.example",
+          "publishedAt": "2026-11-04T08:30:00Z",
+          "title": "Rotterdam port strike halts container traffic",
+          "excerpt": "Shipping lines diverted vessels as dock unions in Rotterdam staged a walkout over plans to automate terminals."
+        },
+        {
+          "id": "e02-3",
+          "source": "ledger.example",
+          "publishedAt": "2026-11-04T16:40:00Z",
+          "title": "Dutch dock unions stage 48-hour stoppage against automated cranes",
+          "excerpt": "The stoppage at the country's main port is the first in a decade, union leaders said."
+        }
+      ]
+    },
+    {
+      "key": "E03",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Same fictional minister, separate story from E04.",
+      "location": {
+        "name": "Stockholm, Sweden",
+        "lat": 59.3293,
+        "lon": 18.0686,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Sweden"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e03-1",
+          "source": "nordicnews.example",
+          "publishedAt": "2026-11-05T09:00:00Z",
+          "title": "Swedish defence minister Tomas Erlund resigns over procurement inquiry",
+          "excerpt": "Erlund stepped down after auditors questioned a radar contract awarded without competitive tender."
+        },
+        {
+          "id": "e03-2",
+          "source": "wire.example",
+          "publishedAt": "2026-11-05T11:15:00Z",
+          "title": "Tomas Erlund quits as Sweden's defence chief amid contract probe",
+          "excerpt": "The resignation follows an audit into how a radar supply deal was approved, the government said in Stockholm."
+        }
+      ]
+    },
+    {
+      "key": "E04",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Same minister as E03, different event two days later.",
+      "location": {
+        "name": "Kiruna, Sweden",
+        "lat": 67.8558,
+        "lon": 20.2253,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Sweden"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e04-1",
+          "source": "nordicnews.example",
+          "publishedAt": "2026-11-07T10:00:00Z",
+          "title": "Tomas Erlund to lead new Arctic research centre in Kiruna",
+          "excerpt": "The former defence minister was named director of a climate research station in northern Sweden."
+        },
+        {
+          "id": "e04-2",
+          "source": "polarreport.example",
+          "publishedAt": "2026-11-07T14:30:00Z",
+          "title": "Ex-minister Erlund appointed head of Kiruna Arctic station",
+          "excerpt": "Erlund, who resigned on Thursday, will oversee permafrost and ice monitoring at the new centre."
+        }
+      ]
+    },
+    {
+      "key": "E05",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Earthquake near Tokyo; same city and day as E06.",
+      "location": {
+        "name": "Tokyo, Japan",
+        "lat": 35.6762,
+        "lon": 139.6503,
+        "toleranceKm": 150,
+        "coarseNames": [
+          "Japan"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e05-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-06T02:20:00Z",
+          "title": "Magnitude 5.8 earthquake shakes Tokyo, no tsunami warning",
+          "excerpt": "Buildings swayed across the Japanese capital and some train lines paused for safety checks."
+        },
+        {
+          "id": "e05-2",
+          "source": "asiadesk.example",
+          "publishedAt": "2026-11-06T03:05:00Z",
+          "title": "Strong quake rattles Tokyo, trains briefly halted",
+          "excerpt": "The Japan Meteorological Agency said the tremor was centred in Chiba prefecture at a depth of 40 km."
+        }
+      ]
+    },
+    {
+      "key": "E06",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Exchange outage in Tokyo on the same day as E05.",
+      "location": {
+        "name": "Tokyo, Japan",
+        "lat": 35.6762,
+        "lon": 139.6503,
+        "toleranceKm": 150,
+        "coarseNames": [
+          "Japan"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e06-1",
+          "source": "marketline.example",
+          "publishedAt": "2026-11-06T04:10:00Z",
+          "title": "Tokyo stock exchange suspends trading after system glitch",
+          "excerpt": "Trading in all shares was halted for three hours because of a fault in the market data system."
+        },
+        {
+          "id": "e06-2",
+          "source": "asiadesk.example",
+          "publishedAt": "2026-11-06T07:50:00Z",
+          "title": "Tokyo bourse outage: trading resumes after three-hour halt",
+          "excerpt": "Exchange officials said the hardware fault was unrelated to the morning earthquake."
+        }
+      ]
+    },
+    {
+      "key": "E07",
+      "tags": [
+        "recurring-event-type"
+      ],
+      "note": "Ferry capsize in the Philippines; similar wording to E08.",
+      "location": {
+        "name": "Philippines",
+        "lat": 11.0,
+        "lon": 123.5,
+        "toleranceKm": 600,
+        "coarseNames": [
+          "Philippines"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e07-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-08T03:00:00Z",
+          "title": "Ferry capsizes off central Philippines, dozens missing",
+          "excerpt": "The coast guard said 112 passengers were aboard when the vessel overturned in rough seas near Cebu."
+        },
+        {
+          "id": "e07-2",
+          "source": "asiadesk.example",
+          "publishedAt": "2026-11-08T06:40:00Z",
+          "title": "Rescuers search for missing after Philippine ferry overturns near Cebu",
+          "excerpt": "Coast guard divers recovered 14 bodies as the search continued into the night."
+        }
+      ]
+    },
+    {
+      "key": "E08",
+      "tags": [
+        "recurring-event-type",
+        "ambiguous-place"
+      ],
+      "note": "Separate ferry capsize on Lake Kivu, six days after E07.",
+      "location": {
+        "name": "Lake Kivu, DR Congo",
+        "lat": -1.95,
+        "lon": 29.2,
+        "toleranceKm": 150,
+        "coarseNames": [
+          "DR Congo"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e08-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-14T09:00:00Z",
+          "title": "Ferry capsizes on Lake Kivu in eastern Congo, dozens missing",
+          "excerpt": "The overloaded boat sank near Goma, provincial officials said, with about 80 people aboard."
+        },
+        {
+          "id": "e08-2",
+          "source": "africadesk.example",
+          "publishedAt": "2026-11-14T12:30:00Z",
+          "title": "Lake Kivu boat disaster: search continues near Goma",
+          "excerpt": "Fishermen joined rescue efforts after the vessel overturned in high winds."
+        }
+      ]
+    },
+    {
+      "key": "E09",
+      "tags": [
+        "follow-up",
+        "changed-headline"
+      ],
+      "note": "Bridge collapse and an inquiry three days later about the same collapse.",
+      "location": {
+        "name": "Abuja, Nigeria",
+        "lat": 9.0579,
+        "lon": 7.4951,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Nigeria"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e09-1",
+          "source": "wire.example",
+          "publishedAt": "2026-11-09T15:00:00Z",
+          "title": "Pedestrian bridge collapses in Abuja during rush hour",
+          "excerpt": "At least six people were injured when the footbridge over a highway in the Nigerian capital gave way."
+        },
+        {
+          "id": "e09-2",
+          "source": "africadesk.example",
+          "publishedAt": "2026-11-09T18:20:00Z",
+          "title": "Abuja footbridge collapse injures commuters",
+          "excerpt": "Emergency services cleared rubble from the highway as engineers inspected nearby structures."
+        },
+        {
+          "id": "e09-3",
+          "source": "ledger.example",
+          "publishedAt": "2026-11-12T10:00:00Z",
+          "title": "Inquiry into Abuja bridge collapse blames corroded supports",
+          "excerpt": "A preliminary report found that steel supports had not been inspected since 2015."
+        }
+      ]
+    },
+    {
+      "key": "E10",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Georgia the US state.",
+      "location": {
+        "name": "Atlanta, Georgia, United States",
+        "lat": 33.749,
+        "lon": -84.388,
+        "toleranceKm": 300,
+        "coarseNames": [
+          "United States"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e10-1",
+          "source": "usdesk.example",
+          "publishedAt": "2026-11-10T20:00:00Z",
+          "title": "Georgia election officials certify county recount results",
+          "excerpt": "The secretary of state's office in Atlanta said the hand recount confirmed the original totals."
+        },
+        {
+          "id": "e10-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-11-10T22:30:00Z",
+          "title": "Recount confirms results in Georgia county race",
+          "excerpt": "Election workers in the US state finished the hand count two days ahead of schedule."
+        }
+      ]
+    },
+    {
+      "key": "E11",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Georgia the country, same week as E10.",
+      "location": {
+        "name": "Tbilisi, Georgia",
+        "lat": 41.7151,
+        "lon": 44.8271,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Georgia"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e11-1",
+          "source": "eurodesk.example",
+          "publishedAt": "2026-11-10T17:00:00Z",
+          "title": "Thousands rally in Tbilisi against Georgia's new media law",
+          "excerpt": "Protesters gathered outside parliament in the Georgian capital for a third night."
+        },
+        {
+          "id": "e11-2",
+          "source": "wire.example",
+          "publishedAt": "2026-11-10T21:10:00Z",
+          "title": "Georgian protesters fill central Tbilisi for third night",
+          "excerpt": "Opposition parties called for the media bill to be withdrawn."
+        }
+      ]
+    },
+    {
+      "key": "E12",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Paris, Texas, not Paris, France.",
+      "location": {
+        "name": "Paris, Texas, United States",
+        "lat": 33.6609,
+        "lon": -95.5555,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "United States"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e12-1",
+          "source": "usdesk.example",
+          "publishedAt": "2026-11-11T01:00:00Z",
+          "title": "Tornado damages homes in Paris, Texas",
+          "excerpt": "The National Weather Service confirmed an EF2 tornado touched down in the northeast Texas town."
+        },
+        {
+          "id": "e12-2",
+          "source": "weatherwire.example",
+          "publishedAt": "2026-11-11T04:30:00Z",
+          "title": "Storm leaves trail of damage across northeast Texas town of Paris",
+          "excerpt": "Power was cut to about 9,000 customers in Lamar County."
+        }
+      ]
+    },
+    {
+      "key": "E13",
+      "tags": [
+        "actor-not-location"
+      ],
+      "note": "Chinese company is the actor; the event is in Hungary.",
+      "location": {
+        "name": "Debrecen, Hungary",
+        "lat": 47.5316,
+        "lon": 21.6273,
+        "toleranceKm": 150,
+        "coarseNames": [
+          "Hungary"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e13-1",
+          "source": "autonews.example",
+          "publishedAt": "2026-11-12T08:00:00Z",
+          "title": "Chinese carmaker opens electric vehicle plant in Hungary",
+          "excerpt": "The factory in Debrecen will employ 3,000 people and build 150,000 cars a year."
+        },
+        {
+          "id": "e13-2",
+          "source": "eurodesk.example",
+          "publishedAt": "2026-11-12T11:00:00Z",
+          "title": "Hungary's Debrecen gets new Chinese EV factory",
+          "excerpt": "Officials said the plant is the largest foreign investment in the region this decade."
+        }
+      ]
+    },
+    {
+      "key": "E14",
+      "tags": [
+        "actor-not-location"
+      ],
+      "note": "A Brazilian Senate vote; 'senate' must not imply the United States.",
+      "location": {
+        "name": "Brasilia, Brazil",
+        "lat": -15.7939,
+        "lon": -47.8828,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Brazil"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e14-1",
+          "source": "latamdesk.example",
+          "publishedAt": "2026-11-12T22:00:00Z",
+          "title": "Brazil's Senate approves pension reform after marathon session",
+          "excerpt": "Senators in Brasilia voted 54 to 23 to raise the minimum retirement age."
+        },
+        {
+          "id": "e14-2",
+          "source": "wire.example",
+          "publishedAt": "2026-11-13T01:30:00Z",
+          "title": "Senate in Brasilia passes overhaul of Brazilian pensions",
+          "excerpt": "The bill now goes to the president for signature."
+        }
+      ]
+    },
+    {
+      "key": "E15",
+      "tags": [
+        "actor-not-location"
+      ],
+      "note": "'Indian Ocean' must not resolve to India.",
+      "location": {
+        "name": "Mauritius",
+        "lat": -20.3484,
+        "lon": 57.5522,
+        "toleranceKm": 300,
+        "coarseNames": []
+      },
+      "articles": [
+        {
+          "id": "e15-1",
+          "source": "weatherwire.example",
+          "publishedAt": "2026-11-13T06:00:00Z",
+          "title": "Cyclone strengthens over Indian Ocean as Mauritius issues warning",
+          "excerpt": "Forecasters expect the storm to pass within 100 km of the island on Sunday."
+        },
+        {
+          "id": "e15-2",
+          "source": "africadesk.example",
+          "publishedAt": "2026-11-13T09:30:00Z",
+          "title": "Mauritius braces for cyclone, flights cancelled",
+          "excerpt": "Port Louis airport suspended departures ahead of the storm."
+        }
+      ]
+    },
+    {
+      "key": "E16",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "French Guiana launch site, not mainland France.",
+      "location": {
+        "name": "Kourou, French Guiana",
+        "lat": 5.1597,
+        "lon": -52.6503,
+        "toleranceKm": 150,
+        "coarseNames": []
+      },
+      "articles": [
+        {
+          "id": "e16-1",
+          "source": "spacewire.example",
+          "publishedAt": "2026-11-15T23:00:00Z",
+          "title": "European rocket lifts off from French Guiana with weather satellite",
+          "excerpt": "The launch from Kourou placed the satellite into a polar orbit."
+        },
+        {
+          "id": "e16-2",
+          "source": "techledger.example",
+          "publishedAt": "2026-11-16T02:00:00Z",
+          "title": "Weather satellite launched from Kourou spaceport",
+          "excerpt": "Mission controllers confirmed signal acquisition 40 minutes after liftoff."
+        }
+      ]
+    },
+    {
+      "key": "E17",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "New Mexico, United States, not Mexico.",
+      "location": {
+        "name": "New Mexico, United States",
+        "lat": 34.5199,
+        "lon": -105.8701,
+        "toleranceKm": 400,
+        "coarseNames": [
+          "United States"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e17-1",
+          "source": "usdesk.example",
+          "publishedAt": "2026-11-15T19:00:00Z",
+          "title": "Wildfire forces evacuations in northern New Mexico",
+          "excerpt": "Fire crews battled the blaze in the Sangre de Cristo mountains as winds picked up."
+        },
+        {
+          "id": "e17-2",
+          "source": "weatherwire.example",
+          "publishedAt": "2026-11-16T00:30:00Z",
+          "title": "New Mexico wildfire grows to 12,000 acres",
+          "excerpt": "State officials ordered two more villages to leave."
+        }
+      ]
+    },
+    {
+      "key": "E18",
+      "tags": [
+        "no-single-location"
+      ],
+      "note": "Global story; expected unresolved.",
+      "location": null,
+      "articles": [
+        {
+          "id": "e18-1",
+          "source": "sciencewire.example",
+          "publishedAt": "2026-11-16T09:00:00Z",
+          "title": "Global survey finds coral bleaching on 80 percent of reefs",
+          "excerpt": "Researchers reviewed satellite and diver data from 60 countries."
+        },
+        {
+          "id": "e18-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-11-16T12:00:00Z",
+          "title": "Coral bleaching now affects most of the world's reefs, study says",
+          "excerpt": "Scientists said marine heatwaves were the main driver."
+        }
+      ]
+    },
+    {
+      "key": "E19",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Republic of the Congo, not DR Congo.",
+      "location": {
+        "name": "Brazzaville, Republic of the Congo",
+        "lat": -4.2634,
+        "lon": 15.2429,
+        "toleranceKm": 100,
+        "coarseNames": [
+          "Republic of the Congo"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e19-1",
+          "source": "africadesk.example",
+          "publishedAt": "2026-11-17T07:00:00Z",
+          "title": "Republic of Congo votes in parliamentary election",
+          "excerpt": "Polling stations in Brazzaville opened late because of missing ballot papers."
+        },
+        {
+          "id": "e19-2",
+          "source": "wire.example",
+          "publishedAt": "2026-11-17T15:00:00Z",
+          "title": "Brazzaville voters queue for hours in Congo legislative poll",
+          "excerpt": "Observers reported low turnout in the capital."
+        }
+      ]
+    },
+    {
+      "key": "E20",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Metro reopening, heavily reworded.",
+      "location": {
+        "name": "Kyiv, Ukraine",
+        "lat": 50.4501,
+        "lon": 30.5234,
+        "toleranceKm": 75,
+        "coarseNames": [
+          "Ukraine"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e20-1",
+          "source": "eurodesk.example",
+          "publishedAt": "2026-11-17T08:00:00Z",
+          "title": "Kyiv metro line reopens after two-year renovation",
+          "excerpt": "The red line's six central stations reopened to passengers on Tuesday morning."
+        },
+        {
+          "id": "e20-2",
+          "source": "transitnews.example",
+          "publishedAt": "2026-11-17T10:30:00Z",
+          "title": "Ukrainian capital restores underground service on red line",
+          "excerpt": "Commuters returned to the refurbished stations, which now include step-free access."
+        }
+      ]
+    },
+    {
+      "key": "E21",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Fictional carmaker CEO, recall story.",
+      "location": {
+        "name": "Germany",
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "toleranceKm": 400,
+        "coarseNames": []
+      },
+      "articles": [
+        {
+          "id": "e21-1",
+          "source": "autonews.example",
+          "publishedAt": "2026-11-18T07:00:00Z",
+          "title": "Halvane Motors recalls 200,000 cars in Germany over brake fault",
+          "excerpt": "Chief executive Daria Okonkwo said no injuries had been reported."
+        },
+        {
+          "id": "e21-2",
+          "source": "marketline.example",
+          "publishedAt": "2026-11-18T09:00:00Z",
+          "title": "Halvane recall hits shares as Okonkwo apologises",
+          "excerpt": "The German regulator ordered owners to stop using affected models until repairs."
+        }
+      ]
+    },
+    {
+      "key": "E22",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Same CEO and company, separate earnings story the next day.",
+      "location": {
+        "name": "Germany",
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "toleranceKm": 400,
+        "coarseNames": []
+      },
+      "articles": [
+        {
+          "id": "e22-1",
+          "source": "marketline.example",
+          "publishedAt": "2026-11-19T06:00:00Z",
+          "title": "Halvane Motors posts record quarterly profit despite recall",
+          "excerpt": "Daria Okonkwo said demand for electric models in Germany rose 40 percent."
+        },
+        {
+          "id": "e22-2",
+          "source": "autonews.example",
+          "publishedAt": "2026-11-19T08:30:00Z",
+          "title": "Okonkwo: Halvane profit jumps on electric car sales",
+          "excerpt": "The carmaker raised its full-year guidance."
+        }
+      ]
+    },
+    {
+      "key": "E23",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Warehouse fire in Croydon, same day as E24.",
+      "location": {
+        "name": "Croydon, London, United Kingdom",
+        "lat": 51.3762,
+        "lon": -0.0982,
+        "toleranceKm": 25,
+        "coarseNames": [
+          "United Kingdom"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e23-1",
+          "source": "ukdesk.example",
+          "publishedAt": "2026-11-19T02:00:00Z",
+          "title": "Firefighters tackle large warehouse blaze in Croydon, south London",
+          "excerpt": "Twenty fire engines attended the industrial estate fire."
+        },
+        {
+          "id": "e23-2",
+          "source": "metrodaily.example",
+          "publishedAt": "2026-11-19T05:30:00Z",
+          "title": "Croydon warehouse fire sends smoke across south London",
+          "excerpt": "Residents were advised to keep windows closed."
+        }
+      ]
+    },
+    {
+      "key": "E24",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Tower block fire in Camden, same day as E23.",
+      "location": {
+        "name": "Camden, London, United Kingdom",
+        "lat": 51.539,
+        "lon": -0.1426,
+        "toleranceKm": 25,
+        "coarseNames": [
+          "United Kingdom"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e24-1",
+          "source": "ukdesk.example",
+          "publishedAt": "2026-11-19T14:00:00Z",
+          "title": "Residents evacuated after fire in Camden tower block, north London",
+          "excerpt": "The blaze started on the ninth floor and was contained within an hour."
+        },
+        {
+          "id": "e24-2",
+          "source": "metrodaily.example",
+          "publishedAt": "2026-11-19T16:00:00Z",
+          "title": "Camden flat fire: 60 people led to safety",
+          "excerpt": "London Fire Brigade said two people were treated for smoke inhalation."
+        }
+      ]
+    },
+    {
+      "key": "E25",
+      "tags": [
+        "follow-up",
+        "changed-headline"
+      ],
+      "note": "Airport outage and the next-day explanation without the city name.",
+      "location": {
+        "name": "Bangkok, Thailand",
+        "lat": 13.69,
+        "lon": 100.75,
+        "toleranceKm": 50,
+        "coarseNames": [
+          "Thailand"
+        ]
+      },
+      "articles": [
+        {
+          "id": "e25-1",
+          "source": "asiadesk.example",
+          "publishedAt": "2026-11-20T03:00:00Z",
+          "title": "Check-in systems fail at Bangkok airport, flights delayed",
+          "excerpt": "Long queues formed at Suvarnabhumi as airlines switched to manual check-in."
+        },
+        {
+          "id": "e25-2",
+          "source": "wire.example",
+          "publishedAt": "2026-11-20T06:00:00Z",
+          "title": "Bangkok airport chaos as check-in outage delays hundreds of flights",
+          "excerpt": "The outage affected all carriers using the shared terminal system."
+        },
+        {
+          "id": "e25-3",
+          "source": "travelwire.example",
+          "publishedAt": "2026-11-21T04:00:00Z",
+          "title": "Thai aviation authority blames faulty software update for check-in outage",
+          "excerpt": "Regulators said the vendor pushed the update without testing it on the live system."
+        }
+      ]
+    }
+  ]
+}
