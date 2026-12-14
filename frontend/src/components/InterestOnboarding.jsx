@@ -7,6 +7,9 @@ const INTERESTS = [
   { value: 'BUSINESS', index: '03', title: 'Business', note: 'Markets, industry and trade' },
   { value: 'TECHNOLOGY', index: '04', title: 'Technology', note: 'AI, science and digital power' },
   { value: 'HEALTH', index: '05', title: 'Health', note: 'Outbreaks, medicine and wellbeing' },
+  { value: 'CRIME', index: '06', title: 'Crime', note: 'Criminal cases and investigations' },
+  { value: 'ENVIRONMENT', index: '07', title: 'Environment', note: 'Climate, disasters and conservation' },
+  { value: 'SPORTS', index: '08', title: 'Sports', note: 'Matches, tournaments and competitions' },
 ];
 
 export default function InterestOnboarding({ displayName, onComplete }) {

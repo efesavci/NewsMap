@@ -1,0 +1,23 @@
+.app-header .brief-open,.brief button{cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.app-header .brief-open{display:flex;justify-content:space-between;align-items:center;color:#eee9df;padding:10px 0;border-block:1px solid var(--desk-line);font-size:13px}
+.brief-open span,.brief header span,.brief small,.brief-tools button[aria-pressed=true]{color:#f39579}
+.brief{margin:0 0 0 auto;padding:0;width:min(440px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;background:#101316;color:#eee9df;border:0;overflow:hidden}
+.brief::backdrop{background:#05080c66}
+.brief-inner{height:100%;display:flex;flex-direction:column;padding: max(20px,env(safe-area-inset-top)) 24px 0;box-sizing:border-box}
+.brief header,.brief-tools,.brief-list button span,.brief label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brief header,.brief small,.brief-tools,.brief-list span{font:11px ui-monospace,monospace;letter-spacing:.04em}
+.brief header button,.brief-tools button{padding:12px 0 12px 10px}
+.brief h2{font:normal 37px Georgia,serif;margin:8px 0 18px}
+.brief label{background:#1b2024;padding:0 12px;border-radius:6px}
+.brief input{font-size:16px;background:none;border:0;color:inherit;padding:12px 0;width:100%}
+.brief-tools,.brief-list span{color:#afb6ba}
+.brief-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-bottom:32px}
+.brief-list button{display:block;width:100%;border-top:1px solid var(--desk-line);padding:19px 0}
+.brief-list strong{display:block;font:normal 21px/1.26 Georgia,serif;margin:7px 0 12px}
+.brief button:hover,.brief-open:hover{color:#f39579}
+.app-container .sidebar{max-width:100vw;box-sizing:border-box}
+@media(max-width:650px){
+ .app-container .app-header{gap:9px;width:175px}
+ .app-container .filters-container{max-width:calc(100vw - 220px)}
+ .app-container .sidebar.open{width:100vw}
+}

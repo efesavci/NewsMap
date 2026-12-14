@@ -34,7 +34,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/health", "/api/health/feed").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/borders.png", "/favicon.svg", "/icons.svg").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/events/**", "/api/hotspots/**", "/api/articles/**").permitAll()
                         .anyRequest().authenticated()
                 )

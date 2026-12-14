@@ -45,7 +45,7 @@ export default function AuthScreen({ apiBase, onAuthenticated }) {
 
   if (previewMode) return (
     <main className="auth-shell"><section className="auth-intro"><div>
-      <p className="auth-eyebrow">Feedback preview · Saved news snapshot</p>
+      <p className="auth-eyebrow">Feedback preview</p>
       <h1>Follow events.<br />Not the noise.</h1>
       <p className="auth-copy">Explore NewsMap as a guest. Your follows and reviews stay in this browser. Live news, accounts and delivery alerts are unavailable in this preview.</p>
       <button className="auth-submit" onClick={() => onAuthenticated({ userId: 'preview', displayName: 'Guest' })}>Explore NewsMap →</button>

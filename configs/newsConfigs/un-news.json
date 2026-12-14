@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://news.un.org/en/",
+  "topicSelectors": [],
+  "articleSelectors": [
+    "a[href~=^(?:https://news\\.un\\.org)?/en/story/\\d{4}/\\d{2}/\\d+]"
+  ],
+  "articleTitle": "h1",
+  "articleTime": "meta[property=article:published_time], time[datetime]",
+  "articleBody": ".field--name-field-text-column p, .field--name-body p, article p",
+  "maxDepth": 0
+}

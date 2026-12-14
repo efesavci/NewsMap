@@ -3,12 +3,12 @@
 The frontend is already at https://newsmap-supdewdz.vercel.app/.
 The backend package is ready for a single always-on Linux Docker host. No server
 has been purchased or provisioned, and live fetching is not active on Vercel yet.
-The current website remains the dated feedback preview with browser-local saves (refreshed on 5 November 2026).
+The static feedback preview has an empty globe. The live build requires a backend.
 
 ## What this deploys
 
 - Java 21 API, account sessions, SQLite profiles and saved-story libraries.
-- CPU Python news pipeline, scheduled every two hours at 00:00, 02:00, …, 22:00 UTC.
+- CPU Python news pipeline, scheduled on the hour and half-hour UTC.
 - Persistent volumes for profiles/crawl history/pending batches, event state, and downloaded models.
 - Optional Caddy reverse proxy with automatic HTTPS and persistent certificates.
 - Web health check, restart policy, bounded container logs, and a private backup command.

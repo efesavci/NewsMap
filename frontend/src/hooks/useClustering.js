@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import Supercluster from 'supercluster';
 
 export const DETAIL_ZOOM = 5;
+const REPRESENTATIVE_SAMPLE_SIZE = 16;
 
 const hasValidCoordinates = point => Number.isFinite(Number(point.lat)) &&
   Number.isFinite(Number(point.lon)) && Number(point.lat) >= -90 && Number(point.lat) <= 90 &&
@@ -29,17 +30,13 @@ function groupExactLocations(features) {
         locationStack: true,
         point_count: group.length,
         containedHotspots,
-        articles: containedHotspots.flatMap(hotspot => hotspot.articles || []),
         category: 'MULTIPLE',
       },
     };
   });
 }
 
-/**
- * Enterprise hook for handling blazing fast 10,000+ point clustering on the client side.
- * Converts raw application data into GeoJSON format required by supercluster.
- */
+/** Group nearby events into map markers as the camera zoom changes. */
 export default function useClustering(points, zoom) {
   // Memoize the supercluster instance so we only rebuild the spatial index when data changes, not on zoom.
   const { supercluster, features } = useMemo(() => {
@@ -77,11 +74,11 @@ export default function useClustering(points, zoom) {
       .map(feature => {
         if (!feature.properties.cluster) return feature;
 
-        // A mathematical centroid can land in the ocean. Use the actual child
-        // event nearest that centroid as the aggregate's representative point.
+        // Use an actual event location near the centroid. Bound the number of
+        // leaves examined so dense clusters do not rescan all events on zoom.
         const [centroidLon, centroidLat] = feature.geometry.coordinates;
         const representative = supercluster
-          .getLeaves(feature.properties.cluster_id, Infinity)
+          .getLeaves(feature.properties.cluster_id, REPRESENTATIVE_SAMPLE_SIZE)
           .reduce((best, leaf) => {
             const [lon, lat] = leaf.geometry.coordinates;
             const lonDelta = Math.min(Math.abs(lon - centroidLon), 360 - Math.abs(lon - centroidLon));

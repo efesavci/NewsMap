@@ -24,7 +24,7 @@ NewsMap experiments with an event-centered alternative:
 ## Current capabilities
 
 - **Interactive 3D globe** with zoom-aware hotspot aggregation and event exploration.
-- **Multi-source Java crawler** configured for AP, BBC, CNN, Euronews, and Al Jazeera.
+- **Multi-source Java crawler** configured for AP, BBC, CNN, Euronews, Al Jazeera, The Guardian World, DW English, France 24 English, UN News, and The Independent World.
 - **Incremental fetching** with a persistent crawl ledger that rejects previously fetched canonical URLs.
 - **Persistent event matching** using embeddings, entities, title overlap, recency, location, and source evidence.
 - **Stable event lifecycle** with `ACTIVE`, `DORMANT`, and `ARCHIVED` states plus reopening support.
@@ -129,10 +129,10 @@ Open `http://127.0.0.1:5173`.
 
 ## Automatic news pipeline
 
-While the backend is running, Spring schedules the incremental gathering pipeline every two hours. The interval and per-source limit are configured in `resources/application.properties`:
+While the backend is running, Spring schedules the incremental gathering pipeline every 30 minutes. The interval and per-source limit are configured in `resources/application.properties`:
 
 ```properties
-newsmap.pipeline.cron=0 0 */2 * * *
+newsmap.pipeline.cron=0 */30 * * * *
 newsmap.pipeline.max-articles-per-source=100
 ```
 

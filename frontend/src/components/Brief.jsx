@@ -1,0 +1,41 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, X, Search } from 'lucide-react';
+import './Brief.css';
+
+export default function Brief({ stories, onPick, onClose, radar, hours, isMapped }) {
+  const panel = useRef(null);
+  const [query, setQuery] = useState('');
+  const [unmapped, setUnmapped] = useState(false);
+  useEffect(() => {
+    const dialog = panel.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  const visible = stories.filter(s => (!unmapped || !isMapped(s)) &&
+    [s.eventTitle, s.location, s.category, ...s.articles.map(a => a.source)]
+      .join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  return <dialog ref={panel} className="brief" aria-labelledby="brief-heading"
+    onCancel={onClose} onClick={e => { if (e.target === panel.current) onClose(); }}>
+    <div className="brief-inner">
+      <header><span>{radar ? 'MY RADAR' : 'WORLD DESK'} / {hours}H</span>
+        <button aria-label="Close briefing" onClick={onClose}><X size={20}/></button></header>
+      <h2 id="brief-heading">The briefing</h2>
+      <label><Search size={16}/><input type="search" aria-label="Search stories" placeholder="Search stories, places or sources"
+        value={query} onChange={e => setQuery(e.target.value)}/></label>
+      <div className="brief-tools"><span aria-live="polite">{visible.length} stories</span>
+        <button aria-pressed={unmapped} onClick={() => setUnmapped(!unmapped)}>Off the map only</button></div>
+      <div className="brief-list" key={query + unmapped}>
+        {visible.map(s => {
+          const latest = new Date(Math.max(...s.articles.map(a => a.timestamp)));
+          const sources = new Set(s.articles.map(a => a.source));
+          return <button key={s.eventId} onClick={() => onPick(s)}>
+            <small>{isMapped(s) ? s.location : 'Off the map'} · {latest.toLocaleString([], {day:'numeric', month:'short',hour:'2-digit',minute:'2-digit'})}</small>
+            <strong>{s.eventTitle}</strong>
+            <span>{s.articles[0].source.replace(/^www\./,'')}{sources.size > 1 && ' + ' + (sources.size - 1)} <ArrowUpRight size={15}/></span>
+          </button>;
+        })}
+        {!visible.length && <p>{radar && !stories.length ? 'Follow a story from World to see it here.' : 'No stories match. Try a wider time window or clear your filters.'}</p>}
+      </div>
+    </div>
+  </dialog>;
+}

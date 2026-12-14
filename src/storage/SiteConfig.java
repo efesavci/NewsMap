@@ -50,9 +50,10 @@ public record SiteConfig(
         }
 
         for (File file : jsonFiles) {
+            SiteConfig baseConfig = null;
             try {
                 // Parse JSON into raw config
-                SiteConfig baseConfig = mapper.readValue(file, SiteConfig.class);
+                baseConfig = mapper.readValue(file, SiteConfig.class);
                 System.out.println(SITE_CONFIG_PREFIX + "Loaded config for: " + baseConfig.baseUrl());
 
                 // Fetch and parse robots.txt
@@ -62,7 +63,14 @@ public record SiteConfig(
                 String robotsUrl = "https://" + domain + "/robots.txt";
 
                 URL robotsURL = URI.create(robotsUrl).toURL();
-                String robotsTxt = IOUtils.toString(robotsURL, StandardCharsets.UTF_8);
+                var connection = robotsURL.openConnection();
+                connection.setConnectTimeout(5000);
+                connection.setReadTimeout(5000);
+                connection.setRequestProperty("User-Agent", USER_AGENT);
+                String robotsTxt;
+                try (var input = connection.getInputStream()) {
+                    robotsTxt = IOUtils.toString(input, StandardCharsets.UTF_8);
+                }
 
                 SimpleRobotRulesParser parser = new SimpleRobotRulesParser();
                 BaseRobotRules parsedRules = parser.parseContent(
@@ -87,6 +95,10 @@ public record SiteConfig(
                 System.out.println(SITE_CONFIG_PREFIX + "The config file (with robot rules) was successfully parsed for: " + baseConfig.baseUrl());
 
             } catch (Exception e) {
+                // Keep a failed source visible in run health. Null rules prevent all page requests.
+                if (baseConfig != null) configs.add(new SiteConfig(baseConfig.baseUrl(), baseConfig.topicSelectors(),
+                        baseConfig.articleSelectors(), baseConfig.articleTitle(), baseConfig.articleTime(),
+                        baseConfig.articleBody(), baseConfig.maxDepth(), null));
                 System.err.println(SITE_CONFIG_PREFIX +"Failed to load or parse config: " + file.getName() + " (" + e.getMessage() + ")");
             }
         }

@@ -109,6 +109,7 @@ public class Crawler {
         if (isMaxArticlesReached()) return;
         if (visited.contains(url)) return;
         if (!isAllowed(url)) {
+            if (depth == 0) failedArticles++;
             crawler_warn("Skipping disallowed URL: " + url);
             return;
         }
@@ -122,6 +123,7 @@ public class Crawler {
                     .userAgent(USER_AGENT)
                     .get();
         } catch (IOException e) {
+            failedArticles++;
             crawler_error("Failed to fetch page: " + url + " (" + e.getMessage() + ")");
             return;
         }
@@ -160,7 +162,7 @@ public class Crawler {
 
                     Article article = parse(articleDoc, articleUrl);
 
-                    if (article.body() == null || article.body().isBlank()) {
+                    if (storage.ArticleTitles.isSitePage(article.title()) || article.body() == null || article.body().isBlank()) {
                         ledger.releaseClaim(articleUrl);
                         emptyArticles++;
                         crawler_warn("Skipping article with an empty body: " + articleUrl);
@@ -226,7 +228,7 @@ public class Crawler {
     // Helpers
     //===========================================
     private boolean isMaxArticlesReached() {
-        if (articleCandidates >= maxArticlesToFetch) {
+        if (articleCandidates - skippedKnown >= maxArticlesToFetch || articleCandidates >= 3L * maxArticlesToFetch) {
             crawler_info("Article candidate budget reached: " + articleCandidates +
                     " (new: " + currentArticlesFetched + ", known: " + skippedKnown + ")");
             return true;
@@ -260,7 +262,8 @@ public class Crawler {
 
     /** Parses an article Document into an Article record */
     private Article parse(Document doc, String url) throws MalformedURLException {
-        String title = doc.select(config.articleTitle()).text();
+        Element headline = doc.selectFirst(config.articleTitle());
+        String title = headline == null ? "" : headline.text();
 
         // --- Timestamp extraction ---
         Element timeEl = doc.select(config.articleTime()).first();

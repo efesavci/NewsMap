@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
-import NewsGlobe from './components/NewsGlobe';
+import Brief from './components/Brief';
+import FeedStatus from './components/FeedStatus';
+import MapSurface from './components/MapSurface';
 import HotspotSidebar from './components/HotspotSidebar';
 import TimelineSlider from './components/TimelineSlider';
 import CategoryFilters from './components/CategoryFilters';
@@ -12,8 +14,14 @@ import SavedLibrary from './components/SavedLibrary';
 
 import { previewMode } from './previewApi';
 
+const EMPTY_EVENTS = [];
 const API_BASE = '';
 axios.defaults.withCredentials = true;
+
+function hasMapLocation(event) {
+  return event.locationMethod !== 'unresolved' && Number.isFinite(event.lat) && Number.isFinite(event.lon)
+    && (event.lat !== 0 || event.lon !== 0);
+}
 
 function eventToHotspot(event, radar = {}) {
   return {
@@ -41,13 +49,15 @@ function eventToHotspot(event, radar = {}) {
 }
 
 function App() {
+  const [briefOpen, setBriefOpen] = useState(false);
+  const [setup, setSetup] = useState(false);
   const [savedEvents, setSavedEvents] = useState([]);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [feedTime, setFeedTime] = useState(null);
   const [now, setNow] = useState(Date.now);
   const [libraryError, setLibraryError] = useState('');
   const [account, setAccount] = useState(undefined);
-  const [allHotspots, setAllHotspots] = useState([]);
+  const [feed, setFeed] = useState(null);
   const [selectedHotspot, setSelectedHotspot] = useState(null);
   const [hoursRange, setHoursRange] = useState(48);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
@@ -60,6 +70,8 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [engineOpen, setEngineOpen] = useState(false);
   const userId = account?.userId;
+  const scope = JSON.stringify([userId, viewMode]);
+  const allHotspots = feed?.scope === scope ? feed.events : EMPTY_EVENTS;
 
   useEffect(() => {
     axios.get(`${API_BASE}/api/auth/csrf`)
@@ -105,31 +117,38 @@ function App() {
     }
   }, [userId]);
 
-  const loadEvents = useCallback(() => {
-    // Persistent events are now the product model. Spatial clustering below is
-    // display-only and never changes an event's stable identity.
-    if (viewMode === 'RADAR' && !userId) return;
-    const request = viewMode === 'RADAR'
-      ? axios.get(`${API_BASE}/api/radar?userId=${encodeURIComponent(userId)}&limit=250`)
-      : axios.get(`${API_BASE}/api/events?status=ACTIVE&minArticles=1`);
-    request
-      .then(response => {
-        const events = viewMode === 'RADAR'
-          ? (response.data.items || []).map(item => eventToHotspot(item.event, item))
-          : (response.data.events || []).map(event => eventToHotspot(event));
-        setFeedTime(response.data.generatedAt || null);
-        setAllHotspots(events);
-      })
-      .catch(error => {
-        console.error('Error fetching persistent events:', error);
-      });
-  }, [viewMode, userId]);
-
   useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+    const loadEvents = async () => {
+      setNow(Date.now());
+      const radar = viewMode === 'RADAR';
+      const url = radar
+        ? `${API_BASE}/api/radar?userId=${encodeURIComponent(userId)}&limit=250`
+        : `${API_BASE}/api/events?status=ACTIVE&minArticles=1`;
+      try {
+        const { data } = await axios.get(url, { signal: controller.signal, timeout: 15000 });
+        if (controller.signal.aborted) return;
+        const events = radar
+          ? data.items.map(item => eventToHotspot(item.event, item))
+          : data.events.map(event => eventToHotspot(event));
+        setFeedTime(data.generatedAt || null);
+        setFeed({ scope, events, failed: false });
+      } catch {
+        if (controller.signal.aborted) return;
+        setFeed(previous => ({
+          scope, failed: true,
+          events: previous?.scope === scope ? previous.events : EMPTY_EVENTS,
+        }));
+      }
+    };
     loadEvents();
-    const interval = window.setInterval(() => { setNow(Date.now()); loadEvents(); }, 60_000);
-    return () => window.clearInterval(interval);
-  }, [loadEvents, refreshKey]);
+    const interval = window.setInterval(loadEvents, 60_000);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+    };
+  }, [scope, viewMode, userId, refreshKey]);
 
   const loadSaved = useCallback(async () => {
     if (!userId) return;
@@ -254,6 +273,7 @@ function App() {
       { categories }
     );
     setProfile(response.data);
+    setSetup(false);
     if (categories.length) setViewMode('RADAR');
     setRefreshKey(key => key + 1);
   }, [userId]);
@@ -275,15 +295,13 @@ function App() {
       .filter(hotspot => {
         // Only keep hotspots that have at least one valid article
         if (hotspot.articles.length === 0) return false;
-        // (0,0) is the backend sentinel for an unresolved/global story, not a
-        // valid map position. Never render it in the Gulf of Guinea.
-        if (hotspot.locationMethod === 'unresolved' || hotspot.lat == null || hotspot.lon == null ||
-            (hotspot.lat === 0 && hotspot.lon === 0)) return false;
         // Filter by category
         if (selectedCategory !== 'ALL' && hotspot.category !== selectedCategory) return false;
         return true;
       });
   }, [allHotspots, hoursRange, selectedCategory, feedTime, now]);
+
+  const mapped = useMemo(() => filteredHotspots.filter(hasMapLocation), [filteredHotspots]);
 
   if (account === undefined) {
     return <main className="auth-loading-screen"><i /><span>Resolving your NewsMap</span></main>;
@@ -297,19 +315,21 @@ function App() {
     return <main className="auth-loading-screen"><i /><span>Preparing your radar</span></main>;
   }
 
-  if (!profile.onboardingComplete) {
+  if (setup || (!previewMode && !profile.onboardingComplete)) {
     return <InterestOnboarding displayName={account.displayName} onComplete={completeOnboarding} />;
   }
 
   return (
     <div className="app-container">
-      {previewMode && <div className="preview-banner">Feedback preview · Snapshot: {feedTime ? new Date(feedTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'loading…'} · Follows and reviews stay in this browser · No live updates</div>}
+      {previewMode && <div className="preview-banner">{feed?.failed ? 'Archive unavailable · Retrying' : feedTime ? 'Archive · ' + feedTime.slice(0,10) + ' · Not live' : 'Loading archive…'}</div>}
       <div className="app-header">
         <div className="brand-block">
-          <span className="brand-kicker"><i /> {previewMode ? 'Event atlas preview' : 'Live event atlas'}</span>
+          {previewMode
+            ? <span className="brand-kicker"><i /> {feedTime ? 'Archive · ' + feedTime.slice(0,10) : 'Event atlas preview'}</span>
+            : <FeedStatus failed={feed?.scope === scope && feed.failed} />}
           <span className="app-logo">NEWSMAP</span>
           <span className="header-scope">
-            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {filteredHotspots.length} signals
+            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {mapped.length} signals
           </span>
         </div>
         <div className="view-switch" aria-label="Map view">
@@ -320,6 +340,9 @@ function App() {
             <span>02</span> My Radar
           </button>
         </div>
+        <button className="brief-open" onClick={() => {setSelectedHotspot(null); setBriefOpen(true);}}>
+          The briefing <span>{filteredHotspots.length} ↗</span>
+        </button>
         <button
           className={`notification-trigger ${inboxOpen ? 'active' : ''}`}
           onClick={() => setInboxOpen(open => !open)}
@@ -331,15 +354,19 @@ function App() {
         <button className="account-trigger" onClick={() => { setLibraryOpen(true); loadSaved(); }}>
           <span>Saved news</span><b>{savedEvents.length}</b>
         </button>
+        {previewMode ? <button className="account-trigger" onClick={() => setSetup(true)}>Choose topics</button> :
         <button className="account-trigger" onClick={signOut} title="Sign out">
           <span>{account.displayName}</span>
           <b>Sign out</b>
-        </button>
+        </button>}
         {!previewMode && <button className="engine-trigger" onClick={() => setEngineOpen(open => !open)}>
           <span>Engine</span><b>Health →</b>
         </button>}
       </div>
 
+      {briefOpen && <Brief stories={filteredHotspots} hours={hoursRange} radar={viewMode === 'RADAR'}
+        isMapped={hasMapLocation} onClose={() => setBriefOpen(false)}
+        onPick={story => {setBriefOpen(false); setSelectedHotspot(story);}} />}
       {libraryOpen && <SavedLibrary items={savedEvents} onClose={() => setLibraryOpen(false)}
         onOpen={event => { setSelectedHotspot(eventToHotspot(event)); setLibraryOpen(false); }}
         onArchive={archiveEvent} onRemove={removeSavedEvent} />}
@@ -364,8 +391,8 @@ function App() {
         setSelectedCategory={setSelectedCategory} 
       />
 
-      <NewsGlobe 
-        hotspots={filteredHotspots} 
+      <MapSurface 
+        hotspots={mapped} 
         onSelectHotspot={(hotspot) => setSelectedHotspot(hotspot)} 
       />
 

@@ -75,14 +75,21 @@ public class PipelineRunStore {
                         CREATE INDEX IF NOT EXISTS idx_pipeline_runs_started
                         ON pipeline_runs (started_at DESC)
                         """);
-                connection.createStatement().executeUpdate("""
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not initialize pipeline run storage", e);
+        }
+    }
+
+    void recoverInterruptedRuns() {
+        try (Connection connection = open()) {
+            connection.createStatement().executeUpdate("""
                         UPDATE pipeline_runs SET status = 'INTERRUPTED', completed_at = started_at,
                             error = COALESCE(error, 'Application stopped before this run completed')
                         WHERE status = 'RUNNING'
                         """);
-            }
         } catch (Exception e) {
-            throw new IllegalStateException("Could not initialize pipeline run storage", e);
+            throw new IllegalStateException("Could not recover interrupted runs", e);
         }
     }
 
@@ -211,6 +218,21 @@ public class PipelineRunStore {
                 result.getInt("event_articles_before"), result.getInt("event_articles_after"),
                 result.getString("error"), sources
         );
+    }
+
+    // A quiet cycle counts as a check, even when events.json did not change.
+    Instant lastSuccessfulCheck() {
+        try (Connection connection = open();
+             Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("""
+                     SELECT completed_at FROM pipeline_runs
+                     WHERE status IN ('SUCCEEDED', 'NO_CHANGES') AND completed_at IS NOT NULL
+                     ORDER BY started_at DESC LIMIT 1
+                     """)) {
+            return rows.next() ? Instant.parse(rows.getString(1)) : null;
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not read the last pipeline check", e);
+        }
     }
 
     private Connection open() throws Exception {

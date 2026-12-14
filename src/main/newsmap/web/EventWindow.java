@@ -7,7 +7,7 @@ import java.time.Instant;
 final class EventWindow {
     private EventWindow() {}
     static boolean isRecent(EventDTO event, Instant now) {
-        if (event.articles() == null) return false;
+        if (storage.ArticleTitles.isSitePage(event.title()) || event.articles() == null) return false;
         Instant cutoff = now.minus(Duration.ofHours(48));
         return event.articles().stream().anyMatch(article -> {
             try {

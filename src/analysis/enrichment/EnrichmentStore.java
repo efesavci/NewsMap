@@ -30,6 +30,14 @@ public final class EnrichmentStore {
             try (var rows = query.executeQuery()) { return rows.next() ? Optional.of(rows.getString(1)) : Optional.empty(); }
         }
     }
+    public void cacheLocal(String key, String json) throws Exception {
+        try (var db = open(); var insert = db.prepareStatement("INSERT OR REPLACE INTO enrichment_cache VALUES (?,?,?)")) {
+            insert.setString(1,key);
+            insert.setString(2,json);
+            insert.setString(3,Instant.now().toString());
+            insert.executeUpdate();
+        }
+    }
     public double spent() throws Exception {
         try (var db = open(); var rows = db.createStatement().executeQuery("SELECT COALESCE(SUM(charged_usd),0) FROM enrichment_requests")) { rows.next(); return rows.getDouble(1); }
     }
