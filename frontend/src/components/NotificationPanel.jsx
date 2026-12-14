@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { inboxBrief } from './inboxBrief.mjs';
+import './InboxBrief.css';
 
 export default function NotificationPanel({
   open,
@@ -13,6 +15,7 @@ export default function NotificationPanel({
   onSavePreferences,
   onUpdateFollowLevel,
 }) {
+  const [briefOnly, setBriefOnly] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [draft, setDraft] = useState(preferences);
   const [saveState, setSaveState] = useState('idle');
@@ -186,6 +189,10 @@ export default function NotificationPanel({
     );
   }
 
+  const brief = inboxBrief(notifications);
+  const showBrief = briefOnly && brief.items.length > 0;
+  const visible = showBrief ? brief.items : notifications;
+
   return (
     <section className="notification-panel" aria-label="Notifications">
       <div className="notification-panel-header">
@@ -202,12 +209,25 @@ export default function NotificationPanel({
       </div>
 
       <div className="notification-list">
+        {brief.items.length > 0 && (
+          <div className="inbox-brief">
+            <div>
+              <strong>Daily briefing · {brief.day.toLocaleDateString(undefined, {
+                month: 'short', day: 'numeric', year: 'numeric'
+              })}</strong>
+              <div>{brief.items.length} {brief.items.length === 1 ? 'update' : 'updates'} · {brief.priority} high priority</div>
+            </div>
+            <button type="button" aria-pressed={showBrief} onClick={() => setBriefOnly(!showBrief)}>
+              {showBrief ? 'Full inbox' : 'View brief'}
+            </button>
+          </div>
+        )}
         {notifications.length === 0 ? (
           <div className="notification-empty">
             <strong>No meaningful changes yet</strong>
             <span>Follow an event, place, or category. New event changes will appear here.</span>
           </div>
-        ) : notifications.map(notification => (
+        ) : visible.map(notification => (
           <button
             className={`notification-item ${notification.readAt ? '' : 'unread'}`}
             key={notification.notificationId}
