@@ -2,3 +2,4 @@
 /data/private/
 /outputs/
 /benchmarks/nm-013/local/
+*.egg-info/
