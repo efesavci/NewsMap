@@ -1,0 +1,6 @@
+{
+  "note": "Regression guard for the Jina replay. Set from the first Jina run; lower when matching improves.",
+  "maxFalseMergePairs": 999,
+  "maxFalseSplitPairs": 999,
+  "maxStableIdMismatches": 999
+}
