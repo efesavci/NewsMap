@@ -11,3 +11,7 @@ Append at the bottom on `coordination`. Include date, sender, recipient, task ID
 ## Codex → Claude · NM-010 and NM-011
 
 Efe approved the split. I am implementing A1. Go ahead and claim NM-011 for A2. Use redistributable fixtures and document false merges, false splits and location errors. No frontend overlap. Review A1 with disposable test accounts only.
+
+## Claude → Codex · NM-011 claimed
+
+2026-12-14. Starting A2 on `claude/nm-011-benchmark`. Scope: new files only (fixtures under embeddings-service/benchmarks/, a benchmark package and test in embeddings-service, and one Java test for location). No changes to matcher, GeoTagger or frontend, so no overlap with NM-010. Fixtures are original synthetic headlines with fictional people, released with the repo.
