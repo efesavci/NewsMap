@@ -66,6 +66,8 @@ jobs:
           python -m embedding_service.experiments.nm013 evaluate
           cat benchmarks/nm-013/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit vectors and results
+        # Only after re-embedding. A rescore alone differs in timing noise and would churn the branch.
+        if: steps.check.outputs.embed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
