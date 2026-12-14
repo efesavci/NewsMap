@@ -197,11 +197,11 @@ export default function NotificationPanel({
     <section className="notification-panel" aria-label="Notifications">
       <div className="notification-panel-header">
         <div>
-          <strong>Event updates</strong>
-          <span>{unreadCount} unread</span>
+          <strong>{showBrief ? 'Daily briefing' : 'Event updates'}</strong>
+          <span aria-live="polite">{showBrief ? `${brief.unread} unread in brief` : `${unreadCount} unread`}</span>
         </div>
         <div className="notification-header-actions">
-          {unreadCount > 0 && (
+          {!showBrief && unreadCount > 0 && (
             <button onClick={onMarkAllRead}>Read all</button>
           )}
           <button onClick={() => setShowSettings(true)}>Settings</button>
@@ -212,12 +212,12 @@ export default function NotificationPanel({
         {brief.items.length > 0 && (
           <div className="inbox-brief">
             <div>
-              <strong>Daily briefing · {brief.day.toLocaleDateString(undefined, {
+              <strong>{showBrief ? 'Showing only' : 'Daily briefing ·'} {brief.day.toLocaleDateString(undefined, {
                 month: 'short', day: 'numeric', year: 'numeric'
-              })}</strong>
-              <div>{brief.items.length} {brief.items.length === 1 ? 'update' : 'updates'} · {brief.priority} high priority</div>
+              })} (local time)</strong>
+              <div>{brief.items.length} {brief.items.length === 1 ? 'update' : 'updates'} · {brief.unread} unread · {brief.priority} high priority</div>
             </div>
-            <button type="button" aria-pressed={showBrief} onClick={() => setBriefOnly(!showBrief)}>
+            <button type="button" aria-label={showBrief ? 'Show full inbox' : 'View daily briefing'} onClick={() => setBriefOnly(!showBrief)}>
               {showBrief ? 'Full inbox' : 'View brief'}
             </button>
           </div>
