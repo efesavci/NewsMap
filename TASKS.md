@@ -9,6 +9,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 
 Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
+| NM-012 | B6 local briefing dates and filtered inbox | Codex | in progress | codex/nm-012-briefing | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | Local date, scoped unread count and clear filtered state |
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-011 | A2 matching and location benchmark | Claude | in progress | claude/nm-011-benchmark | embeddings-service/benchmarks/, embeddings-service/src/embedding_service/benchmarks/, embeddings-service/tests/test_event_benchmark.py, tests/java/analysis/LocationBenchmarkTest.java, .github/workflows/event-benchmark.yml (new) | Labeled pairs and locations, repeatable quality report |
 
@@ -18,4 +19,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-011. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.
+Highest ID issued: NM-012. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.
