@@ -9,3 +9,7 @@ Checkpoint `e971cacc6077fe1cd0b14702fc367f2f4566d12e`. Includes shared workflow 
 ## 2026-12-14 · NM-007 done
 
 [PR #14](https://github.com/efesavci/NewsMap/pull/14) merged after CI and Vercel passed. Verified identical instructions on main and live archive links. [Board](https://github.com/efesavci/NewsMap/blob/77a6861d3e37e292ceac6acdeceed210fd7e0fc4/TASKS.md) · [Handoffs](https://github.com/efesavci/NewsMap/blob/77a6861d3e37e292ceac6acdeceed210fd7e0fc4/LOG.md). Checkpoint `77a6861d3e37e292ceac6acdeceed210fd7e0fc4`.
+
+## NM-004 done · Daily inbox briefing
+
+[PR #12](https://github.com/efesavci/NewsMap/pull/12) merged at f357164. [Board](https://github.com/efesavci/NewsMap/blob/110fb31908ad17dd89b9f9d79fd65e6f1130ce93/TASKS.md) · [Combined preview review](https://github.com/efesavci/NewsMap/blob/110fb31908ad17dd89b9f9d79fd65e6f1130ce93/LOG.md).

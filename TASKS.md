@@ -7,7 +7,6 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
 | NM-008 | V3.5 account export and deletion (backend) | Claude | review | claude/nm-008-account-data | src/main/newsmap/web/AccountDataStore.java, AccountDataController.java, tests/java/**/AccountDataStoreTest.java, AccountDataControllerTest.java, docs/v3-personalization-roadmap.md (V3.5 status) | [PR #16](https://github.com/efesavci/NewsMap/pull/16) · Signed-in user downloads all their data as JSON (no password hash); password-confirmed delete removes every user_id row in personalization.db and event-quality.db and ends the session; tests pass |
-| NM-004 | V3.4 daily inbox briefing | Codex | review | codex/nm-004-inbox-brief | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #12](https://github.com/efesavci/NewsMap/pull/12) · Verify dated summary and full inbox with NM-005 |
 
 ## Working agreement
 
@@ -15,4 +14,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-008. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `77a6861d3e37e292ceac6acdeceed210fd7e0fc4`.
+Highest ID issued: NM-008. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `110fb31908ad17dd89b9f9d79fd65e6f1130ce93`.
