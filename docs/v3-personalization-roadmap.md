@@ -53,7 +53,7 @@ A delivery worker (`NotificationDeliveryWorker`, off unless `NEWSMAP_DELIVERY_EN
 - Start with in-app notifications and daily briefing.
 - Add email after unsubscribe, bounce handling, and rate controls exist.
 - Add web push only after opt-in UX and per-device revocation are ready.
-- Use an outbox table so delivery failures never lose notification intent. Status: durable intent, bundle storage and a delivery worker with retries and an email adapter implemented. Still needed before turning email on publicly: a signed one-click unsubscribe endpoint (the `List-Unsubscribe` header currently points at the preferences page) and bounce/complaint webhooks from the mail provider that disable delivery for bad addresses.
+- Use an outbox table so delivery failures never lose notification intent. Status: durable intent, bundle storage and a delivery worker with retries and an email adapter implemented. Every email carries a signed one-click unsubscribe link (RFC 8058 `List-Unsubscribe` plus `List-Unsubscribe-Post`). `POST /api/email/unsubscribe` with a valid HMAC token turns delivery off without a login session; `GET` only shows a confirmation form, so link scanners cannot unsubscribe anyone. The email channel refuses to send until `NEWSMAP_UNSUBSCRIBE_SECRET` is set. Still needed before turning email on publicly: bounce/complaint webhooks from the mail provider that disable delivery for bad addresses.
 - Acceptance: retries are idempotent, user preferences are enforced at send time, and every delivery has an audit state.
 
 ## V3.5 — Learning and privacy

@@ -34,9 +34,12 @@ class EmailDeliveryChannelTest {
         return new DeliveryMessage("out_abc123", "out_abc123", "alice", "event-1", priority, 1, List.of(items));
     }
 
+    static final String SECRET = "test-unsubscribe-secret-0123456789abcdef";
+    private static final UnsubscribeTokens TOKENS = new UnsubscribeTokens(SECRET, "", "https://newsmap.example/");
+
     private static EmailDeliveryChannel channel(CapturingSender sender, Optional<String> email) {
         return new EmailDeliveryChannel(sender, userId -> email, true,
-                "NewsMap <alerts@newsmap.example>", "https://newsmap.example/", "https://newsmap.example/settings");
+                "NewsMap <alerts@newsmap.example>", "https://newsmap.example/", "https://newsmap.example/settings", TOKENS);
     }
 
     @Test void sendsAPlainTextDigestWithStableHeaders() throws Exception {
@@ -54,12 +57,16 @@ class EmailDeliveryChannelTest {
         assertEquals("[Important] 2 updates: Flooding in Valencia", sent.getSubject());
         assertEquals("<out_abc123@newsmap.example>", sent.getHeader("Message-ID")[0]);
         assertEquals("out_abc123", sent.getHeader("X-NewsMap-Delivery-Id")[0]);
-        assertEquals("<https://newsmap.example/settings>", sent.getHeader("List-Unsubscribe")[0]);
+        String unsubscribeUrl = "https://newsmap.example/api/email/unsubscribe?u=alice&t=" + TOKENS.sign("alice");
+        assertEquals("<" + unsubscribeUrl + ">", sent.getHeader("List-Unsubscribe")[0]);
+        assertEquals("List-Unsubscribe=One-Click", sent.getHeader("List-Unsubscribe-Post")[0]);
         String body = (String) sent.getContent();
         assertTrue(body.contains("- New event on your Radar (2026-12-07T10:00:00Z)"));
         assertTrue(body.contains("- A followed event has a new source (2026-12-07T10:04:00Z)"));
         assertTrue(body.contains("Why you're getting this: Followed location: Spain; Followed event"));
         assertTrue(body.contains("Open NewsMap: https://newsmap.example\n"));
+        assertTrue(body.contains("Change these emails: https://newsmap.example/settings\n"));
+        assertTrue(body.contains("Unsubscribe: " + unsubscribeUrl + "\n"));
     }
 
     @Test void singleNotificationSubjectUsesItsTitle() {
@@ -73,11 +80,19 @@ class EmailDeliveryChannelTest {
         assertEquals(Outcome.SKIPPED, channel(new CapturingSender(), Optional.empty())
                 .deliver(message("NORMAL", item)).outcome());
         var disabled = new EmailDeliveryChannel(new CapturingSender(), id -> Optional.of("a@example.com"), false,
-                "alerts@newsmap.example", "https://newsmap.example", "");
+                "alerts@newsmap.example", "https://newsmap.example", "", TOKENS);
         assertEquals(Outcome.SKIPPED, disabled.deliver(message("NORMAL", item)).outcome());
         var noSender = new EmailDeliveryChannel(null, id -> Optional.of("a@example.com"), true,
-                "alerts@newsmap.example", "https://newsmap.example", "");
+                "alerts@newsmap.example", "https://newsmap.example", "", TOKENS);
         assertEquals(Outcome.RETRY, noSender.deliver(message("NORMAL", item)).outcome());
+        var sender = new CapturingSender();
+        var noSecret = new EmailDeliveryChannel(sender, id -> Optional.of("a@example.com"), true,
+                "alerts@newsmap.example", "https://newsmap.example", "",
+                new UnsubscribeTokens("", "", "https://newsmap.example"));
+        var withoutSecret = noSecret.deliver(message("NORMAL", item));
+        assertEquals(Outcome.RETRY, withoutSecret.outcome());
+        assertTrue(withoutSecret.detail().contains("NEWSMAP_UNSUBSCRIBE_SECRET"));
+        assertTrue(sender.sent.isEmpty(), "no email may leave without a working unsubscribe link");
     }
 
     @Test void classifiesSmtpFailures() throws Exception {
