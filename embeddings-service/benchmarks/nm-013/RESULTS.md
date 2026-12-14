@@ -6,16 +6,16 @@ Parameters were chosen on the NM-013 tuning set (best F1, then fewest false merg
 
 | Model | Method | Precision | Recall | F1 | False merge pairs | False split pairs | Events merged | Events split | Stable ID mismatches | Match s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| jina-v3 | persistent (production 0.82) | 0.950 | 0.528 | 0.679 | 1 | 17 | 1 | 13 | 1 | 0.111 |
-| jina-v3 | persistent (tuned) | 0.756 | 0.861 | 0.805 | 10 | 5 | 3 | 3 | 3 | 0.103 |
-| jina-v3 | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.002 |
-| jina-v3 | contextual (tuned) | 0.824 | 0.778 | 0.800 | 6 | 8 | 2 | 6 | 2 | 0.004 |
-| qwen3-0.6b | persistent (tuned) | 0.852 | 0.639 | 0.730 | 4 | 13 | 1 | 9 | 1 | 0.108 |
-| qwen3-0.6b | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.002 |
-| qwen3-0.6b | contextual (tuned) | 0.692 | 0.750 | 0.720 | 12 | 9 | 3 | 4 | 3 | 0.004 |
-| bge-m3 | persistent (tuned) | 1.000 | 0.083 | 0.154 | 0 | 33 | 0 | 23 | 0 | 0.105 |
-| bge-m3 | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.002 |
-| bge-m3 | contextual (tuned) | 0.660 | 0.861 | 0.747 | 16 | 5 | 4 | 4 | 4 | 0.004 |
+| jina-v3 | persistent (production 0.82) | 0.950 | 0.528 | 0.679 | 1 | 17 | 1 | 13 | 1 | 0.194 |
+| jina-v3 | persistent (tuned) | 0.756 | 0.861 | 0.805 | 10 | 5 | 3 | 3 | 3 | 0.179 |
+| jina-v3 | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.005 |
+| jina-v3 | contextual (tuned) | 0.824 | 0.778 | 0.800 | 6 | 8 | 2 | 6 | 2 | 0.008 |
+| qwen3-0.6b | persistent (tuned) | 0.852 | 0.639 | 0.730 | 4 | 13 | 1 | 9 | 1 | 0.184 |
+| qwen3-0.6b | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.004 |
+| qwen3-0.6b | contextual (tuned) | 0.692 | 0.750 | 0.720 | 12 | 9 | 3 | 4 | 3 | 0.008 |
+| bge-m3 | persistent (tuned) | 1.000 | 0.083 | 0.154 | 0 | 33 | 0 | 23 | 0 | 0.193 |
+| bge-m3 | hdbscan (tuned) | 0.900 | 1.000 | 0.947 | 4 | 0 | 1 | 0 | 1 | 0.004 |
+| bge-m3 | contextual (tuned) | 0.660 | 0.861 | 0.747 | 16 | 5 | 4 | 4 | 4 | 0.009 |
 
 ## Tuning set (used for selection)
 

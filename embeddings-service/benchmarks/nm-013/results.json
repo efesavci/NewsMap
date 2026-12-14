@@ -28,7 +28,7 @@
         "eventsMerged": 1,
         "eventsSplit": 13,
         "stableIdMismatches": 1,
-        "matchSeconds": 0.111,
+        "matchSeconds": 0.194,
         "matchPeakRssMiB": 63.8
       },
       "nm011FalseMerges": [
@@ -78,8 +78,8 @@
         "eventsMerged": 3,
         "eventsSplit": 3,
         "stableIdMismatches": 3,
-        "matchSeconds": 0.103,
-        "matchPeakRssMiB": 64.4
+        "matchSeconds": 0.179,
+        "matchPeakRssMiB": 64.6
       },
       "nm011FalseMerges": [
         "E03+E04",
@@ -93,7 +93,7 @@
       ],
       "sweep": {
         "settings": 21,
-        "seconds": 2.88
+        "seconds": 4.92
       }
     },
     {
@@ -127,8 +127,8 @@
         "eventsMerged": 1,
         "eventsSplit": 0,
         "stableIdMismatches": 1,
-        "matchSeconds": 0.002,
-        "matchPeakRssMiB": 152.9
+        "matchSeconds": 0.005,
+        "matchPeakRssMiB": 154.2
       },
       "nm011FalseMerges": [
         "E21+E22"
@@ -136,7 +136,7 @@
       "nm011FalseSplits": [],
       "sweep": {
         "settings": 64,
-        "seconds": 0.64
+        "seconds": 1.38
       }
     },
     {
@@ -172,8 +172,8 @@
         "eventsMerged": 2,
         "eventsSplit": 6,
         "stableIdMismatches": 2,
-        "matchSeconds": 0.004,
-        "matchPeakRssMiB": 153.0
+        "matchSeconds": 0.008,
+        "matchPeakRssMiB": 154.4
       },
       "nm011FalseMerges": [
         "E03+E04",
@@ -189,7 +189,7 @@
       ],
       "sweep": {
         "settings": 1440,
-        "seconds": 7.98
+        "seconds": 15.78
       }
     },
     {
@@ -220,8 +220,8 @@
         "eventsMerged": 1,
         "eventsSplit": 9,
         "stableIdMismatches": 1,
-        "matchSeconds": 0.108,
-        "matchPeakRssMiB": 156.1
+        "matchSeconds": 0.184,
+        "matchPeakRssMiB": 157.6
       },
       "nm011FalseMerges": [
         "E07+E08"
@@ -239,7 +239,7 @@
       ],
       "sweep": {
         "settings": 21,
-        "seconds": 2.86
+        "seconds": 5.03
       }
     },
     {
@@ -273,8 +273,8 @@
         "eventsMerged": 1,
         "eventsSplit": 0,
         "stableIdMismatches": 1,
-        "matchSeconds": 0.002,
-        "matchPeakRssMiB": 156.1
+        "matchSeconds": 0.004,
+        "matchPeakRssMiB": 157.6
       },
       "nm011FalseMerges": [
         "E07+E08"
@@ -282,7 +282,7 @@
       "nm011FalseSplits": [],
       "sweep": {
         "settings": 64,
-        "seconds": 0.13
+        "seconds": 0.31
       }
     },
     {
@@ -318,8 +318,8 @@
         "eventsMerged": 3,
         "eventsSplit": 4,
         "stableIdMismatches": 3,
-        "matchSeconds": 0.004,
-        "matchPeakRssMiB": 156.1
+        "matchSeconds": 0.008,
+        "matchPeakRssMiB": 157.6
       },
       "nm011FalseMerges": [
         "E21+E22",
@@ -334,7 +334,7 @@
       ],
       "sweep": {
         "settings": 1440,
-        "seconds": 8.33
+        "seconds": 16.11
       }
     },
     {
@@ -365,8 +365,8 @@
         "eventsMerged": 0,
         "eventsSplit": 23,
         "stableIdMismatches": 0,
-        "matchSeconds": 0.105,
-        "matchPeakRssMiB": 156.5
+        "matchSeconds": 0.193,
+        "matchPeakRssMiB": 157.7
       },
       "nm011FalseMerges": [],
       "nm011FalseSplits": [
@@ -396,7 +396,7 @@
       ],
       "sweep": {
         "settings": 21,
-        "seconds": 2.84
+        "seconds": 4.95
       }
     },
     {
@@ -430,8 +430,8 @@
         "eventsMerged": 1,
         "eventsSplit": 0,
         "stableIdMismatches": 1,
-        "matchSeconds": 0.002,
-        "matchPeakRssMiB": 156.5
+        "matchSeconds": 0.004,
+        "matchPeakRssMiB": 157.7
       },
       "nm011FalseMerges": [
         "E21+E22"
@@ -439,7 +439,7 @@
       "nm011FalseSplits": [],
       "sweep": {
         "settings": 64,
-        "seconds": 0.13
+        "seconds": 0.31
       }
     },
     {
@@ -475,8 +475,8 @@
         "eventsMerged": 4,
         "eventsSplit": 4,
         "stableIdMismatches": 4,
-        "matchSeconds": 0.004,
-        "matchPeakRssMiB": 156.5
+        "matchSeconds": 0.009,
+        "matchPeakRssMiB": 157.7
       },
       "nm011FalseMerges": [
         "E03+E04",
@@ -492,7 +492,7 @@
       ],
       "sweep": {
         "settings": 1440,
-        "seconds": 8.58
+        "seconds": 16.17
       }
     }
   ],
