@@ -9,8 +9,8 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 
 Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
-| NM-013 | B1 matching recall evaluation | Claude | todo | claude/nm-013-recall | embeddings-service matcher and tests | Compare separate tuning examples with NM-011 regression results and report precision tradeoffs |
-| NM-014 | B5 location accuracy | Codex | in progress | codex/nm-014-location | Local experiment runner, IntelliJ config, location tests and private snapshot | Reduce confident errors without hiding correct results on held-out examples |
+| NM-013 | B1 matching recall evaluation | Claude | todo | claude/nm-013-recall | embeddings-service/ matcher, HDBSCAN, embedding comparisons and tests | Compare separate tuning examples with NM-011 regression results and report precision tradeoffs |
+| NM-014 | B5 location accuracy | Codex | in progress | codex/nm-014-location | experiments/geo/, private snapshot outputs, local pilot | Reduce confident errors without hiding correct results on held-out examples |
 | NM-012 | B6 local briefing dates and filtered inbox | Codex | review | codex/nm-012-briefing | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #19](https://github.com/efesavci/NewsMap/pull/19) · Check mobile date and unread count |
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 
