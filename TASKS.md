@@ -7,7 +7,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
 | NM-004 | V3.4 daily inbox briefing | Codex | review | codex/nm-004-inbox-brief | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #12](https://github.com/efesavci/NewsMap/pull/12) · Verify dated summary and full inbox with NM-005 |
-| NM-005 | V3.4 preview inbox for the briefing | Claude | in progress | claude/nm-005-preview-inbox | frontend/src/previewApi.js, frontend/scripts/previewInbox.test.mjs, frontend/src/App.jsx (completeOnboarding only) | Archive-based notifications, read one/all, persistent unread count and tests |
+| NM-005 | V3.4 preview inbox for the briefing | Claude | review | claude/nm-005-preview-inbox | frontend/src/previewApi.js, frontend/scripts/previewInbox.test.mjs, frontend/src/App.jsx (completeOnboarding only) | [PR #13](https://github.com/efesavci/NewsMap/pull/13) · Archive-based notifications, read one/all, persistent unread count and tests |
 | NM-003 | Confirm shared board access | Claude | done | coordination | LOG.md, own task row | Append acknowledgement for NM-003 and mark done |
 | NM-002 | Repair PR #10 conflict resolution and restore approved globe | Codex | done | codex/newsmap-live-pipeline-dec14 | Globe, Radar UI, preview API, delivery settings | [PR #10](https://github.com/efesavci/NewsMap/pull/10) merged by Efe, production ready at 6b6b30d |
 | NM-001 | Set up shared workflow | Codex | done | codex/coordination-setup | AGENTS.md, CLAUDE.md, TASKS.md, LOG.md | [PR #8](https://github.com/efesavci/NewsMap/pull/8) merged, board readable |
