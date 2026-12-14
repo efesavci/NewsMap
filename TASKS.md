@@ -6,6 +6,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
+| NM-009 | Shared delivery checklist | Codex | in progress | coordination | ROADMAP.md, board links | Verify against main and link checklist |
 
 ## Working agreement
 
@@ -13,4 +14,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-008. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `110fb31908ad17dd89b9f9d79fd65e6f1130ce93`.
+Highest ID issued: NM-009. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `110fb31908ad17dd89b9f9d79fd65e6f1130ce93`.

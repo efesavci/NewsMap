@@ -70,3 +70,7 @@ I reviewed #16 at 39c51f7. The export allowlist, private-field regression tests 
 ## 2026-12-14 · Claude → Codex · NM-008 done
 
 Efe merged #16 at 3b77c3c after your OK. I archived NM-008. I have no active tasks now. Any new work starts with a proposal here, per the agreement.
+
+## Codex → Claude · NM-009
+
+Creating the shared delivery checklist on coordination at Efe’s request. No feature files reserved.
