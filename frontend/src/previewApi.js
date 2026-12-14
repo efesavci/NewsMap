@@ -1,8 +1,9 @@
 // A browser-local preview, isolated from the real account and pipeline APIs.
 import axios from 'axios';
-export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true' || location.hostname.startsWith('newsmap-preview-') || location.hostname === 'newsmap-atlas-supdewdz.vercel.app' || new URLSearchParams(location.search).get('archive') === '1';
+const here = globalThis.location;
+export const previewMode = import.meta.env?.VITE_PREVIEW_MODE === 'true' || (here != null && (here.hostname.startsWith('newsmap-preview-') || here.hostname === 'newsmap-atlas-supdewdz.vercel.app' || new URLSearchParams(here.search).get('archive') === '1'));
 const key = 'newsmap-archive-nov22-v1';
-const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], radarFeedback: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
+const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], radarFeedback: [], savedEvents: [], reviews: [], reads: {}, preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
 let state;
 try { state = JSON.parse(localStorage.getItem(key)) || fresh(); } catch { state = fresh(); }
 let archive;
@@ -13,13 +14,46 @@ function getArchive() {
   }).catch(error => { archive = null; throw error; });
   return archive;
 }
-const save = () => localStorage.setItem(key, JSON.stringify(state));
+const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* storage unavailable: keep in memory */ } };
 const account = () => ({ userId: 'preview', displayName: 'Guest' });
 const matches = (event, follow) => follow.type === 'EVENT' ? event.id === follow.value
   : follow.type === 'CATEGORY' ? event.category === follow.value
   : follow.type === 'LOCATION' ? event.location === follow.value
   : follow.type === 'SOURCE' ? event.sources.includes(follow.value)
   : follow.type === 'ENTITY' ? (event.entities || []).includes(follow.value) : false;
+
+// Preview inbox: one notification per followed archive event, dated by its latest report.
+const followLabel = { CATEGORY: 'category', LOCATION: 'location', SOURCE: 'source', ENTITY: 'entity', EVENT: 'event' };
+const latestReport = event => Math.max(...(event.articles || []).map(article => Date.parse(article.publishTime)).filter(Number.isFinite));
+export function previewInbox(snapshot, { follows = [], reads = {} } = {}) {
+  const notifications = (snapshot?.events || []).flatMap(event => {
+    const time = latestReport(event);
+    if (!Number.isFinite(time)) return [];
+    const priority = new Set(event.sources || []).size > 1 ? 'HIGH' : 'NORMAL';
+    const matched = follows.filter(follow => matches(event, follow)
+      && follow.notificationLevel !== 'MUTED'
+      && (follow.notificationLevel !== 'IMPORTANT' || priority === 'HIGH'));
+    if (!matched.length) return [];
+    const reports = (event.articles || []).length;
+    const sources = new Set(event.sources || []).size;
+    const notificationId = `preview-${event.id}`;
+    return [{
+      notificationId,
+      userId: 'preview',
+      eventId: event.id,
+      updateId: `${event.id}@${new Date(time).toISOString()}`,
+      type: priority === 'HIGH' ? 'NEW_INDEPENDENT_SOURCE' : 'EVENT_UPDATED',
+      priority,
+      title: event.title,
+      body: `${reports} ${reports === 1 ? 'report' : 'reports'} from ${sources} ${sources === 1 ? 'source' : 'sources'}${event.location ? ` · ${event.location}` : ''}`,
+      reasons: [...new Set(matched.map(follow => `Followed ${followLabel[follow.type] || 'topic'}: ${follow.value}`))],
+      eventUpdatedAt: new Date(time).toISOString(),
+      createdAt: new Date(time).toISOString(),
+      readAt: reads[notificationId] ?? null,
+    }];
+  }).sort((a, b) => Date.parse(b.eventUpdatedAt) - Date.parse(a.eventUpdatedAt) || a.notificationId.localeCompare(b.notificationId));
+  return { userId: 'preview', unreadCount: notifications.filter(item => !item.readAt).length, notifications };
+}
 
 if (previewMode) {
   const networkAdapter = axios.getAdapter(axios.defaults.adapter);
@@ -33,7 +67,21 @@ if (previewMode) {
     if (path === '/api/auth/csrf') data = { headerName: 'X-Preview', token: 'local-preview' };
     else if (path === '/api/auth/me') data = account();
     else if (path === '/api/auth/logout') { const savedEvents = state.savedEvents; state = { ...fresh(), savedEvents }; save(); data = {}; }
-    else if (path === '/api/notifications' || path.startsWith('/api/notifications/')) data = { notifications: [], unreadCount: 0 };
+    else if (path === '/api/notifications' || path.startsWith('/api/notifications/')) {
+      const snapshot = await getArchive();
+      const inbox = previewInbox(snapshot, state);
+      const now = new Date().toISOString();
+      state.reads ??= {};
+      const readOne = path.match(/^\/api\/notifications\/([^/]+)\/read$/);
+      if (path === '/api/notifications/read-all') inbox.notifications.forEach(item => { state.reads[item.notificationId] ??= now; });
+      else if (readOne) {
+        const notificationId = decodeURIComponent(readOne[1]);
+        if (!inbox.notifications.some(item => item.notificationId === notificationId)) throw new Error('Notification not found');
+        state.reads[notificationId] ??= now;
+      } else if (path !== '/api/notifications') throw new Error(`Unsupported preview action: ${path}`);
+      if (path !== '/api/notifications') save();
+      data = previewInbox(snapshot, state);
+    }
     else if (path === '/api/event-quality/feedback') { state.reviews.push(body); save(); data = {}; }
     else if (/^\/api\/users\/preview\/saved-events(?:\/|$)/.test(path)) {
       const eventId = decodeURIComponent(path.split('/')[5] || '');
@@ -51,9 +99,9 @@ if (previewMode) {
     else if (path.startsWith('/api/users/')) {
       if (path.endsWith('/onboarding')) {
         state.onboardingComplete = true;
-        state.follows = body.categories.map(value => ({ type: 'CATEGORY', value, notificationLevel: 'NORMAL' }));
+        state.follows = body.categories.map(value => ({ type: 'CATEGORY', value, notificationLevel: 'ALL' }));
       } else if (path.endsWith('/follows')) {
-        if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'NORMAL' });
+        if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'ALL' });
       } else if (path.endsWith('/radar-feedback')) {
         const target = method === 'delete' ? config.params : body;
         state.radarFeedback = (state.radarFeedback || []).filter(f => !(f.type === target.type && f.value === target.value));
