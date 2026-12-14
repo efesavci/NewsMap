@@ -30,10 +30,14 @@ public class SecurityConfig {
         HttpSessionCsrfTokenRepository csrf = new HttpSessionCsrfTokenRepository();
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(config -> config.csrfTokenRepository(csrf))
+                .csrf(config -> config.csrfTokenRepository(csrf)
+                        // Signed one-click unsubscribe links are posted by mail clients without a session.
+                        .ignoringRequestMatchers(UnsubscribeController.PATH))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, UnsubscribeController.PATH).permitAll()
+                        .requestMatchers(HttpMethod.POST, UnsubscribeController.PATH).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/health", "/api/health/feed").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/borders.png", "/favicon.svg", "/icons.svg").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/events/**", "/api/hotspots/**", "/api/articles/**").permitAll()

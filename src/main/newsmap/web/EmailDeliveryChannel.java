@@ -44,18 +44,20 @@ public class EmailDeliveryChannel implements DeliveryChannel {
     private final String appUrl;
     private final String preferencesUrl;
     private final String messageIdDomain;
+    private final UnsubscribeTokens unsubscribe;
 
     @Autowired
     public EmailDeliveryChannel(
             ObjectProvider<JavaMailSender> mailSender,
             AccountStore accounts,
+            UnsubscribeTokens unsubscribe,
             @Value("${newsmap.delivery.email.enabled:false}") boolean enabled,
             @Value("${newsmap.delivery.email.from:NewsMap <alerts@localhost>}") String from,
             @Value("${newsmap.delivery.email.app-url:http://localhost:5173}") String appUrl,
             @Value("${newsmap.delivery.email.preferences-url:}") String preferencesUrl
     ) {
         this(mailSender.getIfAvailable(), userId -> accounts.findByUserId(userId).map(AccountDTO::email),
-                enabled, from, appUrl, preferencesUrl);
+                enabled, from, appUrl, preferencesUrl, unsubscribe);
     }
 
     EmailDeliveryChannel(
@@ -64,8 +66,10 @@ public class EmailDeliveryChannel implements DeliveryChannel {
             boolean enabled,
             String from,
             String appUrl,
-            String preferencesUrl
+            String preferencesUrl,
+            UnsubscribeTokens unsubscribe
     ) {
+        this.unsubscribe = unsubscribe;
         this.mailSender = mailSender;
         this.emailLookup = emailLookup;
         this.enabled = enabled;
@@ -85,6 +89,9 @@ public class EmailDeliveryChannel implements DeliveryChannel {
     public DeliveryResult deliver(DeliveryMessage message) {
         if (!enabled) return DeliveryResult.skipped("Email delivery is disabled");
         if (mailSender == null) return DeliveryResult.retry("No mail sender configured (set spring.mail.host)");
+        if (unsubscribe == null || !unsubscribe.configured()) {
+            return DeliveryResult.retry("No unsubscribe secret configured (set NEWSMAP_UNSUBSCRIBE_SECRET)");
+        }
 
         Optional<String> address = emailLookup.apply(message.userId());
         if (address.isEmpty() || address.get().isBlank()) {
@@ -98,10 +105,13 @@ public class EmailDeliveryChannel implements DeliveryChannel {
             helper.setFrom(from);
             helper.setTo(address.get());
             helper.setSubject(subjectFor(message));
-            helper.setText(bodyFor(message), false);
+            String unsubscribeUrl = unsubscribe.urlFor(message.userId());
+            helper.setText(bodyFor(message, unsubscribeUrl), false);
             // Stable across retries so a resend after a crash can be de-duplicated downstream.
             mime.setHeader("X-NewsMap-Delivery-Id", message.idempotencyKey());
-            mime.setHeader("List-Unsubscribe", "<" + preferencesUrl + ">");
+            // RFC 8058 one-click unsubscribe: mail clients POST List-Unsubscribe=One-Click to the signed URL.
+            mime.setHeader("List-Unsubscribe", "<" + unsubscribeUrl + ">");
+            mime.setHeader("List-Unsubscribe-Post", "List-Unsubscribe=One-Click");
             mime.setHeader("Auto-Submitted", "auto-generated");
             if ("HIGH".equals(message.priority())) mime.setHeader("Importance", "high");
             mime.saveChanges();
@@ -137,7 +147,7 @@ public class EmailDeliveryChannel implements DeliveryChannel {
         return prefix + items.size() + " updates: " + latest.body();
     }
 
-    String bodyFor(DeliveryMessage message) {
+    String bodyFor(DeliveryMessage message, String unsubscribeUrl) {
         List<NotificationDTO> items = message.notifications();
         StringBuilder body = new StringBuilder();
         body.append(items.getLast().body()).append("\n\n");
@@ -150,7 +160,8 @@ public class EmailDeliveryChannel implements DeliveryChannel {
             body.append("\nWhy you're getting this: ").append(String.join("; ", reasons)).append('\n');
         }
         body.append("\nOpen NewsMap: ").append(appUrl).append('\n');
-        body.append("Change or stop these emails: ").append(preferencesUrl).append('\n');
+        body.append("Change these emails: ").append(preferencesUrl).append('\n');
+        body.append("Unsubscribe: ").append(unsubscribeUrl).append('\n');
         return body.toString();
     }
 
