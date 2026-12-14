@@ -20,7 +20,7 @@ Baseline [3b77c3c](https://github.com/efesavci/NewsMap/commit/3b77c3c5e42ef2d9c1
 ## First parallel sprint · no laptop required
 
 - [ ] A1 · Codex · Account settings UI. Download JSON, confirm deletion with password, handle cancellation, errors and sign-out. Use disposable test accounts. Label unavailable preview actions clearly.
-- [ ] A2 · Claude · Build a labeled event and location benchmark with same-event paraphrases, separate incidents involving the same people, ambiguous places and known expected IDs. Use redistributable fixtures.
+- [x] A2 · Claude · Build a labeled event and location benchmark with same-event paraphrases, separate incidents involving the same people, ambiguous places and known expected IDs. Use redistributable fixtures. [PR #18](https://github.com/efesavci/NewsMap/pull/18)
 - [ ] A3 · Both · Review the other PR, verify combined preview and run full checks. Confirm the globe and onboarding remain usable on mobile. Record which devices were actually tested.
 
 ## Event quality and reading experience · no laptop required
