@@ -8,7 +8,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -17,14 +16,37 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Exports and deletes everything stored about one user. Instead of a hand-kept table list, it finds
- * every table with a {@code user_id} column in each database, so a table added later is covered
- * by both export and deletion automatically.
+ * Exports and deletes what is stored about one user.
+ *
+ * Deletion finds every table with a {@code user_id} column, so a table added later is erased too.
+ * Export is an explicit allowlist: only columns listed in {@link #EXPORT_FIELDS} leave the server,
+ * so a new private column or table stays out until someone classifies it. Every user column must
+ * appear in EXPORT_FIELDS or {@link #PRIVATE_FIELDS}; a test fails on any unclassified column.
  */
 @Component
 public class AccountDataStore {
-    /** Columns never included in an export. */
-    static final Set<String> SECRET_COLUMNS = Set.of("password_hash");
+    /** Columns returned by an export, per table, in output order. */
+    static final Map<String, List<String>> EXPORT_FIELDS = orderedMap(
+            "users", List.of("user_id", "display_name", "created_at", "onboarding_complete"),
+            "accounts", List.of("user_id", "email", "created_at", "last_login_at"),
+            "follows", List.of("user_id", "follow_type", "value", "notification_level", "created_at"),
+            "notification_preferences", List.of("user_id", "delivery_enabled", "minimum_priority",
+                    "quiet_hours_enabled", "quiet_start", "quiet_end", "timezone", "updated_at"),
+            "notifications", List.of("notification_id", "user_id", "event_id", "notification_type", "priority",
+                    "title", "body", "reasons", "event_updated_at", "created_at", "read_at"),
+            "notification_outbox", List.of("bundle_id", "user_id", "event_id", "channel", "priority",
+                    "notification_count", "status", "attempt_count", "created_at", "updated_at", "delivered_at"),
+            "radar_feedback", List.of("user_id", "feedback_type", "value", "action", "created_at"),
+            "saved_events", List.of("user_id", "event_id", "saved_at", "archived", "event_json"),
+            "event_feedback", List.of("feedback_id", "user_id", "event_id", "article_id", "verdict", "created_at")
+    );
+    /** Columns deliberately kept out of exports: secrets and internal bookkeeping. */
+    static final Map<String, Set<String>> PRIVATE_FIELDS = Map.of(
+            "accounts", Set.of("password_hash"),
+            "notifications", Set.of("update_id", "outbox_eligible"),
+            "notification_outbox", Set.of("open_key", "notification_ids", "first_event_at", "last_event_at",
+                    "available_at", "last_error")
+    );
     /** Parent table removed last so foreign keys from the other tables never block deletion. */
     private static final String USERS_TABLE = "users";
 
@@ -46,7 +68,9 @@ public class AccountDataStore {
             if (!Files.exists(database)) continue;
             try (Connection connection = open(database)) {
                 for (String table : userTables(connection)) {
-                    List<Map<String, Object>> rows = rows(connection, table, userId);
+                    List<String> fields = EXPORT_FIELDS.get(table);
+                    if (fields == null) continue;
+                    List<Map<String, Object>> rows = rows(connection, table, fields, userId);
                     if (rows.isEmpty()) continue;
                     String key = tables.containsKey(table) ? stem(database) + "." + table : table;
                     tables.put(key, rows);
@@ -116,25 +140,59 @@ public class AccountDataStore {
         return withUser;
     }
 
-    private static List<Map<String, Object>> rows(Connection connection, String table, String userId) throws Exception {
+    /** Every user-table column that is neither exported nor marked private, as {@code table.column}. */
+    static List<String> unclassifiedColumns(Connection connection) throws Exception {
+        List<String> unclassified = new ArrayList<>();
+        for (String table : userTables(connection)) {
+            List<String> exported = EXPORT_FIELDS.getOrDefault(table, List.of());
+            Set<String> hidden = PRIVATE_FIELDS.getOrDefault(table, Set.of());
+            for (String column : columns(connection, table)) {
+                if (!exported.contains(column) && !hidden.contains(column)) unclassified.add(table + "." + column);
+            }
+        }
+        return unclassified;
+    }
+
+    private static List<String> columns(Connection connection, String table) throws Exception {
+        List<String> names = new ArrayList<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet columns = statement.executeQuery("PRAGMA table_info(" + quote(table) + ")")) {
+            while (columns.next()) names.add(columns.getString("name"));
+        }
+        return names;
+    }
+
+    private static List<Map<String, Object>> rows(
+            Connection connection, String table, List<String> fields, String userId
+    ) throws Exception {
+        List<String> present = columns(connection, table);
+        List<String> selected = fields.stream().filter(present::contains).toList();
         List<Map<String, Object>> rows = new ArrayList<>();
+        if (selected.isEmpty()) return rows;
+        String select = String.join(", ", selected.stream().map(AccountDataStore::quote).toList());
         try (PreparedStatement statement = connection.prepareStatement(
-                "SELECT * FROM " + quote(table) + " WHERE user_id = ? ORDER BY rowid")) {
+                "SELECT " + select + " FROM " + quote(table) + " WHERE user_id = ? ORDER BY rowid")) {
             statement.setString(1, userId);
             try (ResultSet result = statement.executeQuery()) {
-                ResultSetMetaData meta = result.getMetaData();
                 while (result.next()) {
                     Map<String, Object> row = new LinkedHashMap<>();
-                    for (int column = 1; column <= meta.getColumnCount(); column++) {
-                        String name = meta.getColumnName(column);
-                        if (SECRET_COLUMNS.contains(name.toLowerCase())) continue;
-                        row.put(name, result.getObject(column));
+                    for (int column = 1; column <= selected.size(); column++) {
+                        row.put(selected.get(column - 1), result.getObject(column));
                     }
                     rows.add(row);
                 }
             }
         }
         return rows;
+    }
+
+    private static Map<String, List<String>> orderedMap(Object... pairs) {
+        Map<String, List<String>> map = new LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) {
+            @SuppressWarnings("unchecked") List<String> fields = (List<String>) pairs[i + 1];
+            map.put((String) pairs[i], fields);
+        }
+        return java.util.Collections.unmodifiableMap(map);
     }
 
     private static String quote(String identifier) {

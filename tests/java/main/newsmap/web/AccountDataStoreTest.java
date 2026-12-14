@@ -107,14 +107,47 @@ class AccountDataStoreTest {
         assertTrue(new AccountStore(personalization).findByUserId("alice").isEmpty());
     }
 
-    @Test void coversTablesAddedLater() throws Exception {
+    @Test void newTablesAreDeletedButNeverExportedUntilClassified() throws Exception {
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + personalization)) {
             connection.createStatement().executeUpdate("CREATE TABLE web_push_devices (user_id TEXT, endpoint TEXT)");
             connection.createStatement().executeUpdate("INSERT INTO web_push_devices VALUES ('alice', 'https://push.example/1')");
         }
-        assertEquals("https://push.example/1", data.export("alice").get("web_push_devices").getFirst().get("endpoint"));
+        assertFalse(data.export("alice").containsKey("web_push_devices"));
         data.delete("alice");
         assertEquals(0, rowsFor(personalization, "alice"));
+    }
+
+    @Test void newPrivateColumnsStayOutOfExports() throws Exception {
+        try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + personalization)) {
+            connection.createStatement().executeUpdate("ALTER TABLE accounts ADD COLUMN recovery_secret TEXT");
+            connection.createStatement().executeUpdate("UPDATE accounts SET recovery_secret = 'do-not-export'");
+            connection.createStatement().executeUpdate("ALTER TABLE follows ADD COLUMN internal_score REAL");
+        }
+        String export = data.export("alice").toString();
+        assertFalse(export.contains("recovery_secret"));
+        assertFalse(export.contains("do-not-export"));
+        assertFalse(export.contains("internal_score"));
+        try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + personalization)) {
+            assertEquals(java.util.Set.of("accounts.recovery_secret", "follows.internal_score"),
+                    java.util.Set.copyOf(AccountDataStore.unclassifiedColumns(connection)));
+        }
+    }
+
+    @Test void everyCurrentColumnIsClassified() throws Exception {
+        // Fails when a store adds a user column: list it in EXPORT_FIELDS or PRIVATE_FIELDS.
+        for (Path database : List.of(personalization, quality)) {
+            try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + database)) {
+                assertEquals(List.of(), AccountDataStore.unclassifiedColumns(connection), database.toString());
+            }
+        }
+    }
+
+    @Test void exportContainsOnlyAllowlistedFields() {
+        data.export("alice").forEach((table, rows) -> rows.forEach(row ->
+                assertTrue(AccountDataStore.EXPORT_FIELDS.get(table).containsAll(row.keySet()), table)));
+        var outbox = data.export("alice").get("notification_outbox").getFirst();
+        assertFalse(outbox.containsKey("last_error"));
+        assertFalse(outbox.containsKey("open_key"));
     }
 
     @Test void missingDatabasesAreSkipped() {
