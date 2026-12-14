@@ -220,6 +220,21 @@ public class PipelineRunStore {
         );
     }
 
+    // A quiet cycle counts as a check, even when events.json did not change.
+    Instant lastSuccessfulCheck() {
+        try (Connection connection = open();
+             Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("""
+                     SELECT completed_at FROM pipeline_runs
+                     WHERE status IN ('SUCCEEDED', 'NO_CHANGES') AND completed_at IS NOT NULL
+                     ORDER BY started_at DESC LIMIT 1
+                     """)) {
+            return rows.next() ? Instant.parse(rows.getString(1)) : null;
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not read the last pipeline check", e);
+        }
+    }
+
     private Connection open() throws Exception {
         Connection connection = DriverManager.getConnection("jdbc:sqlite:" + DATABASE.toAbsolutePath());
         try (Statement statement = connection.createStatement()) {

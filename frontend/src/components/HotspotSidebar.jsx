@@ -94,9 +94,9 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
         <button onClick={() => follow('CATEGORY', group.category)}>
           {savedFollow === `CATEGORY:${group.category}` ? `Following ${group.category}` : `+ ${group.category}`}
         </button>
-        <button onClick={() => follow('LOCATION', group.location)}>
+        {group.locationMethod !== 'unresolved' && group.location && (group.lat !== 0 || group.lon !== 0) && <button onClick={() => follow('LOCATION', group.location)}>
           {savedFollow === `LOCATION:${group.location}` ? `Following ${group.location}` : `+ ${group.location}`}
-        </button>
+        </button>}
       </div>
 
       <div className="event-section-label">Tune My Radar</div>
@@ -230,3 +230,4 @@ export default function HotspotSidebar(props) {
   const { hotspot } = props;
   return <HotspotSidebarContent key={hotspot?.eventId ?? 'closed'} {...props} />;
 }
+

@@ -1,13 +1,18 @@
 // A browser-local preview, isolated from the real account and pipeline APIs.
 import axios from 'axios';
-export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true';
-const key = 'newsmap-preview-v1';
+export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true' || new URLSearchParams(location.search).get('archive') === '1';
+const key = 'newsmap-archive-nov22-v1';
 const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], radarFeedback: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
 let state;
 try { state = JSON.parse(localStorage.getItem(key)) || fresh(); } catch { state = fresh(); }
-// Discard saved copies of the retired demo snapshot from older preview sessions.
-state.savedEvents = [];
-const emptyFeed = { generatedAt: null, events: [] };
+let archive;
+function getArchive() {
+  archive ??= fetch('/preview/nov22.json').then(response => {
+    if (!response.ok) throw new Error('Archive unavailable');
+    return response.json();
+  }).catch(error => { archive = null; throw error; });
+  return archive;
+}
 const save = () => localStorage.setItem(key, JSON.stringify(state));
 const account = () => ({ userId: 'preview', displayName: 'Guest' });
 const matches = (event, follow) => follow.type === 'EVENT' ? event.id === follow.value
@@ -33,7 +38,7 @@ if (previewMode) {
     else if (/^\/api\/users\/preview\/saved-events(?:\/|$)/.test(path)) {
       const eventId = decodeURIComponent(path.split('/')[5] || '');
       if (method === 'put') {
-        const snapshot = emptyFeed;
+        const snapshot = await getArchive();
         const event = snapshot.events.find(item => item.id === eventId);
         if (!event) throw new Error('Event not found');
         if (!state.savedEvents.some(item => item.eventId === eventId))
@@ -62,7 +67,7 @@ if (previewMode) {
       save();
       data ??= state;
     } else if (path === '/api/events' || path.startsWith('/api/events/') || path === '/api/radar') {
-      const snapshot = emptyFeed;
+      const snapshot = await getArchive();
       if (path === '/api/radar') data = { generatedAt: snapshot.generatedAt, items: snapshot.events.flatMap(event => {
         const feedback = state.radarFeedback || [];
         if (feedback.some(f => f.action === 'MUTE' && matches(event, f))) return [];
@@ -74,3 +79,4 @@ if (previewMode) {
     return { data, status: 200, statusText: 'OK', headers: {}, config };
   };
 }
+
