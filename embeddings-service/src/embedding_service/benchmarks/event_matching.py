@@ -206,7 +206,8 @@ def run_benchmark(fixture_path: str | Path = DEFAULT_FIXTURE, *, embedder: str =
 
     assignment = {article["articleId"]: event["id"] for event in projection["events"] for article in event["articles"]}
     report = score(fixture, assignment)
-    report["run"] = {"embedder": embedder, "threshold": threshold, "dimensions": int(vectors.shape[1]),
+    label = f"saved vectors {Path(vectors_path).stem}" if embedder == "vectors" else embedder
+    report["run"] = {"embedder": label, "threshold": threshold, "dimensions": int(vectors.shape[1]),
                      "embedSeconds": round(embed_seconds, 3), "matchSeconds": round(match_seconds, 3),
                      "detailedComparisons": summary["detailedComparisons"]}
     return report
@@ -215,7 +216,7 @@ def run_benchmark(fixture_path: str | Path = DEFAULT_FIXTURE, *, embedder: str =
 def to_markdown(report: dict) -> str:
     run, pairs = report["run"], report["pairs"]
     lines = [
-        f"# Event matching benchmark ({run['embedder']} vectors, threshold {run['threshold']})", "",
+        f"# Event matching benchmark ({run['embedder']}, threshold {run['threshold']})", "",
         f"{report['articles']} articles, {report['goldEvents']} labeled events, {report['predictedEvents']} predicted events.", "",
         "| Metric | Value |", "| --- | --- |",
         f"| Pair precision | {report['precision']} |", f"| Pair recall | {report['recall']} |", f"| Pair F1 | {report['f1']} |",
