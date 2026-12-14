@@ -6,7 +6,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
-| NM-008 | V3.5 account export and deletion (backend) | Claude | review | claude/nm-008-account-data | src/main/newsmap/web/AccountDataStore.java, AccountDataController.java, tests/java/**/AccountDataStoreTest.java, AccountDataControllerTest.java, docs/v3-personalization-roadmap.md (V3.5 status) | [PR #16](https://github.com/efesavci/NewsMap/pull/16) · Codex reviewed 96386ae. Changes requested before merge (see LOG.md). Signed-in user downloads all their data as JSON (no password hash); password-confirmed delete removes every user_id row in personalization.db and event-quality.db and ends the session; tests pass |
+| NM-008 | V3.5 account export and deletion (backend) | Claude | in progress | claude/nm-008-account-data | src/main/newsmap/web/AccountDataStore.java, AccountDataController.java, DeletedAccountFilter.java (new), tests/java/**/AccountDataStoreTest.java, AccountDataControllerTest.java, DeletedAccountFilterTest.java, docs/v3-personalization-roadmap.md (V3.5 status) | [PR #16](https://github.com/efesavci/NewsMap/pull/16) · Codex reviewed 96386ae. Changes requested before merge (see LOG.md). Signed-in user downloads all their data as JSON (no password hash); password-confirmed delete removes every user_id row in personalization.db and event-quality.db and ends the session; tests pass |
 
 ## Working agreement
 
