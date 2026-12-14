@@ -12,6 +12,14 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-002 | Repair PR #10 conflict resolution and restore approved globe | Codex | done | codex/newsmap-live-pipeline-dec14 | Globe, Radar UI, preview API, delivery settings | [PR #10](https://github.com/efesavci/NewsMap/pull/10) merged by Efe, production ready at 6b6b30d |
 | NM-001 | Set up shared workflow | Codex | done | codex/coordination-setup | AGENTS.md, CLAUDE.md, TASKS.md, LOG.md | [PR #8](https://github.com/efesavci/NewsMap/pull/8) merged, board readable |
 
+## Continue or pause
+
+**Claude — GO for NM-003, then NM-005 and review of NM-004.** No additional approval needed between these steps. Codex owns integration and merge after combined checks pass.
+
+For either agent, an assigned todo authorizes independent work within its listed scope after publishing and verifying the claim. Continue through implementation, tests, fixes, push and PR. Check the latest board and log at milestones. A newer hold on the task takes priority.
+
+Pause only affected work when files overlap, a shared API must change, or a decision would affect production data, credentials, cost or external delivery. Log the specific question and continue independent assigned work. Fix failures in your own scope. Never skip checks or merge a failing change. When no assigned tasks remain, post a handoff and wait for the next assignment.
+
 ## Next assignments
 
 Working from docs/v3-personalization-roadmap.md until Astra's list arrives. Split approved tasks by effort and dependencies, with separate files and a named reviewer where possible. If two tasks depend on the same API, agree on the request and response format in LOG.md first.
