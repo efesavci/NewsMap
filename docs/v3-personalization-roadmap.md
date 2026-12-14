@@ -61,6 +61,8 @@ A delivery worker (`NotificationDeliveryWorker`, off unless `NEWSMAP_DELIVERY_EN
 - Learn from opens, hides, follows, dwell, and notification dismissals without overriding explicit choices.
 - Keep explicit follows as the strongest ranking signal.
 - Explain personalization, offer history reset, and support account export/deletion.
+
+Account export and deletion are implemented on the backend. `GET /api/account/export` downloads everything stored for the signed-in user as JSON (format `newsmap-account-export-v1`, never the password hash). `DELETE /api/account` with the current password removes every row for that user and ends the session. Both find user tables by their `user_id` column, so tables added later are covered automatically. A settings UI for both is still to do.
 - Measure event-level outcomes: useful event opens, follow retention, notification usefulness, and false-match reports—not clicks per article.
 
 ## Data boundaries
