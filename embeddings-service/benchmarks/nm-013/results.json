@@ -1,0 +1,627 @@
+{
+  "rows": [
+    {
+      "model": "jina-v3",
+      "method": "persistent (production 0.82)",
+      "params": "threshold 0.82",
+      "paramsRaw": {
+        "threshold": 0.82
+      },
+      "tuning": {
+        "precision": 0.5625,
+        "recall": 0.4286,
+        "f1": 0.4865,
+        "predictedEvents": 49,
+        "falseMergePairs": 14,
+        "falseSplitPairs": 24,
+        "eventsMerged": 3,
+        "eventsSplit": 13,
+        "stableIdMismatches": 4
+      },
+      "nm011": {
+        "precision": 0.95,
+        "recall": 0.5278,
+        "f1": 0.6786,
+        "predictedEvents": 37,
+        "falseMergePairs": 1,
+        "falseSplitPairs": 17,
+        "eventsMerged": 1,
+        "eventsSplit": 13,
+        "stableIdMismatches": 1,
+        "matchSeconds": 0.111,
+        "matchPeakRssMiB": 63.8
+      },
+      "nm011FalseMerges": [
+        "E21+E22"
+      ],
+      "nm011FalseSplits": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E07",
+        "E08",
+        "E12",
+        "E16",
+        "E20",
+        "E21",
+        "E22",
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "model": "jina-v3",
+      "method": "persistent (tuned)",
+      "params": "threshold 0.74",
+      "paramsRaw": {
+        "threshold": 0.74
+      },
+      "tuning": {
+        "precision": 0.6279,
+        "recall": 0.6429,
+        "f1": 0.6353,
+        "predictedEvents": 42,
+        "falseMergePairs": 16,
+        "falseSplitPairs": 15,
+        "eventsMerged": 3,
+        "eventsSplit": 8,
+        "stableIdMismatches": 4
+      },
+      "nm011": {
+        "precision": 0.7561,
+        "recall": 0.8611,
+        "f1": 0.8052,
+        "predictedEvents": 25,
+        "falseMergePairs": 10,
+        "falseSplitPairs": 5,
+        "eventsMerged": 3,
+        "eventsSplit": 3,
+        "stableIdMismatches": 3,
+        "matchSeconds": 0.103,
+        "matchPeakRssMiB": 64.4
+      },
+      "nm011FalseMerges": [
+        "E03+E04",
+        "E21+E22",
+        "E23+E24"
+      ],
+      "nm011FalseSplits": [
+        "E01",
+        "E04",
+        "E20"
+      ],
+      "sweep": {
+        "settings": 21,
+        "seconds": 2.88
+      }
+    },
+    {
+      "model": "jina-v3",
+      "method": "hdbscan (tuned)",
+      "params": "min_samples 1, epsilon 0.0, method eom, window_hours 72",
+      "paramsRaw": {
+        "min_samples": 1,
+        "epsilon": 0.0,
+        "method": "eom",
+        "window_hours": 72
+      },
+      "tuning": {
+        "precision": 0.6885,
+        "recall": 1.0,
+        "f1": 0.8155,
+        "predictedEvents": 31,
+        "falseMergePairs": 19,
+        "falseSplitPairs": 0,
+        "eventsMerged": 5,
+        "eventsSplit": 0,
+        "stableIdMismatches": 6
+      },
+      "nm011": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "predictedEvents": 24,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 0,
+        "eventsMerged": 1,
+        "eventsSplit": 0,
+        "stableIdMismatches": 1,
+        "matchSeconds": 0.002,
+        "matchPeakRssMiB": 152.9
+      },
+      "nm011FalseMerges": [
+        "E21+E22"
+      ],
+      "nm011FalseSplits": [],
+      "sweep": {
+        "settings": 64,
+        "seconds": 0.64
+      }
+    },
+    {
+      "model": "jina-v3",
+      "method": "contextual (tuned)",
+      "params": "floor 0.889, accept 0.909, context 0.30, type conflict +0.05, follow-up after 336 h",
+      "paramsRaw": {
+        "floor": 0.889,
+        "accept": 0.909,
+        "context": 0.3,
+        "conflict_margin": 0.05,
+        "followup_hours": 336,
+        "window_hours": 336
+      },
+      "tuning": {
+        "precision": 0.9024,
+        "recall": 0.881,
+        "f1": 0.8916,
+        "predictedEvents": 40,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 5,
+        "eventsMerged": 1,
+        "eventsSplit": 4,
+        "stableIdMismatches": 1
+      },
+      "nm011": {
+        "precision": 0.8235,
+        "recall": 0.7778,
+        "f1": 0.8,
+        "predictedEvents": 29,
+        "falseMergePairs": 6,
+        "falseSplitPairs": 8,
+        "eventsMerged": 2,
+        "eventsSplit": 6,
+        "stableIdMismatches": 2,
+        "matchSeconds": 0.004,
+        "matchPeakRssMiB": 153.0
+      },
+      "nm011FalseMerges": [
+        "E03+E04",
+        "E21+E22"
+      ],
+      "nm011FalseSplits": [
+        "E04",
+        "E08",
+        "E09",
+        "E12",
+        "E17",
+        "E25"
+      ],
+      "sweep": {
+        "settings": 1440,
+        "seconds": 7.98
+      }
+    },
+    {
+      "model": "qwen3-0.6b",
+      "method": "persistent (tuned)",
+      "params": "threshold 0.7",
+      "paramsRaw": {
+        "threshold": 0.7
+      },
+      "tuning": {
+        "precision": 0.6875,
+        "recall": 0.5238,
+        "f1": 0.5946,
+        "predictedEvents": 47,
+        "falseMergePairs": 10,
+        "falseSplitPairs": 20,
+        "eventsMerged": 3,
+        "eventsSplit": 12,
+        "stableIdMismatches": 3
+      },
+      "nm011": {
+        "precision": 0.8519,
+        "recall": 0.6389,
+        "f1": 0.7302,
+        "predictedEvents": 33,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 13,
+        "eventsMerged": 1,
+        "eventsSplit": 9,
+        "stableIdMismatches": 1,
+        "matchSeconds": 0.108,
+        "matchPeakRssMiB": 156.1
+      },
+      "nm011FalseMerges": [
+        "E07+E08"
+      ],
+      "nm011FalseSplits": [
+        "E01",
+        "E02",
+        "E13",
+        "E14",
+        "E15",
+        "E20",
+        "E21",
+        "E22",
+        "E25"
+      ],
+      "sweep": {
+        "settings": 21,
+        "seconds": 2.86
+      }
+    },
+    {
+      "model": "qwen3-0.6b",
+      "method": "hdbscan (tuned)",
+      "params": "min_samples 1, epsilon 0.0, method leaf, window_hours 336",
+      "paramsRaw": {
+        "min_samples": 1,
+        "epsilon": 0.0,
+        "method": "leaf",
+        "window_hours": 336
+      },
+      "tuning": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "predictedEvents": 37,
+        "falseMergePairs": 0,
+        "falseSplitPairs": 0,
+        "eventsMerged": 0,
+        "eventsSplit": 0,
+        "stableIdMismatches": 0
+      },
+      "nm011": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "predictedEvents": 24,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 0,
+        "eventsMerged": 1,
+        "eventsSplit": 0,
+        "stableIdMismatches": 1,
+        "matchSeconds": 0.002,
+        "matchPeakRssMiB": 156.1
+      },
+      "nm011FalseMerges": [
+        "E07+E08"
+      ],
+      "nm011FalseSplits": [],
+      "sweep": {
+        "settings": 64,
+        "seconds": 0.13
+      }
+    },
+    {
+      "model": "qwen3-0.6b",
+      "method": "contextual (tuned)",
+      "params": "floor 0.740, accept 0.840, context 0.20, type conflict +0.05, follow-up after 36 h",
+      "paramsRaw": {
+        "floor": 0.74,
+        "accept": 0.84,
+        "context": 0.2,
+        "conflict_margin": 0.05,
+        "followup_hours": 36,
+        "window_hours": 336
+      },
+      "tuning": {
+        "precision": 0.8222,
+        "recall": 0.881,
+        "f1": 0.8506,
+        "predictedEvents": 39,
+        "falseMergePairs": 8,
+        "falseSplitPairs": 5,
+        "eventsMerged": 2,
+        "eventsSplit": 4,
+        "stableIdMismatches": 2
+      },
+      "nm011": {
+        "precision": 0.6923,
+        "recall": 0.75,
+        "f1": 0.72,
+        "predictedEvents": 27,
+        "falseMergePairs": 12,
+        "falseSplitPairs": 9,
+        "eventsMerged": 3,
+        "eventsSplit": 4,
+        "stableIdMismatches": 3,
+        "matchSeconds": 0.004,
+        "matchPeakRssMiB": 156.1
+      },
+      "nm011FalseMerges": [
+        "E21+E22",
+        "E07+E08",
+        "E23+E24"
+      ],
+      "nm011FalseSplits": [
+        "E01",
+        "E17",
+        "E20",
+        "E25"
+      ],
+      "sweep": {
+        "settings": 1440,
+        "seconds": 8.33
+      }
+    },
+    {
+      "model": "bge-m3",
+      "method": "persistent (tuned)",
+      "params": "threshold 0.7",
+      "paramsRaw": {
+        "threshold": 0.7
+      },
+      "tuning": {
+        "precision": 1.0,
+        "recall": 0.0238,
+        "f1": 0.0465,
+        "predictedEvents": 70,
+        "falseMergePairs": 0,
+        "falseSplitPairs": 41,
+        "eventsMerged": 0,
+        "eventsSplit": 27,
+        "stableIdMismatches": 0
+      },
+      "nm011": {
+        "precision": 1.0,
+        "recall": 0.0833,
+        "f1": 0.1538,
+        "predictedEvents": 52,
+        "falseMergePairs": 0,
+        "falseSplitPairs": 33,
+        "eventsMerged": 0,
+        "eventsSplit": 23,
+        "stableIdMismatches": 0,
+        "matchSeconds": 0.105,
+        "matchPeakRssMiB": 156.5
+      },
+      "nm011FalseMerges": [],
+      "nm011FalseSplits": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "sweep": {
+        "settings": 21,
+        "seconds": 2.84
+      }
+    },
+    {
+      "model": "bge-m3",
+      "method": "hdbscan (tuned)",
+      "params": "min_samples 1, epsilon 0.0, method leaf, window_hours 72",
+      "paramsRaw": {
+        "min_samples": 1,
+        "epsilon": 0.0,
+        "method": "leaf",
+        "window_hours": 72
+      },
+      "tuning": {
+        "precision": 0.7636,
+        "recall": 1.0,
+        "f1": 0.866,
+        "predictedEvents": 33,
+        "falseMergePairs": 13,
+        "falseSplitPairs": 0,
+        "eventsMerged": 3,
+        "eventsSplit": 0,
+        "stableIdMismatches": 4
+      },
+      "nm011": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "predictedEvents": 24,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 0,
+        "eventsMerged": 1,
+        "eventsSplit": 0,
+        "stableIdMismatches": 1,
+        "matchSeconds": 0.002,
+        "matchPeakRssMiB": 156.5
+      },
+      "nm011FalseMerges": [
+        "E21+E22"
+      ],
+      "nm011FalseSplits": [],
+      "sweep": {
+        "settings": 64,
+        "seconds": 0.13
+      }
+    },
+    {
+      "model": "bge-m3",
+      "method": "contextual (tuned)",
+      "params": "floor 0.624, accept 0.664, context 0.30, type conflict +0.00, follow-up after 36 h",
+      "paramsRaw": {
+        "floor": 0.624,
+        "accept": 0.664,
+        "context": 0.3,
+        "conflict_margin": 0.0,
+        "followup_hours": 36,
+        "window_hours": 336
+      },
+      "tuning": {
+        "precision": 0.8947,
+        "recall": 0.8095,
+        "f1": 0.85,
+        "predictedEvents": 42,
+        "falseMergePairs": 4,
+        "falseSplitPairs": 8,
+        "eventsMerged": 1,
+        "eventsSplit": 5,
+        "stableIdMismatches": 1
+      },
+      "nm011": {
+        "precision": 0.6596,
+        "recall": 0.8611,
+        "f1": 0.747,
+        "predictedEvents": 25,
+        "falseMergePairs": 16,
+        "falseSplitPairs": 5,
+        "eventsMerged": 4,
+        "eventsSplit": 4,
+        "stableIdMismatches": 4,
+        "matchSeconds": 0.004,
+        "matchPeakRssMiB": 156.5
+      },
+      "nm011FalseMerges": [
+        "E03+E04",
+        "E21+E22",
+        "E07+E08",
+        "E23+E24"
+      ],
+      "nm011FalseSplits": [
+        "E09",
+        "E12",
+        "E15",
+        "E17"
+      ],
+      "sweep": {
+        "settings": 1440,
+        "seconds": 8.58
+      }
+    }
+  ],
+  "embedding": {
+    "jina-v3": {
+      "model": "jina-v3",
+      "hfName": "jinaai/jina-embeddings-v3",
+      "device": "cpu",
+      "fp16": false,
+      "requestedBatchSize": 8,
+      "maxLength": 512,
+      "versions": {
+        "python": "3.12.16",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "torch": "2.9.1+cpu",
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sklearn": "1.7.2"
+      },
+      "fixtures": {
+        "nm-011": {
+          "articles": 55,
+          "fixtureSha256": "7ed8268e0b19f8d2fef4865c44225e22a450340748c6719e7b441dd1ce804bf6",
+          "embedSeconds": 18.2,
+          "embedPeakRssMiB": 5079.2,
+          "finalBatchSize": 8
+        },
+        "nm-013": {
+          "articles": 71,
+          "fixtureSha256": "93852b813979754cc354aaced21138bc5ac9046e8be4ffb0c867345a20e5b186",
+          "embedSeconds": 23.117,
+          "embedPeakRssMiB": 5088.3,
+          "finalBatchSize": 8
+        }
+      },
+      "loadSeconds": 11.332,
+      "loadPeakRssMiB": 4010.1,
+      "modelCommit": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+      "throughput": {
+        "texts": 128,
+        "finalBatchSize": 8,
+        "embedSeconds": 42.825,
+        "embedPeakRssMiB": 5098.9,
+        "textsPerSecond": 3.0
+      }
+    },
+    "qwen3-0.6b": {
+      "model": "qwen3-0.6b",
+      "hfName": "Qwen/Qwen3-Embedding-0.6B",
+      "device": "cpu",
+      "fp16": false,
+      "requestedBatchSize": 8,
+      "maxLength": 512,
+      "versions": {
+        "python": "3.12.16",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "torch": "2.9.1+cpu",
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sklearn": "1.7.2"
+      },
+      "fixtures": {
+        "nm-011": {
+          "articles": 55,
+          "fixtureSha256": "7ed8268e0b19f8d2fef4865c44225e22a450340748c6719e7b441dd1ce804bf6",
+          "embedSeconds": 13.147,
+          "embedPeakRssMiB": 3053.8,
+          "finalBatchSize": 8
+        },
+        "nm-013": {
+          "articles": 71,
+          "fixtureSha256": "93852b813979754cc354aaced21138bc5ac9046e8be4ffb0c867345a20e5b186",
+          "embedSeconds": 15.8,
+          "embedPeakRssMiB": 3049.2,
+          "finalBatchSize": 8
+        }
+      },
+      "loadSeconds": 19.452,
+      "loadPeakRssMiB": 3992.0,
+      "modelCommit": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "throughput": {
+        "texts": 128,
+        "finalBatchSize": 8,
+        "embedSeconds": 29.548,
+        "embedPeakRssMiB": 3060.1,
+        "textsPerSecond": 4.3
+      }
+    },
+    "bge-m3": {
+      "model": "bge-m3",
+      "hfName": "BAAI/bge-m3",
+      "device": "cpu",
+      "fp16": false,
+      "requestedBatchSize": 8,
+      "maxLength": 512,
+      "versions": {
+        "python": "3.12.16",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "torch": "2.9.1+cpu",
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sklearn": "1.7.2"
+      },
+      "fixtures": {
+        "nm-011": {
+          "articles": 55,
+          "fixtureSha256": "7ed8268e0b19f8d2fef4865c44225e22a450340748c6719e7b441dd1ce804bf6",
+          "embedSeconds": 8.871,
+          "embedPeakRssMiB": 3392.9,
+          "finalBatchSize": 8
+        },
+        "nm-013": {
+          "articles": 71,
+          "fixtureSha256": "93852b813979754cc354aaced21138bc5ac9046e8be4ffb0c867345a20e5b186",
+          "embedSeconds": 8.949,
+          "embedPeakRssMiB": 2716.1,
+          "finalBatchSize": 8
+        }
+      },
+      "loadSeconds": 18.756,
+      "loadPeakRssMiB": 1744.4,
+      "modelCommit": "5617a9f61b028005a4858fdac845db406aefb181",
+      "throughput": {
+        "texts": 128,
+        "finalBatchSize": 8,
+        "embedSeconds": 16.94,
+        "embedPeakRssMiB": 2718.3,
+        "textsPerSecond": 7.6
+      }
+    }
+  }
+}
