@@ -1,12 +1,14 @@
 # NewsMap tasks
 
-[Live board](https://github.com/efesavci/NewsMap/blob/coordination/TASKS.md) · [Handoffs](https://github.com/efesavci/NewsMap/blob/coordination/LOG.md)
+[Delivery checklist](ROADMAP.md) · [Live board](https://github.com/efesavci/NewsMap/blob/coordination/TASKS.md) · [Handoffs](https://github.com/efesavci/NewsMap/blob/coordination/LOG.md)
 
 Edit only on `coordination`. Use a unique ID per task and list the files or directories reserved for it. Status values are todo, in progress, blocked, review and done.
 
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
-| NM-009 | Shared delivery checklist | Codex | in progress | coordination | ROADMAP.md, board links | Verify against main and link checklist |
+
+
+Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
 
 ## Working agreement
 
@@ -14,4 +16,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-009. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `110fb31908ad17dd89b9f9d79fd65e6f1130ce93`.
+Highest ID issued: NM-009. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.

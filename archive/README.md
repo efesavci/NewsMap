@@ -13,3 +13,7 @@ Checkpoint `e971cacc6077fe1cd0b14702fc367f2f4566d12e`. Includes shared workflow 
 ## NM-004 done · Daily inbox briefing
 
 [PR #12](https://github.com/efesavci/NewsMap/pull/12) merged at f357164. [Board](https://github.com/efesavci/NewsMap/blob/110fb31908ad17dd89b9f9d79fd65e6f1130ce93/TASKS.md) · [Combined preview review](https://github.com/efesavci/NewsMap/blob/110fb31908ad17dd89b9f9d79fd65e6f1130ce93/LOG.md).
+
+## NM-009 · Shared checklist published
+
+[Board](https://github.com/efesavci/NewsMap/blob/3f75a6043f9e532bf2b123b5dbba49bb1888a194/TASKS.md) · [Full review notes through NM-008](https://github.com/efesavci/NewsMap/blob/3f75a6043f9e532bf2b123b5dbba49bb1888a194/LOG.md). Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.
