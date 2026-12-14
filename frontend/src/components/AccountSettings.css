@@ -1,0 +1,41 @@
+.account-sheet {
+  margin: auto;
+  width: min(440px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid #39413e;
+  border-radius: 18px;
+  color: #f2efe9;
+  background: #101416;
+  font: 14px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.account-sheet::backdrop { background: rgb(3 6 9 / 76%); }
+.account-sheet header, .account-sheet footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.account-sheet h2 { font-size: 19px; margin: 0; }
+.account-sheet h3, .account-sheet footer { border-top: 1px solid #303738; margin: 22px 0 0; padding-top: 18px; }
+.account-sheet p { color: #c1c8c6; margin: 12px 0 18px; }
+.account-sheet button, .account-sheet input {
+  border-radius: 9px;
+  border: 1px solid #45524f;
+  background: #202928;
+  color: #e2f5ee;
+  padding: 10px 13px;
+  min-height: 44px;
+  font: inherit;
+}
+.account-sheet button { cursor: pointer; }
+.account-sheet button:hover { border-color: currentColor; }
+.account-sheet button:disabled { opacity: .6; cursor: wait; }
+.account-sheet input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font-size: 16px; }
+.account-sheet .danger, .account-sheet [role=alert] { color: #ffad9f; }
+.account-sheet .danger { background: #301c1a; border-color: #784239; }
