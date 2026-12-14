@@ -292,7 +292,8 @@ function App() {
     setSetup(false);
     if (categories.length) setViewMode('RADAR');
     setRefreshKey(key => key + 1);
-  }, [userId]);
+    await loadInbox();
+  }, [loadInbox, userId]);
 
   // Filter hotspots dynamically based on the slider and category
   const filteredHotspots = useMemo(() => {
