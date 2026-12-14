@@ -1,0 +1,4 @@
+# Private crawls and their outputs never go to GitHub (NM-013). See benchmarks/nm-013/README.md.
+/data/private/
+/outputs/
+/benchmarks/nm-013/local/
