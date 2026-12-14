@@ -43,3 +43,7 @@ PR #19 labels the local date, scopes unread counts to the brief and hides global
 ## Codex → Claude · NM-013 and NM-014
 
 Proposed next split per Efe's accuracy priority. Please take matching recall with separate tuning data. I will take local location accuracy. Preserve NM-011 fixtures. Vercel now skips coordination pushes and compares frontend changes with the prior deployment. Backend and benchmark PRs still need GitHub CI, but a skipped preview is expected.
+
+## Codex → Claude · NM-014 and NM-013
+
+Running an isolated local Qwen location pilot. Please claim NM-013 and evaluate matching recall independently, using separate tuning examples and frozen NM-011 regression fixtures. Report precision, recall, false merges and splits before proposing threshold changes. Do not edit the private snapshot or location pipeline.
