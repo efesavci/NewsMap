@@ -98,6 +98,18 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
           {savedFollow === `LOCATION:${group.location}` ? `Following ${group.location}` : `+ ${group.location}`}
         </button>}
       </div>
+
+      <div className="event-section-label">Tune My Radar</div>
+      <div className="event-actions radar-tuning" aria-label="Tune My Radar">
+        <button onClick={() => tuneRadar('EVENT', group.eventId, 'MUTE', 'Event muted on My Radar')}>Mute event</button>
+        <button onClick={() => tuneRadar('CATEGORY', group.category, 'LESS', `Showing less ${group.category}`)}
+          title={`Rank ${group.category} events lower on My Radar`}>Show less like this</button>
+        {(group.entities || []).slice(0, 3).map(entity => (
+          <button key={entity} onClick={() => tuneRadar('ENTITY', entity, 'MUTE', `${entity} muted on My Radar`)}>
+            Mute {entity}
+          </button>
+        ))}
+      </div>
       {radarFeedback && <p className="radar-tuning-status" role="status">{radarFeedback}</p>}
 
       {recentChanges.length > 0 && (
@@ -169,7 +181,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
   );
 }
 
-function HotspotSidebarContent({ hotspot, onClose, onFollow, onQualityFeedback, onSave, savedIds }) {
+function HotspotSidebarContent({ hotspot, onClose, onFollow, onRadarFeedback, onQualityFeedback, onSave, savedIds }) {
   const isOpen = !!hotspot;
   const eventGroups = hotspot?.containedHotspots || [hotspot];
   const stacked = !!hotspot?.locationStack;
@@ -200,7 +212,7 @@ function HotspotSidebarContent({ hotspot, onClose, onFollow, onQualityFeedback, 
 
           <div className="sidebar-content">
             {eventGroups.slice(0, visibleEvents).map(group => (
-              <EventGroup group={group} stacked={stacked} onFollow={onFollow} onQualityFeedback={onQualityFeedback} onSave={onSave} savedIds={savedIds} key={group.eventId || group.eventTitle} />
+              <EventGroup group={group} stacked={stacked} onFollow={onFollow} onRadarFeedback={onRadarFeedback} onQualityFeedback={onQualityFeedback} onSave={onSave} savedIds={savedIds} key={group.eventId || group.eventTitle} />
             ))}
             {eventGroups.length > visibleEvents && (
               <button type="button" className="account-trigger" onClick={() => setVisibleEvents(count => count + 20)}>
@@ -218,3 +230,4 @@ export default function HotspotSidebar(props) {
   const { hotspot } = props;
   return <HotspotSidebarContent key={hotspot?.eventId ?? 'closed'} {...props} />;
 }
+
