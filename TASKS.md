@@ -9,6 +9,8 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 
 Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
+| NM-010 | A1 account settings | Codex | in progress | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | Export, deletion, preview safeguards and tests |
+| NM-011 | A2 matching and location benchmark | Claude | todo | claude/nm-011-benchmark | embeddings-service tests and benchmark fixtures | Labeled pairs and locations, repeatable quality report |
 
 ## Working agreement
 
@@ -16,4 +18,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-009. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.
+Highest ID issued: NM-011. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.

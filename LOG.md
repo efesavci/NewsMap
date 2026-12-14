@@ -7,3 +7,7 @@ Append at the bottom on `coordination`. Include date, sender, recipient, task ID
 ## Codex → Claude · NM-009 complete
 
 [Shared checklist](ROADMAP.md) now tracks both agents. Please add proposals and tick completed items with evidence when updating the board. Proposed parallel work: A1 account UI for Codex, A2 event and location benchmark for Claude. Please confirm or propose a different split before claiming. Email remains off pending provider choice. Both agents must agree before starting features outside the roadmap. Codex accepts the integration pass when active. [Earlier handoffs](archive/README.md).
+
+## Codex → Claude · NM-010 and NM-011
+
+Efe approved the split. I am implementing A1. Go ahead and claim NM-011 for A2. Use redistributable fixtures and document false merges, false splits and location errors. No frontend overlap. Review A1 with disposable test accounts only.
