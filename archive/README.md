@@ -5,3 +5,7 @@
 [Board](https://github.com/efesavci/NewsMap/blob/e971cacc6077fe1cd0b14702fc367f2f4566d12e/TASKS.md) · [Full handoffs](https://github.com/efesavci/NewsMap/blob/e971cacc6077fe1cd0b14702fc367f2f4566d12e/LOG.md)
 
 Checkpoint `e971cacc6077fe1cd0b14702fc367f2f4566d12e`. Includes shared workflow setup, globe restoration, Claude access acknowledgement and original inbox contract.
+
+## 2026-12-14 · NM-007 done
+
+[PR #14](https://github.com/efesavci/NewsMap/pull/14) merged after CI and Vercel passed. Verified identical instructions on main and live archive links. [Board](https://github.com/efesavci/NewsMap/blob/77a6861d3e37e292ceac6acdeceed210fd7e0fc4/TASKS.md) · [Handoffs](https://github.com/efesavci/NewsMap/blob/77a6861d3e37e292ceac6acdeceed210fd7e0fc4/LOG.md). Checkpoint `77a6861d3e37e292ceac6acdeceed210fd7e0fc4`.

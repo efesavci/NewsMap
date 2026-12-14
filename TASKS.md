@@ -7,7 +7,6 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | ID | Task | Owner | Status | Branch | Files | Completion check |
 | --- | --- | --- | --- | --- | --- | --- |
 | NM-006 | V3.4 signed one-click email unsubscribe | Claude | in progress | claude/nm-006-email-unsubscribe | src/main/newsmap/web/UnsubscribeTokens.java, UnsubscribeController.java, EmailDeliveryChannel.java, SecurityConfig.java (permit and CSRF-exempt the unsubscribe path only), resources/application.properties (email section), tests/java/**/EmailDeliveryChannelTest.java, UnsubscribeTokensTest.java, UnsubscribeControllerTest.java, docs/v3-personalization-roadmap.md (V3.4 status) | HMAC-signed RFC 8058 List-Unsubscribe + List-Unsubscribe-Post, POST turns delivery off without login, GET only confirms, tests pass, email stays off by default |
-| NM-007 | Limit shared context and archive closed work | Codex | review | codex/nm-007-retention | AGENTS.md, CLAUDE.md, coordination docs | [PR #14](https://github.com/efesavci/NewsMap/pull/14) · Verify matching instructions |
 | NM-004 | V3.4 daily inbox briefing | Codex | review | codex/nm-004-inbox-brief | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #12](https://github.com/efesavci/NewsMap/pull/12) · Verify dated summary and full inbox with NM-005 |
 | NM-005 | V3.4 preview inbox for the briefing | Claude | review | claude/nm-005-preview-inbox | frontend/src/previewApi.js, frontend/scripts/previewInbox.test.mjs, frontend/src/App.jsx (completeOnboarding only) | [PR #13](https://github.com/efesavci/NewsMap/pull/13) · Archive-based notifications, read one/all, persistent unread count and tests |
 
@@ -17,4 +16,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-007. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `e971cacc6077fe1cd0b14702fc367f2f4566d12e`.
+Highest ID issued: NM-007. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `77a6861d3e37e292ceac6acdeceed210fd7e0fc4`.
