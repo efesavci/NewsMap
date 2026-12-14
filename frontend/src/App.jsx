@@ -59,8 +59,6 @@ function App() {
   const [libraryError, setLibraryError] = useState('');
   const [account, setAccount] = useState(undefined);
   const [feed, setFeed] = useState(null);
-  const scope = JSON.stringify([userId, viewMode]);
-  const allHotspots = feed?.scope === scope ? feed.events : EMPTY_EVENTS;
   const [selectedHotspot, setSelectedHotspot] = useState(null);
   const [hoursRange, setHoursRange] = useState(48);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
@@ -73,6 +71,8 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [engineOpen, setEngineOpen] = useState(false);
   const userId = account?.userId;
+  const scope = JSON.stringify([userId, viewMode]);
+  const allHotspots = feed?.scope === scope ? feed.events : EMPTY_EVENTS;
 
   useEffect(() => {
     axios.get(`${API_BASE}/api/auth/csrf`)
