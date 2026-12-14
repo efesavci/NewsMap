@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
 import Brief from './components/Brief';
 import FeedStatus from './components/FeedStatus';
-import NewsGlobe from './components/NewsGlobe';
+import MapSurface from './components/MapSurface';
 import HotspotSidebar from './components/HotspotSidebar';
 import TimelineSlider from './components/TimelineSlider';
 import CategoryFilters from './components/CategoryFilters';
@@ -337,7 +337,7 @@ function App() {
 
   return (
     <div className="app-container">
-      {previewMode && <div className="preview-banner">{feedTime ? 'Archive · ' + feedTime.slice(0,10) + ' · Not live' : 'Preview · No live feed'}</div>}
+      {previewMode && <div className="preview-banner">{feed?.failed ? 'Archive unavailable · Retrying' : feedTime ? 'Archive · ' + feedTime.slice(0,10) + ' · Not live' : 'Loading archive…'}</div>}
       <div className="app-header">
         <div className="brand-block">
           {previewMode
@@ -409,7 +409,7 @@ function App() {
         setSelectedCategory={setSelectedCategory} 
       />
 
-      <NewsGlobe 
+      <MapSurface 
         hotspots={mapped} 
         onSelectHotspot={(hotspot) => setSelectedHotspot(hotspot)} 
       />

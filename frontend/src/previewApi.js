@@ -1,6 +1,6 @@
 // A browser-local preview, isolated from the real account and pipeline APIs.
 import axios from 'axios';
-export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true' || new URLSearchParams(location.search).get('archive') === '1';
+export const previewMode = import.meta.env.VITE_PREVIEW_MODE === 'true' || location.hostname.startsWith('newsmap-preview-') || location.hostname === 'newsmap-atlas-supdewdz.vercel.app' || new URLSearchParams(location.search).get('archive') === '1';
 const key = 'newsmap-archive-nov22-v1';
 const fresh = () => ({ userId: 'preview', displayName: 'Guest', onboardingComplete: false, follows: [], radarFeedback: [], savedEvents: [], reviews: [], preferences: { deliveryEnabled: false, minimumPriority: 'NORMAL', quietHoursEnabled: false, quietStart: '22:00', quietEnd: '08:00', timezone: 'Europe/Berlin' } });
 let state;
