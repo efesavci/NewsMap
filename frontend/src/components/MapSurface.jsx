@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense } from 'react';
+import CanvasGlobe from './CanvasGlobe';
 import './MapSurface.css';
 
 const Globe = lazy(() => import('./NewsGlobe'));
@@ -28,12 +29,17 @@ function FlatMap({ hotspots, onSelectHotspot }) {
 }
 
 export default class MapSurface extends Component {
-  state = {flat: new URLSearchParams(location.search).get('map') === '2d'};
+  mode = new URLSearchParams(location.search).get('map');
+  state = {flat: this.mode === '2d', canvas: this.mode === 'canvas' ||
+    (navigator.vendor === 'Apple Computer, Inc.' && this.mode !== 'webgl')};
+  useFlat = () => this.setState({flat:true});
+  useCanvas = () => this.setState({canvas:true});
   static getDerivedStateFromError() { return {flat:true}; }
   render() {
     if (this.state.flat) return <FlatMap {...this.props} />;
+    if (this.state.canvas) return <CanvasGlobe {...this.props} onUnavailable={this.useFlat}/>;
     return <Suspense fallback={<div className="map-progress">Loading globe…</div>}>
-      <Globe {...this.props} onUnavailable={() => this.setState({flat:true})}/>
+      <Globe {...this.props} onUnavailable={this.useCanvas}/>
     </Suspense>;
   }
 }
