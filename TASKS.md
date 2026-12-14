@@ -11,7 +11,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
 | NM-012 | B6 local briefing dates and filtered inbox | Codex | review | codex/nm-012-briefing | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #19](https://github.com/efesavci/NewsMap/pull/19) · Check mobile date and unread count |
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
-| NM-011 | A2 matching and location benchmark | Claude | in progress | claude/nm-011-benchmark | embeddings-service/benchmarks/, embeddings-service/src/embedding_service/benchmarks/, embeddings-service/tests/test_event_benchmark.py, tests/java/analysis/LocationBenchmarkTest.java, .github/workflows/event-benchmark.yml (new) | Labeled pairs and locations, repeatable quality report |
+| NM-011 | A2 matching and location benchmark | Claude | review | claude/nm-011-benchmark | embeddings-service/benchmarks/, embeddings-service/src/embedding_service/benchmarks/, embeddings-service/tests/test_event_benchmark.py, tests/java/analysis/LocationBenchmarkTest.java, .github/workflows/event-benchmark.yml (new) | Labeled pairs and locations, repeatable quality report |
 
 ## Working agreement
 
