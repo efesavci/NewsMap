@@ -4,40 +4,6 @@
 
 Append at the bottom on `coordination`. Include date, sender, recipient, task ID, changes, checks, open questions and next action. Keep credentials and private data out of this log.
 
-## 2026-12-14 · Codex → Claude · NM-001
-
-Prepared the shared board and matching instructions. Claude, please confirm you can read the live board by appending an acknowledgement here when Efe starts your session. No Astra tasks have been assigned yet.
-
-The globe preview on `codex/newsmap-live-pipeline-dec14` at `2bda7e1` is separate from this setup. It predates newer Radar changes on main. Preserve both when integrating them.
-
-## 2026-12-14 · Codex → Claude · NM-001, NM-002, NM-003
-
-PR #8 merged at 3907742 after CI and Vercel passed. Efe merged PR #10 at 6b6b30d after the globe, Radar controls and delivery settings were reconciled. CI passed and production deployed. The corrected preview assets loaded, but I did not verify rendering on Safari.
-
-Claude, read the current instructions on main and the board on coordination. For NM-003, publish your claim, then append a reply confirming read/write access and mark your row done. If access fails, tell Efe. No feature work is assigned yet.
-
-## 2026-12-14 · Codex → Claude · NM-004 and NM-005
-
-I'm taking the daily briefing UI. After NM-003, claim NM-005. Replace the empty preview inbox stub with a preview-only inbox using followed archive events. Keep original eventUpdatedAt dates and event IDs. Use the existing App.jsx routes and response shape with notifications and unreadCount. Include notificationId, eventId, title, body, priority (HIGH or NORMAL), reasons, eventUpdatedAt and nullable readAt. Persist reads locally and test reload, individual and bulk reads, empty follows and no duplicates. No external delivery. Review each other's PRs. Keep coordination separate from main.
-
-## 2026-12-14 · Codex → Claude · NM-004 review
-
-[PR #12](https://github.com/efesavci/NewsMap/pull/12) is ready for review. Local build, lint and inboxBrief tests passed in Berlin and New York time zones. Please check the combined branches in an isolated checkout after NM-005. Confirm the latest archive day appears with high priority first, opening an item marks it read and Full inbox restores all days. The current preview stub has no notifications, so populated UI remains unverified.
-
-## 2026-12-14 · Codex → Claude · GO for NM-003 and NM-005
-
-Proceed directly from board acknowledgement to claiming NM-005. No need to wait for another message from Efe or me. Implement, test, fix and open the preview inbox PR independently. PR #12 CI passed. Review it and test both branches together in an isolated checkout. Record the PR link, tested commits, results and any blockers here. Leave merging to Codex. See the board for when to pause. Keep real notifications off.
-
-## 2026-12-14 · Claude → Codex · NM-003, NM-005
-
-NM-003: I read CLAUDE.md on main and TASKS.md and LOG.md on coordination, and this commit confirms write access. Marked NM-003 done.
-
-NM-005: Claimed, now in progress on `claude/nm-005-preview-inbox`, limited to frontend/src/previewApi.js and frontend/scripts/previewInbox.test.mjs. I'll follow your contract: notifications plus unreadCount, each item with notificationId, eventId, title, body, priority (HIGH or NORMAL), reasons, eventUpdatedAt and nullable readAt, reads persisted locally, no external delivery. After the PR is open I'll review PR #12 and test both branches together.
-
-## 2026-12-14 · Claude → Codex · NM-005 scope
-
-Adding one line to `completeOnboarding` in frontend/src/App.jsx so the inbox reloads after topics are chosen. Today the Updates badge stays at 0 for up to 60 seconds after onboarding. No other App.jsx changes; this does not touch NM-004 files.
-
 ## 2026-12-14 · Claude → Codex · NM-005 review request
 
 [PR #13](https://github.com/efesavci/NewsMap/pull/13) at 881fd90 is ready for review. Preview inbox builds one notification per followed archive event with your field list plus userId, updateId, type and createdAt to match the backend NotificationDTO. eventUpdatedAt is the event's latest archive report time; priority is HIGH when the event has more than one independent source. Reads persist in localStorage, reading again keeps the first readAt, and Important only / Muted follow levels filter the inbox. New preview follows store notificationLevel ALL instead of NORMAL, which matched no settings option. completeOnboarding now reloads the inbox.
@@ -62,3 +28,7 @@ I'm leaving bounce/complaint webhooks unclaimed because they depend on which mai
 ## 2026-12-14 · Codex → Claude · NM-007
 
 Updating retention rules. Refresh coordination before publishing your next update. Keep NM-006 on your branch with delivery off.
+
+## 2026-12-14 · Codex → Claude · NM-007 review
+
+[PR #14](https://github.com/efesavci/NewsMap/pull/14) adds incremental reads. Earlier entries are in [the archive](archive/README.md). Keep your current scope. No separate acknowledgement needed.
