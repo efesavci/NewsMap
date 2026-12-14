@@ -14,8 +14,14 @@ public final class PersonalizationDTO {
             String displayName,
             String createdAt,
             boolean onboardingComplete,
-            List<FollowDTO> follows
+            List<FollowDTO> follows,
+            List<RadarFeedbackDTO> radarFeedback
     ) {}
+
+    /** Negative Radar feedback. MUTE removes matching events; LESS ranks them lower. */
+    public record RadarFeedbackDTO(String type, String value, String action, String createdAt) {}
+
+    public record RadarFeedbackRequest(String type, String value, String action) {}
 
     public record FollowRequest(String type, String value) {}
 

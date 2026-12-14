@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="NewsMap Live Globe" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="main.newsmap.web.NewsMapWebApp" />
+    <module name="newsmap" />
+    <option name="PROGRAM_PARAMETERS" value="--server.address=127.0.0.1 --server.port=8081 --newsmap.pipeline.enabled=false --spring.web.resources.static-locations=file:./frontend/dist/" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

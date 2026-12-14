@@ -12,18 +12,28 @@ function confidenceLabel(value = 0) {
   return 'Review suggested';
 }
 
-function EventGroup({ group, stacked, onFollow, onQualityFeedback, onSave, savedIds }) {
+function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedback, onSave, savedIds }) {
   const reports = [...(group.articles || [])].sort((a, b) => a.timestamp - b.timestamp);
   const sources = [...new Set(reports.map(article => cleanSource(article.source)))];
   const [savedFollow, setSavedFollow] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [reviewed, setReviewed] = useState({});
+  const [radarFeedback, setRadarFeedback] = useState('');
   const recentChanges = [...(group.updates || [])].reverse().slice(0, 4);
 
   const follow = async (type, value) => {
     await onFollow(type, value);
     setSavedFollow(`${type}:${value}`);
+  };
+
+  const tuneRadar = async (type, value, action, confirmation) => {
+    try {
+      await onRadarFeedback(type, value, action);
+      setRadarFeedback(confirmation);
+    } catch {
+      setRadarFeedback('Could not update your radar. Please try again.');
+    }
   };
 
   const review = async (articleId, verdict) => {
@@ -88,6 +98,7 @@ function EventGroup({ group, stacked, onFollow, onQualityFeedback, onSave, saved
           {savedFollow === `LOCATION:${group.location}` ? `Following ${group.location}` : `+ ${group.location}`}
         </button>}
       </div>
+      {radarFeedback && <p className="radar-tuning-status" role="status">{radarFeedback}</p>}
 
       {recentChanges.length > 0 && (
         <>

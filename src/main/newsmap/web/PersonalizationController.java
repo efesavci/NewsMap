@@ -6,6 +6,7 @@ import main.newsmap.web.dto.PersonalizationDTO.NotificationPreferencesDTO;
 import main.newsmap.web.dto.PersonalizationDTO.NotificationPreferencesRequest;
 import main.newsmap.web.dto.PersonalizationDTO.ProfileDTO;
 import main.newsmap.web.dto.PersonalizationDTO.OnboardingRequest;
+import main.newsmap.web.dto.PersonalizationDTO.RadarFeedbackRequest;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -84,5 +85,27 @@ public class PersonalizationController {
     ) {
         AccountAccess.requireOwner(principal, userId);
         return store.updateNotificationPreferences(userId, request);
+    }
+
+    @PostMapping("/{userId}/radar-feedback")
+    public ProfileDTO addRadarFeedback(
+            @PathVariable String userId,
+            @RequestBody RadarFeedbackRequest request,
+            Principal principal
+    ) {
+        AccountAccess.requireOwner(principal, userId);
+        if (request == null) throw new IllegalArgumentException("Radar feedback is required");
+        return store.addRadarFeedback(userId, request.type(), request.value(), request.action());
+    }
+
+    @DeleteMapping("/{userId}/radar-feedback")
+    public ProfileDTO removeRadarFeedback(
+            @PathVariable String userId,
+            @RequestParam String type,
+            @RequestParam String value,
+            Principal principal
+    ) {
+        AccountAccess.requireOwner(principal, userId);
+        return store.removeRadarFeedback(userId, type, value);
     }
 }

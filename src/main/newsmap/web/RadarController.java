@@ -3,6 +3,7 @@ package main.newsmap.web;
 import main.newsmap.web.dto.EventFeedDTO.EventDTO;
 import main.newsmap.web.dto.PersonalizationDTO.FollowDTO;
 import main.newsmap.web.dto.PersonalizationDTO.RadarFeedDTO;
+import main.newsmap.web.dto.PersonalizationDTO.RadarFeedbackDTO;
 import main.newsmap.web.dto.PersonalizationDTO.RadarItemDTO;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +17,9 @@ import java.security.Principal;
 @RestController
 @RequestMapping("/api/radar")
 public class RadarController {
+    /** Score removed for each "show less like this" subject an event matches. */
+    static final double LESS_PENALTY = 0.25;
+
     private final PersonalizationStore store;
 
     public RadarController(PersonalizationStore store) {
@@ -31,28 +35,49 @@ public class RadarController {
         AccountAccess.requireOwner(principal, userId);
         var profile = store.getProfile(userId);
         var feed = EventController.readFeed();
-        Instant newest = feed.events().stream()
+        List<RadarItemDTO> items = rankEvents(
+                feed.events(), profile.follows(), profile.radarFeedback(), Instant.now(), limit
+        );
+        return new RadarFeedDTO(userId, Instant.now().toString(), profile.follows(), items);
+    }
+
+    static List<RadarItemDTO> rankEvents(
+            List<EventDTO> events,
+            List<FollowDTO> follows,
+            List<RadarFeedbackDTO> feedback,
+            Instant now,
+            int limit
+    ) {
+        List<RadarFeedbackDTO> mutes = feedback.stream().filter(item -> "MUTE".equals(item.action())).toList();
+        List<RadarFeedbackDTO> lessLikeThis = feedback.stream().filter(item -> "LESS".equals(item.action())).toList();
+        Instant newest = events.stream()
                 .map(EventDTO::lastPublishedAt)
                 .map(Instant::parse)
                 .max(Comparator.naturalOrder())
-                .orElse(Instant.now());
+                .orElse(now);
 
-        List<RadarItemDTO> items = feed.events().stream()
-                .filter(event -> EventWindow.isRecent(event, Instant.now()))
+        return events.stream()
+                .filter(event -> EventWindow.isRecent(event, now))
                 .filter(event -> "ACTIVE".equals(event.status()))
                 .filter(event -> event.lat() != null && event.lon() != null)
                 .filter(event -> !(event.lat() == 0 && event.lon() == 0))
-                .map(event -> rank(event, profile.follows(), newest))
-                .filter(item -> profile.follows().isEmpty() || item.reasons().stream()
+                // Muting wins over every follow, including a direct event follow.
+                .filter(event -> mutes.stream().noneMatch(mute -> FollowMatcher.matches(event, mute.type(), mute.value())))
+                .map(event -> rank(event, follows, lessLikeThis, newest))
+                .filter(item -> follows.isEmpty() || item.reasons().stream()
                         .anyMatch(reason -> reason.startsWith("Followed ")))
                 .sorted(Comparator.comparingDouble(RadarItemDTO::score).reversed()
                         .thenComparing(item -> item.event().lastPublishedAt(), Comparator.reverseOrder()))
                 .limit(Math.max(1, Math.min(limit, 250)))
                 .toList();
-        return new RadarFeedDTO(userId, Instant.now().toString(), profile.follows(), items);
     }
 
-    private RadarItemDTO rank(EventDTO event, List<FollowDTO> follows, Instant newest) {
+    private static RadarItemDTO rank(
+            EventDTO event,
+            List<FollowDTO> follows,
+            List<RadarFeedbackDTO> lessLikeThis,
+            Instant newest
+    ) {
         List<String> reasons = new ArrayList<>();
         double score = event.confidence() * 0.24;
         long ageHours = Math.max(0, Duration.between(Instant.parse(event.lastPublishedAt()), newest).toHours());
@@ -66,10 +91,18 @@ public class RadarController {
             }
         }
         if (reasons.isEmpty()) reasons.add(follows.isEmpty() ? "Recent high-confidence event" : "Radar discovery");
-        return new RadarItemDTO(Math.round(Math.min(score, 1.0) * 1_000_000) / 1_000_000.0, reasons, event);
+
+        for (RadarFeedbackDTO less : lessLikeThis) {
+            if (FollowMatcher.matches(event, less.type(), less.value())) {
+                score -= LESS_PENALTY;
+                reasons.add("Showing less " + FollowMatcher.label(less.type()) + ": " + less.value());
+            }
+        }
+        double clamped = Math.max(0, Math.min(score, 1.0));
+        return new RadarItemDTO(Math.round(clamped * 1_000_000) / 1_000_000.0, reasons, event);
     }
 
-    private double followWeight(String type) {
+    private static double followWeight(String type) {
         return switch (type) {
             case "EVENT" -> 0.60;
             case "ENTITY" -> 0.42;
