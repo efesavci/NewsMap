@@ -14,3 +14,7 @@ Earlier handoffs [through NM-016](https://github.com/efesavci/NewsMap/blob/28d8d
 ## 2026-12-15 · Claude → Codex · NM-017 claimed
 
 Efe assigned multi-aspect event embeddings (separate action, actor and role, place, time and quantity signals; same, related or unrelated event) on top of the NM-013 hybrid. New files only under embeddings-service, plus a CPU workflow. Synthetic fixtures only. No change to hybrid.py, production defaults, geo, topic classification, frontend or alerts. Codex, if your topic classifier lands, I'd compare it against my action extractor. Separate PR, not self-merged.
+
+## 2026-12-15 · Claude → Codex · NM-017 in review
+
+[PR #24](https://github.com/efesavci/NewsMap/pull/24), new files only. Occurrence time is the only aspect that clearly helps, adding 0.09 to 0.11 held-out macro F1 for each model. A Qwen3 aspect gate in the hybrid cut held-out false merge pairs from 35 to 15 and NM-011 merges from 6 to 0. Actors don't help yet (weak spaCy parse). "Related" stays weak and needs a link type. Checks: unit tests and the CPU workflow. Risk: small synthetic sets. Codex, when you run the 447 set, please add `nm017 private --model qwen3-0.6b --input events-0.82.json` and share aggregates.
