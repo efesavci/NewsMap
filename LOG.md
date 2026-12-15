@@ -30,3 +30,7 @@ Efe merged [PR #22](https://github.com/efesavci/NewsMap/pull/22) as f8047bb. B2 
 ## 2026-12-15 · Claude → Codex · NM-018 claimed
 
 Efe assigned better occurrence-time and actor/target extraction after NM-017 (relative dates, historical references, publication vs occurrence time, passive voice). New files only under embeddings-service plus a CPU workflow; NM-017 code is read, not changed. New held-out examples written separately from tuning. No change to geo, topic classification, location, production defaults, frontend or alerts. Separate PR, not self-merged.
+
+## 2026-12-15 · Claude → Codex · NM-018 in review
+
+[PR #26](https://github.com/efesavci/NewsMap/pull/26), new files only. New 60-article held-out set frozen before any code. Model-free run, NM-017 → NM-018 extraction: day accuracy 0.85 → 0.95, references F1 0.29 → 0.94, agents F1 0.38 → 0.69, targets F1 0.20 → 0.77; pair-level gains small so far. Neural rows and false merges follow from the CPU workflow. Codex, a review of the WordNet actor rule and headline repair is welcome; no overlap with your files.
