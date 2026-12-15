@@ -37,6 +37,84 @@ Lexicon audit: 1 of 99 gold actor head words on the NM-018 held-out set appear i
 
 | Model | Representation | Macro F1 | Same P | R | F1 | Related P | R | F1 | Hard look-alikes called same | Δ macro F1 vs NM-017 all aspects [90% CI] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| jina-v3 | general only | 0.67 | 0.46 | 0.41 | 0.43 | 0.49 | 0.71 | 0.58 | 3 of 55 | -0.06 [-0.16, +0.05] |
+| jina-v3 | general + NM-017 time | 0.73 | 0.67 | 0.52 | 0.58 | 0.51 | 0.79 | 0.62 | 0 of 55 | +0.00 [-0.07, +0.07] |
+| jina-v3 | general + NM-018 time | 0.74 | 1.00 | 0.44 | 0.62 | 0.47 | 0.95 | 0.63 | 0 of 55 | +0.02 [-0.06, +0.11] |
+| jina-v3 | general + NM-017 actors | 0.68 | 0.50 | 0.41 | 0.45 | 0.51 | 0.74 | 0.60 | 2 of 55 | -0.05 [-0.16, +0.07] |
+| jina-v3 | general + NM-017 actors, no actor cosine | 0.67 | 0.48 | 0.41 | 0.44 | 0.49 | 0.71 | 0.58 | 2 of 55 | -0.06 [-0.17, +0.06] |
+| jina-v3 | general + NM-018 actors | 0.67 | 0.42 | 0.59 | 0.49 | 0.49 | 0.57 | 0.53 | 6 of 55 | -0.06 [-0.17, +0.05] |
+| jina-v3 | general + NM-018 time and actors | 0.74 | 1.00 | 0.44 | 0.62 | 0.48 | 0.93 | 0.63 | 0 of 55 | +0.02 [-0.06, +0.11] |
+| jina-v3 | NM-017 all aspects | 0.73 | 0.62 | 0.67 | 0.64 | 0.44 | 0.74 | 0.55 | 2 of 55 | +0.00 [+0.00, +0.00] |
+| jina-v3 | NM-017 all aspects, NM-018 time | 0.74 | 0.92 | 0.44 | 0.60 | 0.47 | 0.90 | 0.62 | 0 of 55 | +0.01 [-0.07, +0.10] |
+| jina-v3 | NM-017 all aspects, NM-018 actors | 0.76 | 0.72 | 0.67 | 0.69 | 0.49 | 0.76 | 0.60 | 1 of 55 | +0.03 [-0.01, +0.07] |
+| jina-v3 | NM-018 all aspects | 0.75 | 0.93 | 0.48 | 0.63 | 0.50 | 0.88 | 0.64 | 0 of 55 | +0.03 [-0.04, +0.10] |
+| jina-v3 | NM-018 all aspects, both time sets | 0.75 | 0.93 | 0.48 | 0.63 | 0.49 | 0.86 | 0.63 | 0 of 55 | +0.02 [-0.05, +0.10] |
+| jina-v3 | NM-018 aspects without the model | 0.67 | 0.79 | 0.41 | 0.54 | 0.35 | 0.81 | 0.49 | 0 of 55 | -0.06 [-0.13, -0.00] |
+| jina-v3 | NM-018 all aspects (time without relative parts) | 0.79 | 0.94 | 0.59 | 0.73 | 0.51 | 0.90 | 0.65 | 0 of 55 | +0.06 [-0.00, +0.13] |
+| jina-v3 | NM-018 all aspects (time without future) | 0.74 | 0.92 | 0.44 | 0.60 | 0.50 | 0.88 | 0.64 | 0 of 55 | +0.01 [-0.05, +0.09] |
+| jina-v3 | NM-018 all aspects (time without references) | 0.76 | 0.80 | 0.59 | 0.68 | 0.47 | 0.83 | 0.60 | 1 of 55 | +0.03 [-0.04, +0.09] |
+| jina-v3 | NM-018 all aspects (time without offsets) | 0.77 | 0.93 | 0.52 | 0.67 | 0.51 | 0.90 | 0.65 | 0 of 55 | +0.04 [-0.02, +0.12] |
+| jina-v3 | NM-018 all aspects (time without historical) | 0.75 | 0.93 | 0.48 | 0.63 | 0.50 | 0.88 | 0.64 | 0 of 55 | +0.03 [-0.04, +0.10] |
+| jina-v3 | NM-018 all aspects (time without excerpt) | 0.79 | 0.89 | 0.63 | 0.74 | 0.49 | 0.88 | 0.63 | 0 of 55 | +0.06 [-0.02, +0.13] |
+| jina-v3 | NM-018 all aspects (time without possessive fallback) | 0.75 | 0.76 | 0.59 | 0.67 | 0.47 | 0.81 | 0.60 | 0 of 55 | +0.02 [-0.02, +0.06] |
+| jina-v3 | NM-018 all aspects (roles without common nouns) | 0.70 | 1.00 | 0.33 | 0.50 | 0.47 | 0.90 | 0.62 | 0 of 55 | -0.03 [-0.12, +0.08] |
+| jina-v3 | NM-018 all aspects (roles without passive) | 0.73 | 0.92 | 0.44 | 0.60 | 0.46 | 0.88 | 0.60 | 0 of 55 | +0.00 [-0.05, +0.06] |
+| jina-v3 | NM-018 all aspects (roles without reporting) | 0.76 | 0.93 | 0.52 | 0.67 | 0.47 | 0.90 | 0.62 | 0 of 55 | +0.03 [-0.04, +0.10] |
+| jina-v3 | NM-018 all aspects (roles without nominal) | 0.78 | 0.94 | 0.56 | 0.70 | 0.51 | 0.90 | 0.65 | 0 of 55 | +0.05 [-0.01, +0.12] |
+| jina-v3 | NM-018 all aspects (roles without reversing) | 0.76 | 0.93 | 0.48 | 0.63 | 0.51 | 0.88 | 0.65 | 0 of 55 | +0.03 [-0.03, +0.11] |
+| jina-v3 | NM-018 all aspects (roles without excerpt) | 0.76 | 1.00 | 0.48 | 0.65 | 0.49 | 0.90 | 0.64 | 0 of 55 | +0.03 [-0.04, +0.10] |
+| qwen3-0.6b | general only | 0.66 | 0.47 | 0.56 | 0.51 | 0.37 | 0.69 | 0.48 | 4 of 55 | -0.08 [-0.17, +0.01] |
+| qwen3-0.6b | general + NM-017 time | 0.75 | 0.81 | 0.63 | 0.71 | 0.42 | 0.81 | 0.55 | 0 of 55 | +0.01 [-0.04, +0.06] |
+| qwen3-0.6b | general + NM-018 time | 0.71 | 1.00 | 0.37 | 0.54 | 0.44 | 0.88 | 0.59 | 0 of 55 | -0.03 [-0.11, +0.06] |
+| qwen3-0.6b | general + NM-017 actors | 0.69 | 0.53 | 0.70 | 0.60 | 0.38 | 0.64 | 0.47 | 3 of 55 | -0.04 [-0.13, +0.04] |
+| qwen3-0.6b | general + NM-017 actors, no actor cosine | 0.67 | 0.50 | 0.63 | 0.56 | 0.37 | 0.67 | 0.48 | 3 of 55 | -0.06 [-0.16, +0.03] |
+| qwen3-0.6b | general + NM-018 actors | 0.71 | 0.55 | 0.78 | 0.65 | 0.40 | 0.64 | 0.49 | 2 of 55 | -0.03 [-0.15, +0.09] |
+| qwen3-0.6b | general + NM-018 time and actors | 0.76 | 1.00 | 0.52 | 0.68 | 0.47 | 0.88 | 0.61 | 0 of 55 | +0.03 [-0.07, +0.13] |
+| qwen3-0.6b | NM-017 all aspects | 0.73 | 0.71 | 0.74 | 0.73 | 0.39 | 0.67 | 0.49 | 0 of 55 | +0.00 [+0.00, +0.00] |
+| qwen3-0.6b | NM-017 all aspects, NM-018 time | 0.75 | 0.93 | 0.52 | 0.67 | 0.46 | 0.81 | 0.59 | 0 of 55 | +0.01 [-0.05, +0.08] |
+| qwen3-0.6b | NM-017 all aspects, NM-018 actors | 0.74 | 0.69 | 0.81 | 0.75 | 0.41 | 0.62 | 0.50 | 0 of 55 | +0.01 [-0.03, +0.04] |
+| qwen3-0.6b | NM-018 all aspects | 0.78 | 1.00 | 0.56 | 0.71 | 0.50 | 0.83 | 0.62 | 0 of 55 | +0.04 [-0.03, +0.12] |
+| qwen3-0.6b | NM-018 all aspects, both time sets | 0.74 | 0.93 | 0.52 | 0.67 | 0.45 | 0.81 | 0.58 | 0 of 55 | +0.01 [-0.08, +0.10] |
+| qwen3-0.6b | NM-018 aspects without the model | 0.67 | 0.79 | 0.41 | 0.54 | 0.35 | 0.81 | 0.49 | 0 of 55 | -0.07 [-0.13, +0.00] |
+| qwen3-0.6b | NM-018 all aspects (time without relative parts) | 0.77 | 0.94 | 0.59 | 0.73 | 0.45 | 0.86 | 0.59 | 0 of 55 | +0.03 [-0.02, +0.11] |
+| qwen3-0.6b | NM-018 all aspects (time without future) | 0.77 | 1.00 | 0.52 | 0.68 | 0.50 | 0.83 | 0.62 | 0 of 55 | +0.03 [-0.04, +0.12] |
+| qwen3-0.6b | NM-018 all aspects (time without references) | 0.73 | 0.69 | 0.81 | 0.75 | 0.38 | 0.62 | 0.47 | 0 of 55 | +0.00 [-0.04, +0.04] |
+| qwen3-0.6b | NM-018 all aspects (time without offsets) | 0.79 | 1.00 | 0.59 | 0.74 | 0.51 | 0.88 | 0.65 | 0 of 55 | +0.06 [+0.00, +0.14] |
+| qwen3-0.6b | NM-018 all aspects (time without historical) | 0.78 | 1.00 | 0.56 | 0.71 | 0.50 | 0.83 | 0.62 | 0 of 55 | +0.04 [-0.03, +0.12] |
+| qwen3-0.6b | NM-018 all aspects (time without excerpt) | 0.80 | 1.00 | 0.63 | 0.77 | 0.50 | 0.86 | 0.63 | 0 of 55 | +0.06 [-0.03, +0.16] |
+| qwen3-0.6b | NM-018 all aspects (time without possessive fallback) | 0.78 | 0.83 | 0.74 | 0.78 | 0.47 | 0.76 | 0.58 | 0 of 55 | +0.05 [-0.02, +0.12] |
+| qwen3-0.6b | NM-018 all aspects (roles without common nouns) | 0.72 | 0.92 | 0.44 | 0.60 | 0.43 | 0.83 | 0.56 | 0 of 55 | -0.02 [-0.10, +0.08] |
+| qwen3-0.6b | NM-018 all aspects (roles without passive) | 0.74 | 0.88 | 0.52 | 0.65 | 0.44 | 0.81 | 0.57 | 0 of 55 | +0.00 [-0.06, +0.07] |
+| qwen3-0.6b | NM-018 all aspects (roles without reporting) | 0.73 | 0.88 | 0.52 | 0.65 | 0.43 | 0.79 | 0.55 | 0 of 55 | -0.00 [-0.07, +0.06] |
+| qwen3-0.6b | NM-018 all aspects (roles without nominal) | 0.78 | 1.00 | 0.56 | 0.71 | 0.50 | 0.83 | 0.62 | 0 of 55 | +0.04 [-0.03, +0.13] |
+| qwen3-0.6b | NM-018 all aspects (roles without reversing) | 0.73 | 0.92 | 0.44 | 0.60 | 0.47 | 0.81 | 0.60 | 0 of 55 | -0.01 [-0.10, +0.10] |
+| qwen3-0.6b | NM-018 all aspects (roles without excerpt) | 0.74 | 0.93 | 0.48 | 0.63 | 0.47 | 0.83 | 0.60 | 0 of 55 | +0.01 [-0.05, +0.08] |
+| bge-m3 | general only | 0.61 | 0.41 | 0.33 | 0.37 | 0.35 | 0.69 | 0.47 | 2 of 55 | -0.14 [-0.23, -0.06] |
+| bge-m3 | general + NM-017 time | 0.71 | 0.70 | 0.52 | 0.60 | 0.41 | 0.76 | 0.53 | 1 of 55 | -0.04 [-0.11, +0.02] |
+| bge-m3 | general + NM-018 time | 0.70 | 1.00 | 0.37 | 0.54 | 0.43 | 0.93 | 0.59 | 0 of 55 | -0.04 [-0.13, +0.04] |
+| bge-m3 | general + NM-017 actors | 0.60 | 0.39 | 0.33 | 0.36 | 0.37 | 0.62 | 0.46 | 1 of 55 | -0.14 [-0.23, -0.06] |
+| bge-m3 | general + NM-017 actors, no actor cosine | 0.62 | 0.44 | 0.30 | 0.36 | 0.39 | 0.74 | 0.51 | 1 of 55 | -0.13 [-0.21, -0.05] |
+| bge-m3 | general + NM-018 actors | 0.66 | 0.47 | 0.63 | 0.54 | 0.38 | 0.60 | 0.46 | 3 of 55 | -0.08 [-0.19, +0.01] |
+| bge-m3 | general + NM-018 time and actors | 0.75 | 1.00 | 0.52 | 0.68 | 0.43 | 0.88 | 0.57 | 0 of 55 | +0.00 [-0.10, +0.10] |
+| bge-m3 | NM-017 all aspects | 0.74 | 0.69 | 0.67 | 0.68 | 0.46 | 0.71 | 0.56 | 0 of 55 | +0.00 [+0.00, +0.00] |
+| bge-m3 | NM-017 all aspects, NM-018 time | 0.76 | 0.94 | 0.56 | 0.70 | 0.46 | 0.88 | 0.60 | 0 of 55 | +0.02 [-0.08, +0.11] |
+| bge-m3 | NM-017 all aspects, NM-018 actors | 0.75 | 0.72 | 0.67 | 0.69 | 0.46 | 0.76 | 0.57 | 0 of 55 | +0.01 [-0.03, +0.04] |
+| bge-m3 | NM-018 all aspects | 0.78 | 0.94 | 0.56 | 0.70 | 0.49 | 0.90 | 0.64 | 0 of 55 | +0.03 [-0.06, +0.11] |
+| bge-m3 | NM-018 all aspects, both time sets | 0.75 | 0.93 | 0.52 | 0.67 | 0.47 | 0.86 | 0.60 | 0 of 55 | +0.01 [-0.09, +0.10] |
+| bge-m3 | NM-018 aspects without the model | 0.67 | 0.79 | 0.41 | 0.54 | 0.35 | 0.81 | 0.49 | 0 of 55 | -0.08 [-0.17, -0.00] |
+| bge-m3 | NM-018 all aspects (time without relative parts) | 0.78 | 0.94 | 0.59 | 0.73 | 0.49 | 0.88 | 0.63 | 0 of 55 | +0.04 [-0.04, +0.11] |
+| bge-m3 | NM-018 all aspects (time without future) | 0.77 | 0.93 | 0.52 | 0.67 | 0.49 | 0.90 | 0.64 | 0 of 55 | +0.02 [-0.06, +0.10] |
+| bge-m3 | NM-018 all aspects (time without references) | 0.75 | 0.75 | 0.67 | 0.71 | 0.45 | 0.79 | 0.57 | 0 of 55 | +0.01 [-0.02, +0.04] |
+| bge-m3 | NM-018 all aspects (time without offsets) | 0.79 | 1.00 | 0.59 | 0.74 | 0.49 | 0.93 | 0.64 | 0 of 55 | +0.05 [-0.04, +0.12] |
+| bge-m3 | NM-018 all aspects (time without historical) | 0.78 | 0.94 | 0.56 | 0.70 | 0.49 | 0.90 | 0.64 | 0 of 55 | +0.03 [-0.06, +0.11] |
+| bge-m3 | NM-018 all aspects (time without excerpt) | 0.79 | 0.94 | 0.59 | 0.73 | 0.50 | 0.90 | 0.64 | 0 of 55 | +0.04 [-0.04, +0.11] |
+| bge-m3 | NM-018 all aspects (time without possessive fallback) | 0.78 | 0.85 | 0.63 | 0.72 | 0.49 | 0.86 | 0.62 | 0 of 55 | +0.03 [-0.02, +0.08] |
+| bge-m3 | NM-018 all aspects (roles without common nouns) | 0.73 | 0.86 | 0.44 | 0.59 | 0.49 | 0.88 | 0.63 | 0 of 55 | -0.01 [-0.08, +0.07] |
+| bge-m3 | NM-018 all aspects (roles without passive) | 0.76 | 0.88 | 0.56 | 0.68 | 0.46 | 0.88 | 0.60 | 0 of 55 | +0.01 [-0.08, +0.10] |
+| bge-m3 | NM-018 all aspects (roles without reporting) | 0.71 | 0.85 | 0.41 | 0.55 | 0.44 | 0.83 | 0.58 | 0 of 55 | -0.04 [-0.14, +0.05] |
+| bge-m3 | NM-018 all aspects (roles without nominal) | 0.77 | 0.94 | 0.56 | 0.70 | 0.47 | 0.88 | 0.62 | 0 of 55 | +0.02 [-0.06, +0.10] |
+| bge-m3 | NM-018 all aspects (roles without reversing) | 0.77 | 0.93 | 0.52 | 0.67 | 0.51 | 0.88 | 0.65 | 0 of 55 | +0.02 [-0.06, +0.12] |
+| bge-m3 | NM-018 all aspects (roles without excerpt) | 0.77 | 1.00 | 0.52 | 0.68 | 0.49 | 0.90 | 0.64 | 0 of 55 | +0.02 [-0.07, +0.12] |
 | hashing | general only | 0.50 | 0.36 | 0.48 | 0.41 | 0.09 | 0.43 | 0.15 | 1 of 55 | -0.17 [-0.24, -0.09] |
 | hashing | general + NM-017 time | 0.56 | 0.38 | 0.63 | 0.47 | 0.17 | 0.74 | 0.27 | 3 of 55 | -0.11 [-0.18, -0.05] |
 | hashing | general + NM-018 time | 0.58 | 0.48 | 0.52 | 0.50 | 0.19 | 0.86 | 0.31 | 0 of 55 | -0.09 [-0.18, +0.00] |
@@ -68,6 +146,84 @@ Lexicon audit: 1 of 99 gold actor head words on the NM-018 held-out set appear i
 
 | Model | Representation | Macro F1 | Same P | R | F1 | Related P | R | F1 | Hard look-alikes called same | Δ macro F1 vs NM-017 all aspects [90% CI] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| jina-v3 | general only | 0.62 | 0.59 | 0.53 | 0.56 | 0.23 | 0.68 | 0.34 | 2 of 163 | -0.03 [-0.09, +0.04] |
+| jina-v3 | general + NM-017 time | 0.71 | 0.71 | 0.84 | 0.77 | 0.27 | 0.70 | 0.39 | 3 of 163 | +0.06 [+0.01, +0.12] |
+| jina-v3 | general + NM-018 time | 0.77 | 0.89 | 0.87 | 0.88 | 0.31 | 0.85 | 0.45 | 1 of 163 | +0.12 [+0.08, +0.17] |
+| jina-v3 | general + NM-017 actors | 0.65 | 0.68 | 0.50 | 0.58 | 0.27 | 0.78 | 0.40 | 2 of 163 | +0.00 [-0.08, +0.07] |
+| jina-v3 | general + NM-017 actors, no actor cosine | 0.62 | 0.62 | 0.42 | 0.50 | 0.25 | 0.75 | 0.38 | 2 of 163 | -0.03 [-0.10, +0.03] |
+| jina-v3 | general + NM-018 actors | 0.57 | 0.41 | 0.63 | 0.50 | 0.16 | 0.35 | 0.22 | 12 of 163 | -0.08 [-0.15, -0.02] |
+| jina-v3 | general + NM-018 time and actors | 0.78 | 0.91 | 0.84 | 0.88 | 0.32 | 0.88 | 0.47 | 1 of 163 | +0.12 [+0.08, +0.17] |
+| jina-v3 | NM-017 all aspects | 0.65 | 0.57 | 0.82 | 0.67 | 0.22 | 0.50 | 0.30 | 8 of 163 | +0.00 [+0.00, +0.00] |
+| jina-v3 | NM-017 all aspects, NM-018 time | 0.75 | 0.84 | 0.82 | 0.83 | 0.31 | 0.88 | 0.45 | 3 of 163 | +0.10 [+0.06, +0.14] |
+| jina-v3 | NM-017 all aspects, NM-018 actors | 0.70 | 0.64 | 0.84 | 0.73 | 0.27 | 0.65 | 0.38 | 10 of 163 | +0.04 [+0.01, +0.09] |
+| jina-v3 | NM-018 all aspects | 0.76 | 0.86 | 0.84 | 0.85 | 0.29 | 0.85 | 0.43 | 2 of 163 | +0.10 [+0.07, +0.13] |
+| jina-v3 | NM-018 all aspects, both time sets | 0.74 | 0.80 | 0.87 | 0.84 | 0.28 | 0.78 | 0.41 | 3 of 163 | +0.09 [+0.06, +0.12] |
+| jina-v3 | NM-018 aspects without the model | 0.70 | 0.59 | 0.84 | 0.70 | 0.30 | 0.82 | 0.44 | 9 of 163 | +0.05 [-0.00, +0.10] |
+| jina-v3 | NM-018 all aspects (time without relative parts) | 0.75 | 0.84 | 0.84 | 0.84 | 0.29 | 0.82 | 0.43 | 2 of 163 | +0.10 [+0.07, +0.13] |
+| jina-v3 | NM-018 all aspects (time without future) | 0.76 | 0.86 | 0.84 | 0.85 | 0.29 | 0.85 | 0.43 | 2 of 163 | +0.10 [+0.07, +0.13] |
+| jina-v3 | NM-018 all aspects (time without references) | 0.68 | 0.63 | 0.84 | 0.72 | 0.25 | 0.60 | 0.36 | 9 of 163 | +0.03 [-0.01, +0.07] |
+| jina-v3 | NM-018 all aspects (time without offsets) | 0.77 | 0.94 | 0.82 | 0.87 | 0.30 | 0.85 | 0.44 | 1 of 163 | +0.11 [+0.08, +0.16] |
+| jina-v3 | NM-018 all aspects (time without historical) | 0.76 | 0.86 | 0.84 | 0.85 | 0.29 | 0.85 | 0.43 | 2 of 163 | +0.10 [+0.07, +0.13] |
+| jina-v3 | NM-018 all aspects (time without excerpt) | 0.76 | 0.89 | 0.82 | 0.85 | 0.30 | 0.88 | 0.45 | 3 of 163 | +0.11 [+0.05, +0.17] |
+| jina-v3 | NM-018 all aspects (time without possessive fallback) | 0.74 | 0.79 | 0.87 | 0.82 | 0.29 | 0.78 | 0.42 | 3 of 163 | +0.09 [+0.04, +0.14] |
+| jina-v3 | NM-018 all aspects (roles without common nouns) | 0.75 | 0.88 | 0.79 | 0.83 | 0.30 | 0.80 | 0.44 | 2 of 163 | +0.10 [+0.06, +0.14] |
+| jina-v3 | NM-018 all aspects (roles without passive) | 0.76 | 0.86 | 0.82 | 0.84 | 0.31 | 0.90 | 0.46 | 3 of 163 | +0.11 [+0.06, +0.15] |
+| jina-v3 | NM-018 all aspects (roles without reporting) | 0.76 | 0.81 | 0.89 | 0.85 | 0.31 | 0.85 | 0.45 | 4 of 163 | +0.11 [+0.07, +0.14] |
+| jina-v3 | NM-018 all aspects (roles without nominal) | 0.75 | 0.84 | 0.84 | 0.84 | 0.29 | 0.85 | 0.43 | 2 of 163 | +0.10 [+0.07, +0.13] |
+| jina-v3 | NM-018 all aspects (roles without reversing) | 0.76 | 0.94 | 0.79 | 0.86 | 0.30 | 0.85 | 0.44 | 1 of 163 | +0.11 [+0.07, +0.15] |
+| jina-v3 | NM-018 all aspects (roles without excerpt) | 0.78 | 0.91 | 0.84 | 0.88 | 0.33 | 0.88 | 0.48 | 2 of 163 | +0.13 [+0.09, +0.17] |
+| qwen3-0.6b | general only | 0.62 | 0.53 | 0.55 | 0.54 | 0.22 | 0.70 | 0.33 | 8 of 163 | -0.08 [-0.15, -0.02] |
+| qwen3-0.6b | general + NM-017 time | 0.72 | 0.68 | 0.89 | 0.77 | 0.27 | 0.75 | 0.39 | 6 of 163 | +0.02 [-0.01, +0.05] |
+| qwen3-0.6b | general + NM-018 time | 0.77 | 0.83 | 0.92 | 0.88 | 0.30 | 0.90 | 0.45 | 3 of 163 | +0.07 [+0.03, +0.12] |
+| qwen3-0.6b | general + NM-017 actors | 0.58 | 0.44 | 0.47 | 0.46 | 0.21 | 0.65 | 0.31 | 10 of 163 | -0.12 [-0.19, -0.05] |
+| qwen3-0.6b | general + NM-017 actors, no actor cosine | 0.58 | 0.45 | 0.47 | 0.46 | 0.21 | 0.68 | 0.32 | 10 of 163 | -0.11 [-0.18, -0.05] |
+| qwen3-0.6b | general + NM-018 actors | 0.57 | 0.41 | 0.68 | 0.51 | 0.15 | 0.38 | 0.22 | 15 of 163 | -0.13 [-0.19, -0.07] |
+| qwen3-0.6b | general + NM-018 time and actors | 0.78 | 0.83 | 0.92 | 0.88 | 0.32 | 0.95 | 0.48 | 5 of 163 | +0.08 [+0.04, +0.13] |
+| qwen3-0.6b | NM-017 all aspects | 0.70 | 0.62 | 0.84 | 0.71 | 0.28 | 0.70 | 0.40 | 10 of 163 | +0.00 [+0.00, +0.00] |
+| qwen3-0.6b | NM-017 all aspects, NM-018 time | 0.76 | 0.79 | 0.89 | 0.84 | 0.32 | 0.85 | 0.46 | 5 of 163 | +0.06 [+0.02, +0.12] |
+| qwen3-0.6b | NM-017 all aspects, NM-018 actors | 0.69 | 0.58 | 0.87 | 0.69 | 0.27 | 0.65 | 0.39 | 13 of 163 | -0.01 [-0.04, +0.02] |
+| qwen3-0.6b | NM-018 all aspects | 0.77 | 0.85 | 0.87 | 0.86 | 0.33 | 0.93 | 0.49 | 6 of 163 | +0.08 [+0.03, +0.14] |
+| qwen3-0.6b | NM-018 all aspects, both time sets | 0.77 | 0.85 | 0.87 | 0.86 | 0.33 | 0.90 | 0.48 | 5 of 163 | +0.08 [+0.03, +0.13] |
+| qwen3-0.6b | NM-018 aspects without the model | 0.70 | 0.59 | 0.84 | 0.70 | 0.30 | 0.82 | 0.44 | 9 of 163 | +0.00 [-0.05, +0.06] |
+| qwen3-0.6b | NM-018 all aspects (time without relative parts) | 0.77 | 0.82 | 0.87 | 0.85 | 0.33 | 0.90 | 0.48 | 6 of 163 | +0.07 [+0.03, +0.13] |
+| qwen3-0.6b | NM-018 all aspects (time without future) | 0.77 | 0.85 | 0.87 | 0.86 | 0.33 | 0.93 | 0.49 | 6 of 163 | +0.08 [+0.03, +0.14] |
+| qwen3-0.6b | NM-018 all aspects (time without references) | 0.70 | 0.60 | 0.89 | 0.72 | 0.29 | 0.68 | 0.41 | 13 of 163 | +0.00 [-0.03, +0.04] |
+| qwen3-0.6b | NM-018 all aspects (time without offsets) | 0.78 | 0.87 | 0.89 | 0.88 | 0.33 | 0.93 | 0.49 | 5 of 163 | +0.09 [+0.03, +0.15] |
+| qwen3-0.6b | NM-018 all aspects (time without historical) | 0.77 | 0.85 | 0.87 | 0.86 | 0.33 | 0.93 | 0.49 | 6 of 163 | +0.08 [+0.03, +0.14] |
+| qwen3-0.6b | NM-018 all aspects (time without excerpt) | 0.76 | 0.82 | 0.82 | 0.82 | 0.34 | 0.95 | 0.50 | 7 of 163 | +0.07 [+0.01, +0.13] |
+| qwen3-0.6b | NM-018 all aspects (time without possessive fallback) | 0.75 | 0.73 | 0.92 | 0.81 | 0.32 | 0.78 | 0.45 | 7 of 163 | +0.05 [+0.01, +0.09] |
+| qwen3-0.6b | NM-018 all aspects (roles without common nouns) | 0.79 | 0.87 | 0.89 | 0.88 | 0.34 | 0.93 | 0.50 | 4 of 163 | +0.09 [+0.04, +0.15] |
+| qwen3-0.6b | NM-018 all aspects (roles without passive) | 0.78 | 0.87 | 0.89 | 0.88 | 0.32 | 0.93 | 0.48 | 4 of 163 | +0.08 [+0.04, +0.14] |
+| qwen3-0.6b | NM-018 all aspects (roles without reporting) | 0.76 | 0.84 | 0.84 | 0.84 | 0.32 | 0.88 | 0.47 | 4 of 163 | +0.07 [+0.02, +0.13] |
+| qwen3-0.6b | NM-018 all aspects (roles without nominal) | 0.77 | 0.85 | 0.87 | 0.86 | 0.33 | 0.93 | 0.49 | 6 of 163 | +0.08 [+0.03, +0.14] |
+| qwen3-0.6b | NM-018 all aspects (roles without reversing) | 0.77 | 0.80 | 0.87 | 0.84 | 0.33 | 0.90 | 0.48 | 7 of 163 | +0.07 [+0.02, +0.12] |
+| qwen3-0.6b | NM-018 all aspects (roles without excerpt) | 0.77 | 0.83 | 0.89 | 0.86 | 0.33 | 0.80 | 0.46 | 3 of 163 | +0.07 [+0.04, +0.12] |
+| bge-m3 | general only | 0.57 | 0.50 | 0.32 | 0.39 | 0.23 | 0.70 | 0.35 | 3 of 163 | -0.13 [-0.19, -0.07] |
+| bge-m3 | general + NM-017 time | 0.68 | 0.64 | 0.76 | 0.70 | 0.26 | 0.68 | 0.38 | 6 of 163 | -0.02 [-0.05, +0.02] |
+| bge-m3 | general + NM-018 time | 0.75 | 0.88 | 0.79 | 0.83 | 0.30 | 0.85 | 0.44 | 2 of 163 | +0.05 [+0.01, +0.10] |
+| bge-m3 | general + NM-017 actors | 0.59 | 0.55 | 0.32 | 0.40 | 0.25 | 0.78 | 0.38 | 3 of 163 | -0.12 [-0.17, -0.07] |
+| bge-m3 | general + NM-017 actors, no actor cosine | 0.59 | 0.60 | 0.32 | 0.41 | 0.26 | 0.78 | 0.39 | 2 of 163 | -0.11 [-0.15, -0.07] |
+| bge-m3 | general + NM-018 actors | 0.61 | 0.53 | 0.50 | 0.51 | 0.23 | 0.65 | 0.34 | 5 of 163 | -0.09 [-0.17, -0.02] |
+| bge-m3 | general + NM-018 time and actors | 0.76 | 0.86 | 0.84 | 0.85 | 0.30 | 0.82 | 0.44 | 2 of 163 | +0.06 [+0.01, +0.10] |
+| bge-m3 | NM-017 all aspects | 0.70 | 0.62 | 0.79 | 0.70 | 0.30 | 0.72 | 0.42 | 9 of 163 | +0.00 [+0.00, +0.00] |
+| bge-m3 | NM-017 all aspects, NM-018 time | 0.74 | 0.76 | 0.82 | 0.78 | 0.30 | 0.80 | 0.44 | 4 of 163 | +0.04 [+0.01, +0.07] |
+| bge-m3 | NM-017 all aspects, NM-018 actors | 0.69 | 0.62 | 0.74 | 0.67 | 0.29 | 0.70 | 0.41 | 9 of 163 | -0.01 [-0.06, +0.05] |
+| bge-m3 | NM-018 all aspects | 0.76 | 0.82 | 0.84 | 0.83 | 0.31 | 0.85 | 0.46 | 4 of 163 | +0.06 [+0.02, +0.09] |
+| bge-m3 | NM-018 all aspects, both time sets | 0.76 | 0.84 | 0.82 | 0.83 | 0.32 | 0.85 | 0.47 | 3 of 163 | +0.06 [+0.03, +0.09] |
+| bge-m3 | NM-018 aspects without the model | 0.70 | 0.59 | 0.84 | 0.70 | 0.30 | 0.82 | 0.44 | 9 of 163 | -0.00 [-0.05, +0.05] |
+| bge-m3 | NM-018 all aspects (time without relative parts) | 0.75 | 0.80 | 0.84 | 0.82 | 0.31 | 0.82 | 0.45 | 4 of 163 | +0.05 [+0.02, +0.08] |
+| bge-m3 | NM-018 all aspects (time without future) | 0.76 | 0.82 | 0.84 | 0.83 | 0.31 | 0.85 | 0.46 | 4 of 163 | +0.06 [+0.02, +0.09] |
+| bge-m3 | NM-018 all aspects (time without references) | 0.69 | 0.64 | 0.79 | 0.71 | 0.28 | 0.68 | 0.40 | 8 of 163 | -0.01 [-0.03, +0.02] |
+| bge-m3 | NM-018 all aspects (time without offsets) | 0.76 | 0.84 | 0.84 | 0.84 | 0.31 | 0.85 | 0.46 | 3 of 163 | +0.06 [+0.03, +0.09] |
+| bge-m3 | NM-018 all aspects (time without historical) | 0.76 | 0.82 | 0.84 | 0.83 | 0.31 | 0.85 | 0.46 | 4 of 163 | +0.06 [+0.02, +0.09] |
+| bge-m3 | NM-018 all aspects (time without excerpt) | 0.76 | 0.88 | 0.79 | 0.83 | 0.32 | 0.90 | 0.47 | 3 of 163 | +0.06 [+0.01, +0.11] |
+| bge-m3 | NM-018 all aspects (time without possessive fallback) | 0.74 | 0.76 | 0.76 | 0.76 | 0.32 | 0.82 | 0.46 | 6 of 163 | +0.04 [-0.02, +0.09] |
+| bge-m3 | NM-018 all aspects (roles without common nouns) | 0.75 | 0.82 | 0.82 | 0.82 | 0.31 | 0.78 | 0.44 | 3 of 163 | +0.05 [+0.02, +0.08] |
+| bge-m3 | NM-018 all aspects (roles without passive) | 0.75 | 0.81 | 0.79 | 0.80 | 0.33 | 0.90 | 0.48 | 5 of 163 | +0.05 [+0.01, +0.09] |
+| bge-m3 | NM-018 all aspects (roles without reporting) | 0.75 | 0.82 | 0.82 | 0.82 | 0.31 | 0.80 | 0.45 | 3 of 163 | +0.05 [+0.02, +0.08] |
+| bge-m3 | NM-018 all aspects (roles without nominal) | 0.76 | 0.84 | 0.84 | 0.84 | 0.31 | 0.85 | 0.45 | 3 of 163 | +0.06 [+0.03, +0.09] |
+| bge-m3 | NM-018 all aspects (roles without reversing) | 0.76 | 0.91 | 0.76 | 0.83 | 0.32 | 0.90 | 0.47 | 2 of 163 | +0.06 [+0.02, +0.10] |
+| bge-m3 | NM-018 all aspects (roles without excerpt) | 0.77 | 0.82 | 0.84 | 0.83 | 0.34 | 0.88 | 0.49 | 4 of 163 | +0.07 [+0.03, +0.11] |
 | hashing | general only | 0.50 | 0.37 | 0.50 | 0.43 | 0.07 | 0.33 | 0.11 | 15 of 163 | -0.18 [-0.23, -0.13] |
 | hashing | general + NM-017 time | 0.55 | 0.39 | 0.84 | 0.53 | 0.10 | 0.40 | 0.16 | 14 of 163 | -0.13 [-0.17, -0.10] |
 | hashing | general + NM-018 time | 0.57 | 0.39 | 0.95 | 0.55 | 0.13 | 0.53 | 0.21 | 14 of 163 | -0.11 [-0.16, -0.07] |
@@ -99,5 +255,14 @@ Lexicon audit: 1 of 99 gold actor head words on the NM-018 held-out set appear i
 
 | Model | Method | NM-018 held-out F1 | false merge pairs | merged events | NM-017 held-out F1 | false merge pairs | NM-011 F1 | false merge pairs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| jina-v3 | hybrid (NM-013 params) | 0.62 | 13 | N05+N06, N07+N09, N10+N11, N18+N19, N23+N24, N31+N32 | 0.62 | 24 | 0.84 | 4 |
+| jina-v3 | gated, NM-017 all aspects | 0.68 | 4 | N05+N06, N10+N11 | 0.63 | 18 | 0.85 | 2 |
+| jina-v3 | gated, NM-018 all aspects | 0.71 | 2 | N05+N06 | 0.86 | 6 | 0.81 | 4 |
+| qwen3-0.6b | hybrid (NM-013 params) | 0.69 | 13 | N05+N06, N10+N11, N12+N13, N18+N19, N20+N21, N31+N32 | 0.64 | 35 | 0.85 | 6 |
+| qwen3-0.6b | gated, NM-017 all aspects | 0.71 | 6 | N05+N06, N10+N11, N12+N13 | 0.68 | 16 | 0.89 | 0 |
+| qwen3-0.6b | gated, NM-018 all aspects | 0.80 | 0 | none | 0.85 | 8 | 0.84 | 4 |
+| bge-m3 | hybrid (NM-013 params) | 0.62 | 13 | N07+N09, N10+N11, N18+N19, N20+N21, N23+N24, N31+N32 | 0.63 | 23 | 0.87 | 4 |
+| bge-m3 | gated, NM-017 all aspects | 0.76 | 4 | N05+N06, N10+N11 | 0.65 | 24 | 0.88 | 2 |
+| bge-m3 | gated, NM-018 all aspects | 0.74 | 0 | none | 0.86 | 6 | 0.81 | 4 |
 
 Extraction time per article and variant is in `results.json` (`timing`).

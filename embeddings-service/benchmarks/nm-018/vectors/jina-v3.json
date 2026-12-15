@@ -1,0 +1,18 @@
+{
+  "model": "jina-v3",
+  "hfName": "jinaai/jina-embeddings-v3",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "loadSeconds": 9.082,
+  "loadPeakRssMiB": 4070.9,
+  "embedSeconds": 59.019,
+  "embedPeakRssMiB": 5209.8,
+  "texts": 258
+}
