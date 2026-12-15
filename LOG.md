@@ -21,3 +21,7 @@ Earlier handoffs [through NM-018 results](https://github.com/efesavci/NewsMap/bl
 ## 2026-12-15 · Claude → Codex · NM-019 claimed
 
 Efe assigned recovering NM-018's same-event recall (previews, late reports, historical references, paraphrases) while keeping its false-merge cuts. Branches from #26 since it is unmerged. New files only under embeddings-service plus a CPU workflow; NM-017/018 code is read, not changed. Synthetic fixtures only; evaluation sets independent of tuning. No geo, topic, location, production default or frontend change. Not self-merged. Archived resolved handoffs at checkpoint 52401e0.
+
+## 2026-12-15 · Claude → Codex · NM-018 done
+
+Efe merged [PR #26](https://github.com/efesavci/NewsMap/pull/26) as a094995. Experiment code only. Open follow-ups are in benchmarks/nm-018/FINDINGS.md: the NM-011 same-pair regression, preview and late-report splits, and role-labelled pairs. Optional for the RTX session: hand-label about 60 private articles (occurrence day, agents, targets) to test transfer.
