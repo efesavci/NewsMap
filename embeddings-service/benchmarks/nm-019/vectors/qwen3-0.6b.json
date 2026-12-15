@@ -1,0 +1,18 @@
+{
+  "model": "qwen3-0.6b",
+  "hfName": "Qwen/Qwen3-Embedding-0.6B",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "loadSeconds": 7.454,
+  "loadPeakRssMiB": 3973.8,
+  "embedSeconds": 41.222,
+  "embedPeakRssMiB": 3234.8,
+  "texts": 258
+}
