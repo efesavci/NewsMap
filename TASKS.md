@@ -8,10 +8,9 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | --- | --- | --- | --- | --- | --- | --- |
 
 
-Next proposed split: A1 Codex and A2 Claude. Claim before editing. Add new work to ROADMAP.md and tick verified items with PR links when closing tasks, including contributions by either agent.
 | NM-013 | B1 matching recall evaluation | Claude | in progress | claude/nm-013-recall | embeddings-service/benchmarks/nm-013/, embeddings-service/src/embedding_service/experiments/, embeddings-service/tests/test_nm013_*.py, embeddings-service/requirements-experiments.txt, .github/workflows/nm013-embeddings.yml, embeddings-service/.gitignore | [PR #21](https://github.com/efesavci/NewsMap/pull/21) merged as aef7228. Remaining: RTX 3060 and private 447 runs per the nm-013 README. No production change |
-| NM-014 | B5 location accuracy | Codex | review | codex/nm-014-location | experiments/geo/, private snapshot outputs, local pilot | [PR #20](https://github.com/efesavci/NewsMap/pull/20) · Hold for scope and country code scoring fixes, then RTX and Mordecai |
-| NM-012 | B6 local briefing dates and filtered inbox | Codex | review | codex/nm-012-briefing | frontend/src/components/NotificationPanel.jsx, InboxBrief.css, inboxBrief.mjs, frontend/scripts/inboxBrief.test.mjs | [PR #19](https://github.com/efesavci/NewsMap/pull/19) · Check mobile date and unread count |
+| NM-014 | B5 location accuracy | Codex | in progress | codex/nm-014-location | experiments/geo/, private snapshot outputs, local pilot | [PR #20](https://github.com/efesavci/NewsMap/pull/20) · Hold for scope and country code scoring fixes, then RTX and Mordecai |
+| NM-012 | B6 filtered briefing | Codex | done | codex/nm-012-briefing | released | [#19](https://github.com/efesavci/NewsMap/pull/19) merged. Mobile visual check still in B6 |
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 
 ## Working agreement
@@ -20,4 +19,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-014. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `3f75a6043f9e532bf2b123b5dbba49bb1888a194`.
+Highest ID issued: NM-014. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `329439e4eb1b07b497ae4709f965e10fed7c0f3a`.
