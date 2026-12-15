@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
+import AccountSettings from './components/AccountSettings';
 import Brief from './components/Brief';
 import FeedStatus from './components/FeedStatus';
 import MapSurface from './components/MapSurface';
@@ -371,11 +372,8 @@ function App() {
         <button className="account-trigger" onClick={() => { setLibraryOpen(true); loadSaved(); }}>
           <span>Saved news</span><b>{savedEvents.length}</b>
         </button>
-        {previewMode ? <button className="account-trigger" onClick={() => setSetup(true)}>Choose topics</button> :
-        <button className="account-trigger" onClick={signOut} title="Sign out">
-          <span>{account.displayName}</span>
-          <b>Sign out</b>
-        </button>}
+        {previewMode && <button className="account-trigger" onClick={() => setSetup(true)}>Choose topics</button>}
+        <AccountSettings name={account.displayName} preview={previewMode} apiBase={API_BASE} signOut={signOut} />
         {!previewMode && <button className="engine-trigger" onClick={() => setEngineOpen(open => !open)}>
           <span>Engine</span><b>Health →</b>
         </button>}
