@@ -5,7 +5,7 @@ export function inboxBrief(notifications) {
     .map(item => ({ item, time: Date.parse(item.eventUpdatedAt) }))
     .filter(entry => Number.isFinite(entry.time))
     .sort((a, b) => b.time - a.time);
-  if (!dated.length) return { day: null, items: [], priority: 0 };
+  if (!dated.length) return { day: null, items: [], priority: 0, unread: 0 };
 
   const day = new Date(dated[0].time);
   const items = dated
@@ -16,5 +16,6 @@ export function inboxBrief(notifications) {
     day,
     items: [...urgent, ...items.filter(item => item.priority !== 'HIGH')],
     priority: urgent.length,
+    unread: items.filter(item => !item.readAt).length,
   };
 }
