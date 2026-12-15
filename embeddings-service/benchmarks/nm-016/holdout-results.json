@@ -1,0 +1,402 @@
+{
+  "fixture": "holdout.json",
+  "articles": 12,
+  "pairs": 66,
+  "methods": {
+    "headline": {
+      "truePositives": 1,
+      "falsePositives": 1,
+      "misses": 4,
+      "precision": 0.5,
+      "recall": 0.2,
+      "independentReports": {
+        "H1": {
+          "articles": 4,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 3
+        },
+        "H2": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 2
+        },
+        "H4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "h3-monday",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.523,
+          "credits": false
+        }
+      ],
+      "missedPairs": [
+        {
+          "pair": [
+            "h1-wire",
+            "h1-reordered"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.25,
+          "containment": 0.78,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h1-reordered",
+            "h1-expanded"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "copy"
+          ],
+          "headline": 0.25,
+          "containment": 0.78,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h3-monday",
+            "h3-copy"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.25,
+          "containment": 1.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h5-scoop",
+            "h5-followup"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.2,
+          "containment": 0.0,
+          "credits": true
+        }
+      ]
+    },
+    "shingles": {
+      "truePositives": 4,
+      "falsePositives": 3,
+      "misses": 1,
+      "precision": 0.571,
+      "recall": 0.8,
+      "independentReports": {
+        "H1": {
+          "articles": 4,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H2": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 1
+        },
+        "H3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "h2-statement-a",
+            "h2-statement-b"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.222,
+          "containment": 0.5,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h3-monday",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.523,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h3-copy",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "copy",
+            "original"
+          ],
+          "headline": 0.25,
+          "containment": 0.452,
+          "credits": false
+        }
+      ],
+      "missedPairs": [
+        {
+          "pair": [
+            "h5-scoop",
+            "h5-followup"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.2,
+          "containment": 0.0,
+          "credits": true
+        }
+      ]
+    },
+    "guarded": {
+      "truePositives": 4,
+      "falsePositives": 2,
+      "misses": 1,
+      "precision": 0.667,
+      "recall": 0.8,
+      "independentReports": {
+        "H1": {
+          "articles": 4,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H2": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "h3-monday",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.523,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h3-copy",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "copy",
+            "original"
+          ],
+          "headline": 0.25,
+          "containment": 0.452,
+          "credits": false
+        }
+      ],
+      "missedPairs": [
+        {
+          "pair": [
+            "h5-scoop",
+            "h5-followup"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.2,
+          "containment": 0.0,
+          "credits": true
+        }
+      ]
+    },
+    "guarded+credit": {
+      "truePositives": 5,
+      "falsePositives": 4,
+      "misses": 0,
+      "precision": 0.556,
+      "recall": 1.0,
+      "independentReports": {
+        "H1": {
+          "articles": 4,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H2": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "H3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "H5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 1
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "h3-monday",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.523,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h3-copy",
+            "h4-tuesday"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "copy",
+            "original"
+          ],
+          "headline": 0.25,
+          "containment": 0.452,
+          "credits": false
+        },
+        {
+          "pair": [
+            "h5-scoop",
+            "h5-denial"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.333,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "h5-followup",
+            "h5-denial"
+          ],
+          "kind": "independent",
+          "relations": [
+            "credited",
+            "original"
+          ],
+          "headline": 0.111,
+          "containment": 0.0,
+          "credits": false
+        }
+      ],
+      "missedPairs": []
+    }
+  }
+}

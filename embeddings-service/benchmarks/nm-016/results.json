@@ -1,0 +1,777 @@
+{
+  "fixture": "articles.json",
+  "articles": 24,
+  "pairs": 276,
+  "methods": {
+    "headline": {
+      "truePositives": 0,
+      "falsePositives": 6,
+      "misses": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "independentReports": {
+        "S1": {
+          "articles": 5,
+          "outlets": 5,
+          "gold": 2,
+          "predicted": 4
+        },
+        "S2": {
+          "articles": 4,
+          "outlets": 4,
+          "gold": 3,
+          "predicted": 2
+        },
+        "S3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 2
+        },
+        "S4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S6": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S7": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 1
+        },
+        "S8": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 3
+        },
+        "S9": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 1,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "s2-wire",
+            "s2-independent-a"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s2-wire",
+            "s2-independent-b"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.833,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s2-independent-a",
+            "s2-independent-b"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.833,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s1-wire",
+            "s1-independent"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s5-wire",
+            "s5-independent"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.833,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s7-ferry",
+            "s7-independent"
+          ],
+          "kind": "independent",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 1.0,
+          "containment": 0.0,
+          "credits": false
+        }
+      ],
+      "missedPairs": [
+        {
+          "pair": [
+            "s2-wire",
+            "s2-wire-update"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.25,
+          "containment": 0.667,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s3-chile",
+            "s3-chile-copy"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.0,
+          "containment": 1.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s1-wire",
+            "s1-copy-retitled"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.0,
+          "containment": 1.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s1-wire",
+            "s1-copy-trimmed"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.167,
+          "containment": 0.821,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s1-wire",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.083,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-retitled",
+            "s1-copy-trimmed"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "copy"
+          ],
+          "headline": 0.1,
+          "containment": 0.821,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s1-copy-retitled",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.111,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-trimmed",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.375,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s5-wire",
+            "s5-copy"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.125,
+          "containment": 1.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s8-release",
+            "s8-reprint"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "copy"
+          ],
+          "headline": 0.333,
+          "containment": 0.944,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.125,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "rewrite"
+          ],
+          "headline": 0.25,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-credited",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "credited",
+            "rewrite"
+          ],
+          "headline": 0.286,
+          "containment": 0.0,
+          "credits": false
+        }
+      ]
+    },
+    "shingles": {
+      "truePositives": 7,
+      "falsePositives": 3,
+      "misses": 6,
+      "precision": 0.7,
+      "recall": 0.538,
+      "independentReports": {
+        "S1": {
+          "articles": 5,
+          "outlets": 5,
+          "gold": 2,
+          "predicted": 3
+        },
+        "S2": {
+          "articles": 4,
+          "outlets": 4,
+          "gold": 3,
+          "predicted": 3
+        },
+        "S3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S6": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S7": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S8": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S9": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 1,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [
+        {
+          "pair": [
+            "s3-chile",
+            "s4-turkey"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.429,
+          "containment": 0.408,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s3-chile-copy",
+            "s4-turkey"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "copy",
+            "original"
+          ],
+          "headline": 0.0,
+          "containment": 0.27,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s6-mine",
+            "s7-ferry"
+          ],
+          "kind": "unrelated",
+          "relations": [
+            "original",
+            "original"
+          ],
+          "headline": 0.0,
+          "containment": 0.418,
+          "credits": false
+        }
+      ],
+      "missedPairs": [
+        {
+          "pair": [
+            "s1-wire",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.083,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-retitled",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.111,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-trimmed",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.375,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.125,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "rewrite"
+          ],
+          "headline": 0.25,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-credited",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "credited",
+            "rewrite"
+          ],
+          "headline": 0.286,
+          "containment": 0.0,
+          "credits": false
+        }
+      ]
+    },
+    "guarded": {
+      "truePositives": 7,
+      "falsePositives": 0,
+      "misses": 6,
+      "precision": 1.0,
+      "recall": 0.538,
+      "independentReports": {
+        "S1": {
+          "articles": 5,
+          "outlets": 5,
+          "gold": 2,
+          "predicted": 3
+        },
+        "S2": {
+          "articles": 4,
+          "outlets": 4,
+          "gold": 3,
+          "predicted": 3
+        },
+        "S3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S6": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S7": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S8": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S9": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 1,
+          "predicted": 3
+        }
+      },
+      "falsePositivePairs": [],
+      "missedPairs": [
+        {
+          "pair": [
+            "s1-wire",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.083,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-retitled",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.111,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s1-copy-trimmed",
+            "s1-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "copy",
+            "credited"
+          ],
+          "headline": 0.375,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-credited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "credited"
+          ],
+          "headline": 0.125,
+          "containment": 0.0,
+          "credits": true
+        },
+        {
+          "pair": [
+            "s9-wire",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "rewrite"
+          ],
+          "headline": 0.25,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-credited",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "credited",
+            "rewrite"
+          ],
+          "headline": 0.286,
+          "containment": 0.0,
+          "credits": false
+        }
+      ]
+    },
+    "guarded+credit": {
+      "truePositives": 11,
+      "falsePositives": 0,
+      "misses": 2,
+      "precision": 1.0,
+      "recall": 0.846,
+      "independentReports": {
+        "S1": {
+          "articles": 5,
+          "outlets": 5,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S2": {
+          "articles": 4,
+          "outlets": 4,
+          "gold": 3,
+          "predicted": 3
+        },
+        "S3": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S4": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S5": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S6": {
+          "articles": 1,
+          "outlets": 1,
+          "gold": 1,
+          "predicted": 1
+        },
+        "S7": {
+          "articles": 2,
+          "outlets": 2,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S8": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 2,
+          "predicted": 2
+        },
+        "S9": {
+          "articles": 3,
+          "outlets": 3,
+          "gold": 1,
+          "predicted": 2
+        }
+      },
+      "falsePositivePairs": [],
+      "missedPairs": [
+        {
+          "pair": [
+            "s9-wire",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "original",
+            "rewrite"
+          ],
+          "headline": 0.25,
+          "containment": 0.0,
+          "credits": false
+        },
+        {
+          "pair": [
+            "s9-credited",
+            "s9-uncredited"
+          ],
+          "kind": "same-origin",
+          "relations": [
+            "credited",
+            "rewrite"
+          ],
+          "headline": 0.286,
+          "containment": 0.0,
+          "credits": false
+        }
+      ]
+    }
+  }
+}
