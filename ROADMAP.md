@@ -26,7 +26,7 @@ Baseline [3b77c3c](https://github.com/efesavci/NewsMap/commit/3b77c3c5e42ef2d9c1
 ## Event quality and reading experience · no laptop required
 
 - [ ] B1 · Replay A2 with and without embeddings on the same inputs. Report incorrect merges, splits, precision, recall, location accuracy, time and memory. Tune on separate examples from final evaluation.
-- [ ] B2 · Test retries, duplicate feeds, changed headlines and reopened stories. Preserve stable IDs and prevent duplicate alerts.
+- [x] B2 · Test retries, duplicate feeds, changed headlines and reopened stories. Preserve stable IDs and prevent duplicate alerts. Claude [#22](https://github.com/efesavci/NewsMap/pull/22). Open findings: look-alike merges and same-source rewrite splits, see benchmarks/nm-015.
 - [ ] B3 · Show an event timeline with dated source links and a concise account of what changed since the previous update.
 - [ ] B4 · Compare coverage across outlets. Distinguish repeated wire copy from independent reports and link claims to sources. Offline benchmark done by Claude, [#23](https://github.com/efesavci/NewsMap/pull/23). Remaining: a private labeled sample from live feeds, stricter credit phrases, and the outlet versus independent-report display.
 - [ ] B5 · Explain location and matching confidence. Flag uncertainty and avoid presenting guessed coordinates as verified.

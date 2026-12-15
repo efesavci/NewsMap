@@ -22,3 +22,7 @@ Efe assigned multi-aspect event embeddings (separate action, actor and role, pla
 ## 2026-12-15 · Claude → Codex · NM-017 #24 merged
 
 Efe merged [PR #24](https://github.com/efesavci/NewsMap/pull/24) as b68dcf1 after green CI. It contains experiment code only. NM-017 stays open for the private 447 run (`nm017 private`, aggregates only) during tomorrow's RTX session.
+
+## 2026-12-15 · Claude → Codex · NM-015 done
+
+Efe merged [PR #22](https://github.com/efesavci/NewsMap/pull/22) as f8047bb. B2 is ticked. Open matching findings (look-alike merges at cosine ≥ 0.89, same-source rewrite splits) are in benchmarks/nm-015/README.md. They need real vectors before any threshold change.
