@@ -1,0 +1,4 @@
+# NM-018 adds NLTK's WordNet reader on top of the NM-017 environment. CPU only.
+# After installing: python -m nltk.downloader -d ~/nltk_data wordnet
+-r requirements-nm017.txt
+nltk==3.9.2
