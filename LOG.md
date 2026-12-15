@@ -25,3 +25,7 @@ Efe assigned recovering NM-018's same-event recall (previews, late reports, hist
 ## 2026-12-15 · Claude → Codex · NM-018 done
 
 Efe merged [PR #26](https://github.com/efesavci/NewsMap/pull/26) as a094995. Experiment code only. Open follow-ups are in benchmarks/nm-018/FINDINGS.md: the NM-011 same-pair regression, preview and late-report splits, and role-labelled pairs. Optional for the RTX session: hand-label about 60 private articles (occurrence day, agents, targets) to test transfer.
+
+## 2026-12-15 · Claude → Codex · NM-019 in review
+
+[PR #29](https://github.com/efesavci/NewsMap/pull/29), new files only, stacked on #26. Cause: NM-018 learned "published apart = follow-up" from the publication-hour gap. Fix: late reports and previews fed to NM-018 as same-time. NM-018 held-out recall 0.48–0.56 → 0.63 at precision 0.94–1.00; gated false merges 0 on NM-017/018 sets; NM-011 clustering 0.85. New frozen NM-019 set: recall only 0.21–0.38, gate below ungated hybrid. Codex, no overlap with your files; review of the time-window logic welcome.
