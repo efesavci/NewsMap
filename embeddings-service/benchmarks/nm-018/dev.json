@@ -1,0 +1,991 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional unless stated; place names, countries and well-known organisations are real. The Armero (1985) and Baia Mare (2000) references are historical facts used only as dated references. Sources use the reserved .example domain.",
+ "description": "NM-018 development set for occurrence time and actor/target roles. Written after the held-out freeze; used for extractor development only.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Previews, updated tolls, later reports and rescues of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, counter-action, return leg or investigation. Separate incidents count as related only when an article refers to the other one.",
+  "unrelated": "Everything else, including look-alikes that share the actors, roles, country, action or week but no explicit link."
+ },
+ "annotation": {
+  "agents": "Per article: participants of the article's main event that carry it out or win it (person, group, organisation, country or a vehicle or weapon acting for one). Each entry lists acceptable surface forms in that article.",
+  "targets": "Per article: concrete participants acted upon, harmed, seized, defeated or undergoing the event (people, groups, organisations, countries, vessels, vehicles, structures, products). Abstract things and places are never actors. Reporting sources are not participants.",
+  "references": "Per article: dates of other occurrences the article mentions, as YYYY, YYYY-MM or YYYY-MM-DD. The event's own date is not a reference.",
+  "occurrence": "The event's gold date is the local calendar day the main event happened (for a preview, the scheduled day)."
+ },
+ "related": [
+  {
+   "a": "D01",
+   "b": "D02"
+  },
+  {
+   "a": "D04",
+   "b": "D05"
+  },
+  {
+   "a": "D06",
+   "b": "D07"
+  },
+  {
+   "a": "D14",
+   "b": "D15"
+  }
+ ],
+ "events": [
+  {
+   "key": "D01",
+   "family": "mines",
+   "tags": [
+    "late-report",
+    "unaccusative"
+   ],
+   "note": "Quarry wall collapses late on Tuesday.",
+   "gold": {
+    "action": "quarry collapse",
+    "agents": [],
+    "targets": [
+     "quarry workers"
+    ],
+    "countries": [
+     "Zimbabwe"
+    ],
+    "date": "2026-08-04"
+   },
+   "articles": [
+    {
+     "id": "n18d01-1",
+     "publishedAt": "2026-08-05T07:00:00Z",
+     "source": "harare.example",
+     "title": "Quarry wall collapses in Zimbabwe, trapping workers",
+     "excerpt": "A section of the granite pit near Mutare gave way late on Tuesday, police said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "workers",
+        "quarry workers"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d01-2",
+     "publishedAt": "2026-08-05T16:00:00Z",
+     "source": "africanews.example",
+     "title": "Six miners dead after Mutare quarry collapse",
+     "excerpt": "Rescuers recovered the bodies on Wednesday, a day after the collapse.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "miners"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D02",
+   "family": "mines",
+   "tags": [
+    "consequence",
+    "cross-reference",
+    "passive-by"
+   ],
+   "note": "Quarry owner arrested on Friday.",
+   "gold": {
+    "action": "arrest",
+    "agents": [
+     "Zimbabwe police"
+    ],
+    "targets": [
+     "quarry owner"
+    ],
+    "countries": [
+     "Zimbabwe"
+    ],
+    "date": "2026-08-07"
+   },
+   "articles": [
+    {
+     "id": "n18d02-1",
+     "publishedAt": "2026-08-07T12:00:00Z",
+     "source": "harare.example",
+     "title": "Mutare quarry owner arrested by police after deadly collapse",
+     "excerpt": "He was detained on Friday over Tuesday's accident, which killed six workers.",
+     "annotation": {
+      "agents": [
+       [
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "quarry owner",
+        "owner"
+       ]
+      ],
+      "references": [
+       "2026-08-04"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D03",
+   "family": "mines",
+   "tags": [
+    "look-alike"
+   ],
+   "note": "Separate mine flood in Zambia the same week.",
+   "gold": {
+    "action": "mine flood",
+    "agents": [],
+    "targets": [
+     "Konkola mine"
+    ],
+    "countries": [
+     "Zambia"
+    ],
+    "date": "2026-08-06"
+   },
+   "articles": [
+    {
+     "id": "n18d03-1",
+     "publishedAt": "2026-08-06T10:00:00Z",
+     "source": "lusaka.example",
+     "title": "Flooding halts work at Zambia's Konkola copper mine",
+     "excerpt": "Water broke into the lower shafts on Thursday morning, the operator said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "Konkola copper mine",
+        "mine",
+        "shafts"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D04",
+   "family": "caucasus",
+   "tags": [
+    "reporting-verb",
+    "relative-day",
+    "accuse"
+   ],
+   "note": "Azerbaijan says Armenian forces shelled a village overnight.",
+   "gold": {
+    "action": "shelling",
+    "agents": [
+     "Armenian forces"
+    ],
+    "targets": [
+     "Azerbaijani village"
+    ],
+    "countries": [
+     "Azerbaijan",
+     "Armenia"
+    ],
+    "date": "2026-08-10"
+   },
+   "articles": [
+    {
+     "id": "n18d04-1",
+     "publishedAt": "2026-08-10T08:00:00Z",
+     "source": "caspian.example",
+     "title": "Azerbaijan accuses Armenian forces of shelling border village",
+     "excerpt": "The defence ministry in Baku said mortar rounds hit homes in Tovuz overnight.",
+     "annotation": {
+      "agents": [
+       [
+        "Armenian forces"
+       ]
+      ],
+      "targets": [
+       [
+        "homes",
+        "border village",
+        "village"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d04-2",
+     "publishedAt": "2026-08-10T13:00:00Z",
+     "source": "caucasuswire.example",
+     "title": "Homes damaged by Armenian mortar fire, Baku says",
+     "excerpt": "No casualties were reported from the shelling early on Monday.",
+     "annotation": {
+      "agents": [
+       [
+        "Armenian",
+        "Armenian mortar fire"
+       ]
+      ],
+      "targets": [
+       [
+        "homes"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D05",
+   "family": "caucasus",
+   "tags": [
+    "response",
+    "role-swap"
+   ],
+   "note": "Armenia denies and accuses Azerbaijan the next day.",
+   "gold": {
+    "action": "accusation",
+    "agents": [
+     "Armenia"
+    ],
+    "targets": [
+     "Azerbaijan"
+    ],
+    "countries": [
+     "Armenia",
+     "Azerbaijan"
+    ],
+    "date": "2026-08-11"
+   },
+   "articles": [
+    {
+     "id": "n18d05-1",
+     "publishedAt": "2026-08-11T09:00:00Z",
+     "source": "yerevan.example",
+     "title": "Armenia rejects shelling claim and accuses Azerbaijan of provocation",
+     "excerpt": "Yerevan said on Tuesday that Monday's allegation was invented.",
+     "annotation": {
+      "agents": [
+       [
+        "Armenia",
+        "Yerevan"
+       ]
+      ],
+      "targets": [
+       [
+        "Azerbaijan"
+       ]
+      ],
+      "references": [
+       "2026-08-10"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D06",
+   "family": "football",
+   "tags": [
+    "at-the-hands-of",
+    "passive"
+   ],
+   "note": "Morocco beat Senegal in a final.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Morocco"
+    ],
+    "targets": [
+     "Senegal"
+    ],
+    "countries": [
+     "Morocco",
+     "Senegal"
+    ],
+    "date": "2026-08-08"
+   },
+   "articles": [
+    {
+     "id": "n18d06-1",
+     "publishedAt": "2026-08-08T21:30:00Z",
+     "source": "afrosport.example",
+     "title": "Morocco beat Senegal 2-1 to lift African Nations trophy",
+     "excerpt": "Two goals in the second half won Saturday's final in Rabat.",
+     "annotation": {
+      "agents": [
+       [
+        "Morocco"
+       ]
+      ],
+      "targets": [
+       [
+        "Senegal"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d06-2",
+     "publishedAt": "2026-08-09T08:00:00Z",
+     "source": "dakar.example",
+     "title": "Senegal beaten by Morocco in Rabat final",
+     "excerpt": "Senegal's late goal was not enough as the hosts held on.",
+     "annotation": {
+      "agents": [
+       [
+        "Morocco",
+        "hosts"
+       ]
+      ],
+      "targets": [
+       [
+        "Senegal"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D07",
+   "family": "football",
+   "tags": [
+    "role-swap",
+    "cross-reference"
+   ],
+   "note": "Senegal beat Morocco in a friendly a week later.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Senegal"
+    ],
+    "targets": [
+     "Morocco"
+    ],
+    "countries": [
+     "Senegal",
+     "Morocco"
+    ],
+    "date": "2026-08-15"
+   },
+   "articles": [
+    {
+     "id": "n18d07-1",
+     "publishedAt": "2026-08-15T20:00:00Z",
+     "source": "afrosport.example",
+     "title": "Senegal gain revenge over Morocco in Dakar friendly",
+     "excerpt": "Senegal won 3-0 on Saturday, a week after losing the final to Morocco.",
+     "annotation": {
+      "agents": [
+       [
+        "Senegal"
+       ]
+      ],
+      "targets": [
+       [
+        "Morocco"
+       ]
+      ],
+      "references": [
+       "2026-08-08"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D08",
+   "family": "fintech",
+   "tags": [
+    "passive-by",
+    "possessive-target"
+   ],
+   "note": "A bank's systems are hacked on Sunday.",
+   "gold": {
+    "action": "cyberattack",
+    "agents": [
+     "hackers"
+    ],
+    "targets": [
+     "Banca Lusa"
+    ],
+    "countries": [
+     "Portugal"
+    ],
+    "date": "2026-08-09"
+   },
+   "articles": [
+    {
+     "id": "n18d08-1",
+     "publishedAt": "2026-08-10T07:00:00Z",
+     "source": "lisbon.example",
+     "title": "Banca Lusa's payment systems hit by hackers",
+     "excerpt": "The Portuguese lender said the intrusion began on Sunday afternoon.",
+     "annotation": {
+      "agents": [
+       [
+        "hackers"
+       ]
+      ],
+      "targets": [
+       [
+        "Banca Lusa",
+        "payment systems",
+        "lender"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d08-2",
+     "publishedAt": "2026-08-10T15:00:00Z",
+     "source": "fintechwire.example",
+     "title": "Hackers knock Portuguese lender offline for second day",
+     "excerpt": "Banca Lusa customers could not make transfers after Sunday's attack.",
+     "annotation": {
+      "agents": [
+       [
+        "hackers"
+       ]
+      ],
+      "targets": [
+       [
+        "Banca Lusa",
+        "Portuguese lender",
+        "lender"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D09",
+   "family": "fintech",
+   "tags": [
+    "look-alike",
+    "same-target",
+    "historical-reference"
+   ],
+   "note": "The same bank is fined over a 2021 breach.",
+   "gold": {
+    "action": "regulatory fine",
+    "agents": [
+     "Bank of Portugal"
+    ],
+    "targets": [
+     "Banca Lusa"
+    ],
+    "countries": [
+     "Portugal"
+    ],
+    "date": "2026-08-12"
+   },
+   "articles": [
+    {
+     "id": "n18d09-1",
+     "publishedAt": "2026-08-12T10:00:00Z",
+     "source": "lisbon.example",
+     "title": "Bank of Portugal fines Banca Lusa over 2021 data breach",
+     "excerpt": "The regulator imposed a penalty of 4 million euros on Wednesday for failures dating back five years.",
+     "annotation": {
+      "agents": [
+       [
+        "Bank of Portugal",
+        "regulator"
+       ]
+      ],
+      "targets": [
+       [
+        "Banca Lusa"
+       ]
+      ],
+      "references": [
+       "2021"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D10",
+   "family": "floods",
+   "tags": [
+    "commemoration",
+    "historical-reference"
+   ],
+   "note": "Germany marks five years since the 2021 floods.",
+   "gold": {
+    "action": "commemoration",
+    "agents": [
+     "residents"
+    ],
+    "targets": [],
+    "countries": [
+     "Germany"
+    ],
+    "date": "2026-08-14"
+   },
+   "articles": [
+    {
+     "id": "n18d10-1",
+     "publishedAt": "2026-08-14T12:00:00Z",
+     "source": "rhine.example",
+     "title": "Ahr valley remembers victims of 2021 floods",
+     "excerpt": "Residents laid wreaths on Friday at the memorial for the 135 people killed in July 2021.",
+     "annotation": {
+      "agents": [
+       [
+        "residents"
+       ]
+      ],
+      "targets": [],
+      "references": [
+       "2021-07"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D11",
+   "family": "floods",
+   "tags": [
+    "look-alike",
+    "yesterday"
+   ],
+   "note": "Flash floods hit Bavaria the day before.",
+   "gold": {
+    "action": "flash flood",
+    "agents": [],
+    "targets": [
+     "villages"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "date": "2026-08-13"
+   },
+   "articles": [
+    {
+     "id": "n18d11-1",
+     "publishedAt": "2026-08-14T09:00:00Z",
+     "source": "bavaria.example",
+     "title": "Flash floods swamp Bavarian villages after storms",
+     "excerpt": "Rivers burst their banks yesterday evening, forcing hundreds from their homes.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "villages",
+        "homes"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d11-2",
+     "publishedAt": "2026-08-14T15:00:00Z",
+     "source": "rhine.example",
+     "title": "Two dead in Bavaria floods",
+     "excerpt": "Firefighters pulled residents from cars on Thursday night as water rose.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "residents"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D12",
+   "family": "space",
+   "tags": [
+    "scheduled-future"
+   ],
+   "note": "A rocket launch scheduled for Friday.",
+   "gold": {
+    "action": "rocket launch",
+    "agents": [
+     "Rocket Lab"
+    ],
+    "targets": [
+     "Electron"
+    ],
+    "countries": [
+     "New Zealand"
+    ],
+    "date": "2026-08-21"
+   },
+   "articles": [
+    {
+     "id": "n18d12-1",
+     "publishedAt": "2026-08-18T09:00:00Z",
+     "source": "spaceflight.example",
+     "title": "Rocket Lab plans Friday launch from Mahia",
+     "excerpt": "The Electron rocket will carry an Earth-imaging satellite, the company said on Tuesday.",
+     "annotation": {
+      "agents": [
+       [
+        "Rocket Lab",
+        "company"
+       ]
+      ],
+      "targets": [
+       [
+        "Electron",
+        "satellite"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d12-2",
+     "publishedAt": "2026-08-21T06:00:00Z",
+     "source": "spaceflight.example",
+     "title": "Electron rocket reaches orbit on Friday",
+     "excerpt": "Rocket Lab deployed the satellite about an hour after lift-off.",
+     "annotation": {
+      "agents": [
+       [
+        "Rocket Lab"
+       ]
+      ],
+      "targets": [
+       [
+        "Electron rocket",
+        "satellite"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D13",
+   "family": "labour",
+   "tags": [
+    "scheduled-future",
+    "n-days-ago"
+   ],
+   "note": "Dockers walk out on Wednesday after a vote two weeks earlier.",
+   "gold": {
+    "action": "dock strike",
+    "agents": [
+     "dock workers"
+    ],
+    "targets": [
+     "Port of Antwerp"
+    ],
+    "countries": [
+     "Belgium"
+    ],
+    "date": "2026-08-19"
+   },
+   "articles": [
+    {
+     "id": "n18d13-1",
+     "publishedAt": "2026-08-19T07:00:00Z",
+     "source": "flanders.example",
+     "title": "Antwerp dockers walk out over automation plans",
+     "excerpt": "Union members voted for the strike two weeks ago, after talks with port operators collapsed.",
+     "annotation": {
+      "agents": [
+       [
+        "dockers",
+        "union members"
+       ]
+      ],
+      "targets": [
+       [
+        "port operators",
+        "Antwerp"
+       ]
+      ],
+      "references": [
+       "2026-08-05"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D14",
+   "family": "gulf",
+   "tags": [
+    "passive-by",
+    "nominalization"
+   ],
+   "note": "A tanker is seized by Iranian forces.",
+   "gold": {
+    "action": "vessel seizure",
+    "agents": [
+     "Iran"
+    ],
+    "targets": [
+     "Gulf Star"
+    ],
+    "countries": [
+     "Iran"
+    ],
+    "date": "2026-08-24"
+   },
+   "articles": [
+    {
+     "id": "n18d14-1",
+     "publishedAt": "2026-08-24T10:00:00Z",
+     "source": "gulfwire.example",
+     "title": "Tanker Gulf Star seized by Iranian forces in Strait of Hormuz",
+     "excerpt": "Revolutionary Guard boats surrounded the vessel on Monday morning, its owner said.",
+     "annotation": {
+      "agents": [
+       [
+        "Iranian forces",
+        "Revolutionary Guard",
+        "boats"
+       ]
+      ],
+      "targets": [
+       [
+        "Gulf Star",
+        "tanker",
+        "vessel"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d14-2",
+     "publishedAt": "2026-08-24T16:00:00Z",
+     "source": "maritime.example",
+     "title": "Iran's seizure of Gulf Star condemned by Britain",
+     "excerpt": "London called the boarding of the British-managed tanker illegal.",
+     "annotation": {
+      "agents": [
+       [
+        "Iran"
+       ]
+      ],
+      "targets": [
+       [
+        "Gulf Star",
+        "tanker"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D15",
+   "family": "gulf",
+   "tags": [
+    "consequence",
+    "cross-reference"
+   ],
+   "note": "Iran releases the tanker ten days later.",
+   "gold": {
+    "action": "vessel release",
+    "agents": [
+     "Iran"
+    ],
+    "targets": [
+     "Gulf Star"
+    ],
+    "countries": [
+     "Iran"
+    ],
+    "date": "2026-09-03"
+   },
+   "articles": [
+    {
+     "id": "n18d15-1",
+     "publishedAt": "2026-09-03T11:00:00Z",
+     "source": "gulfwire.example",
+     "title": "Iran frees Gulf Star tanker and its crew",
+     "excerpt": "The ship sailed from Bandar Abbas on Thursday, ten days after it was seized.",
+     "annotation": {
+      "agents": [
+       [
+        "Iran"
+       ]
+      ],
+      "targets": [
+       [
+        "Gulf Star",
+        "tanker",
+        "crew",
+        "ship"
+       ]
+      ],
+      "references": [
+       "2026-08-24"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "D16",
+   "family": "politics",
+   "tags": [
+    "explicit-date",
+    "late-report"
+   ],
+   "note": "A prime minister resigns on August 26.",
+   "gold": {
+    "action": "resignation",
+    "agents": [
+     "Andrius Kalnas"
+    ],
+    "targets": [],
+    "countries": [
+     "Lithuania"
+    ],
+    "date": "2026-08-26"
+   },
+   "articles": [
+    {
+     "id": "n18d16-1",
+     "publishedAt": "2026-08-26T14:00:00Z",
+     "source": "baltic.example",
+     "title": "Lithuanian prime minister Kalnas resigns",
+     "excerpt": "Andrius Kalnas stepped down on Wednesday after losing his coalition partner.",
+     "annotation": {
+      "agents": [
+       [
+        "Andrius Kalnas",
+        "Kalnas",
+        "prime minister"
+       ]
+      ],
+      "targets": [],
+      "references": []
+     }
+    },
+    {
+     "id": "n18d16-2",
+     "publishedAt": "2026-08-29T08:00:00Z",
+     "source": "eurowire.example",
+     "title": "Weekly digest: Kalnas exit leaves Vilnius in limbo",
+     "excerpt": "Since Kalnas resigned on August 26, coalition talks have stalled.",
+     "annotation": {
+      "agents": [
+       [
+        "Kalnas"
+       ]
+      ],
+      "targets": [],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D17",
+   "family": "protests",
+   "tags": [
+    "agentless-passive",
+    "common-noun-target"
+   ],
+   "note": "Protesters detained in Belgrade on Saturday.",
+   "gold": {
+    "action": "detentions",
+    "agents": [
+     "police"
+    ],
+    "targets": [
+     "protesters"
+    ],
+    "countries": [
+     "Serbia"
+    ],
+    "date": "2026-08-29"
+   },
+   "articles": [
+    {
+     "id": "n18d17-1",
+     "publishedAt": "2026-08-30T07:00:00Z",
+     "source": "balkan.example",
+     "title": "Dozens of protesters detained in Belgrade",
+     "excerpt": "Riot police cleared the square late on Saturday after demonstrators blocked a bridge.",
+     "annotation": {
+      "agents": [
+       [
+        "riot police",
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "protesters",
+        "demonstrators"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "D18",
+   "family": "singleton",
+   "tags": [
+    "no-target"
+   ],
+   "note": "A singer wins a festival prize.",
+   "gold": {
+    "action": "award",
+    "agents": [
+     "Ines Varga"
+    ],
+    "targets": [],
+    "countries": [
+     "Hungary"
+    ],
+    "date": "2026-08-16"
+   },
+   "articles": [
+    {
+     "id": "n18d18-1",
+     "publishedAt": "2026-08-17T09:00:00Z",
+     "source": "culture.example",
+     "title": "Hungarian singer Ines Varga wins Sziget newcomer prize",
+     "excerpt": "She received the award on Sunday night in Budapest.",
+     "annotation": {
+      "agents": [
+       [
+        "Ines Varga",
+        "singer"
+       ]
+      ],
+      "targets": [],
+      "references": []
+     }
+    }
+   ]
+  }
+ ]
+}

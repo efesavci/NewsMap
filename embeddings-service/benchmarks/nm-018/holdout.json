@@ -1,0 +1,2192 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional unless stated; place names, countries and well-known organisations are real. The Armero (1985) and Baia Mare (2000) references are historical facts used only as dated references. Sources use the reserved .example domain.",
+ "description": "NM-018 frozen held-out set for occurrence time and actor/target roles. Written and frozen before any NM-018 extractor code. Score once, after development; never tune on it.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Previews, updated tolls, later reports and rescues of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, counter-action, return leg or investigation. Separate incidents count as related only when an article refers to the other one.",
+  "unrelated": "Everything else, including look-alikes that share the actors, roles, country, action or week but no explicit link."
+ },
+ "annotation": {
+  "agents": "Per article: participants of the article's main event that carry it out or win it (person, group, organisation, country or a vehicle or weapon acting for one). Each entry lists acceptable surface forms in that article.",
+  "targets": "Per article: concrete participants acted upon, harmed, seized, defeated or undergoing the event (people, groups, organisations, countries, vessels, vehicles, structures, products). Abstract things and places are never actors. Reporting sources are not participants.",
+  "references": "Per article: dates of other occurrences the article mentions, as YYYY, YYYY-MM or YYYY-MM-DD. The event's own date is not a reference.",
+  "occurrence": "The event's gold date is the local calendar day the main event happened (for a preview, the scheduled day)."
+ },
+ "related": [
+  {
+   "a": "N01",
+   "b": "N02"
+  },
+  {
+   "a": "N04",
+   "b": "N05"
+  },
+  {
+   "a": "N05",
+   "b": "N06"
+  },
+  {
+   "a": "N07",
+   "b": "N08"
+  },
+  {
+   "a": "N10",
+   "b": "N11"
+  },
+  {
+   "a": "N12",
+   "b": "N13"
+  },
+  {
+   "a": "N17",
+   "b": "N18"
+  },
+  {
+   "a": "N20",
+   "b": "N21"
+  },
+  {
+   "a": "N23",
+   "b": "N24"
+  },
+  {
+   "a": "N26",
+   "b": "N27"
+  },
+  {
+   "a": "N31",
+   "b": "N32"
+  }
+ ],
+ "events": [
+  {
+   "key": "N01",
+   "family": "gulf-piracy",
+   "tags": [
+    "passive",
+    "common-noun-actor",
+    "relative-day"
+   ],
+   "note": "Pirates seize a tanker off Benin early on Tuesday.",
+   "gold": {
+    "action": "vessel hijacking",
+    "agents": [
+     "pirates"
+    ],
+    "targets": [
+     "Kestrel Dawn"
+    ],
+    "countries": [
+     "Benin"
+    ],
+    "date": "2026-11-03"
+   },
+   "articles": [
+    {
+     "id": "n18h01-1",
+     "publishedAt": "2026-11-03T14:00:00Z",
+     "source": "coastwire.example",
+     "title": "Tanker Kestrel Dawn boarded by pirates off Benin",
+     "excerpt": "COTONOU (wire) - Armed men climbed aboard the Liberian-flagged tanker early on Tuesday, about 60 nautical miles south of Cotonou, a maritime security firm said.",
+     "annotation": {
+      "agents": [
+       [
+        "pirates",
+        "armed men"
+       ]
+      ],
+      "targets": [
+       [
+        "Kestrel Dawn",
+        "tanker"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h01-2",
+     "publishedAt": "2026-11-04T07:30:00Z",
+     "source": "shipping.example",
+     "title": "Crew of hijacked tanker held in Gulf of Guinea",
+     "excerpt": "The 19 sailors on the Kestrel Dawn have not been heard from since pirates took control of the vessel on Tuesday, its Greek manager said.",
+     "annotation": {
+      "agents": [
+       [
+        "pirates"
+       ]
+      ],
+      "targets": [
+       [
+        "Kestrel Dawn",
+        "tanker",
+        "vessel",
+        "crew",
+        "sailors"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N02",
+   "family": "gulf-piracy",
+   "tags": [
+    "consequence",
+    "role-swap",
+    "cross-reference"
+   ],
+   "note": "Nigerian special forces retake the tanker three days later and arrest the pirates.",
+   "gold": {
+    "action": "rescue operation",
+    "agents": [
+     "Nigerian navy"
+    ],
+    "targets": [
+     "Kestrel Dawn crew",
+     "pirates"
+    ],
+    "countries": [
+     "Nigeria",
+     "Benin"
+    ],
+    "date": "2026-11-06"
+   },
+   "articles": [
+    {
+     "id": "n18h02-1",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "source": "lagosdaily.example",
+     "title": "Nigerian navy storms hijacked tanker, frees 19 sailors",
+     "excerpt": "Special forces retook the Kestrel Dawn on Friday afternoon, three days after it was seized off Benin, a navy spokesman said.",
+     "annotation": {
+      "agents": [
+       [
+        "Nigerian navy",
+        "navy",
+        "special forces"
+       ]
+      ],
+      "targets": [
+       [
+        "sailors",
+        "Kestrel Dawn",
+        "tanker",
+        "crew"
+       ]
+      ],
+      "references": [
+       "2026-11-03"
+      ]
+     }
+    },
+    {
+     "id": "n18h02-2",
+     "publishedAt": "2026-11-07T09:00:00Z",
+     "source": "coastwire.example",
+     "title": "Kestrel Dawn sailors freed as pirates are arrested",
+     "excerpt": "Six suspects were detained by naval commandos during Friday's operation, in which no crew members were hurt.",
+     "annotation": {
+      "agents": [
+       [
+        "naval commandos",
+        "navy",
+        "commandos"
+       ]
+      ],
+      "targets": [
+       [
+        "sailors",
+        "crew",
+        "Kestrel Dawn"
+       ],
+       [
+        "pirates",
+        "suspects"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N03",
+   "family": "gulf-piracy",
+   "tags": [
+    "look-alike",
+    "night-before",
+    "agentless-headline"
+   ],
+   "note": "Separate kidnapping from a Ghanaian trawler on Wednesday night; no link to the Benin hijacking.",
+   "gold": {
+    "action": "kidnapping at sea",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "Mariama crew"
+    ],
+    "countries": [
+     "Ghana"
+    ],
+    "date": "2026-11-04"
+   },
+   "articles": [
+    {
+     "id": "n18h03-1",
+     "publishedAt": "2026-11-05T11:00:00Z",
+     "source": "accra.example",
+     "title": "Five fishermen kidnapped from trawler off Ghana",
+     "excerpt": "Gunmen in a speedboat raided the Ghanaian-flagged Mariama on Wednesday night and took five crew members, Ghana's navy said.",
+     "annotation": {
+      "agents": [
+       [
+        "gunmen"
+       ]
+      ],
+      "targets": [
+       [
+        "fishermen",
+        "trawler",
+        "Mariama",
+        "crew members"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h03-2",
+     "publishedAt": "2026-11-05T16:00:00Z",
+     "source": "shipping.example",
+     "title": "Ghana navy hunts for abducted trawler crew",
+     "excerpt": "The raid on the Mariama late on Wednesday was the first kidnapping in Ghanaian waters this year.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "trawler crew",
+        "crew",
+        "Mariama"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N04",
+   "family": "cyanide-spill",
+   "tags": [
+    "late-report",
+    "historical-reference",
+    "own-event-possessive",
+    "unaccusative"
+   ],
+   "note": "A tailings dam gives way late on Monday; every report is published on a later day.",
+   "gold": {
+    "action": "dam failure",
+    "agents": [],
+    "targets": [
+     "tailings dam"
+    ],
+    "countries": [
+     "Romania"
+    ],
+    "date": "2026-11-09"
+   },
+   "articles": [
+    {
+     "id": "n18h04-1",
+     "publishedAt": "2026-11-10T06:00:00Z",
+     "source": "eurowire.example",
+     "title": "Tailings dam bursts at Romanian gold mine, cyanide reaches river",
+     "excerpt": "BAIA MARE, Romania (wire) - A wall of the waste reservoir gave way late on Monday, sending contaminated water into the Somes river, local officials said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "tailings dam",
+        "dam",
+        "waste reservoir"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h04-2",
+     "publishedAt": "2026-11-10T15:00:00Z",
+     "source": "bucharest.example",
+     "title": "Romania declares emergency in Maramures after cyanide spill",
+     "excerpt": "Authorities closed water intakes along the Somes after Monday's dam failure at the Aurul Nou mine.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "dam",
+        "Aurul Nou mine"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h04-3",
+     "publishedAt": "2026-11-11T08:00:00Z",
+     "source": "greenpost.example",
+     "title": "Maramures spill is the worst since the 2000 Baia Mare disaster, ecologists say",
+     "excerpt": "Monday night's breach released far less cyanide than the 100,000 cubic metres spilled in January 2000.",
+     "annotation": {
+      "agents": [],
+      "targets": [],
+      "references": [
+       "2000-01"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N05",
+   "family": "cyanide-spill",
+   "tags": [
+    "consequence",
+    "cross-reference",
+    "weekday-possessive"
+   ],
+   "note": "Hungary demands compensation on Friday for the spill.",
+   "gold": {
+    "action": "compensation demand",
+    "agents": [
+     "Hungary"
+    ],
+    "targets": [
+     "Romania"
+    ],
+    "countries": [
+     "Hungary",
+     "Romania"
+    ],
+    "date": "2026-11-13"
+   },
+   "articles": [
+    {
+     "id": "n18h05-1",
+     "publishedAt": "2026-11-13T10:00:00Z",
+     "source": "budapest.example",
+     "title": "Hungary demands compensation from Romania over Tisza cyanide",
+     "excerpt": "Budapest said on Friday that poison from Monday's mine accident had killed tonnes of fish downstream.",
+     "annotation": {
+      "agents": [
+       [
+        "Hungary",
+        "Budapest"
+       ]
+      ],
+      "targets": [
+       [
+        "Romania"
+       ]
+      ],
+      "references": [
+       "2026-11-09"
+      ]
+     }
+    },
+    {
+     "id": "n18h05-2",
+     "publishedAt": "2026-11-13T17:00:00Z",
+     "source": "eurowire.example",
+     "title": "Romania faces Hungarian bill for river damage",
+     "excerpt": "The Hungarian government asked Bucharest to pay for the clean-up of the Tisza, four days after the dam burst.",
+     "annotation": {
+      "agents": [
+       [
+        "Hungarian government",
+        "Hungary",
+        "Hungarian"
+       ]
+      ],
+      "targets": [
+       [
+        "Romania",
+        "Bucharest"
+       ]
+      ],
+      "references": [
+       "2026-11-09"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N06",
+   "family": "cyanide-spill",
+   "tags": [
+    "response",
+    "role-swap"
+   ],
+   "note": "Romania rejects Hungary's claim the next day.",
+   "gold": {
+    "action": "claim rejection",
+    "agents": [
+     "Romania"
+    ],
+    "targets": [
+     "Hungary"
+    ],
+    "countries": [
+     "Romania",
+     "Hungary"
+    ],
+    "date": "2026-11-14"
+   },
+   "articles": [
+    {
+     "id": "n18h06-1",
+     "publishedAt": "2026-11-14T12:00:00Z",
+     "source": "bucharest.example",
+     "title": "Romania rejects Hungarian claim for spill damages",
+     "excerpt": "Bucharest said on Saturday that the cyanide plume had been diluted to safe levels before it crossed the border.",
+     "annotation": {
+      "agents": [
+       [
+        "Romania",
+        "Bucharest"
+       ]
+      ],
+      "targets": [
+       [
+        "Hungary",
+        "Hungarian claim"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N07",
+   "family": "chile-peru",
+   "tags": [
+    "passive",
+    "yesterday",
+    "historical-reference"
+   ],
+   "note": "Chile files a WTO complaint against Peru on Wednesday.",
+   "gold": {
+    "action": "trade complaint",
+    "agents": [
+     "Chile"
+    ],
+    "targets": [
+     "Peru"
+    ],
+    "countries": [
+     "Chile",
+     "Peru"
+    ],
+    "date": "2026-11-04"
+   },
+   "articles": [
+    {
+     "id": "n18h07-1",
+     "publishedAt": "2026-11-04T13:00:00Z",
+     "source": "andes.example",
+     "title": "Chile takes Peru to WTO over anchovy quotas",
+     "excerpt": "Santiago said on Wednesday that Lima's new landing rules discriminate against Chilean trawlers.",
+     "annotation": {
+      "agents": [
+       [
+        "Chile",
+        "Santiago"
+       ]
+      ],
+      "targets": [
+       [
+        "Peru",
+        "Lima"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h07-2",
+     "publishedAt": "2026-11-05T09:00:00Z",
+     "source": "tradewatch.example",
+     "title": "Peru hit with WTO complaint by Chile over fishing rules",
+     "excerpt": "The dispute, filed yesterday in Geneva, is the first between the neighbours since 2014.",
+     "annotation": {
+      "agents": [
+       [
+        "Chile"
+       ]
+      ],
+      "targets": [
+       [
+        "Peru"
+       ]
+      ],
+      "references": [
+       "2014"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N08",
+   "family": "chile-peru",
+   "tags": [
+    "counter-action",
+    "role-swap",
+    "n-days-ago",
+    "passive"
+   ],
+   "note": "Peru files a counter-complaint against Chile eight days later.",
+   "gold": {
+    "action": "trade complaint",
+    "agents": [
+     "Peru"
+    ],
+    "targets": [
+     "Chile"
+    ],
+    "countries": [
+     "Peru",
+     "Chile"
+    ],
+    "date": "2026-11-12"
+   },
+   "articles": [
+    {
+     "id": "n18h08-1",
+     "publishedAt": "2026-11-12T15:00:00Z",
+     "source": "andes.example",
+     "title": "Peru hits back with WTO case against Chile",
+     "excerpt": "Lima's counter-complaint targets Chilean fishing subsidies and comes eight days after Chile's own filing.",
+     "annotation": {
+      "agents": [
+       [
+        "Peru",
+        "Lima"
+       ]
+      ],
+      "targets": [
+       [
+        "Chile"
+       ]
+      ],
+      "references": [
+       "2026-11-04"
+      ]
+     }
+    },
+    {
+     "id": "n18h08-2",
+     "publishedAt": "2026-11-13T08:00:00Z",
+     "source": "tradewatch.example",
+     "title": "Chile targeted in Peruvian trade complaint",
+     "excerpt": "Peru's government lodged the case at the World Trade Organization on Thursday.",
+     "annotation": {
+      "agents": [
+       [
+        "Peru",
+        "Peruvian",
+        "Peru's government"
+       ]
+      ],
+      "targets": [
+       [
+        "Chile"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N09",
+   "family": "chile-peru",
+   "tags": [
+    "look-alike",
+    "joint-actors"
+   ],
+   "note": "Chile and Peru sign an unrelated lithium pact in the same week.",
+   "gold": {
+    "action": "agreement signing",
+    "agents": [
+     "Chile",
+     "Peru"
+    ],
+    "targets": [],
+    "countries": [
+     "Chile",
+     "Peru"
+    ],
+    "date": "2026-11-06"
+   },
+   "articles": [
+    {
+     "id": "n18h09-1",
+     "publishedAt": "2026-11-06T11:00:00Z",
+     "source": "andes.example",
+     "title": "Chile and Peru sign lithium cooperation pact",
+     "excerpt": "The two presidents signed the agreement in Arica on Friday, setting aside the fishing dispute.",
+     "annotation": {
+      "agents": [
+       [
+        "Chile"
+       ],
+       [
+        "Peru"
+       ]
+      ],
+      "targets": [],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N10",
+   "family": "nepal-avalanche",
+   "tags": [
+    "late-report",
+    "historical-reference",
+    "a-day-after"
+   ],
+   "note": "Avalanche hits a Manaslu camp early on Saturday; victims are named five days later.",
+   "gold": {
+    "action": "avalanche",
+    "agents": [],
+    "targets": [
+     "climbers"
+    ],
+    "countries": [
+     "Nepal"
+    ],
+    "date": "2026-11-07"
+   },
+   "articles": [
+    {
+     "id": "n18h10-1",
+     "publishedAt": "2026-11-07T10:30:00Z",
+     "source": "himalaya.example",
+     "title": "Avalanche buries trekkers near Nepal's Manaslu base camp",
+     "excerpt": "KATHMANDU (wire) - At least seven people were missing after the snow slide struck the camp early on Saturday, police said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "trekkers",
+        "people",
+        "camp"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h10-2",
+     "publishedAt": "2026-11-08T05:00:00Z",
+     "source": "kathmandupost.example",
+     "title": "Rescuers recover bodies of five climbers on Manaslu",
+     "excerpt": "Helicopters resumed the search at first light, a day after the avalanche swept through the camp.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "climbers",
+        "camp"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h10-3",
+     "publishedAt": "2026-11-12T09:00:00Z",
+     "source": "himalaya.example",
+     "title": "Nepal names five climbers killed in last Saturday's avalanche",
+     "excerpt": "The government said the camp had been pitched on a slope flagged as unsafe after the 2012 avalanche there.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "climbers"
+       ]
+      ],
+      "references": [
+       "2012"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N11",
+   "family": "nepal-avalanche",
+   "tags": [
+    "look-alike",
+    "cross-reference",
+    "n-days-after"
+   ],
+   "note": "A second avalanche four days later kills porters elsewhere in Nepal; reports refer to Manaslu.",
+   "gold": {
+    "action": "avalanche",
+    "agents": [],
+    "targets": [
+     "porters"
+    ],
+    "countries": [
+     "Nepal"
+    ],
+    "date": "2026-11-11"
+   },
+   "articles": [
+    {
+     "id": "n18h11-1",
+     "publishedAt": "2026-11-11T12:00:00Z",
+     "source": "kathmandupost.example",
+     "title": "Avalanche kills three porters in Nepal's Langtang valley",
+     "excerpt": "The slide on Wednesday came four days after the Manaslu disaster that killed five climbers.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "porters"
+       ]
+      ],
+      "references": [
+       "2026-11-07"
+      ]
+     }
+    },
+    {
+     "id": "n18h11-2",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "source": "himalaya.example",
+     "title": "Snow slide sweeps three porters off Langtang trail",
+     "excerpt": "Nepal's tourism board said the group was hit early on Wednesday on the way to Kyanjin Gompa.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "porters",
+        "group"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N12",
+   "family": "dhaka-unrest",
+   "tags": [
+    "common-noun-actor",
+    "by-agent-in-excerpt"
+   ],
+   "note": "Police break up an opposition rally on Sunday.",
+   "gold": {
+    "action": "crackdown",
+    "agents": [
+     "police"
+    ],
+    "targets": [
+     "BNP supporters"
+    ],
+    "countries": [
+     "Bangladesh"
+    ],
+    "date": "2026-11-15"
+   },
+   "articles": [
+    {
+     "id": "n18h12-1",
+     "publishedAt": "2026-11-15T13:00:00Z",
+     "source": "dhakawire.example",
+     "title": "Police fire tear gas at BNP rally in Dhaka",
+     "excerpt": "Officers moved against thousands of opposition supporters gathered near the party's headquarters on Sunday.",
+     "annotation": {
+      "agents": [
+       [
+        "police",
+        "officers"
+       ]
+      ],
+      "targets": [
+       [
+        "opposition supporters",
+        "supporters",
+        "BNP"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h12-2",
+     "publishedAt": "2026-11-15T19:00:00Z",
+     "source": "southasia.example",
+     "title": "Dozens hurt as Bangladesh opposition rally is broken up",
+     "excerpt": "Party officials said 40 activists were injured by rubber bullets fired by police.",
+     "annotation": {
+      "agents": [
+       [
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "activists",
+        "opposition",
+        "BNP"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N13",
+   "family": "dhaka-unrest",
+   "tags": [
+    "response",
+    "role-swap",
+    "reporting-verb",
+    "blame"
+   ],
+   "note": "Opposition activists torch buses on Monday, a day after the crackdown.",
+   "gold": {
+    "action": "arson",
+    "agents": [
+     "BNP activists"
+    ],
+    "targets": [
+     "buses"
+    ],
+    "countries": [
+     "Bangladesh"
+    ],
+    "date": "2026-11-16"
+   },
+   "articles": [
+    {
+     "id": "n18h13-1",
+     "publishedAt": "2026-11-16T10:00:00Z",
+     "source": "dhakawire.example",
+     "title": "Buses torched as opposition enforces general strike in Dhaka",
+     "excerpt": "Activists set fire to at least six buses on Monday, a day after police broke up their rally.",
+     "annotation": {
+      "agents": [
+       [
+        "activists",
+        "opposition",
+        "BNP"
+       ]
+      ],
+      "targets": [
+       [
+        "buses"
+       ]
+      ],
+      "references": [
+       "2026-11-15"
+      ]
+     }
+    },
+    {
+     "id": "n18h13-2",
+     "publishedAt": "2026-11-16T15:00:00Z",
+     "source": "southasia.example",
+     "title": "Bangladesh blames opposition for arson attacks on buses",
+     "excerpt": "The home ministry said BNP activists were behind the fires, which injured two drivers.",
+     "annotation": {
+      "agents": [
+       [
+        "BNP activists",
+        "opposition",
+        "BNP",
+        "activists"
+       ]
+      ],
+      "targets": [
+       [
+        "buses",
+        "drivers"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N14",
+   "family": "dhaka-unrest",
+   "tags": [
+    "look-alike",
+    "passive-headline",
+    "historical-reference",
+    "before-dawn"
+   ],
+   "note": "Police detain a BNP leader on Thursday; no article links it to the arson.",
+   "gold": {
+    "action": "arrest",
+    "agents": [
+     "police"
+    ],
+    "targets": [
+     "Rahim Chowdhury"
+    ],
+    "countries": [
+     "Bangladesh"
+    ],
+    "date": "2026-11-19"
+   },
+   "articles": [
+    {
+     "id": "n18h14-1",
+     "publishedAt": "2026-11-19T09:00:00Z",
+     "source": "dhakawire.example",
+     "title": "Bangladesh police detain senior BNP leader Rahim Chowdhury",
+     "excerpt": "He was picked up at his home in Gulshan before dawn on Thursday, his lawyer said.",
+     "annotation": {
+      "agents": [
+       [
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "Rahim Chowdhury",
+        "BNP leader",
+        "Chowdhury"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h14-2",
+     "publishedAt": "2026-11-19T14:00:00Z",
+     "source": "southasia.example",
+     "title": "Opposition figure Chowdhury held by detectives in Dhaka",
+     "excerpt": "The arrest warrant cites a corruption case from 2018, police said.",
+     "annotation": {
+      "agents": [
+       [
+        "detectives",
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "Chowdhury",
+        "opposition figure"
+       ]
+      ],
+      "references": [
+       "2018"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N15",
+   "family": "launches",
+   "tags": [
+    "scheduled-future",
+    "preview"
+   ],
+   "note": "India launches a satellite on Thursday; the first report is a preview on Monday.",
+   "gold": {
+    "action": "satellite launch",
+    "agents": [
+     "ISRO"
+    ],
+    "targets": [
+     "Oceansat-4"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-11-19"
+   },
+   "articles": [
+    {
+     "id": "n18h15-1",
+     "publishedAt": "2026-11-16T08:00:00Z",
+     "source": "spacenews.example",
+     "title": "ISRO sets Thursday launch for Oceansat-4",
+     "excerpt": "The PSLV rocket will lift off from Sriharikota at 10:15 local time, the space agency said on Monday.",
+     "annotation": {
+      "agents": [
+       [
+        "ISRO",
+        "space agency",
+        "PSLV",
+        "rocket"
+       ]
+      ],
+      "targets": [
+       [
+        "Oceansat-4"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h15-2",
+     "publishedAt": "2026-11-19T06:30:00Z",
+     "source": "orbit.example",
+     "title": "PSLV puts Oceansat-4 into orbit",
+     "excerpt": "India's workhorse rocket lifted off from Sriharikota on Thursday morning and released the ocean-monitoring satellite 18 minutes later.",
+     "annotation": {
+      "agents": [
+       [
+        "PSLV",
+        "rocket",
+        "ISRO"
+       ]
+      ],
+      "targets": [
+       [
+        "Oceansat-4",
+        "satellite"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N16",
+   "family": "launches",
+   "tags": [
+    "timezone",
+    "historical-reference"
+   ],
+   "note": "Japan destroys an H3 rocket on Wednesday morning local time; published early UTC.",
+   "gold": {
+    "action": "launch failure",
+    "agents": [
+     "JAXA"
+    ],
+    "targets": [
+     "H3 rocket"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "date": "2026-11-18"
+   },
+   "articles": [
+    {
+     "id": "n18h16-1",
+     "publishedAt": "2026-11-18T02:00:00Z",
+     "source": "orbit.example",
+     "title": "JAXA destroys H3 rocket after engine fault",
+     "excerpt": "Controllers sent the self-destruct command minutes after lift-off from Tanegashima on Wednesday morning.",
+     "annotation": {
+      "agents": [
+       [
+        "JAXA",
+        "controllers"
+       ]
+      ],
+      "targets": [
+       [
+        "H3 rocket",
+        "H3",
+        "rocket"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h16-2",
+     "publishedAt": "2026-11-18T09:00:00Z",
+     "source": "spacenews.example",
+     "title": "Japan's H3 lost with weather satellite aboard",
+     "excerpt": "It was the first H3 failure since the rocket's 2023 debut, which also ended with a destruct command.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "H3",
+        "weather satellite"
+       ]
+      ],
+      "references": [
+       "2023"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N17",
+   "family": "pacific-rugby",
+   "tags": [
+    "at-the-hands-of",
+    "timezone",
+    "role-swap-source"
+   ],
+   "note": "Fiji beat Samoa in Suva on Saturday local time.",
+   "gold": {
+    "action": "rugby match",
+    "agents": [
+     "Fiji"
+    ],
+    "targets": [
+     "Samoa"
+    ],
+    "countries": [
+     "Fiji",
+     "Samoa"
+    ],
+    "date": "2026-11-07"
+   },
+   "articles": [
+    {
+     "id": "n18h17-1",
+     "publishedAt": "2026-11-07T09:00:00Z",
+     "source": "pacificsport.example",
+     "title": "Fiji thrash Samoa 41-12 in Suva",
+     "excerpt": "Fiji's backs scored four of their six tries in the second half.",
+     "annotation": {
+      "agents": [
+       [
+        "Fiji"
+       ]
+      ],
+      "targets": [
+       [
+        "Samoa"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h17-2",
+     "publishedAt": "2026-11-08T07:00:00Z",
+     "source": "islandtimes.example",
+     "title": "Samoa suffer heavy defeat at the hands of Fiji",
+     "excerpt": "Fiji ran in six tries in Suva on Saturday to win the Pacific Nations opener 41-12.",
+     "annotation": {
+      "agents": [
+       [
+        "Fiji"
+       ]
+      ],
+      "targets": [
+       [
+        "Samoa"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N18",
+   "family": "pacific-rugby",
+   "tags": [
+    "return-leg",
+    "role-swap",
+    "passive",
+    "cross-reference"
+   ],
+   "note": "Samoa beat Fiji in the return match a week later.",
+   "gold": {
+    "action": "rugby match",
+    "agents": [
+     "Samoa"
+    ],
+    "targets": [
+     "Fiji"
+    ],
+    "countries": [
+     "Samoa",
+     "Fiji"
+    ],
+    "date": "2026-11-14"
+   },
+   "articles": [
+    {
+     "id": "n18h18-1",
+     "publishedAt": "2026-11-14T08:00:00Z",
+     "source": "pacificsport.example",
+     "title": "Samoa stun Fiji 20-17 in Apia",
+     "excerpt": "Samoa avenged last week's 41-12 loss in Suva with a late try on Saturday.",
+     "annotation": {
+      "agents": [
+       [
+        "Samoa"
+       ]
+      ],
+      "targets": [
+       [
+        "Fiji"
+       ]
+      ],
+      "references": [
+       "2026-11-07"
+      ]
+     }
+    },
+    {
+     "id": "n18h18-2",
+     "publishedAt": "2026-11-14T10:00:00Z",
+     "source": "islandtimes.example",
+     "title": "Fiji beaten by Samoa as Pacific Nations race tightens",
+     "excerpt": "A penalty try in the 78th minute decided the return match in Apia.",
+     "annotation": {
+      "agents": [
+       [
+        "Samoa"
+       ]
+      ],
+      "targets": [
+       [
+        "Fiji"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N19",
+   "family": "pacific-rugby",
+   "tags": [
+    "look-alike",
+    "same-roles"
+   ],
+   "note": "Fiji's women beat Samoa midweek: same actors and roles, different event.",
+   "gold": {
+    "action": "rugby match",
+    "agents": [
+     "Fiji women"
+    ],
+    "targets": [
+     "Samoa"
+    ],
+    "countries": [
+     "Fiji",
+     "Samoa"
+    ],
+    "date": "2026-11-11"
+   },
+   "articles": [
+    {
+     "id": "n18h19-1",
+     "publishedAt": "2026-11-11T08:00:00Z",
+     "source": "pacificsport.example",
+     "title": "Fiji women beat Samoa 28-5 in Lautoka",
+     "excerpt": "The Fijiana side scored four tries in Wednesday's Oceania championship opener.",
+     "annotation": {
+      "agents": [
+       [
+        "Fiji women",
+        "Fijiana",
+        "Fiji"
+       ]
+      ],
+      "targets": [
+       [
+        "Samoa"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N20",
+   "family": "nordic-cyber",
+   "tags": [
+    "passive-by",
+    "month-reference"
+   ],
+   "note": "A ransomware gang publishes hospital records on Monday after an intrusion last month.",
+   "gold": {
+    "action": "data leak",
+    "agents": [
+     "BlackVeil"
+    ],
+    "targets": [
+     "Region Zealand"
+    ],
+    "countries": [
+     "Denmark"
+    ],
+    "date": "2026-11-02"
+   },
+   "articles": [
+    {
+     "id": "n18h20-1",
+     "publishedAt": "2026-11-02T12:00:00Z",
+     "source": "nordictech.example",
+     "title": "Danish hospital files dumped online by BlackVeil gang",
+     "excerpt": "Region Zealand said the data, stolen in an intrusion detected last month, appeared on a leak site on Monday.",
+     "annotation": {
+      "agents": [
+       [
+        "BlackVeil",
+        "BlackVeil gang",
+        "gang"
+       ]
+      ],
+      "targets": [
+       [
+        "Danish hospital",
+        "Region Zealand",
+        "hospitals"
+       ]
+      ],
+      "references": [
+       "2026-10"
+      ]
+     }
+    },
+    {
+     "id": "n18h20-2",
+     "publishedAt": "2026-11-02T17:00:00Z",
+     "source": "copenhagen.example",
+     "title": "Region Zealand confirms leak of 300,000 patient records",
+     "excerpt": "The ransomware group published the files after the region refused to pay, officials said.",
+     "annotation": {
+      "agents": [
+       [
+        "ransomware group",
+        "BlackVeil",
+        "group"
+       ]
+      ],
+      "targets": [
+       [
+        "Region Zealand",
+        "region"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N21",
+   "family": "nordic-cyber",
+   "tags": [
+    "consequence",
+    "yesterday-implicit",
+    "common-noun-target"
+   ],
+   "note": "Police arrest a teenager over the leak on Wednesday; reported Thursday.",
+   "gold": {
+    "action": "arrest",
+    "agents": [
+     "Copenhagen police"
+    ],
+    "targets": [
+     "teenager"
+    ],
+    "countries": [
+     "Denmark"
+    ],
+    "date": "2026-11-04"
+   },
+   "articles": [
+    {
+     "id": "n18h21-1",
+     "publishedAt": "2026-11-05T11:00:00Z",
+     "source": "copenhagen.example",
+     "title": "Teenager arrested over Region Zealand hospital hack",
+     "excerpt": "Copenhagen police said the 17-year-old was detained on Wednesday in connection with the leak of patient records.",
+     "annotation": {
+      "agents": [
+       [
+        "Copenhagen police",
+        "police"
+       ]
+      ],
+      "targets": [
+       [
+        "teenager",
+        "17-year-old"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N22",
+   "family": "nordic-cyber",
+   "tags": [
+    "look-alike",
+    "ongoing",
+    "evening-start"
+   ],
+   "note": "A Swedish pharmacy chain is hit by a cyberattack that began on Sunday evening.",
+   "gold": {
+    "action": "cyberattack",
+    "agents": [],
+    "targets": [
+     "Apotek Nord"
+    ],
+    "countries": [
+     "Sweden"
+    ],
+    "date": "2026-11-01"
+   },
+   "articles": [
+    {
+     "id": "n18h22-1",
+     "publishedAt": "2026-11-03T10:00:00Z",
+     "source": "nordictech.example",
+     "title": "Swedish pharmacy chain Apotek Nord hit by cyberattack",
+     "excerpt": "Its online orders were offline for a second day after the attack, which began on Sunday evening.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "Apotek Nord",
+        "pharmacy chain"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N23",
+   "family": "philippine-boats",
+   "tags": [
+    "timezone",
+    "before-midnight",
+    "rescue-subevent"
+   ],
+   "note": "A ferry fire breaks out shortly before midnight on Friday local time.",
+   "gold": {
+    "action": "ferry fire",
+    "agents": [],
+    "targets": [
+     "MV Lady of Grace"
+    ],
+    "countries": [
+     "Philippines"
+    ],
+    "date": "2026-11-20"
+   },
+   "articles": [
+    {
+     "id": "n18h23-1",
+     "publishedAt": "2026-11-21T01:00:00Z",
+     "source": "manilawire.example",
+     "title": "Fire tears through ferry off Mindoro, nine dead",
+     "excerpt": "MANILA (wire) - The blaze broke out shortly before midnight on Friday as the MV Lady of Grace sailed for Batangas, the coast guard said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "ferry",
+        "MV Lady of Grace",
+        "Lady of Grace"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h23-2",
+     "publishedAt": "2026-11-21T11:00:00Z",
+     "source": "islandnews.example",
+     "title": "Survivors describe panic as fire engulfed ferry Lady of Grace",
+     "excerpt": "Passengers said the fire started in the engine room late on Friday night, as the coast guard pulled 210 people from the sea.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "Lady of Grace",
+        "ferry"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N24",
+   "family": "philippine-boats",
+   "tags": [
+    "consequence",
+    "cross-reference"
+   ],
+   "note": "The maritime regulator suspends the ferry operator on Monday.",
+   "gold": {
+    "action": "operator suspension",
+    "agents": [
+     "Maritime Industry Authority"
+    ],
+    "targets": [
+     "ferry operator"
+    ],
+    "countries": [
+     "Philippines"
+    ],
+    "date": "2026-11-23"
+   },
+   "articles": [
+    {
+     "id": "n18h24-1",
+     "publishedAt": "2026-11-23T08:00:00Z",
+     "source": "manilawire.example",
+     "title": "Philippine maritime regulator suspends Lady of Grace operator",
+     "excerpt": "The Maritime Industry Authority ordered the company's 11 vessels to stay in port on Monday, three days after Friday's deadly fire.",
+     "annotation": {
+      "agents": [
+       [
+        "Maritime Industry Authority",
+        "maritime regulator",
+        "regulator"
+       ]
+      ],
+      "targets": [
+       [
+        "operator",
+        "company",
+        "vessels"
+       ]
+      ],
+      "references": [
+       "2026-11-20"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N25",
+   "family": "philippine-boats",
+   "tags": [
+    "look-alike",
+    "natural-cause"
+   ],
+   "note": "An outrigger capsizes on Sunday in the same country and week.",
+   "gold": {
+    "action": "capsizing",
+    "agents": [],
+    "targets": [
+     "outrigger boat"
+    ],
+    "countries": [
+     "Philippines"
+    ],
+    "date": "2026-11-22"
+   },
+   "articles": [
+    {
+     "id": "n18h25-1",
+     "publishedAt": "2026-11-22T06:00:00Z",
+     "source": "islandnews.example",
+     "title": "Outrigger boat capsizes off Samar, four missing",
+     "excerpt": "Strong winds overturned the vessel on Sunday morning, a Philippine coast guard spokesman said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "outrigger boat",
+        "boat",
+        "vessel"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N26",
+   "family": "dairy-takeover",
+   "tags": [
+    "passive-by",
+    "nominal-target"
+   ],
+   "note": "Mondial Foods bids for Larsen Dairies on Monday.",
+   "gold": {
+    "action": "takeover bid",
+    "agents": [
+     "Mondial Foods"
+    ],
+    "targets": [
+     "Larsen Dairies"
+    ],
+    "countries": [
+     "Switzerland",
+     "Denmark"
+    ],
+    "date": "2026-11-09"
+   },
+   "articles": [
+    {
+     "id": "n18h26-1",
+     "publishedAt": "2026-11-09T07:00:00Z",
+     "source": "marketline.example",
+     "title": "Mondial Foods makes 3.2 billion euro offer for Larsen Dairies",
+     "excerpt": "The Swiss group said on Monday it would pay 41 euros a share for the Danish dairy.",
+     "annotation": {
+      "agents": [
+       [
+        "Mondial Foods",
+        "Mondial",
+        "Swiss group"
+       ]
+      ],
+      "targets": [
+       [
+        "Larsen Dairies",
+        "Larsen",
+        "Danish dairy"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h26-2",
+     "publishedAt": "2026-11-09T12:00:00Z",
+     "source": "dealdesk.example",
+     "title": "Larsen Dairies targeted by Swiss rival Mondial",
+     "excerpt": "Larsen's board said it would study the unsolicited approach.",
+     "annotation": {
+      "agents": [
+       [
+        "Mondial",
+        "Swiss rival"
+       ]
+      ],
+      "targets": [
+       [
+        "Larsen Dairies",
+        "Larsen"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N27",
+   "family": "dairy-takeover",
+   "tags": [
+    "response",
+    "role-swap",
+    "passive-by",
+    "weekday-possessive"
+   ],
+   "note": "Larsen rejects the bid on Thursday.",
+   "gold": {
+    "action": "bid rejection",
+    "agents": [
+     "Larsen Dairies"
+    ],
+    "targets": [
+     "Mondial Foods"
+    ],
+    "countries": [
+     "Denmark",
+     "Switzerland"
+    ],
+    "date": "2026-11-12"
+   },
+   "articles": [
+    {
+     "id": "n18h27-1",
+     "publishedAt": "2026-11-12T08:00:00Z",
+     "source": "marketline.example",
+     "title": "Larsen Dairies rebuffs Mondial approach",
+     "excerpt": "The board said Monday's offer of 41 euros a share undervalued the company.",
+     "annotation": {
+      "agents": [
+       [
+        "Larsen Dairies",
+        "Larsen",
+        "board"
+       ]
+      ],
+      "targets": [
+       [
+        "Mondial",
+        "Mondial approach"
+       ]
+      ],
+      "references": [
+       "2026-11-09"
+      ]
+     }
+    },
+    {
+     "id": "n18h27-2",
+     "publishedAt": "2026-11-12T15:00:00Z",
+     "source": "dealdesk.example",
+     "title": "Mondial bid turned down by Larsen board",
+     "excerpt": "Shares in the Danish dairy fell 6% after the rejection on Thursday.",
+     "annotation": {
+      "agents": [
+       [
+        "Larsen board",
+        "Larsen",
+        "board"
+       ]
+      ],
+      "targets": [
+       [
+        "Mondial",
+        "Mondial bid"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N28",
+   "family": "dairy-takeover",
+   "tags": [
+    "look-alike",
+    "same-actor"
+   ],
+   "note": "Mondial recalls baby formula in France the same week; unrelated to the bid.",
+   "gold": {
+    "action": "product recall",
+    "agents": [
+     "Mondial Foods"
+    ],
+    "targets": [
+     "baby formula"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-11-10"
+   },
+   "articles": [
+    {
+     "id": "n18h28-1",
+     "publishedAt": "2026-11-10T09:00:00Z",
+     "source": "marketline.example",
+     "title": "Mondial Foods recalls baby formula batches in France",
+     "excerpt": "French regulators said traces of a bacterial toxin had been found in two batches made in Lyon.",
+     "annotation": {
+      "agents": [
+       [
+        "Mondial Foods",
+        "Mondial"
+       ]
+      ],
+      "targets": [
+       [
+        "baby formula",
+        "formula batches",
+        "batches"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N29",
+   "family": "colombia-slides",
+   "tags": [
+    "commemoration",
+    "historical-reference",
+    "explicit-old-date"
+   ],
+   "note": "Colombia commemorates the 1985 Armero disaster on its anniversary.",
+   "gold": {
+    "action": "commemoration",
+    "agents": [
+     "survivors"
+    ],
+    "targets": [],
+    "countries": [
+     "Colombia"
+    ],
+    "date": "2026-11-13"
+   },
+   "articles": [
+    {
+     "id": "n18h29-1",
+     "publishedAt": "2026-11-13T15:00:00Z",
+     "source": "bogota.example",
+     "title": "Colombia remembers Armero, 41 years after mudflows buried the town",
+     "excerpt": "Survivors gathered on Friday at the site where more than 20,000 people died when lahars from Nevado del Ruiz swept through on 13 November 1985.",
+     "annotation": {
+      "agents": [
+       [
+        "survivors"
+       ]
+      ],
+      "targets": [],
+      "references": [
+       "1985-11-13"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N30",
+   "family": "colombia-slides",
+   "tags": [
+    "look-alike",
+    "late-on-weekday",
+    "weekday-possessive"
+   ],
+   "note": "A landslide buries homes late on Wednesday, the day before the Armero anniversary.",
+   "gold": {
+    "action": "landslide",
+    "agents": [],
+    "targets": [
+     "homes"
+    ],
+    "countries": [
+     "Colombia"
+    ],
+    "date": "2026-11-11"
+   },
+   "articles": [
+    {
+     "id": "n18h30-1",
+     "publishedAt": "2026-11-12T20:00:00Z",
+     "source": "bogota.example",
+     "title": "Landslide buries a dozen homes in Colombia's Antioquia",
+     "excerpt": "Heavy rain loosened a hillside above the village of Betulia late on Wednesday, the regional governor said.",
+     "annotation": {
+      "agents": [],
+      "targets": [
+       [
+        "homes"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h30-2",
+     "publishedAt": "2026-11-13T11:00:00Z",
+     "source": "andes.example",
+     "title": "Eight dead in Antioquia landslide as rescuers dig through mud",
+     "excerpt": "Firefighters worked through the night after Wednesday's slide, which also cut the road to Medellin.",
+     "annotation": {
+      "agents": [],
+      "targets": [],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N31",
+   "family": "burkina",
+   "tags": [
+    "reporting-verb",
+    "relative-day",
+    "claim"
+   ],
+   "note": "Militants ambush an army convoy on Monday; the army reports it on Tuesday.",
+   "gold": {
+    "action": "ambush",
+    "agents": [
+     "JNIM"
+    ],
+    "targets": [
+     "army convoy"
+    ],
+    "countries": [
+     "Burkina Faso"
+    ],
+    "date": "2026-11-23"
+   },
+   "articles": [
+    {
+     "id": "n18h31-1",
+     "publishedAt": "2026-11-24T16:00:00Z",
+     "source": "sahelwire.example",
+     "title": "Burkina Faso army says jihadists ambushed convoy near Djibo",
+     "excerpt": "At least 12 soldiers were killed in the attack on Monday, the military said in a statement read on state television.",
+     "annotation": {
+      "agents": [
+       [
+        "jihadists"
+       ]
+      ],
+      "targets": [
+       [
+        "convoy",
+        "soldiers"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h31-2",
+     "publishedAt": "2026-11-25T09:00:00Z",
+     "source": "westafrica.example",
+     "title": "JNIM claims Djibo convoy attack that killed 12 soldiers",
+     "excerpt": "The al-Qaeda-linked group said its fighters had struck the column on Monday.",
+     "annotation": {
+      "agents": [
+       [
+        "JNIM",
+        "fighters",
+        "group"
+       ]
+      ],
+      "targets": [
+       [
+        "convoy",
+        "soldiers",
+        "column"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N32",
+   "family": "burkina",
+   "tags": [
+    "retaliation",
+    "role-swap",
+    "passive-headline",
+    "cross-reference"
+   ],
+   "note": "The army strikes militant camps on Wednesday in response.",
+   "gold": {
+    "action": "air strike",
+    "agents": [
+     "Burkina Faso army"
+    ],
+    "targets": [
+     "JNIM fighters"
+    ],
+    "countries": [
+     "Burkina Faso"
+    ],
+    "date": "2026-11-25"
+   },
+   "articles": [
+    {
+     "id": "n18h32-1",
+     "publishedAt": "2026-11-26T12:00:00Z",
+     "source": "sahelwire.example",
+     "title": "Burkina Faso drones hit militant camps after Djibo ambush",
+     "excerpt": "The army said Wednesday's raids near the Mali border had killed dozens of fighters.",
+     "annotation": {
+      "agents": [
+       [
+        "drones",
+        "army",
+        "Burkina Faso"
+       ]
+      ],
+      "targets": [
+       [
+        "militant camps",
+        "camps",
+        "fighters",
+        "militants"
+       ]
+      ],
+      "references": []
+     }
+    },
+    {
+     "id": "n18h32-2",
+     "publishedAt": "2026-11-26T17:00:00Z",
+     "source": "westafrica.example",
+     "title": "Militants killed in Burkina air raids, military says",
+     "excerpt": "Jets and drones struck two camps used by JNIM fighters, two days after the group killed 12 soldiers.",
+     "annotation": {
+      "agents": [
+       [
+        "jets",
+        "drones",
+        "military"
+       ]
+      ],
+      "targets": [
+       [
+        "militants",
+        "camps",
+        "JNIM fighters",
+        "fighters"
+       ]
+      ],
+      "references": [
+       "2026-11-23"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "N33",
+   "family": "singleton",
+   "tags": [
+    "day-before",
+    "no-target"
+   ],
+   "note": "Kenya's central bank holds its rate at a Tuesday meeting.",
+   "gold": {
+    "action": "rate decision",
+    "agents": [
+     "Central Bank of Kenya"
+    ],
+    "targets": [],
+    "countries": [
+     "Kenya"
+    ],
+    "date": "2026-11-03"
+   },
+   "articles": [
+    {
+     "id": "n18h33-1",
+     "publishedAt": "2026-11-04T08:00:00Z",
+     "source": "nairobi.example",
+     "title": "Central Bank of Kenya leaves key rate unchanged",
+     "excerpt": "The monetary policy committee held the rate at 9% at its meeting on Tuesday, citing easing inflation.",
+     "annotation": {
+      "agents": [
+       [
+        "Central Bank of Kenya",
+        "monetary policy committee",
+        "committee"
+       ]
+      ],
+      "targets": [],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N34",
+   "family": "singleton",
+   "tags": [
+    "night-before",
+    "common-noun-actor"
+   ],
+   "note": "Mexican marines seize a drug boat on Monday night.",
+   "gold": {
+    "action": "vessel seizure",
+    "agents": [
+     "Mexican navy"
+    ],
+    "targets": [
+     "fishing vessel"
+    ],
+    "countries": [
+     "Mexico"
+    ],
+    "date": "2026-11-16"
+   },
+   "articles": [
+    {
+     "id": "n18h34-1",
+     "publishedAt": "2026-11-17T22:00:00Z",
+     "source": "pacificnews.example",
+     "title": "Mexican navy seizes fishing boat carrying cocaine off Manzanillo",
+     "excerpt": "Marines intercepted the vessel about 200 km offshore on Monday night, the navy said.",
+     "annotation": {
+      "agents": [
+       [
+        "Mexican navy",
+        "navy",
+        "marines"
+       ]
+      ],
+      "targets": [
+       [
+        "fishing boat",
+        "vessel",
+        "boat"
+       ]
+      ],
+      "references": []
+     }
+    }
+   ]
+  },
+  {
+   "key": "N35",
+   "family": "singleton",
+   "tags": [
+    "ongoing",
+    "no-actor"
+   ],
+   "note": "Adelaide records its hottest November day on Sunday.",
+   "gold": {
+    "action": "heat record",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Australia"
+    ],
+    "date": "2026-11-29"
+   },
+   "articles": [
+    {
+     "id": "n18h35-1",
+     "publishedAt": "2026-11-29T09:00:00Z",
+     "source": "southern.example",
+     "title": "Adelaide swelters through hottest November day on record",
+     "excerpt": "The temperature reached 43.1C at West Terrace on Sunday afternoon, beating the record set in 2009.",
+     "annotation": {
+      "agents": [],
+      "targets": [],
+      "references": [
+       "2009"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
