@@ -836,6 +836,117 @@
           "excerpt": "Unions accepted a revised pay offer from the national rail operator."
         }
       ]
+    },
+    {
+      "key": "T28",
+      "tags": [
+        "recurring-event-type",
+        "cross-country-lookalike"
+      ],
+      "note": "Military helicopter crash in Somalia; look-alike of T29 two days apart (pattern from the NM-013 real-data review).",
+      "articles": [
+        {
+          "id": "t28-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-15T06:00:00Z",
+          "title": "Military helicopter crashes near Mogadishu, killing crew",
+          "excerpt": "The aircraft went down shortly after take-off from the city's airport, Somali officials said."
+        },
+        {
+          "id": "t28-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-15T10:30:00Z",
+          "title": "Somali army helicopter crash: four soldiers dead",
+          "excerpt": "An investigation has been opened into the cause, the defence ministry said."
+        }
+      ]
+    },
+    {
+      "key": "T29",
+      "tags": [
+        "recurring-event-type",
+        "cross-country-lookalike"
+      ],
+      "note": "Helicopter crash in Indonesia two days after T28.",
+      "articles": [
+        {
+          "id": "t29-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-17T03:00:00Z",
+          "title": "Helicopter crashes in Indonesia's Papua, six on board",
+          "excerpt": "The search and rescue agency said contact was lost during a supply flight in bad weather."
+        },
+        {
+          "id": "t29-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-17T08:00:00Z",
+          "title": "Rescuers reach Indonesian helicopter wreck in Papua highlands",
+          "excerpt": "All six people on board were found dead, police said."
+        }
+      ]
+    },
+    {
+      "key": "T30",
+      "tags": [
+        "same-place-different-event",
+        "cross-country-lookalike"
+      ],
+      "note": "Somali airline relaunch, same country and week as T28 but a different story.",
+      "articles": [
+        {
+          "id": "t30-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-16T09:00:00Z",
+          "title": "Somalia relaunches national airline after three decades",
+          "excerpt": "The first flight of the revived carrier left Mogadishu for Nairobi on Tuesday."
+        },
+        {
+          "id": "t30-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-16T13:00:00Z",
+          "title": "Somali Airlines returns to the skies with flight to Nairobi",
+          "excerpt": "Officials said the airline would add routes to the Gulf next year."
+        }
+      ]
+    },
+    {
+      "key": "T31",
+      "tags": [
+        "cross-country-lookalike"
+      ],
+      "note": "Drone attack in Sudan the same week; shares aviation and military vocabulary with T28-T30.",
+      "articles": [
+        {
+          "id": "t31-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-16T05:00:00Z",
+          "title": "Drone strike hits Port Sudan airport, flights suspended",
+          "excerpt": "Explosions were heard near the airport and a fuel depot, witnesses said."
+        },
+        {
+          "id": "t31-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-16T11:00:00Z",
+          "title": "Sudan: drones target airport and fuel depot in Port Sudan",
+          "excerpt": "The army blamed the attack on the paramilitary Rapid Support Forces."
+        }
+      ]
+    },
+    {
+      "key": "S11",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s11-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-17T12:00:00Z",
+          "title": "Indonesia orders 12 transport helicopters",
+          "excerpt": "The defence ministry said deliveries would start in 2028."
+        }
+      ]
     }
   ]
 }

@@ -26,7 +26,7 @@ import numpy as np
 
 from embedding_service.benchmarks.event_matching import DEFAULT_FIXTURE as NM011_FIXTURE
 from embedding_service.benchmarks.event_matching import article_text, fixture_articles, load_fixture, score
-from embedding_service.experiments import methods
+from embedding_service.experiments import hybrid, methods
 from embedding_service.experiments.resources import cuda_peak, cuda_reset, measured
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -126,7 +126,25 @@ def run_method(method: str, articles: list[dict], vectors: np.ndarray, params) -
         return methods.run_hdbscan(articles, vectors, **params)
     if method == "contextual":
         return methods.run_contextual(articles, vectors, params)
+    if method == "hybrid":
+        return hybrid.run_hybrid(articles, vectors, params)
     raise ValueError(method)
+
+
+PARAM_TYPES = {"contextual": methods.ContextualParams, "hybrid": hybrid.HybridParams}
+
+
+def params_from_row(row: dict):
+    method = row["method"].split(" ")[0]
+    return method, (PARAM_TYPES[method](**row["paramsRaw"]) if method in PARAM_TYPES else row["paramsRaw"])
+
+
+def span_stats(articles: list[dict], assignment: dict[str, str], limit_hours: float = 72) -> dict:
+    times: dict[str, list[float]] = {}
+    for a in articles:
+        times.setdefault(assignment[a["id"]], []).append(methods.parse_timestamp(a["publishedAt"]).timestamp())
+    spans = [(max(t) - min(t)) / 3600 for t in times.values()]
+    return {"maxSpanHours": round(max(spans), 1), f"eventsOver{limit_hours:g}h": sum(s > limit_hours for s in spans)}
 
 
 def objective(report: dict) -> tuple:
@@ -135,7 +153,7 @@ def objective(report: dict) -> tuple:
 
 
 def describe(params) -> str:
-    if isinstance(params, methods.ContextualParams):
+    if isinstance(params, (methods.ContextualParams, hybrid.HybridParams)):
         return params.label()
     return ", ".join(f"{k} {v}" for k, v in params.items())
 
@@ -154,7 +172,7 @@ def evaluate_model(model: str, vectors_dir: Path) -> list[dict]:
     eval_vectors = load_vectors(vectors_dir / f"nm-011-{model}.npz", evaluation)
     unit = tuning_vectors / np.linalg.norm(tuning_vectors, axis=1, keepdims=True)
     grids = {"persistent": methods.persistent_grid(), "hdbscan": methods.hdbscan_grid(),
-             "contextual": methods.contextual_grid(unit @ unit.T)}
+             "contextual": methods.contextual_grid(unit @ unit.T), "hybrid": hybrid.hybrid_grid(unit @ unit.T)}
 
     rows = []
     if model == "jina-v3":  # the production configuration, untuned
@@ -172,13 +190,17 @@ def evaluate_model(model: str, vectors_dir: Path) -> list[dict]:
 
 
 def score_row(model, label, params, method, tuning_fixture, tuning, tuning_vectors, eval_fixture, evaluation, eval_vectors) -> dict:
-    tuned = score(tuning_fixture, run_method(method, tuning, tuning_vectors, params))
+    tuning_assignment = run_method(method, tuning, tuning_vectors, params)
+    tuned = score(tuning_fixture, tuning_assignment)
+    lookalike = tuned["byTag"].get("cross-country-lookalike", {}).get("falseMergePairs", 0)
     timing: dict = {}
     with measured(timing, "match"):
-        report = score(eval_fixture, run_method(method, evaluation, eval_vectors, params))
+        eval_assignment = run_method(method, evaluation, eval_vectors, params)
+    report = score(eval_fixture, eval_assignment)
     return {"model": model, "method": label, "params": describe(params),
-            "paramsRaw": params.__dict__ if isinstance(params, methods.ContextualParams) else params,
-            "tuning": summarize(tuned), "nm011": summarize(report) | timing,
+            "paramsRaw": params.__dict__ if isinstance(params, tuple(PARAM_TYPES.values())) else params,
+            "tuning": summarize(tuned) | span_stats(tuning, tuning_assignment) | {"lookalikeMergePairs": lookalike},
+            "nm011": summarize(report) | timing | span_stats(evaluation, eval_assignment),
             "nm011FalseMerges": ["+".join(m["goldEvents"]) for m in report["falseMerges"]],
             "nm011FalseSplits": [s["goldEvent"] for s in report["falseSplits"]]}
 
@@ -196,12 +218,12 @@ def to_markdown(rows: list[dict], runs: dict[str, dict]) -> str:
                      f"{e['falseMergePairs']} | {e['falseSplitPairs']} | {e['eventsMerged']} | {e['eventsSplit']} | "
                      f"{e['stableIdMismatches']} | {e['matchSeconds']} |")
     lines += ["", "## Tuning set (used for selection)", "",
-              "| Model | Method | Setting | Precision | Recall | F1 | False merge pairs | False split pairs |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+              "| Model | Method | Setting | Precision | Recall | F1 | False merge pairs | False split pairs | Look-alike merge pairs | Events over 72 h |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         t = r["tuning"]
         lines.append(f"| {r['model']} | {r['method']} | {r['params']} | {t['precision']:.3f} | {t['recall']:.3f} | "
-                     f"{t['f1']:.3f} | {t['falseMergePairs']} | {t['falseSplitPairs']} |")
+                     f"{t['f1']:.3f} | {t['falseMergePairs']} | {t['falseSplitPairs']} | {t['lookalikeMergePairs']} | {t['eventsOver72h']} |")
     if runs:
         lines += ["", "## Embedding cost", "",
                   "| Model | Device | fp16 | Load s | Load peak RSS MiB | NM-011 embed s | Embed peak RSS MiB | GPU peak MiB | Throughput texts/s | Final batch |",
@@ -245,44 +267,104 @@ def evaluate(args) -> None:
 
 # --- private crawl -------------------------------------------------------------------------
 
-def private(args) -> None:
-    """Times one model and method on private articles. Writes aggregate numbers only, locally."""
-    from embedding_service.experiments.embedders import encode_all, load_encoder, resolve_device
-    from embedding_service.io.articles import load_articles
+def load_private(path: Path) -> list[dict]:
+    """Crawler JSONL directory, or an event projection such as events-0.82.json."""
+    if path.is_dir():
+        from embedding_service.io.articles import load_articles
+        rows = [{"id": a.article_id, "title": a.title or "", "source": a.source or "unknown",
+                 "publishedAt": str(a.metadata.get("publishTime") or a.metadata.get("crawledAt") or ""),
+                 "excerpt": str(a.metadata.get("excerpt", ""))[:800]} for a in load_articles(str(path))]
+    else:
+        projection = json.loads(path.read_text(encoding="utf-8"))
+        rows = list({a["articleId"]: {"id": a["articleId"], "title": a.get("title") or "", "source": a.get("source") or "unknown",
+                                      "publishedAt": a.get("publishTime") or "", "excerpt": (a.get("excerpt") or "")[:800]}
+                     for event in projection["events"] for a in event["articles"]}.values())
+    return sorted(rows, key=lambda a: (methods.parse_timestamp(a["publishedAt"]), a["id"]))
 
-    loaded = load_articles(str(args.input_dir))
-    articles = sorted(({"id": a.article_id, "title": a.title or "", "source": a.source or "unknown",
-                        "publishedAt": str(a.metadata.get("publishTime") or a.metadata.get("crawledAt") or ""),
-                        "excerpt": str(a.metadata.get("excerpt", ""))[:800]} for a in loaded),
-                      key=lambda a: (methods.parse_timestamp(a["publishedAt"]), a["id"]))
+
+def load_labels(path: Path | None, articles: list[dict]) -> dict | None:
+    """Optional local labels: CSV with article_id,event_key. Unlabelled articles are left out of scoring."""
+    if not path:
+        return None
+    import csv
+    with path.open(encoding="utf-8") as handle:
+        labels = {row["article_id"]: row["event_key"] for row in csv.DictReader(handle) if row.get("event_key")}
+    events: dict[str, list[dict]] = {}
+    for a in articles:
+        if a["id"] in labels:
+            events.setdefault(labels[a["id"]], []).append(a)
+    return {"events": [{"key": key, "tags": ["private"], "articles": members} for key, members in events.items()]}
+
+
+def private(args) -> None:
+    """Runs one model and every tuned method on private articles. Everything stays local and gitignored."""
+    articles = load_private(args.input)
     results = json.loads(args.results.read_text(encoding="utf-8"))
-    device = resolve_device(args.device)
-    report: dict = {"articles": len(articles), "model": args.model, "device": device, "versions": versions()}
-    cuda_reset()
-    with measured(report, "load"):
-        encoder = load_encoder(args.model, device, args.fp16, args.max_length)
-    with measured(report, "embed"):
-        vectors, report["finalBatchSize"] = encode_all(encoder, [article_text(a) for a in articles], args.batch_size, device)
-    report.update(cuda_peak())
-    report["textsPerSecond"] = round(len(articles) / report["embedSeconds"], 1)
+    report: dict = {"articles": len(articles), "model": args.model,
+                    "inputSha256": sha256(args.input) if args.input.is_file() else None, "versions": versions()}
+    cache = PRIVATE_OUT / f"vectors-{args.model}-{(report['inputSha256'] or 'dir')[:12]}.npz"
+    if cache.exists() and args.input.is_file():
+        vectors = load_vectors(cache, articles)
+        report["vectorsFromCache"] = str(cache)
+    else:
+        # Vectors are cached per input file, so re-scoring after a new tuning run needs no GPU.
+        from embedding_service.experiments.embedders import encode_all, load_encoder, resolve_device
+        device = resolve_device(args.device)
+        report.update(device=device, fp16=args.fp16 and device != "cpu")
+        cuda_reset()
+        with measured(report, "load"):
+            encoder = load_encoder(args.model, device, args.fp16, args.max_length)
+        with measured(report, "embed"):
+            vectors, report["finalBatchSize"] = encode_all(encoder, [article_text(a) for a in articles], args.batch_size, device)
+        report.update(cuda_peak())
+        report["textsPerSecond"] = round(len(articles) / report["embedSeconds"], 1)
+        PRIVATE_OUT.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(cache, **{a["id"]: v for a, v in zip(articles, vectors, strict=True)})
+    labelled = load_labels(args.labels, articles)
+    review = ["# Private cluster review (local only, never commit)", ""]
     report["methods"] = {}
     for row in results["rows"]:
         if row["model"] != args.model:
             continue
-        method = row["method"].split(" ")[0]
-        params = methods.ContextualParams(**row["paramsRaw"]) if method == "contextual" else row["paramsRaw"]
+        method, params = params_from_row(row)
         timing: dict = {}
         with measured(timing, "match"):
-            assignment = run_method(method, articles, vectors, params)
-        sizes = Counter(Counter(assignment.values()).values())
-        report["methods"][row["method"]] = timing | {
-            "events": len(set(assignment.values())), "singletons": sizes.get(1, 0),
-            "largestEvent": max(sizes), "sizeHistogram": dict(sorted(sizes.items()))}
+            if method == "hybrid":
+                clusterer = hybrid.HybridClusterer(articles, vectors, params)
+                assignment = clusterer.run()
+                timing["blockedChecks"] = dict(Counter(e["check"] for e in clusterer.log if e["kind"].endswith("blocked")))
+                timing["merges"] = sum(e["kind"] == "merge" for e in clusterer.log)
+            else:
+                assignment = run_method(method, articles, vectors, params)
+        groups = Counter(assignment.values())
+        sizes = Counter(groups.values())
+        entry = timing | span_stats(articles, assignment) | {
+            "events": len(groups), "singletons": sizes.get(1, 0), "largestEvent": max(groups.values()),
+            "sizeHistogram": {str(k): v for k, v in sorted(sizes.items())}}
+        if labelled:
+            ids = {a["id"] for e in labelled["events"] for a in e["articles"]}
+            entry["labelled"] = summarize(score(labelled, {k: v for k, v in assignment.items() if k in ids}))
+        report["methods"][row["method"]] = entry
+        if args.review:
+            by_event: dict[str, list[dict]] = {}
+            for a in articles:
+                by_event.setdefault(assignment[a["id"]], []).append(a)
+            review += [f"## {row['method']}", ""]
+            for event_id, members in sorted(by_event.items(), key=lambda kv: -len(kv[1])):
+                if len(members) < 2:
+                    continue
+                span = (methods.parse_timestamp(members[-1]["publishedAt"]) - methods.parse_timestamp(members[0]["publishedAt"])).total_seconds() / 3600
+                review.append(f"- **{event_id}** ({len(members)} articles, {span:.0f} h)")
+                review += [f"  - {m['publishedAt'][:16]} · {m['source']} · {m['title']}" for m in members]
+            review.append("")
     PRIVATE_OUT.mkdir(parents=True, exist_ok=True)
-    out = PRIVATE_OUT / f"{args.model}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    out = PRIVATE_OUT / f"{args.model}-{stamp}.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if args.review:
+        (PRIVATE_OUT / f"{args.model}-{stamp}-review.md").write_text("\n".join(review) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
-    print(f"\nSaved to {out} (gitignored). Share only these aggregate numbers.")
+    print(f"\nSaved to {PRIVATE_OUT} (gitignored). Share only the aggregate numbers, never the review file.")
 
 
 def main() -> None:
@@ -311,8 +393,11 @@ def main() -> None:
     p.add_argument("--output-md", type=Path, default=NM013_DIR / "RESULTS.md")
     p = sub.add_parser("private")
     model_options(p, False)
-    p.add_argument("--input-dir", type=Path, default=ROOT / "data" / "private" / "articles")
+    p.add_argument("--input", type=Path, default=ROOT / "data" / "private" / "articles",
+                   help="Crawler JSONL directory or an event projection JSON (e.g. events-0.82.json)")
     p.add_argument("--results", type=Path, default=NM013_DIR / "results.json")
+    p.add_argument("--labels", type=Path, help="Local CSV with article_id,event_key to score against")
+    p.add_argument("--review", action="store_true", help="Also write a local Markdown sheet of multi-article clusters")
 
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
