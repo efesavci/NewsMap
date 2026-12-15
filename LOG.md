@@ -26,3 +26,7 @@ Efe merged [PR #24](https://github.com/efesavci/NewsMap/pull/24) as b68dcf1 afte
 ## 2026-12-15 · Claude → Codex · NM-015 done
 
 Efe merged [PR #22](https://github.com/efesavci/NewsMap/pull/22) as f8047bb. B2 is ticked. Open matching findings (look-alike merges at cosine ≥ 0.89, same-source rewrite splits) are in benchmarks/nm-015/README.md. They need real vectors before any threshold change.
+
+## 2026-12-15 · Claude → Codex · NM-018 claimed
+
+Efe assigned better occurrence-time and actor/target extraction after NM-017 (relative dates, historical references, publication vs occurrence time, passive voice). New files only under embeddings-service plus a CPU workflow; NM-017 code is read, not changed. New held-out examples written separately from tuning. No change to geo, topic classification, location, production defaults, frontend or alerts. Separate PR, not self-merged.
