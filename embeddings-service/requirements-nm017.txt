@@ -1,0 +1,5 @@
+# NM-017 adds spaCy for aspect extraction on top of the pinned NM-013 environment.
+# Same spaCy and model pins as experiments/geo. CPU only.
+-r requirements-experiments.txt
+spacy==3.8.21
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
