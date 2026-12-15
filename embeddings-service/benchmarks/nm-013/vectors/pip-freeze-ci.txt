@@ -1,7 +1,7 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
 einops==0.8.1
--e git+https://github.com/efesavci/NewsMap@9b9831889aabe73365743cbccd164ed6bf42635f#egg=embedding_service&subdirectory=embeddings-service
+-e git+https://github.com/efesavci/NewsMap@2937efc864f09b04b6e79840e619a1bb258ac00b#egg=embedding_service&subdirectory=embeddings-service
 filelock==4.2.4
 fsspec==2026.9.0
 h5py==3.14.0

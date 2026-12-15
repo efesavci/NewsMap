@@ -17,26 +17,26 @@
     "nm-011": {
       "articles": 55,
       "fixtureSha256": "7ed8268e0b19f8d2fef4865c44225e22a450340748c6719e7b441dd1ce804bf6",
-      "embedSeconds": 8.871,
-      "embedPeakRssMiB": 3392.9,
+      "embedSeconds": 8.942,
+      "embedPeakRssMiB": 3676.6,
       "finalBatchSize": 8
     },
     "nm-013": {
-      "articles": 71,
-      "fixtureSha256": "93852b813979754cc354aaced21138bc5ac9046e8be4ffb0c867345a20e5b186",
-      "embedSeconds": 8.949,
-      "embedPeakRssMiB": 2716.1,
+      "articles": 80,
+      "fixtureSha256": "d0fc8acc4eefd75974a4bc68b9ed42540b7ee00322b93d7a5d6e970355c0042b",
+      "embedSeconds": 11.668,
+      "embedPeakRssMiB": 3892.3,
       "finalBatchSize": 8
     }
   },
-  "loadSeconds": 18.756,
-  "loadPeakRssMiB": 1744.4,
+  "loadSeconds": 63.699,
+  "loadPeakRssMiB": 1948.4,
   "modelCommit": "5617a9f61b028005a4858fdac845db406aefb181",
   "throughput": {
     "texts": 128,
     "finalBatchSize": 8,
-    "embedSeconds": 16.94,
-    "embedPeakRssMiB": 2718.3,
-    "textsPerSecond": 7.6
+    "embedSeconds": 19.199,
+    "embedPeakRssMiB": 3908.0,
+    "textsPerSecond": 6.7
   }
 }
