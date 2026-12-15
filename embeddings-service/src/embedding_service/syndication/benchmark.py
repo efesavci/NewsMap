@@ -31,6 +31,8 @@ def load_fixture(path: str | Path = DEFAULT_FIXTURE) -> tuple[list[dict], list[D
     for row in rows:
         if row["origin"] not in known:
             raise ValueError(f"{row['id']} names unknown origin {row['origin']}")
+        if row["source"] not in fixture["outlets"]:
+            raise ValueError(f"{row['id']} uses source {row['source']} missing from outlets")
     docs = [
         Doc(row["id"], row["source"], fixture["outlets"][row["source"]], row["title"], row["body"], row["event"])
         for row in rows

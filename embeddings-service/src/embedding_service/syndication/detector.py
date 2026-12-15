@@ -13,10 +13,18 @@ from itertools import combinations
 
 from embedding_service.events.event_matcher import STOPWORDS, title_tokens
 
-WORD_RE = re.compile(r"[a-z0-9]+")
-SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"])")
-PROPER_RE = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*")
-DATELINE_CREDIT_RE = re.compile(r"\(([A-Z][\w ]+?)\)\s*[—-]")
+WORD_RE = re.compile(r"[^\W_]+")
+SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[^\W\d_\"]|\")")
+TOKEN_RE = re.compile(r"[^\W\d_][\w'’]*")
+# A dateline credit opens the text: "ROTTERDAM, Netherlands (Meridian Press) — ...".
+# The place before the credit must be in capitals, so "Acme Corp (ACME) - ..." is not a dateline.
+DATELINE_CREDIT_RE = re.compile(r"^([^()\n,]{2,40})(?:,[^()\n]{0,40})?\s*\(([^()\d]+?)\)\s*(?:—|–|--|-)\s*")
+
+
+def _dateline(text: str) -> re.Match | None:
+    match = DATELINE_CREDIT_RE.match(text)
+    return match if match and match.group(1).strip().isupper() else None
+ABBREVIATIONS = {"mr.", "mrs.", "ms.", "dr.", "gov.", "sen.", "rep.", "gen.", "st.", "jr.", "inc.", "co.", "no.", "vs."}
 CALENDAR = {
     "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
     "january", "february", "march", "april", "may", "june", "july", "august",
@@ -42,24 +50,46 @@ def containment(left: set, right: set) -> float:
 
 
 def first_sentence(text: str) -> str:
-    return SENTENCE_RE.split(text.strip(), maxsplit=1)[0]
+    sentence = ""
+    for piece in SENTENCE_RE.split(text.strip()):
+        sentence = f"{sentence} {piece}".strip()
+        last = sentence.rsplit(" ", 1)[-1].lower()
+        # Keep going past "Gov." or "U.S." rather than cutting the lede at an abbreviation.
+        if last not in ABBREVIATIONS and not re.fullmatch(r"(?:\w\.)+", last):
+            break
+    return sentence
 
 
 def strip_dateline(text: str) -> str:
-    match = DATELINE_CREDIT_RE.search(text[:120])
+    match = _dateline(text)
     return text[match.end():] if match else text
 
 
 def lede_names(text: str) -> set[str]:
-    """Capitalized names in the first sentence after the dateline, ignoring the first word."""
+    """Runs of capitalized words in the first sentence after the dateline.
+
+    A run that opens the sentence is ignored ("Thousands of workers", "Shipping firms"),
+    unless it is possessive ("Poland's central bank"), which marks a name.
+    """
     sentence = first_sentence(strip_dateline(text))
-    names = set()
-    for match in PROPER_RE.finditer(sentence):
-        if match.start() == 0:
+    names, run, starts_sentence = set(), [], False
+
+    def flush() -> None:
+        if run and (not starts_sentence or run[-1].endswith(("'s", "’s"))):
+            name = " ".join(run).lower().removesuffix("'s").removesuffix("’s")
+            if name not in CALENDAR and name not in STOPWORDS:
+                names.add(name)
+
+    for index, match in enumerate(TOKEN_RE.finditer(sentence)):
+        token = match.group(0)
+        if token[0].isupper():
+            if not run:
+                starts_sentence = index == 0
+            run.append(token)
             continue
-        name = match.group(0).lower()
-        if name not in CALENDAR and name not in STOPWORDS:
-            names.add(name)
+        flush()
+        run = []
+    flush()
     return names
 
 
@@ -81,8 +111,8 @@ class Doc:
     @property
     def credit(self) -> str:
         """Who wrote the text: a dateline credit such as "(Meridian Press) —", else the outlet."""
-        match = DATELINE_CREDIT_RE.search(self.body[:120])
-        return match.group(1) if match else self.outlet
+        match = _dateline(self.body)
+        return match.group(2).strip() if match else self.outlet
 
 
 @dataclass(frozen=True)

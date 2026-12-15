@@ -8,6 +8,7 @@ from embedding_service.syndication.benchmark import DEFAULT_FIXTURE, evaluate
 from embedding_service.syndication.detector import (
     Doc,
     containment,
+    first_sentence,
     lede_names,
     pair_signals,
     same_origin_guarded,
@@ -38,6 +39,16 @@ class DetectorTest(unittest.TestCase):
 
     def test_lede_names_skip_calendar_words_and_the_dateline(self) -> None:
         self.assertEqual(lede_names(WIRE), {"rotterdam"})
+
+    def test_lede_parsing_handles_real_world_datelines_and_names(self) -> None:
+        self.assertEqual(lede_names("WARSAW (Northstar Wire) — Poland's central bank kept its rate."), {"poland"})
+        self.assertEqual(lede_names("BERLIN (Meridian Press) – Police arrested a man in Hamburg."), {"hamburg"})
+        self.assertEqual(lede_names("A quake hit Zürich and Évora on Monday."), {"zürich", "évora"})
+        self.assertEqual(first_sentence("Gov. Smith said the U.S. Senate would vote. Then more."),
+                         "Gov. Smith said the U.S. Senate would vote.")
+        self.assertEqual(lede_names("Shipping firms in the region warned of delays on Wednesday."), set())
+        self.assertEqual(doc("ticker", "Lumora Systems (LUMO) - shares rose.", outlet="Pressroom").credit, "Pressroom")
+        self.assertEqual(doc("dash", "ZÜRICH (Meridian Press) -- Banks rose.").credit, "Meridian Press")
 
     def test_shared_trailer_is_not_a_copy(self) -> None:
         trailer = (" Meridian Press is an independent news cooperative. Its reports may be republished by member "
