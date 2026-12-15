@@ -40,3 +40,23 @@ Matching time is negligible for every method at this size: about 0.1 s for persi
 - **P3, design, if P1 and P2 hold up:** a shadow mode that keeps persistent IDs. Every half hour, run HDBSCAN over the active window (336 h) and map each cluster to the existing event that holds most of its members, creating a new stable ID only for clusters with no existing members. It would run beside production and log the differences, with no change to what users see.
 - **P4:** if Qwen3 is adopted, recalibrate the persistent matcher's fixed cosine constants for it on the tuning set, because HDBSCAN alone leaves no incremental fallback.
 - **P5, coordination with NM-014:** location results use events grouped at production 0.82. Any grouping change means re-running Codex's location pilot.
+
+## Follow-up, 2026-12-15: hybrid clustering with persistent IDs
+
+Codex ran tuned Jina + HDBSCAN on the 447 real articles. It made 256 events instead of 371, merged unrelated helicopter crashes in Somalia and Indonesia with an airline relaunch in Somalia and a drone attack in Sudan, and seven clusters spanned more than 72 h. Plain HDBSCAN is therefore not a candidate, despite its NM-011 score.
+
+The hybrid (`experiments/hybrid.py`) keeps the production matcher and its IDs and only adds merges that pass time-span, country, event-type and entity checks. It was tuned on the tuning set, which now includes synthetic look-alikes of those failures (T28 to T31), and scored once on frozen NM-011 (CPU workflow run, 2026-12-15).
+
+| Frozen NM-011 | Precision | Recall | F1 | Merged events | Split events | Events over 72 h |
+| --- | --- | --- | --- | --- | --- | --- |
+| Production (Jina, persistent, 0.82) | 0.95 | 0.53 | 0.68 | 1 | 13 | 0 |
+| Jina hybrid | 0.88 | 0.81 | 0.84 | 2 | 6 | 0 |
+| Qwen3-0.6B hybrid | 0.84 | 0.86 | 0.85 | 2 | 4 | 0 |
+| BGE-M3 hybrid | 0.89 | 0.86 | 0.87 | 2 | 4 | 0 |
+
+- Every hybrid keeps persistent IDs (the earliest event wins, absorbed IDs become aliases) and no event spans more than 72 h. With merges turned off, it reproduces production exactly; a unit test checks this.
+- On the tuning set, Qwen3 hybrid scored best (F1 0.97, 2 false merge pairs), ahead of Jina hybrid (0.92) and BGE-M3 hybrid (0.93).
+- The remaining NM-011 merges are the same-person cases. E21+E22 (recall and results stories about the same CEO) gets past the event-type check because the results headline also says "recall". E03+E04 (a minister who resigns, then two days later is appointed elsewhere) gets past it because "to lead" names no event type. This needs better event-type detection, which overlaps Codex's topic classification.
+- No setup merged the synthetic look-alikes, not even plain HDBSCAN. So they are easier than the real failure, and only the private 447-article run can show whether the place and event-type checks stop it.
+
+Next: on the RTX laptop, run the `private` command for each model on `events-0.82.json` with `--review`. Compare event counts, events over 72 h and the checks that blocked merges with Codex's 256 and 371 events. Then check the review sheet by eye for the Somalia, Indonesia and Sudan clusters. Labelling about 60 articles (`--labels`) would decide the model.
