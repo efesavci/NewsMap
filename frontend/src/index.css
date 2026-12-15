@@ -1750,3 +1750,9 @@ body {
   font-size: 0.6rem;
   cursor: pointer;
 }
+
+.area-follow, .radar-explanation, .coverage-note { margin:12px 0; color:#c9d1cf; font-size:13px; line-height:1.55 }
+.area-follow summary, .radar-explanation summary { cursor:pointer; padding:12px 0; color:#f39579 }
+.area-follow select, .remove-area { color:#eee9df; background:#1b2226; border:1px solid #53615e; padding:8px; border-radius:8px; min-height:44px; font-size:16px }
+.remove-area { cursor:pointer; font-size:13px; margin-bottom:12px }
+.coverage-note { border-left:2px solid #806458; padding-left:10px }

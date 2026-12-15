@@ -1,3 +1,4 @@
+import { inArea } from './coverage.mjs';
 // A browser-local preview, isolated from the real account and pipeline APIs.
 import axios from 'axios';
 const here = globalThis.location;
@@ -18,12 +19,13 @@ const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } c
 const account = () => ({ userId: 'preview', displayName: 'Guest' });
 const matches = (event, follow) => follow.type === 'EVENT' ? event.id === follow.value
   : follow.type === 'CATEGORY' ? event.category === follow.value
+  : follow.type === 'AREA' ? inArea(event,follow.value)
   : follow.type === 'LOCATION' ? event.location === follow.value
   : follow.type === 'SOURCE' ? event.sources.includes(follow.value)
   : follow.type === 'ENTITY' ? (event.entities || []).includes(follow.value) : false;
 
 // Preview inbox: one notification per followed archive event, dated by its latest report.
-const followLabel = { CATEGORY: 'category', LOCATION: 'location', SOURCE: 'source', ENTITY: 'entity', EVENT: 'event' };
+const followLabel = { AREA: 'area', CATEGORY: 'category', LOCATION: 'location', SOURCE: 'source', ENTITY: 'entity', EVENT: 'event' };
 const latestReport = event => Math.max(...(event.articles || []).map(article => Date.parse(article.publishTime)).filter(Number.isFinite));
 export function previewInbox(snapshot, { follows = [], reads = {} } = {}) {
   const notifications = (snapshot?.events || []).flatMap(event => {
@@ -101,7 +103,8 @@ if (previewMode) {
         state.onboardingComplete = true;
         state.follows = body.categories.map(value => ({ type: 'CATEGORY', value, notificationLevel: 'ALL' }));
       } else if (path.endsWith('/follows')) {
-        if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'ALL' });
+        if (method === 'delete') state.follows = state.follows.filter(f=>f.type!==config.params.type || f.value!==config.params.value);
+        else if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'ALL' });
       } else if (path.endsWith('/radar-feedback')) {
         const target = method === 'delete' ? config.params : body;
         state.radarFeedback = (state.radarFeedback || []).filter(f => !(f.type === target.type && f.value === target.value));
@@ -127,4 +130,3 @@ if (previewMode) {
     return { data, status: 200, statusText: 'OK', headers: {}, config };
   };
 }
-

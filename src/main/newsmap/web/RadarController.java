@@ -106,7 +106,7 @@ public class RadarController {
         return switch (type) {
             case "EVENT" -> 0.60;
             case "ENTITY" -> 0.42;
-            case "LOCATION", "CATEGORY" -> 0.34;
+            case "AREA", "LOCATION", "CATEGORY" -> 0.34;
             case "SOURCE" -> 0.24;
             default -> 0;
         };

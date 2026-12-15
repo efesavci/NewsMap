@@ -14,8 +14,10 @@ export default function NotificationPanel({
   onOpen,
   onMarkAllRead,
   onSavePreferences,
+  onRemoveArea,
   onUpdateFollowLevel,
 }) {
+  const [areaError,setAreaError] = useState(false);
   const [briefOnly, setBriefOnly] = useState(false);
   const [showSettings, setShowSettings] = useState(initialSettings);
   const [draft, setDraft] = useState(preferences);
@@ -127,12 +129,13 @@ export default function NotificationPanel({
                 <strong>Followed signals</strong>
                 <span>Choose how much attention each follow receives.</span>
               </div>
+              {areaError && <p role="alert">Could not remove area. Try again.</p>}
               {follows.length === 0 ? (
                 <span className="follow-alerts-empty">Follow an event, place, or category to tune it here.</span>
               ) : follows.map(follow => {
                 const key = `${follow.type}:${follow.value}`;
                 return (
-                  <label className="follow-alert-row" key={key}>
+                  <div key={key}><label className="follow-alert-row">
                     <span>
                       <small>{follow.type}</small>
                       <strong>{follow.value}</strong>
@@ -147,6 +150,10 @@ export default function NotificationPanel({
                       <option value="MUTED">Muted</option>
                     </select>
                   </label>
+                  {follow.type === 'AREA' && <button className="remove-area" type="button" onClick={async()=>{
+                    setAreaError(false);
+                    try { await onRemoveArea(follow.value); } catch {setAreaError(true);}
+                  }}>Unfollow area</button>}</div>
                 );
               })}
             </div>

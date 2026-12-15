@@ -1,3 +1,5 @@
+import AreaFollow from './AreaFollow';
+import { coverage } from '../coverage.mjs';
 import { useState } from 'react';
 
 const percent = value => `${Math.round((value || 0) * 100)}%`;
@@ -14,6 +16,7 @@ function confidenceLabel(value = 0) {
 
 function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedback, onSave, savedIds }) {
   const reports = [...(group.articles || [])].sort((a, b) => a.timestamp - b.timestamp);
+  const notes = coverage(reports);
   const sources = [...new Set(reports.map(article => cleanSource(article.source)))];
   const [savedFollow, setSavedFollow] = useState('');
   const [saving, setSaving] = useState(false);
@@ -84,6 +87,8 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
         {sources.map(source => <span className="source-chip" key={source}>{source}</span>)}
       </div>
 
+      {sources.length > 1 && <p className="coverage-note">Publisher count includes possible reprints. {notes.some(n => n.similar) ? 'Similar excerpts are marked below.' : 'Independent reporting has not been verified.'}</p>}
+      <AreaFollow group={group} onFollow={onFollow} />
       {saveError && <p role="alert">{saveError}</p>}
       <div className="event-actions" aria-label="Follow event interests">
         <button disabled={saving || savedIds.includes(group.eventId)} onClick={async () => {
@@ -142,13 +147,14 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
               <span className="timeline-dot" aria-hidden="true" />
               <div className="timeline-card">
                 <div className="timeline-topline">
-                  <span>{index === 0 ? 'FIRST REPORT' : 'UPDATE'}</span>
+                  <span>{index === 0 ? 'EARLIEST SHOWN' : notes[index].first ? 'NEW PUBLISHER' : 'FOLLOW-UP'}</span>
                   <time dateTime={article.publishTime}>
                     {new Date(article.timestamp).toLocaleString([], {
                       month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                     })}
                   </time>
                 </div>
+                {notes[index].similar && <p className="coverage-note">Possible reprint · Wording overlaps with {notes[index].similar}</p>}
                 <h4 className="article-title">
                   <a href={article.url} target="_blank" rel="noopener noreferrer">
                     {article.title}
@@ -156,7 +162,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
                 </h4>
                 <div className="article-meta">
                   <span className="article-source">{cleanSource(article.source)}</span>
-                  <span>{isSeed ? 'Event origin' : `${percent(article.matchScore)} event match`}</span>
+                  <span>{isSeed ? 'Initial cluster report' : `${percent(article.matchScore)} event match`}</span>
                 </div>
                 {!isSeed && (
                   <>
