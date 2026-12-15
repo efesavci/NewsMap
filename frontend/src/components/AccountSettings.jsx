@@ -26,6 +26,21 @@ export default function AccountSettings({ userId, apply, alerts, renamed, name, 
     setNotice('');
     setError('');
     try {
+      if (action === 'password' || action === 'logout-all') {
+        let body = {};
+        if (action === 'password') {
+          const values = new FormData(form);
+          const newPassword = values.get('newPassword');
+          if (newPassword !== values.get('repeatPassword')) return setError('The two new passwords must match.');
+          if (new TextEncoder().encode(newPassword).length > 72) return setError('The new password exceeds 72 UTF-8 bytes.');
+          body = {currentPassword: values.get('currentPassword'), newPassword};
+          form.reset();
+        }
+        const response = await axios.post(apiBase + '/api/auth/' + action, body);
+        if (response.status !== 204) throw new Error('Unconfirmed session change');
+        window.location.reload();
+        return;
+      }
       if (action === 'rename') {
         const displayName = new FormData(form).get('displayName').trim();
         if (displayName.length < 2) return setError('Use at least two characters.');
@@ -57,6 +72,9 @@ export default function AccountSettings({ userId, apply, alerts, renamed, name, 
     } catch (err) {
       const status = err.response?.status;
       if (status === 401) setError('Your session expired. Reload and sign in again.');
+      else if (action === 'password') setError(status === 403 ? 'Check your current password or sign in again.' :
+        status === 400 ? 'Choose a different password of at least 10 characters.' : 'Password change unconfirmed. Sign in again to check.');
+      else if (action === 'logout-all') setError('Sign-out could not be confirmed. Try again.');
       else if (action === 'rename') setError('Could not update your name. Please try again.');
       else if (action === 'delete' && status === 403) setError('Check your password. If this continues, reload and sign in again.');
       else if (action === 'delete') setError('Deletion could not be confirmed. Reload to check your account.');
@@ -71,7 +89,7 @@ export default function AccountSettings({ userId, apply, alerts, renamed, name, 
       <span>{preview ? 'Preview' : name}</span><b>Account</b>
     </button>
     <dialog ref={dialog} className="account-sheet" aria-labelledby="account-title"
-      onClose={event => {event.currentTarget.querySelector('form')?.reset(); reset();}} onCancel={event => { if (busy) event.preventDefault(); }}>
+      onClose={event => {event.currentTarget.querySelectorAll('form').forEach(form => form.reset()); reset();}} onCancel={event => { if (busy) event.preventDefault(); }}>
       <header>
         <h2 id="account-title">Account settings</h2>
         <button disabled={!!busy} onClick={() => dialog.current.close()}>Close</button>
@@ -118,6 +136,18 @@ export default function AccountSettings({ userId, apply, alerts, renamed, name, 
           </footer>
         </form> : <>
           <p>Signed in as <strong>{name}</strong></p>
+          <h3>Security</h3>
+          <details className="account-security">
+            <summary>Change password</summary>
+            <form onSubmit={event => {event.preventDefault();run('password',event.currentTarget);}}>
+              <label>Current password<input type="password" autoComplete="current-password" name="currentPassword" required /></label>
+              <label>New password<input type="password" autoComplete="new-password" name="newPassword" required minLength={10} maxLength={72} /></label>
+              <label>Repeat new password<input type="password" autoComplete="new-password" name="repeatPassword" required minLength={10} maxLength={72} /></label>
+              <p>Use at least 10 characters. Changing your password signs you out on all devices.</p>
+              <button disabled={!!busy}>Change password and sign out</button>
+            </form>
+          </details>
+          <button disabled={!!busy} onClick={() => run('logout-all')}>Sign out everywhere</button>
           <h3>Your data</h3>
           <p>Download a private JSON copy of your profile, follows, saved news and activity.</p>
           <button disabled={!!busy} onClick={() => run('download')}>{busy === 'download' ? 'Preparing…' : 'Download my data'}</button>

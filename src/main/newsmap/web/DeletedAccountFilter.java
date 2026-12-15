@@ -24,15 +24,16 @@ import java.util.function.Function;
  */
 @Component
 public class DeletedAccountFilter extends OncePerRequestFilter {
-    private final Function<String, Optional<?>> accountLookup;
+    private final java.util.function.BiPredicate<String, HttpSession> current;
 
     @Autowired
     public DeletedAccountFilter(AccountStore accounts) {
-        this(accounts::findByUserId);
+        this.current = (id, session) -> session != null && accounts.version(id)
+                .filter(v -> v.equals(session.getAttribute(AccountStore.VERSION))).isPresent();
     }
 
     DeletedAccountFilter(Function<String, Optional<?>> accountLookup) {
-        this.accountLookup = accountLookup;
+        this.current = (id, session) -> accountLookup.apply(id).isPresent();
     }
 
     @Override
@@ -41,7 +42,7 @@ public class DeletedAccountFilter extends OncePerRequestFilter {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         boolean signedIn = authentication != null && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken);
-        if (signedIn && accountLookup.apply(authentication.getName()).isEmpty()) {
+        if (signedIn && !current.test(authentication.getName(), request.getSession(false))) {
             SecurityContextHolder.clearContext();
             HttpSession session = request.getSession(false);
             if (session != null) session.invalidate();

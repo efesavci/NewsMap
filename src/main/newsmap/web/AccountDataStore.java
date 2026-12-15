@@ -42,7 +42,7 @@ public class AccountDataStore {
     );
     /** Columns deliberately kept out of exports: secrets and internal bookkeeping. */
     static final Map<String, Set<String>> PRIVATE_FIELDS = Map.of(
-            "accounts", Set.of("password_hash"),
+            "accounts", Set.of("password_hash", "session_version"),
             "notifications", Set.of("update_id", "outbox_eligible"),
             "notification_outbox", Set.of("open_key", "notification_ids", "first_event_at", "last_event_at",
                     "available_at", "last_error")

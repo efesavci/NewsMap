@@ -39,9 +39,18 @@ public class AccountStore {
                             email TEXT NOT NULL COLLATE NOCASE UNIQUE,
                             password_hash TEXT NOT NULL,
                             created_at TEXT NOT NULL,
-                            last_login_at TEXT
+                            last_login_at TEXT,
+                            session_version INTEGER NOT NULL DEFAULT 0
                         )
                         """);
+                try (var schema = connection.createStatement()) {
+                    boolean present = false;
+                    try (var columns = schema.executeQuery("PRAGMA table_info(accounts)")) {
+                        while (columns.next()) present |= "session_version".equals(columns.getString("name"));
+                    }
+                    if (!present) schema.executeUpdate(
+                            "ALTER TABLE accounts ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0");
+                }
             }
         } catch (Exception e) {
             throw new IllegalStateException("Could not initialize account storage", e);
@@ -131,6 +140,58 @@ public class AccountStore {
             }
         } catch (Exception e) {
             throw new IllegalStateException("Could not authenticate account", e);
+        }
+    }
+
+    static final String VERSION = "newsmap.sessionVersion";
+
+    synchronized Optional<Long> version(String userId) {
+        try (var connection = open();
+             var query = connection.prepareStatement("SELECT session_version FROM accounts WHERE user_id = ?")) {
+            query.setString(1, userId);
+            try (var row = query.executeQuery()) {
+                return row.next() ? Optional.of(row.getLong(1)) : Optional.empty();
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not check session", e);
+        }
+    }
+
+    synchronized void signOutEverywhere(String userId) {
+        try (var connection = open();
+             var update = connection.prepareStatement(
+                     "UPDATE accounts SET session_version = session_version + 1 WHERE user_id = ?")) {
+            update.setString(1, userId);
+            update.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not end sessions", e);
+        }
+    }
+
+    synchronized boolean changePassword(String userId, String current, String replacement, PasswordEncoder encoder) {
+        validatePassword(replacement);
+        if (replacement.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72 || replacement.equals(current))
+            throw new IllegalArgumentException("Choose a different password within 72 bytes");
+        if (current == null || current.length() > 128) return false;
+        try (var connection = open();
+             var query = connection.prepareStatement("SELECT password_hash FROM accounts WHERE user_id = ?");
+             var update = connection.prepareStatement("""
+                     UPDATE accounts SET password_hash = ?, session_version = session_version + 1
+                     WHERE user_id = ? AND password_hash = ?
+                     """)) {
+            query.setString(1, userId);
+            String hash;
+            try (var row = query.executeQuery()) {
+                if (!row.next()) return false;
+                hash = row.getString(1);
+            }
+            if (!encoder.matches(current, hash)) return false;
+            update.setString(1, encoder.encode(replacement));
+            update.setString(2, userId);
+            update.setString(3, hash);
+            return update.executeUpdate() == 1;
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not change password", e);
         }
     }
 

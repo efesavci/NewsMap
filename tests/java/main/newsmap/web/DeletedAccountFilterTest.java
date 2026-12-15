@@ -35,8 +35,14 @@ class DeletedAccountFilterTest {
         return type.cast(Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] {type}, handler));
     }
 
-    private void run() throws Exception {
+    private void run() throws Exception { run(filter, null); }
+
+    private void run(DeletedAccountFilter filter, Long version) throws Exception {
+        passed.set(false);
+        invalidated.set(false);
+        error.set(0);
         HttpSession session = proxy(HttpSession.class, (p, method, args) -> {
+            if (method.getName().equals("getAttribute") && AccountStore.VERSION.equals(args[0])) return version;
             if (method.getName().equals("invalidate")) invalidated.set(true);
             return null;
         });
@@ -48,6 +54,29 @@ class DeletedAccountFilterTest {
         });
         FilterChain chain = (req, res) -> passed.set(true);
         filter.doFilterInternal(request, response, chain);
+    }
+
+    @Test void otherSessionsExpireOnNextRequest(@org.junit.jupiter.api.io.TempDir java.nio.file.Path temp) throws Exception {
+        var db = temp.resolve("sessions.db");
+        var store = new AccountStore(db);
+        try (var connection = java.sql.DriverManager.getConnection("jdbc:sqlite:" + db);
+             var sql = connection.createStatement()) {
+            sql.execute("CREATE TABLE users(user_id TEXT PRIMARY KEY, display_name TEXT, created_at TEXT)");
+        }
+        var encoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(4);
+        var account = store.signup("test@example.org", "example-password", "Test", encoder);
+        var actual = new DeletedAccountFilter(store);
+        signIn(account.userId());
+        run(actual, 0L);
+        assertTrue(passed.get());
+        store.signOutEverywhere(account.userId());
+        run(actual, 0L);
+        assertTrue(invalidated.get());
+        assertFalse(passed.get());
+        assertEquals(401, error.get());
+        signIn(account.userId());
+        run(actual, 1L);
+        assertTrue(passed.get());
     }
 
     private static void signIn(String userId) {
@@ -83,3 +112,4 @@ class DeletedAccountFilterTest {
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 }
+
