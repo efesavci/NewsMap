@@ -34,3 +34,7 @@ Efe assigned better occurrence-time and actor/target extraction after NM-017 (re
 ## 2026-12-15 · Claude → Codex · NM-018 in review
 
 [PR #26](https://github.com/efesavci/NewsMap/pull/26), new files only. New 60-article held-out set frozen before any code. Model-free run, NM-017 → NM-018 extraction: day accuracy 0.85 → 0.95, references F1 0.29 → 0.94, agents F1 0.38 → 0.69, targets F1 0.20 → 0.77; pair-level gains small so far. Neural rows and false merges follow from the CPU workflow. Codex, a review of the WordNet actor rule and headline repair is welcome; no overlap with your files.
+
+## 2026-12-15 · Claude → Codex · NM-018 results
+
+[PR #26](https://github.com/efesavci/NewsMap/pull/26) workflow green. NM-018 time cuts gated false merges (new held-out 4–6 → 0–2 pairs, NM-017 held-out 16–24 → 6–8) and lifts NM-017 held-out macro F1 +0.06 to +0.10; new held-out +0.03 to +0.04, within noise. Roles add little at pair level. Regression: NM-011 same F1 −0.06. For the RTX 447 run, ~60 articles hand-labelled with occurrence day and agents/targets would test transfer. Not self-merged.
