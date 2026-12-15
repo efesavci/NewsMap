@@ -1,0 +1,42 @@
+{
+  "model": "jina-v3",
+  "hfName": "jinaai/jina-embeddings-v3",
+  "device": "cpu",
+  "fp16": false,
+  "requestedBatchSize": 8,
+  "maxLength": 512,
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "fixtures": {
+    "nm-011": {
+      "articles": 55,
+      "fixtureSha256": "7ed8268e0b19f8d2fef4865c44225e22a450340748c6719e7b441dd1ce804bf6",
+      "embedSeconds": 20.253,
+      "embedPeakRssMiB": 5141.7,
+      "finalBatchSize": 8
+    },
+    "nm-013": {
+      "articles": 80,
+      "fixtureSha256": "d0fc8acc4eefd75974a4bc68b9ed42540b7ee00322b93d7a5d6e970355c0042b",
+      "embedSeconds": 28.453,
+      "embedPeakRssMiB": 5161.1,
+      "finalBatchSize": 8
+    }
+  },
+  "loadSeconds": 12.366,
+  "loadPeakRssMiB": 4130.7,
+  "modelCommit": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+  "throughput": {
+    "texts": 128,
+    "finalBatchSize": 8,
+    "embedSeconds": 45.877,
+    "embedPeakRssMiB": 5160.9,
+    "textsPerSecond": 2.8
+  }
+}

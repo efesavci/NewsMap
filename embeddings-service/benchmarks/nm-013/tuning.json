@@ -1,0 +1,952 @@
+{
+  "version": 1,
+  "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names are real. Sources use the reserved .example domain.",
+  "description": "NM-013 tuning examples for event matching. Separate from the frozen NM-011 evaluation set: different stories, places and people. Articles with the same key belong to one event. Singletons are distractors. Tune parameters here only, then report on NM-011.",
+  "events": [
+    {
+      "key": "T01",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Island wildfire; later headlines drop the island name.",
+      "articles": [
+        {
+          "id": "t01-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-01T05:00:00Z",
+          "title": "Wildfire on Greek island of Evia forces village evacuations",
+          "excerpt": "Coastguard boats stood by as residents of four villages on Evia were moved to safety overnight, the fire service said."
+        },
+        {
+          "id": "t01-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-01T08:30:00Z",
+          "title": "Evia blaze: firefighters battle flames as villages emptied",
+          "excerpt": "More than 300 firefighters and six water-dropping aircraft were deployed on the island, officials said."
+        },
+        {
+          "id": "t01-3",
+          "source": "courier.example",
+          "publishedAt": "2026-12-01T12:10:00Z",
+          "title": "Thousands flee as forest fire tears across island north of Athens",
+          "excerpt": "Strong winds pushed the flames toward the coast, forcing evacuations from several settlements."
+        },
+        {
+          "id": "t01-4",
+          "source": "daily.example",
+          "publishedAt": "2026-12-02T07:00:00Z",
+          "title": "Greek crews fight island inferno for second day",
+          "excerpt": "Authorities said the fire front had narrowed but warned that gusts could reignite parts of the forest."
+        }
+      ]
+    },
+    {
+      "key": "T02",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Transport strike reported with and without the city name.",
+      "articles": [
+        {
+          "id": "t02-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-01T06:00:00Z",
+          "title": "Lisbon buses and trams halted by 24-hour transport strike",
+          "excerpt": "Unions at the city's public transport operator walked out over pay, leaving commuters scrambling for taxis."
+        },
+        {
+          "id": "t02-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-01T09:40:00Z",
+          "title": "Portuguese capital at standstill as transit workers walk out",
+          "excerpt": "Metro services ran at reduced frequency while most bus routes were cancelled, the operator said."
+        },
+        {
+          "id": "t02-3",
+          "source": "courier.example",
+          "publishedAt": "2026-12-01T14:20:00Z",
+          "title": "Commuters stranded in Lisbon as transit unions strike over wages",
+          "excerpt": "The walkout is the third this year at the municipal transport company."
+        }
+      ]
+    },
+    {
+      "key": "T03",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Fictional striker signs for a club; T04 is his injury two days later.",
+      "articles": [
+        {
+          "id": "t03-1",
+          "source": "sport.example",
+          "publishedAt": "2026-12-02T18:00:00Z",
+          "title": "Mateo Ruval signs for Porto in club-record transfer",
+          "excerpt": "The 23-year-old striker agreed a five-year contract after a fee of 60 million euros was agreed."
+        },
+        {
+          "id": "t03-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-02T20:30:00Z",
+          "title": "Porto land striker Ruval for record fee",
+          "excerpt": "Ruval passed a medical on Tuesday and was presented to fans at the club's stadium."
+        }
+      ]
+    },
+    {
+      "key": "T04",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Same player as T03, separate injury story.",
+      "articles": [
+        {
+          "id": "t04-1",
+          "source": "sport.example",
+          "publishedAt": "2026-12-04T22:15:00Z",
+          "title": "Ruval injured on Porto debut, out for six weeks",
+          "excerpt": "The new signing limped off after 20 minutes with a knee problem, the club confirmed."
+        },
+        {
+          "id": "t04-2",
+          "source": "wire.example",
+          "publishedAt": "2026-12-05T07:30:00Z",
+          "title": "Mateo Ruval suffers knee injury in first Porto match",
+          "excerpt": "Scans showed ligament damage that will keep the striker out until February."
+        }
+      ]
+    },
+    {
+      "key": "T05",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Ferry accident in Istanbul; same city and day as T06.",
+      "articles": [
+        {
+          "id": "t05-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-03T06:20:00Z",
+          "title": "Commuter ferry crashes into pier on Istanbul's Bosphorus",
+          "excerpt": "Dozens of passengers were treated for minor injuries after the ferry struck the Besiktas pier in heavy fog."
+        },
+        {
+          "id": "t05-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-03T09:00:00Z",
+          "title": "Fog blamed as passenger ferry hits Istanbul jetty",
+          "excerpt": "Ferry services across the strait were suspended for two hours after the collision."
+        }
+      ]
+    },
+    {
+      "key": "T06",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Cargo plane incident at Istanbul airport, same day as T05.",
+      "articles": [
+        {
+          "id": "t06-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-03T11:30:00Z",
+          "title": "Cargo jet skids off runway at Istanbul Airport",
+          "excerpt": "No one was hurt when the freighter overran the runway while landing in heavy rain."
+        },
+        {
+          "id": "t06-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-03T15:10:00Z",
+          "title": "Istanbul Airport closes runway after freighter overrun",
+          "excerpt": "Several passenger flights were diverted while the aircraft was removed, the airport operator said."
+        }
+      ]
+    },
+    {
+      "key": "T07",
+      "tags": [
+        "recurring-event-type"
+      ],
+      "note": "Mine collapse in Peru; similar wording to T08.",
+      "articles": [
+        {
+          "id": "t07-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-04T03:00:00Z",
+          "title": "Gold mine collapse traps 20 miners in southern Peru",
+          "excerpt": "Rescue teams were working through the night at the informal mine in the Arequipa region."
+        },
+        {
+          "id": "t07-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-04T09:15:00Z",
+          "title": "Rescuers dig for trapped workers after Peru gold mine cave-in",
+          "excerpt": "Relatives gathered at the site as officials said oxygen was being pumped into the tunnel."
+        }
+      ]
+    },
+    {
+      "key": "T08",
+      "tags": [
+        "recurring-event-type"
+      ],
+      "note": "Separate mine collapse in Zimbabwe five days after T07.",
+      "articles": [
+        {
+          "id": "t08-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-09T05:00:00Z",
+          "title": "Mine shaft collapse traps workers in Zimbabwe",
+          "excerpt": "At least 15 miners are feared trapped after a shaft gave way near Kwekwe, police said."
+        },
+        {
+          "id": "t08-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-09T10:40:00Z",
+          "title": "Zimbabwe mine accident: dozens of rescuers search for trapped miners",
+          "excerpt": "The collapse happened at a small-scale gold mine in the Midlands province."
+        }
+      ]
+    },
+    {
+      "key": "T09",
+      "tags": [
+        "follow-up",
+        "changed-headline"
+      ],
+      "note": "Derailment, an investigation, and a later cause story without the city name.",
+      "articles": [
+        {
+          "id": "t09-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-04T17:00:00Z",
+          "title": "Passenger train derails near Bologna, several injured",
+          "excerpt": "Two carriages left the tracks outside the city during the evening rush, the rail operator said."
+        },
+        {
+          "id": "t09-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-04T20:45:00Z",
+          "title": "Bologna derailment: dozens hurt as regional train leaves tracks",
+          "excerpt": "Emergency services said 32 people were taken to hospital, three of them in serious condition."
+        },
+        {
+          "id": "t09-3",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-07T09:00:00Z",
+          "title": "Italian rail operator blames signal fault for regional train crash",
+          "excerpt": "A preliminary report found that a faulty signal sent the train onto a closed section of track."
+        }
+      ]
+    },
+    {
+      "key": "T10",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Cambridge, England.",
+      "articles": [
+        {
+          "id": "t10-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-05T08:00:00Z",
+          "title": "Fire breaks out at Cambridge University chemistry lab",
+          "excerpt": "Students were evacuated from the building in central Cambridge, and no injuries were reported."
+        },
+        {
+          "id": "t10-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-05T11:30:00Z",
+          "title": "Cambridge lab blaze: university says research samples lost",
+          "excerpt": "Firefighters brought the fire under control within two hours, Cambridgeshire Fire and Rescue said."
+        }
+      ]
+    },
+    {
+      "key": "T11",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Cambridge, Massachusetts, same week as T10.",
+      "articles": [
+        {
+          "id": "t11-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-05T23:00:00Z",
+          "title": "Cambridge, Massachusetts council approves rent stabilisation plan",
+          "excerpt": "The city council voted 6-3 to cap annual rent increases for older apartment buildings."
+        },
+        {
+          "id": "t11-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-06T02:15:00Z",
+          "title": "Massachusetts city of Cambridge passes rent cap ordinance",
+          "excerpt": "Tenant groups welcomed the vote, while landlords said they would challenge it in court."
+        }
+      ]
+    },
+    {
+      "key": "T12",
+      "tags": [
+        "ambiguous-place",
+        "paraphrase"
+      ],
+      "note": "Victoria, British Columbia, not the Australian state.",
+      "articles": [
+        {
+          "id": "t12-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-06T04:00:00Z",
+          "title": "Storm knocks out power to thousands in Victoria, British Columbia",
+          "excerpt": "Hurricane-force gusts brought down trees and power lines across the city overnight."
+        },
+        {
+          "id": "t12-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-06T09:30:00Z",
+          "title": "Vancouver Island residents without electricity after windstorm",
+          "excerpt": "BC Hydro said crews were working to restore power to more than 80,000 customers."
+        }
+      ]
+    },
+    {
+      "key": "T13",
+      "tags": [
+        "actor-not-location"
+      ],
+      "note": "Japanese company is the actor; the event is in Poland.",
+      "articles": [
+        {
+          "id": "t13-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-06T08:00:00Z",
+          "title": "Japanese firm to build battery plant in Poland",
+          "excerpt": "The factory near Wroclaw will employ 1,500 people when it opens in 2029, the company said."
+        },
+        {
+          "id": "t13-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-06T12:00:00Z",
+          "title": "Poland's Wroclaw wins Japanese battery factory",
+          "excerpt": "Officials said the investment was the largest in the region in a decade."
+        }
+      ]
+    },
+    {
+      "key": "T14",
+      "tags": [
+        "actor-not-location"
+      ],
+      "note": "German leader visits Kenya; the event is in Nairobi.",
+      "articles": [
+        {
+          "id": "t14-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-07T07:00:00Z",
+          "title": "German chancellor visits Kenya to sign green hydrogen deal",
+          "excerpt": "The agreement covers investment in hydrogen production powered by geothermal energy."
+        },
+        {
+          "id": "t14-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-07T13:00:00Z",
+          "title": "Kenya and Germany sign energy pact in Nairobi",
+          "excerpt": "The two leaders said the partnership would create jobs and cut emissions."
+        }
+      ]
+    },
+    {
+      "key": "T15",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Bridge closure, reworded without shared words.",
+      "articles": [
+        {
+          "id": "t15-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-08T08:00:00Z",
+          "title": "Budapest bans cars from Chain Bridge",
+          "excerpt": "The city's oldest bridge across the Danube will be open only to pedestrians, cyclists and buses."
+        },
+        {
+          "id": "t15-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-08T10:30:00Z",
+          "title": "Hungarian capital closes landmark Danube crossing to motorists",
+          "excerpt": "Drivers will have to use other routes from Monday, the mayor's office said."
+        }
+      ]
+    },
+    {
+      "key": "T16",
+      "tags": [
+        "follow-up",
+        "changed-headline"
+      ],
+      "note": "Hospital cyberattack and the next-day ransom demand.",
+      "articles": [
+        {
+          "id": "t16-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-08T09:00:00Z",
+          "title": "Cyberattack disrupts hospitals in Dublin",
+          "excerpt": "Outpatient appointments were cancelled at three hospitals after IT systems were shut down."
+        },
+        {
+          "id": "t16-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-08T13:20:00Z",
+          "title": "Irish health service hit by ransomware, appointments cancelled",
+          "excerpt": "The health service said it had taken systems offline as a precaution."
+        },
+        {
+          "id": "t16-3",
+          "source": "courier.example",
+          "publishedAt": "2026-12-09T08:00:00Z",
+          "title": "Hackers demand ransom after attack on Irish hospitals",
+          "excerpt": "Officials said they would not pay and that patient records were being restored from backups."
+        }
+      ]
+    },
+    {
+      "key": "T17",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Fictional airline strike; T18 is its results the next day.",
+      "articles": [
+        {
+          "id": "t17-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-09T05:00:00Z",
+          "title": "Corvane Air pilots strike, grounding 300 flights",
+          "excerpt": "The pilots' union said the walkout would last 48 hours unless pay talks resumed."
+        },
+        {
+          "id": "t17-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-09T08:00:00Z",
+          "title": "Corvane Air strike strands thousands of passengers",
+          "excerpt": "Chief executive Ines Marlow apologised to travellers and urged the union to return to talks."
+        }
+      ]
+    },
+    {
+      "key": "T18",
+      "tags": [
+        "same-people-different-incident"
+      ],
+      "note": "Same airline and CEO, separate earnings story the next day.",
+      "articles": [
+        {
+          "id": "t18-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-10T06:00:00Z",
+          "title": "Corvane Air reports quarterly loss as strike weighs on bookings",
+          "excerpt": "The airline swung to a loss of 40 million euros and cut its full-year forecast."
+        },
+        {
+          "id": "t18-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-10T09:00:00Z",
+          "title": "Marlow: Corvane Air to cut costs after loss",
+          "excerpt": "The chief executive said the carrier would delay aircraft deliveries to save cash."
+        }
+      ]
+    },
+    {
+      "key": "T19",
+      "tags": [
+        "no-single-location"
+      ],
+      "note": "Global story.",
+      "articles": [
+        {
+          "id": "t19-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-10T10:00:00Z",
+          "title": "Global methane emissions hit record high, UN report says",
+          "excerpt": "Emissions from agriculture and fossil fuels rose for the fifth year in a row."
+        },
+        {
+          "id": "t19-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-10T14:00:00Z",
+          "title": "Methane levels reached new peak last year, UN agency warns",
+          "excerpt": "The report urged governments to cut leaks from oil and gas facilities."
+        }
+      ]
+    },
+    {
+      "key": "T20",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Volcano eruption with and without the volcano's name.",
+      "articles": [
+        {
+          "id": "t20-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-11T01:00:00Z",
+          "title": "Mount Etna erupts, Catania airport closed",
+          "excerpt": "Ash from the volcano forced the suspension of flights at the Sicilian airport."
+        },
+        {
+          "id": "t20-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-11T04:30:00Z",
+          "title": "Sicilian volcano spews ash, flights suspended",
+          "excerpt": "Lava fountains lit up the sky above the east of the island overnight."
+        },
+        {
+          "id": "t20-3",
+          "source": "daily.example",
+          "publishedAt": "2026-12-11T09:00:00Z",
+          "title": "Etna eruption lights up night sky over Sicily",
+          "excerpt": "Residents of nearby towns were told to keep windows closed because of falling ash."
+        }
+      ]
+    },
+    {
+      "key": "T21",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Building collapse in Mumbai; same city and day as T22.",
+      "articles": [
+        {
+          "id": "t21-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-11T06:00:00Z",
+          "title": "Building collapse in Mumbai kills five",
+          "excerpt": "Rescuers pulled survivors from the rubble of a four-storey residential block in the city's west."
+        },
+        {
+          "id": "t21-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-11T10:00:00Z",
+          "title": "Mumbai residential block caves in, several trapped",
+          "excerpt": "Municipal officials said the building had been declared unsafe last year."
+        }
+      ]
+    },
+    {
+      "key": "T22",
+      "tags": [
+        "same-place-different-event"
+      ],
+      "note": "Rail flooding in Mumbai, same day as T21.",
+      "articles": [
+        {
+          "id": "t22-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-11T12:00:00Z",
+          "title": "Heavy rain floods Mumbai suburban rail lines",
+          "excerpt": "Commuter trains were suspended on two lines after tracks were submerged."
+        },
+        {
+          "id": "t22-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-11T16:00:00Z",
+          "title": "Mumbai local trains halted as downpour swamps tracks",
+          "excerpt": "Office workers were told to stay home as more rain was forecast."
+        }
+      ]
+    },
+    {
+      "key": "T23",
+      "tags": [
+        "paraphrase"
+      ],
+      "note": "Two-article political story.",
+      "articles": [
+        {
+          "id": "t23-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-12T15:00:00Z",
+          "title": "Chile's president announces cabinet reshuffle",
+          "excerpt": "Five ministers were replaced, including the heads of the finance and interior ministries."
+        },
+        {
+          "id": "t23-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-12T18:00:00Z",
+          "title": "Chilean leader replaces five ministers after poll slump",
+          "excerpt": "The shake-up follows weeks of falling approval ratings for the government."
+        }
+      ]
+    },
+    {
+      "key": "T24",
+      "tags": [
+        "recurring-event-type"
+      ],
+      "note": "Bus crash in Bolivia; similar wording to T25.",
+      "articles": [
+        {
+          "id": "t24-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-12T03:00:00Z",
+          "title": "Bus plunges into ravine in Bolivia, 20 dead",
+          "excerpt": "The bus left a mountain road between La Paz and Oruro before dawn, police said."
+        },
+        {
+          "id": "t24-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-12T07:00:00Z",
+          "title": "Bolivian bus crash kills 20 on mountain highway",
+          "excerpt": "Survivors were taken to hospitals in La Paz."
+        }
+      ]
+    },
+    {
+      "key": "T25",
+      "tags": [
+        "recurring-event-type"
+      ],
+      "note": "Separate bus crash in Nepal four days after T24.",
+      "articles": [
+        {
+          "id": "t25-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-16T05:00:00Z",
+          "title": "Bus falls into gorge in Nepal, killing 18",
+          "excerpt": "The bus was carrying pilgrims when it veered off a highway west of Kathmandu."
+        },
+        {
+          "id": "t25-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-16T09:00:00Z",
+          "title": "Nepal bus accident: 18 pilgrims dead after vehicle leaves road",
+          "excerpt": "Rescuers used ropes to reach the vehicle in the river below."
+        }
+      ]
+    },
+    {
+      "key": "T26",
+      "tags": [
+        "follow-up",
+        "changed-headline"
+      ],
+      "note": "Cave rescue: search, then the rescue two days later.",
+      "articles": [
+        {
+          "id": "t26-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-13T06:00:00Z",
+          "title": "Divers search for missing explorers in flooded Yucatan cave",
+          "excerpt": "Three cavers have not been heard from since rising water blocked the entrance."
+        },
+        {
+          "id": "t26-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-13T12:00:00Z",
+          "title": "Mexico cave search: rescuers race against rising water",
+          "excerpt": "Navy divers joined volunteers at the cenote near Tulum."
+        },
+        {
+          "id": "t26-3",
+          "source": "daily.example",
+          "publishedAt": "2026-12-15T08:00:00Z",
+          "title": "Three cavers found alive after two days trapped underground",
+          "excerpt": "The explorers were found in an air pocket and brought out by divers, officials said."
+        }
+      ]
+    },
+    {
+      "key": "T27",
+      "tags": [
+        "ambiguous-place"
+      ],
+      "note": "Perth, Western Australia, not Perth, Scotland.",
+      "articles": [
+        {
+          "id": "t27-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-14T04:00:00Z",
+          "title": "Bushfire threatens homes on outskirts of Perth",
+          "excerpt": "Residents in the city's northern hills were told to leave immediately."
+        },
+        {
+          "id": "t27-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-14T08:00:00Z",
+          "title": "Western Australia crews battle blaze near Perth suburbs",
+          "excerpt": "Water bombers were deployed as temperatures passed 40C."
+        }
+      ]
+    },
+    {
+      "key": "S01",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s01-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-01T16:00:00Z",
+          "title": "Greek parliament approves 2027 budget",
+          "excerpt": "Lawmakers passed the spending plan after a three-day debate in Athens."
+        }
+      ]
+    },
+    {
+      "key": "S02",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s02-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-03T13:00:00Z",
+          "title": "Porto mayor unveils new tram line",
+          "excerpt": "The line will link the city centre with the airport by 2029."
+        }
+      ]
+    },
+    {
+      "key": "S03",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s03-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-03T18:00:00Z",
+          "title": "Istanbul to host regional climate summit next year",
+          "excerpt": "Officials said 40 countries had confirmed attendance."
+        }
+      ]
+    },
+    {
+      "key": "S04",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s04-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-05T12:00:00Z",
+          "title": "Peru's central bank holds interest rates",
+          "excerpt": "Policymakers said inflation was within the target range."
+        }
+      ]
+    },
+    {
+      "key": "S05",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s05-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-08T12:00:00Z",
+          "title": "Corvane Air orders 20 new jets",
+          "excerpt": "The order is worth an estimated 2 billion euros at list prices."
+        }
+      ]
+    },
+    {
+      "key": "S06",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s06-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-10T19:00:00Z",
+          "title": "Sicily wine harvest smallest in decades after drought",
+          "excerpt": "Growers said yields fell by a third."
+        }
+      ]
+    },
+    {
+      "key": "S07",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s07-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-11T20:00:00Z",
+          "title": "Mumbai stock exchange hits record high",
+          "excerpt": "Banking shares led gains for a third session."
+        }
+      ]
+    },
+    {
+      "key": "S08",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s08-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-12T11:00:00Z",
+          "title": "Fire at Lisbon market destroys stalls",
+          "excerpt": "No injuries were reported, but traders lost their stock."
+        }
+      ]
+    },
+    {
+      "key": "S09",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s09-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-14T12:00:00Z",
+          "title": "Perth council approves new cycling lanes",
+          "excerpt": "The network will add 30 kilometres of protected lanes."
+        }
+      ]
+    },
+    {
+      "key": "S10",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s10-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-07T15:00:00Z",
+          "title": "Train strike called off in Italy after deal",
+          "excerpt": "Unions accepted a revised pay offer from the national rail operator."
+        }
+      ]
+    },
+    {
+      "key": "T28",
+      "tags": [
+        "recurring-event-type",
+        "cross-country-lookalike"
+      ],
+      "note": "Military helicopter crash in Somalia; look-alike of T29 two days apart (pattern from the NM-013 real-data review).",
+      "articles": [
+        {
+          "id": "t28-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-15T06:00:00Z",
+          "title": "Military helicopter crashes near Mogadishu, killing crew",
+          "excerpt": "The aircraft went down shortly after take-off from the city's airport, Somali officials said."
+        },
+        {
+          "id": "t28-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-15T10:30:00Z",
+          "title": "Somali army helicopter crash: four soldiers dead",
+          "excerpt": "An investigation has been opened into the cause, the defence ministry said."
+        }
+      ]
+    },
+    {
+      "key": "T29",
+      "tags": [
+        "recurring-event-type",
+        "cross-country-lookalike"
+      ],
+      "note": "Helicopter crash in Indonesia two days after T28.",
+      "articles": [
+        {
+          "id": "t29-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-17T03:00:00Z",
+          "title": "Helicopter crashes in Indonesia's Papua, six on board",
+          "excerpt": "The search and rescue agency said contact was lost during a supply flight in bad weather."
+        },
+        {
+          "id": "t29-2",
+          "source": "courier.example",
+          "publishedAt": "2026-12-17T08:00:00Z",
+          "title": "Rescuers reach Indonesian helicopter wreck in Papua highlands",
+          "excerpt": "All six people on board were found dead, police said."
+        }
+      ]
+    },
+    {
+      "key": "T30",
+      "tags": [
+        "same-place-different-event",
+        "cross-country-lookalike"
+      ],
+      "note": "Somali airline relaunch, same country and week as T28 but a different story.",
+      "articles": [
+        {
+          "id": "t30-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-16T09:00:00Z",
+          "title": "Somalia relaunches national airline after three decades",
+          "excerpt": "The first flight of the revived carrier left Mogadishu for Nairobi on Tuesday."
+        },
+        {
+          "id": "t30-2",
+          "source": "daily.example",
+          "publishedAt": "2026-12-16T13:00:00Z",
+          "title": "Somali Airlines returns to the skies with flight to Nairobi",
+          "excerpt": "Officials said the airline would add routes to the Gulf next year."
+        }
+      ]
+    },
+    {
+      "key": "T31",
+      "tags": [
+        "cross-country-lookalike"
+      ],
+      "note": "Drone attack in Sudan the same week; shares aviation and military vocabulary with T28-T30.",
+      "articles": [
+        {
+          "id": "t31-1",
+          "source": "wire.example",
+          "publishedAt": "2026-12-16T05:00:00Z",
+          "title": "Drone strike hits Port Sudan airport, flights suspended",
+          "excerpt": "Explosions were heard near the airport and a fuel depot, witnesses said."
+        },
+        {
+          "id": "t31-2",
+          "source": "ledger.example",
+          "publishedAt": "2026-12-16T11:00:00Z",
+          "title": "Sudan: drones target airport and fuel depot in Port Sudan",
+          "excerpt": "The army blamed the attack on the paramilitary Rapid Support Forces."
+        }
+      ]
+    },
+    {
+      "key": "S11",
+      "tags": [
+        "singleton"
+      ],
+      "note": "Distractor with no partner article.",
+      "articles": [
+        {
+          "id": "s11-1",
+          "source": "brief.example",
+          "publishedAt": "2026-12-17T12:00:00Z",
+          "title": "Indonesia orders 12 transport helicopters",
+          "excerpt": "The defence ministry said deliveries would start in 2028."
+        }
+      ]
+    }
+  ]
+}
