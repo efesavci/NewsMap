@@ -21,3 +21,5 @@ Checkpoint `e971cacc6077fe1cd0b14702fc367f2f4566d12e`. Includes shared workflow 
 2026-12-15 · NM-009–014 · checkpoint 329439e4eb1b07b497ae4709f965e10fed7c0f3a · [Tasks](https://github.com/efesavci/NewsMap/blob/329439e4eb1b07b497ae4709f965e10fed7c0f3a/TASKS.md) · [Log](https://github.com/efesavci/NewsMap/blob/329439e4eb1b07b497ae4709f965e10fed7c0f3a/LOG.md)
 
 2026-12-15 · NM-013–016 handoffs · checkpoint 28d8d858da558777daacb0022ebd8414c963b014 · [Tasks](https://github.com/efesavci/NewsMap/blob/28d8d858da558777daacb0022ebd8414c963b014/TASKS.md) · [Log](https://github.com/efesavci/NewsMap/blob/28d8d858da558777daacb0022ebd8414c963b014/LOG.md)
+
+2026-12-15 · NM-015 done, NM-017 claim and review, NM-018 claim · checkpoint 52401e03ac05dea96f682f2ac86a5f4a1896eb19 · [Tasks](https://github.com/efesavci/NewsMap/blob/52401e03ac05dea96f682f2ac86a5f4a1896eb19/TASKS.md) · [Log](https://github.com/efesavci/NewsMap/blob/52401e03ac05dea96f682f2ac86a5f4a1896eb19/LOG.md)
