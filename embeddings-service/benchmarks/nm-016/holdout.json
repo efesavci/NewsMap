@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "license": "CC0-1.0. Synthetic articles written for this repository. People, companies, agencies and incidents are fictional; place names are real. Sources use the reserved .example domain.",
+  "description": "NM-016 held-out set, written after the detector rules were frozen on articles.json and scored once. Same schema as articles.json.",
+  "outlets": {
+    "meridian.example": "Meridian Press",
+    "northstar.example": "Northstar Wire",
+    "harbourtimes.example": "Harbour Times",
+    "dailyledger.example": "Daily Ledger",
+    "marketdesk.example": "Market Desk",
+    "coastline.example": "Coastline Daily",
+    "quickbrief.example": "Quick Brief",
+    "alpinepost.example": "Alpine Post",
+    "danubeherald.example": "Danube Herald"
+  },
+  "articles": [
+    {
+      "id": "h1-wire",
+      "event": "H1",
+      "origin": "h1-wire",
+      "relation": "original",
+      "source": "northstar.example",
+      "publishedAt": "2026-12-01T08:00:00Z",
+      "title": "Avalanche blocks Brenner rail line",
+      "body": "INNSBRUCK, Austria (Northstar Wire) — An avalanche buried a section of the Brenner railway on Monday, halting freight and passenger trains between Austria and Italy, the national rail operator said. Nobody was hurt. Spokesperson Klara Huber said crews hoped to reopen one track by Wednesday. Trucks queued for several kilometres on the parallel motorway as hauliers switched from rail."
+    },
+    {
+      "id": "h1-reordered",
+      "event": "H1",
+      "origin": "h1-wire",
+      "relation": "copy",
+      "source": "alpinepost.example",
+      "publishedAt": "2026-12-01T09:00:00Z",
+      "title": "Brenner trains halted after avalanche",
+      "note": "Wire copy with sentences reordered and the dateline removed.",
+      "body": "Trucks queued for several kilometres on the parallel motorway as hauliers switched from rail. An avalanche buried a section of the Brenner railway on Monday, halting freight and passenger trains between Austria and Italy, the national rail operator said. Spokesperson Klara Huber said crews hoped to reopen one track by Wednesday. Nobody was hurt."
+    },
+    {
+      "id": "h1-expanded",
+      "event": "H1",
+      "origin": "h1-wire",
+      "relation": "copy",
+      "source": "dailyledger.example",
+      "publishedAt": "2026-12-01T10:30:00Z",
+      "title": "Avalanche blocks Brenner rail line",
+      "note": "Wire copy with two added paragraphs of local reaction.",
+      "body": "INNSBRUCK, Austria (Northstar Wire) — An avalanche buried a section of the Brenner railway on Monday, halting freight and passenger trains between Austria and Italy, the national rail operator said. Nobody was hurt. Spokesperson Klara Huber said crews hoped to reopen one track by Wednesday. Trucks queued for several kilometres on the parallel motorway as hauliers switched from rail. In Bolzano, exporters of apples and wine said the closure came at the worst moment of the season. A logistics manager at one cooperative said deliveries to Munich would be at least two days late."
+    },
+    {
+      "id": "h1-independent",
+      "event": "H1",
+      "origin": "h1-independent",
+      "relation": "original",
+      "source": "alpinepost.example",
+      "publishedAt": "2026-12-01T14:00:00Z",
+      "title": "Brenner avalanche: how the slope gave way",
+      "note": "Same outlet as a copy above, but its own reporting.",
+      "body": "Snow researchers had warned for days that a weak layer under fresh powder made the slopes above Gries unstable. Avalanche forecaster Matthias Egger said the slide released naturally just before dawn and ran almost two kilometres. Local residents said they heard a roar like a passing jet before the power went out."
+    },
+    {
+      "id": "h2-statement-a",
+      "event": "H2",
+      "origin": "h2-statement-a",
+      "relation": "original",
+      "source": "harbourtimes.example",
+      "publishedAt": "2026-12-02T12:00:00Z",
+      "title": "Danube shipping suspended as water levels drop",
+      "note": "Independent report built around a long official statement.",
+      "body": "Barges were moored along the river at Vienna on Tuesday as levels fell below the navigation minimum. The waterways authority said in a statement: \"Due to persistently low water levels on the Austrian section of the Danube, commercial navigation between Krems and Hainburg is suspended until further notice, and operators are asked to contact the authority before resuming.\" Shipping firm owner Paul Brandl said he was losing money every day."
+    },
+    {
+      "id": "h2-statement-b",
+      "event": "H2",
+      "origin": "h2-statement-b",
+      "relation": "original",
+      "source": "danubeherald.example",
+      "publishedAt": "2026-12-02T12:40:00Z",
+      "title": "Low water halts Danube barges",
+      "note": "A second independent report quoting the same long statement.",
+      "body": "Commercial traffic on the Austrian Danube stopped on Tuesday. \"Due to persistently low water levels on the Austrian section of the Danube, commercial navigation between Krems and Hainburg is suspended until further notice, and operators are asked to contact the authority before resuming,\" the waterways authority said. Hydrologist Sabine Rauch said rain forecast for the weekend would not be enough to lift levels quickly."
+    },
+    {
+      "id": "h3-monday",
+      "event": "H3",
+      "origin": "h3-monday",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-12-07T17:00:00Z",
+      "title": "European shares close higher, led by banks",
+      "body": "European shares closed higher on Monday, led by banks, as investors bet that interest rates had peaked. The pan-European index rose 0.6%, with lenders up 1.4%. Carmakers lagged after weak sales figures. Trading volumes were below average ahead of central bank meetings later this month."
+    },
+    {
+      "id": "h4-tuesday",
+      "event": "H4",
+      "origin": "h4-tuesday",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-12-08T17:00:00Z",
+      "title": "European shares close higher, led by banks",
+      "note": "Next day's market wrap from the same wire template. A different event.",
+      "body": "European shares closed higher on Tuesday, led by banks, as investors bet that interest rates had peaked. The pan-European index rose 0.3%, with lenders up 0.9%. Miners lagged after weak Chinese trade data. Trading volumes were below average ahead of central bank meetings later this month."
+    },
+    {
+      "id": "h3-copy",
+      "event": "H3",
+      "origin": "h3-monday",
+      "relation": "copy",
+      "source": "marketdesk.example",
+      "publishedAt": "2026-12-07T17:20:00Z",
+      "title": "Banks lift European stocks",
+      "body": "European shares closed higher on Monday, led by banks, as investors bet that interest rates had peaked. The pan-European index rose 0.6%, with lenders up 1.4%. Carmakers lagged after weak sales figures."
+    },
+    {
+      "id": "h5-scoop",
+      "event": "H5",
+      "origin": "h5-scoop",
+      "relation": "original",
+      "source": "harbourtimes.example",
+      "publishedAt": "2026-12-09T06:00:00Z",
+      "title": "Hamburg port operator in talks to buy Gdansk terminal",
+      "body": "Hamburg's largest port operator is in advanced talks to buy a container terminal in Gdansk, three people with knowledge of the negotiations told the Harbour Times. A deal could be announced before the end of the year and would value the terminal at about 600 million euros, they said."
+    },
+    {
+      "id": "h5-followup",
+      "event": "H5",
+      "origin": "h5-scoop",
+      "relation": "credited",
+      "source": "coastline.example",
+      "publishedAt": "2026-12-09T09:00:00Z",
+      "title": "Gdansk terminal could change hands",
+      "note": "Rewrite that credits the scoop without a dateline credit in the original.",
+      "body": "A German port group is negotiating to take over a Baltic container facility in Gdansk, the Harbour Times reported on Tuesday. Neither company commented."
+    },
+    {
+      "id": "h5-denial",
+      "event": "H5",
+      "origin": "h5-denial",
+      "relation": "original",
+      "source": "quickbrief.example",
+      "publishedAt": "2026-12-09T11:00:00Z",
+      "title": "Gdansk port denies sale talks",
+      "note": "Independent follow-up that mentions the scoop's outlet but adds new reporting.",
+      "body": "The operator of the Gdansk container terminal said on Tuesday it was not in talks to sell, rejecting a report in the Harbour Times. Board member Piotr Zielinski told Quick Brief by phone that the company was focused on expanding its quay and had received no offer."
+    }
+  ]
+}

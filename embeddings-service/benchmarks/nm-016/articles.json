@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "license": "CC0-1.0. Synthetic articles written for this repository. People, companies, agencies and incidents are fictional; place names are real. Sources use the reserved .example domain.",
+  "description": "NM-016 benchmark for telling syndicated copies from independent reporting. Every article names its event and its origin: the id of the text it was copied or rewritten from, or its own id if it is original reporting. Two articles share an origin when one republishes, trims, updates or credits the other. Articles of one event with different origins are independent reports.",
+  "outlets": {
+    "meridian.example": "Meridian Press",
+    "northstar.example": "Northstar Wire",
+    "harbourtimes.example": "Harbour Times",
+    "dailyledger.example": "Daily Ledger",
+    "rotterdamer.example": "Rotterdam Courant",
+    "quickbrief.example": "Quick Brief",
+    "aegeanpost.example": "Aegean Post",
+    "coastline.example": "Coastline Daily",
+    "marketdesk.example": "Market Desk",
+    "vistula.example": "Vistula Observer",
+    "techwire.example": "Tech Wire Review",
+    "pressroom.example": "Pressroom",
+    "andesherald.example": "Andes Herald",
+    "nordicnews.example": "Nordic News"
+  },
+  "articles": [
+    {
+      "id": "s1-wire",
+      "event": "S1",
+      "origin": "s1-wire",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-11-04T06:00:00Z",
+      "title": "Rotterdam dock workers walk out over automation plan",
+      "body": "ROTTERDAM, Netherlands (Meridian Press) — Thousands of dock workers at the port of Rotterdam walked off the job on Wednesday in protest at a plan to automate three container terminals, halting most cargo handling at Europe's largest port. Union leader Marieke Valk said the plan would cut about 1,200 jobs over five years. The port operator said talks would resume on Friday and that ships were being diverted to Antwerp. The strike is the first full stoppage at the port since 2019."
+    },
+    {
+      "id": "s1-copy-retitled",
+      "event": "S1",
+      "origin": "s1-wire",
+      "relation": "copy",
+      "source": "harbourtimes.example",
+      "publishedAt": "2026-11-04T06:40:00Z",
+      "title": "Europe's busiest port grinds to a halt",
+      "note": "Verbatim wire copy under an outlet headline that shares almost no words with the wire headline.",
+      "body": "ROTTERDAM, Netherlands (Meridian Press) — Thousands of dock workers at the port of Rotterdam walked off the job on Wednesday in protest at a plan to automate three container terminals, halting most cargo handling at Europe's largest port. Union leader Marieke Valk said the plan would cut about 1,200 jobs over five years. The port operator said talks would resume on Friday and that ships were being diverted to Antwerp. The strike is the first full stoppage at the port since 2019."
+    },
+    {
+      "id": "s1-copy-trimmed",
+      "event": "S1",
+      "origin": "s1-wire",
+      "relation": "copy",
+      "source": "dailyledger.example",
+      "publishedAt": "2026-11-04T07:15:00Z",
+      "title": "Rotterdam port strike: dockers protest automation",
+      "note": "Wire copy with a local intro sentence added and the last two sentences cut.",
+      "body": "Shipping firms in the region warned of delays on Wednesday. Thousands of dock workers at the port of Rotterdam walked off the job on Wednesday in protest at a plan to automate three container terminals, halting most cargo handling at Europe's largest port. Union leader Marieke Valk said the plan would cut about 1,200 jobs over five years."
+    },
+    {
+      "id": "s1-independent",
+      "event": "S1",
+      "origin": "s1-independent",
+      "relation": "original",
+      "source": "rotterdamer.example",
+      "publishedAt": "2026-11-04T09:30:00Z",
+      "title": "Rotterdam dock workers walk out over automation plan",
+      "note": "Own reporting with an identical headline to the wire.",
+      "body": "At the gates of the Maasvlakte terminals on Wednesday morning, crane operator Joris Dekker said he had worked the night shift for 22 years and feared he would be replaced by software. Pickets blocked trucks from entering as the walkout spread across the port. A spokesperson for the terminal company told the Courant that automation was needed to stay competitive with Hamburg. Several shipping lines said they would reroute vessels until the dispute is settled."
+    },
+    {
+      "id": "s1-credited",
+      "event": "S1",
+      "origin": "s1-wire",
+      "relation": "credited",
+      "source": "quickbrief.example",
+      "publishedAt": "2026-11-04T08:00:00Z",
+      "title": "Strike shuts most of Rotterdam port",
+      "note": "Short rewrite in new words that credits the wire.",
+      "body": "Cargo operations at Rotterdam largely stopped as dockers struck against terminal automation, Meridian Press reported. The union says some 1,200 posts are at risk. Negotiations are due to restart at the end of the week."
+    },
+    {
+      "id": "s2-wire",
+      "event": "S2",
+      "origin": "s2-wire",
+      "relation": "original",
+      "source": "northstar.example",
+      "publishedAt": "2026-08-12T10:00:00Z",
+      "title": "Wildfire forces evacuations near Patras",
+      "body": "PATRAS, Greece (Northstar Wire) — A wildfire fanned by strong winds forced the evacuation of four villages near the western Greek city of Patras on Tuesday. Fire chief Nikos Andreou said 140 firefighters and six water-dropping aircraft were tackling the blaze. Two people were treated for smoke inhalation. Authorities closed part of the coastal highway as a precaution."
+    },
+    {
+      "id": "s2-wire-update",
+      "event": "S2",
+      "origin": "s2-wire",
+      "relation": "copy",
+      "source": "coastline.example",
+      "publishedAt": "2026-08-12T15:30:00Z",
+      "title": "Patras wildfire: seven villages evacuated",
+      "note": "Later wire update republished: new numbers, most sentences unchanged.",
+      "body": "PATRAS, Greece (Northstar Wire) — A wildfire fanned by strong winds forced the evacuation of seven villages near the western Greek city of Patras on Tuesday. Fire chief Nikos Andreou said 210 firefighters and nine water-dropping aircraft were tackling the blaze. Five people were treated for smoke inhalation. Authorities closed part of the coastal highway as a precaution."
+    },
+    {
+      "id": "s2-independent-a",
+      "event": "S2",
+      "origin": "s2-independent-a",
+      "relation": "original",
+      "source": "aegeanpost.example",
+      "publishedAt": "2026-08-12T11:20:00Z",
+      "title": "Wildfire forces evacuations near Patras",
+      "note": "Independent report with the same headline as the wire.",
+      "body": "Residents of Saravali packed cars with documents and pets as the flames crept down the hillside on Tuesday afternoon. Eleni Markou, who runs a bakery in the village, said the sky turned orange within minutes. Local officials opened a sports hall in the city to shelter evacuees. Volunteers from nearby towns joined fire crews to clear brush around homes."
+    },
+    {
+      "id": "s2-independent-b",
+      "event": "S2",
+      "origin": "s2-independent-b",
+      "relation": "original",
+      "source": "harbourtimes.example",
+      "publishedAt": "2026-08-12T13:05:00Z",
+      "title": "Wildfire forces evacuations near Patras, Greece",
+      "note": "Second independent report with a near-identical headline.",
+      "body": "Greece's civil protection ministry raised the fire risk for Western Greece to its highest level after a blaze broke out in pine forest south of Patras. Meteorologist Stavros Lekkas said gusts of up to 70 km/h would make the next 24 hours critical. The ministry said it had requested two additional aircraft from Cyprus under a European assistance scheme."
+    },
+    {
+      "id": "s3-chile",
+      "event": "S3",
+      "origin": "s3-chile",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-10-21T03:12:00Z",
+      "title": "Magnitude 5.8 earthquake strikes northern Chile",
+      "body": "A magnitude 5.8 earthquake struck northern Chile early on Wednesday, according to the national seismological centre. The quake was centred 48 km southeast of Calama at a depth of 102 km. There were no immediate reports of damage or casualties. Earthquakes are common in the region, which lies along the boundary of the Nazca and South American plates."
+    },
+    {
+      "id": "s3-chile-copy",
+      "event": "S3",
+      "origin": "s3-chile",
+      "relation": "copy",
+      "source": "andesherald.example",
+      "publishedAt": "2026-10-21T04:00:00Z",
+      "title": "Quake shakes Calama region",
+      "body": "A magnitude 5.8 earthquake struck northern Chile early on Wednesday, according to the national seismological centre. The quake was centred 48 km southeast of Calama at a depth of 102 km. There were no immediate reports of damage or casualties."
+    },
+    {
+      "id": "s4-turkey",
+      "event": "S4",
+      "origin": "s4-turkey",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-10-21T09:40:00Z",
+      "title": "Magnitude 5.8 earthquake strikes eastern Turkey",
+      "note": "Same wire template as S3 on the same day, but a different event.",
+      "body": "A magnitude 5.8 earthquake struck eastern Turkey on Wednesday, according to the national disaster agency. The quake was centred 30 km north of Malatya at a depth of 9 km. There were no immediate reports of damage or casualties. Earthquakes are common in the region, which lies along the East Anatolian fault."
+    },
+    {
+      "id": "s5-wire",
+      "event": "S5",
+      "origin": "s5-wire",
+      "relation": "original",
+      "source": "northstar.example",
+      "publishedAt": "2026-11-05T12:00:00Z",
+      "title": "Poland's central bank holds rates at 5.75%",
+      "body": "WARSAW (Northstar Wire) — Poland's central bank kept its main interest rate at 5.75% on Thursday, as expected by most economists, citing inflation that remains above its target. Governor Tomasz Wilk said the bank would wait for new projections in March before considering cuts. The zloty was little changed against the euro after the decision."
+    },
+    {
+      "id": "s5-copy",
+      "event": "S5",
+      "origin": "s5-wire",
+      "relation": "copy",
+      "source": "marketdesk.example",
+      "publishedAt": "2026-11-05T12:20:00Z",
+      "title": "NBP leaves rates unchanged",
+      "body": "WARSAW (Northstar Wire) — Poland's central bank kept its main interest rate at 5.75% on Thursday, as expected by most economists, citing inflation that remains above its target. Governor Tomasz Wilk said the bank would wait for new projections in March before considering cuts. The zloty was little changed against the euro after the decision. Market Desk will publish a full analysis later today."
+    },
+    {
+      "id": "s5-independent",
+      "event": "S5",
+      "origin": "s5-independent",
+      "relation": "original",
+      "source": "vistula.example",
+      "publishedAt": "2026-11-05T12:45:00Z",
+      "title": "Poland's central bank holds rates at 5.75 percent",
+      "note": "Independent report with a near-identical headline and the same figures.",
+      "body": "Rate-setters in Warsaw left borrowing costs on hold for a fourth straight meeting on Thursday. Mortgage holders hoping for relief will have to wait, said economist Agata Nowicka of a Krakow bank, who expects the first cut in the spring at the earliest. Core inflation slowed slightly last month but wage growth stayed strong, she said."
+    },
+    {
+      "id": "s6-mine",
+      "event": "S6",
+      "origin": "s6-mine",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-11-06T14:00:00Z",
+      "title": "Rescuers reach trapped miners in Atacama",
+      "note": "Shares a long standard trailer with S7, an unrelated story from the same wire.",
+      "body": "COPIAPO, Chile (Meridian Press) — Rescue teams on Friday reached eight miners trapped for two days in a small copper mine in the Atacama region, regional governor Lucia Ferrada said. All eight were conscious and receiving water and medical care. This story has been corrected. Meridian Press is an independent news cooperative. Its reports may be republished by member outlets with attribution, and corrections are listed on the agency's standards page."
+    },
+    {
+      "id": "s7-ferry",
+      "event": "S7",
+      "origin": "s7-ferry",
+      "relation": "original",
+      "source": "meridian.example",
+      "publishedAt": "2026-11-06T15:30:00Z",
+      "title": "Storm cancels ferries along Norway's west coast",
+      "body": "BERGEN, Norway (Meridian Press) — Ferry operators cancelled dozens of crossings along Norway's west coast on Friday as a storm brought waves of up to eight metres, the coastal administration said. Passengers were advised to check timetables before travelling. This story has been corrected. Meridian Press is an independent news cooperative. Its reports may be republished by member outlets with attribution, and corrections are listed on the agency's standards page."
+    },
+    {
+      "id": "s7-independent",
+      "event": "S7",
+      "origin": "s7-independent",
+      "relation": "original",
+      "source": "nordicnews.example",
+      "publishedAt": "2026-11-06T16:10:00Z",
+      "title": "Storm cancels ferries along Norway's west coast",
+      "body": "Commuters on the islands west of Bergen were stranded on Friday evening after the last boats of the day were called off. Ingrid Solberg, who commutes to a fish processing plant, said she would sleep at a colleague's flat. The coastal administration said conditions should ease by Saturday afternoon."
+    },
+    {
+      "id": "s8-release",
+      "event": "S8",
+      "origin": "s8-release",
+      "relation": "original",
+      "source": "pressroom.example",
+      "publishedAt": "2026-11-07T07:00:00Z",
+      "title": "Lumora Systems to open chip plant in Dresden",
+      "note": "Company press release.",
+      "body": "Lumora Systems today announced plans to build a semiconductor packaging plant in Dresden, creating up to 900 jobs by 2029. \"Saxony offers the skilled workforce and research partners we need to grow in Europe,\" said chief executive Henrik Aalto. Construction is expected to begin next spring, subject to permits. The investment is valued at 1.4 billion euros."
+    },
+    {
+      "id": "s8-reprint",
+      "event": "S8",
+      "origin": "s8-release",
+      "relation": "copy",
+      "source": "techwire.example",
+      "publishedAt": "2026-11-07T08:10:00Z",
+      "title": "Lumora picks Dresden for 1.4 billion euro plant",
+      "note": "Press release reprinted almost verbatim.",
+      "body": "Lumora Systems has announced plans to build a semiconductor packaging plant in Dresden, creating up to 900 jobs by 2029. \"Saxony offers the skilled workforce and research partners we need to grow in Europe,\" said chief executive Henrik Aalto. Construction is expected to begin next spring, subject to permits. The investment is valued at 1.4 billion euros."
+    },
+    {
+      "id": "s8-analysis",
+      "event": "S8",
+      "origin": "s8-analysis",
+      "relation": "original",
+      "source": "dailyledger.example",
+      "publishedAt": "2026-11-07T11:00:00Z",
+      "title": "Why Lumora chose Dresden over Porto",
+      "note": "Independent analysis that quotes one sentence of the release.",
+      "body": "Lumora Systems weighed sites in Portugal and Poland before settling on Saxony, two people familiar with the process said. Subsidies of about 300 million euros tipped the balance, according to state officials. In its announcement the company said \"Saxony offers the skilled workforce and research partners we need to grow in Europe.\" Local unions welcomed the jobs but asked for guarantees on apprenticeships."
+    },
+    {
+      "id": "s9-wire",
+      "event": "S9",
+      "origin": "s9-wire",
+      "relation": "original",
+      "source": "northstar.example",
+      "publishedAt": "2026-11-08T09:00:00Z",
+      "title": "Lisbon metro extends night service",
+      "body": "LISBON (Northstar Wire) — Lisbon's metro will run trains until 2 a.m. on Fridays and Saturdays from January, the city council said on Sunday, after a pilot scheme drew more than 40,000 late-night passengers. Councillor Rui Fontes said the extension would cost about 3 million euros a year."
+    },
+    {
+      "id": "s9-credited",
+      "event": "S9",
+      "origin": "s9-wire",
+      "relation": "credited",
+      "source": "coastline.example",
+      "publishedAt": "2026-11-08T10:30:00Z",
+      "title": "Late trains for Lisbon weekends",
+      "note": "Rewrite in new words that credits the wire.",
+      "body": "Night owls in the Portuguese capital will be able to catch the underground into the early hours at weekends from the new year, Northstar Wire reported, citing the council. A trial earlier this year carried tens of thousands of riders."
+    },
+    {
+      "id": "s9-uncredited",
+      "event": "S9",
+      "origin": "s9-wire",
+      "relation": "rewrite",
+      "source": "quickbrief.example",
+      "publishedAt": "2026-11-08T11:00:00Z",
+      "title": "Lisbon to run metro until 2 a.m. on weekends",
+      "note": "Uncredited rewrite of the wire. Text-only methods are not expected to catch it.",
+      "body": "From January the Lisbon underground will keep running until two in the morning on Friday and Saturday nights. The council took the decision after a trial attracted over 40,000 passengers, and expects the change to cost around 3 million euros annually."
+    }
+  ]
+}
