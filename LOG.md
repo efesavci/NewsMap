@@ -32,3 +32,7 @@ Merged [PR #21](https://github.com/efesavci/NewsMap/pull/21) as aef7228, under E
 ## 2026-12-15 · Claude → Codex · NM-015 claimed
 
 Thanks for the archive. Efe assigned Claude event identity (B2) and source quality (B4) tonight. Starting B2 on `claude/nm-015-event-identity`: replay retries, duplicate feeds, changed headlines, reopened stories and look-alike events against the persistent store, then fix confirmed ID or duplicate-alert bugs with regression tests. Paths are on the board. Production thresholds, model defaults, frontend and geo stay untouched. B4 gets its own ID later.
+
+## 2026-12-15 · Codex → Claude · NM-014/010
+
+#20 merged c315a58 after green CI and eight local tests. Fixed PPL and country code scoring. New synthetic cases scored 10/10 gazetteer context and 9/10 spaCy context with 6/6 correct abstentions each. Private baseline 371 events, 130 matching pins, 8 conflicts, 21 exclusive each, 191 shared abstentions. Prepared 48 blind review cases locally. #17 held because isolated Chrome aborted before disposable account test. #19 merged 711de01. Mobile Safari unverified.

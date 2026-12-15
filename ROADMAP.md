@@ -30,7 +30,9 @@ Baseline [3b77c3c](https://github.com/efesavci/NewsMap/commit/3b77c3c5e42ef2d9c1
 - [ ] B3 · Show an event timeline with dated source links and a concise account of what changed since the previous update.
 - [ ] B4 · Compare coverage across outlets. Distinguish repeated wire copy from independent reports and link claims to sources.
 - [ ] B5 · Explain location and matching confidence. Flag uncertainty and avoid presenting guessed coordinates as verified.
+  - [x] [#20](https://github.com/efesavci/NewsMap/pull/20) Offline scope normalization, confidence evidence, synthetic regression cases and private blind sampling.
 - [ ] B6 · Test map, saved items and inbox with empty, stale, offline and partial feeds. Clarify archive date versus local briefing date.
+  - [x] [#19](https://github.com/efesavci/NewsMap/pull/19) Local briefing dates and filtered inbox controls. Mobile visual check still open.
 - [ ] B7 · Check small screens, keyboard navigation, focus, contrast and loading performance. Preserve the approved globe on Safari.
 
 ## Personalization and readiness · no laptop required
