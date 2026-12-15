@@ -1,0 +1,1348 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names, countries and well-known organisations are real. Sources use the reserved .example domain.",
+ "description": "NM-017 frozen held-out set: different stories with the same kinds of hard cases. Score once, after tuning; never tune on it.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Updated tolls, later reports and rescues of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, investigation, return leg, countersuit or a later round. Separate incidents in one conflict or one company count as related only when an article refers to the other one.",
+  "unrelated": "Everything else, including look-alikes that share the actors, country, action or week but no explicit link."
+ },
+ "related": [
+  {
+   "a": "H01",
+   "b": "H03"
+  },
+  {
+   "a": "H05",
+   "b": "H06"
+  },
+  {
+   "a": "H08",
+   "b": "H09"
+  },
+  {
+   "a": "H12",
+   "b": "H13"
+  },
+  {
+   "a": "H14",
+   "b": "H16"
+  },
+  {
+   "a": "H17",
+   "b": "H19"
+  },
+  {
+   "a": "H22",
+   "b": "H23"
+  },
+  {
+   "a": "H27",
+   "b": "H28"
+  },
+  {
+   "a": "H30",
+   "b": "H31"
+  }
+ ],
+ "events": [
+  {
+   "key": "H01",
+   "family": "trains",
+   "tags": [
+    "toll-update",
+    "late-report"
+   ],
+   "note": "Indian derailment; toll and cause change across reports.",
+   "gold": {
+    "action": "train derailment",
+    "agents": [],
+    "targets": [
+     "Coromandel Express"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-10-05"
+   },
+   "articles": [
+    {
+     "id": "n17h01-1",
+     "source": "wire.example",
+     "publishedAt": "2026-10-05T16:00:00Z",
+     "title": "Express train derails in India's Odisha, dozens hurt",
+     "excerpt": "Nine coaches left the tracks near Balasore, railway officials said."
+    },
+    {
+     "id": "n17h01-2",
+     "source": "deccan.example",
+     "publishedAt": "2026-10-05T19:30:00Z",
+     "title": "At least 11 dead as Coromandel Express derails",
+     "excerpt": "Rescue workers cut through overturned carriages in Odisha through the night."
+    },
+    {
+     "id": "n17h01-3",
+     "source": "daily.example",
+     "publishedAt": "2026-10-06T08:00:00Z",
+     "title": "Odisha train crash toll climbs to 17",
+     "excerpt": "Officials said a signalling fault was the likely cause of Monday's accident."
+    }
+   ]
+  },
+  {
+   "key": "H02",
+   "family": "trains",
+   "tags": [
+    "cross-country-lookalike"
+   ],
+   "note": "Egyptian train collision the same day: cross-country look-alike.",
+   "gold": {
+    "action": "train collision",
+    "agents": [],
+    "targets": [
+     "passenger trains"
+    ],
+    "countries": [
+     "Egypt"
+    ],
+    "date": "2026-10-05"
+   },
+   "articles": [
+    {
+     "id": "n17h02-1",
+     "source": "wire.example",
+     "publishedAt": "2026-10-05T11:00:00Z",
+     "title": "Two passenger trains collide in Egypt's Sohag",
+     "excerpt": "Egyptian health officials said 14 people were killed and dozens injured."
+    },
+    {
+     "id": "n17h02-2",
+     "source": "nilenews.example",
+     "publishedAt": "2026-10-05T15:00:00Z",
+     "title": "Sohag train collision leaves carriages crushed",
+     "excerpt": "The emergency brake was pulled on one train before the crash, Egypt's rail authority said."
+    }
+   ]
+  },
+  {
+   "key": "H03",
+   "family": "trains",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Inquiry into H01: related.",
+   "gold": {
+    "action": "inquiry",
+    "agents": [
+     "Indian railway ministry"
+    ],
+    "targets": [
+     "Odisha derailment"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-10-07"
+   },
+   "articles": [
+    {
+     "id": "n17h03-1",
+     "source": "deccan.example",
+     "publishedAt": "2026-10-07T10:00:00Z",
+     "title": "Railway minister orders inquiry into Odisha derailment",
+     "excerpt": "A safety commissioner will report on the signalling failure within a month."
+    },
+    {
+     "id": "n17h03-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-07T13:30:00Z",
+     "title": "India suspends three signal engineers over Balasore crash",
+     "excerpt": "The railway ministry said the inquiry would examine maintenance records."
+    }
+   ]
+  },
+  {
+   "key": "H04",
+   "family": "trains",
+   "tags": [
+    "same-country-same-week"
+   ],
+   "note": "New train service in the same state the next day: unrelated.",
+   "gold": {
+    "action": "train launch",
+    "agents": [
+     "Indian Railways"
+    ],
+    "targets": [
+     "Vande Bharat service"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-10-06"
+   },
+   "articles": [
+    {
+     "id": "n17h04-1",
+     "source": "deccan.example",
+     "publishedAt": "2026-10-06T09:00:00Z",
+     "title": "New Vande Bharat express links Bhubaneswar and Kolkata",
+     "excerpt": "The semi-high-speed train will cut the journey to six hours."
+    },
+    {
+     "id": "n17h04-2",
+     "source": "daily.example",
+     "publishedAt": "2026-10-06T12:00:00Z",
+     "title": "Odisha gets second Vande Bharat train",
+     "excerpt": "Indian Railways said tickets for the new service sold out within an hour."
+    }
+   ]
+  },
+  {
+   "key": "H05",
+   "family": "red-sea",
+   "tags": [],
+   "note": "Houthis hit a cargo ship.",
+   "gold": {
+    "action": "ship attack",
+    "agents": [
+     "Houthis"
+    ],
+    "targets": [
+     "Aurora Bay"
+    ],
+    "countries": [
+     "Yemen"
+    ],
+    "date": "2026-10-12"
+   },
+   "articles": [
+    {
+     "id": "n17h05-1",
+     "source": "maritime.example",
+     "publishedAt": "2026-10-12T08:00:00Z",
+     "title": "Houthi missile strikes cargo ship Aurora Bay in Red Sea",
+     "excerpt": "The vessel caught fire west of Hodeidah; its 21 crew were unhurt, the operator said."
+    },
+    {
+     "id": "n17h05-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-12T12:00:00Z",
+     "title": "Yemen's Houthis claim attack on Aurora Bay",
+     "excerpt": "A Houthi spokesman said the ship was targeted for calling at Israeli ports."
+    }
+   ]
+  },
+  {
+   "key": "H06",
+   "family": "red-sea",
+   "tags": [
+    "role-swap",
+    "follow-up"
+   ],
+   "note": "US strikes in response: roles reversed, related.",
+   "gold": {
+    "action": "air strike",
+    "agents": [
+     "United States"
+    ],
+    "targets": [
+     "Houthi launch sites"
+    ],
+    "countries": [
+     "Yemen",
+     "United States"
+    ],
+    "date": "2026-10-13"
+   },
+   "articles": [
+    {
+     "id": "n17h06-1",
+     "source": "wire.example",
+     "publishedAt": "2026-10-13T03:00:00Z",
+     "title": "US strikes Houthi missile sites in Yemen",
+     "excerpt": "The Pentagon said the strikes near Hodeidah were a response to the attack on the Aurora Bay."
+    },
+    {
+     "id": "n17h06-2",
+     "source": "gulfdesk.example",
+     "publishedAt": "2026-10-13T08:30:00Z",
+     "title": "American jets hit Hodeidah launch sites",
+     "excerpt": "Houthi media reported strikes on several sites in Yemen overnight."
+    }
+   ]
+  },
+  {
+   "key": "H07",
+   "family": "red-sea",
+   "tags": [
+    "same-actor-same-action"
+   ],
+   "note": "Another Houthi ship attack, no reference to H05: unrelated.",
+   "gold": {
+    "action": "ship attack",
+    "agents": [
+     "Houthis"
+    ],
+    "targets": [
+     "Silver Crane"
+    ],
+    "countries": [
+     "Yemen"
+    ],
+    "date": "2026-10-15"
+   },
+   "articles": [
+    {
+     "id": "n17h07-1",
+     "source": "maritime.example",
+     "publishedAt": "2026-10-15T09:00:00Z",
+     "title": "Drone boat damages tanker Silver Crane off Yemen",
+     "excerpt": "The Greek-managed tanker reported an explosion near its waterline in the southern Red Sea."
+    },
+    {
+     "id": "n17h07-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-15T14:00:00Z",
+     "title": "Houthis say they attacked Silver Crane tanker",
+     "excerpt": "The ship continued to Djibouti under its own power."
+    }
+   ]
+  },
+  {
+   "key": "H08",
+   "family": "india-pakistan",
+   "tags": [],
+   "note": "Cricket group match.",
+   "gold": {
+    "action": "cricket match",
+    "agents": [
+     "India"
+    ],
+    "targets": [
+     "Pakistan"
+    ],
+    "countries": [
+     "India",
+     "Pakistan"
+    ],
+    "date": "2026-10-10"
+   },
+   "articles": [
+    {
+     "id": "n17h08-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-10-10T15:00:00Z",
+     "title": "India beat Pakistan by six wickets in Asia Cup",
+     "excerpt": "India chased 241 with 19 balls to spare in Dubai."
+    },
+    {
+     "id": "n17h08-2",
+     "source": "deccan.example",
+     "publishedAt": "2026-10-10T17:00:00Z",
+     "title": "Pakistan fall to India in Dubai",
+     "excerpt": "Pakistan's 240 was not enough on Saturday as India won by six wickets."
+    }
+   ]
+  },
+  {
+   "key": "H09",
+   "family": "india-pakistan",
+   "tags": [
+    "role-swap",
+    "follow-up"
+   ],
+   "note": "Final a week later, roles reversed, refers to H08: related.",
+   "gold": {
+    "action": "cricket match",
+    "agents": [
+     "Pakistan"
+    ],
+    "targets": [
+     "India"
+    ],
+    "countries": [
+     "India",
+     "Pakistan"
+    ],
+    "date": "2026-10-17"
+   },
+   "articles": [
+    {
+     "id": "n17h09-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-10-17T16:30:00Z",
+     "title": "Pakistan beat India to win Asia Cup final",
+     "excerpt": "Pakistan avenged last week's group defeat with a 35-run win."
+    },
+    {
+     "id": "n17h09-2",
+     "source": "lahore.example",
+     "publishedAt": "2026-10-17T18:00:00Z",
+     "title": "Pakistan crowned Asia Cup champions after beating India",
+     "excerpt": "India were bowled out for 212 chasing 247 in Dubai."
+    }
+   ]
+  },
+  {
+   "key": "H10",
+   "family": "india-pakistan",
+   "tags": [
+    "same-actors-different-event"
+   ],
+   "note": "Hockey match between the same countries: unrelated.",
+   "gold": {
+    "action": "hockey match",
+    "agents": [
+     "India"
+    ],
+    "targets": [
+     "Pakistan"
+    ],
+    "countries": [
+     "India",
+     "Pakistan"
+    ],
+    "date": "2026-10-14"
+   },
+   "articles": [
+    {
+     "id": "n17h10-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-10-14T14:00:00Z",
+     "title": "India hold off Pakistan 3-2 in hockey Champions Trophy",
+     "excerpt": "Two penalty corners in the first half gave India the win in Chennai."
+    },
+    {
+     "id": "n17h10-2",
+     "source": "lahore.example",
+     "publishedAt": "2026-10-14T16:00:00Z",
+     "title": "Pakistan hockey side lose narrowly to India",
+     "excerpt": "Pakistan's late goal was not enough in Wednesday's 3-2 defeat."
+    }
+   ]
+  },
+  {
+   "key": "H11",
+   "family": "germany-minister",
+   "tags": [],
+   "note": "Budget presentation.",
+   "gold": {
+    "action": "budget presentation",
+    "agents": [
+     "Jonas Albrecht"
+    ],
+    "targets": [
+     "2027 budget"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "date": "2026-10-06"
+   },
+   "articles": [
+    {
+     "id": "n17h11-1",
+     "source": "berlin.example",
+     "publishedAt": "2026-10-06T10:00:00Z",
+     "title": "German finance minister Albrecht presents 2027 budget",
+     "excerpt": "Jonas Albrecht plans €480 billion in spending with a modest rise in defence."
+    },
+    {
+     "id": "n17h11-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-06T13:00:00Z",
+     "title": "Albrecht budget keeps Germany's debt brake",
+     "excerpt": "The finance minister told the Bundestag that new borrowing would fall next year."
+    }
+   ]
+  },
+  {
+   "key": "H12",
+   "family": "germany-minister",
+   "tags": [],
+   "note": "Admission about contracts.",
+   "gold": {
+    "action": "admission",
+    "agents": [
+     "Jonas Albrecht"
+    ],
+    "targets": [
+     "consultancy contracts"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "date": "2026-10-11"
+   },
+   "articles": [
+    {
+     "id": "n17h12-1",
+     "source": "berlin.example",
+     "publishedAt": "2026-10-11T09:00:00Z",
+     "title": "Albrecht admits ministry contracts went to friend's firm",
+     "excerpt": "The German finance minister said he had not been involved in awarding the €4 million deals."
+    },
+    {
+     "id": "n17h12-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-11T14:00:00Z",
+     "title": "German minister under pressure over consultancy deals",
+     "excerpt": "Opposition parties demanded Jonas Albrecht's resignation."
+    }
+   ]
+  },
+  {
+   "key": "H13",
+   "family": "germany-minister",
+   "tags": [
+    "follow-up",
+    "role-swap"
+   ],
+   "note": "No-confidence vote over H12's contracts: related; unrelated to H11.",
+   "gold": {
+    "action": "no-confidence vote",
+    "agents": [
+     "Bundestag"
+    ],
+    "targets": [
+     "Jonas Albrecht"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "date": "2026-10-14"
+   },
+   "articles": [
+    {
+     "id": "n17h13-1",
+     "source": "berlin.example",
+     "publishedAt": "2026-10-14T16:00:00Z",
+     "title": "Albrecht survives no-confidence vote over consultancy contracts",
+     "excerpt": "The motion failed by 32 votes in the Bundestag."
+    },
+    {
+     "id": "n17h13-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-14T18:00:00Z",
+     "title": "German finance minister keeps job after vote",
+     "excerpt": "Jonas Albrecht apologised for the contracts but rejected calls to quit."
+    }
+   ]
+  },
+  {
+   "key": "H14",
+   "family": "halden",
+   "tags": [],
+   "note": "Ransomware attack.",
+   "gold": {
+    "action": "cyberattack",
+    "agents": [
+     "hackers"
+    ],
+    "targets": [
+     "Halden Foods"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-10-03"
+   },
+   "articles": [
+    {
+     "id": "n17h14-1",
+     "source": "techdesk.example",
+     "publishedAt": "2026-10-03T10:00:00Z",
+     "title": "Ransomware attack shuts Halden Foods tills",
+     "excerpt": "The British supermarket chain said card payments failed in 300 stores."
+    },
+    {
+     "id": "n17h14-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-03T15:00:00Z",
+     "title": "Halden Foods hit by cyberattack, stores take cash only",
+     "excerpt": "The UK grocer said it was working with the National Cyber Security Centre."
+    }
+   ]
+  },
+  {
+   "key": "H15",
+   "family": "halden",
+   "tags": [
+    "same-target-same-topic"
+   ],
+   "note": "Separate data breach two weeks later: unrelated.",
+   "gold": {
+    "action": "data breach",
+    "agents": [
+     "hackers"
+    ],
+    "targets": [
+     "Halden Foods customers"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-10-16"
+   },
+   "articles": [
+    {
+     "id": "n17h15-1",
+     "source": "techdesk.example",
+     "publishedAt": "2026-10-16T11:00:00Z",
+     "title": "Halden Foods warns 2 million customers after data breach",
+     "excerpt": "Email addresses from the loyalty scheme were stolen through a supplier's system."
+    },
+    {
+     "id": "n17h15-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-16T14:00:00Z",
+     "title": "Halden loyalty members' data exposed",
+     "excerpt": "The British grocer said no payment details were taken."
+    }
+   ]
+  },
+  {
+   "key": "H16",
+   "family": "halden",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Share drop caused by H14: related.",
+   "gold": {
+    "action": "share price fall",
+    "agents": [
+     "investors"
+    ],
+    "targets": [
+     "Halden Foods"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-10-04"
+   },
+   "articles": [
+    {
+     "id": "n17h16-1",
+     "source": "markets.example",
+     "publishedAt": "2026-10-04T09:00:00Z",
+     "title": "Halden Foods shares slide 9% after ransomware attack",
+     "excerpt": "Analysts said lost sales from Saturday's outage could reach £40 million."
+    },
+    {
+     "id": "n17h16-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-04T12:00:00Z",
+     "title": "Investors dump Halden shares as tills stay down",
+     "excerpt": "The stock fell to its lowest level since 2020 in London."
+    }
+   ]
+  },
+  {
+   "key": "H17",
+   "family": "greece-fires",
+   "tags": [
+    "toll-update",
+    "late-report"
+   ],
+   "note": "Evia wildfire; burned area grows across reports.",
+   "gold": {
+    "action": "wildfire",
+    "agents": [],
+    "targets": [
+     "Evia"
+    ],
+    "countries": [
+     "Greece"
+    ],
+    "date": "2026-10-02"
+   },
+   "articles": [
+    {
+     "id": "n17h17-1",
+     "source": "wire.example",
+     "publishedAt": "2026-10-02T14:00:00Z",
+     "title": "Wildfire forces evacuation of villages on Greek island of Evia",
+     "excerpt": "About 2,000 hectares of pine forest burned in the island's north."
+    },
+    {
+     "id": "n17h17-2",
+     "source": "aegean.example",
+     "publishedAt": "2026-10-02T20:00:00Z",
+     "title": "Evia blaze spreads as winds pick up",
+     "excerpt": "Firefighting planes from Italy joined Greek crews."
+    },
+    {
+     "id": "n17h17-3",
+     "source": "daily.example",
+     "publishedAt": "2026-10-03T09:00:00Z",
+     "title": "Evia fire has burned 5,500 hectares, Greek officials say",
+     "excerpt": "The fire that broke out on Friday is now partially contained."
+    }
+   ]
+  },
+  {
+   "key": "H18",
+   "family": "greece-fires",
+   "tags": [
+    "same-country-same-action"
+   ],
+   "note": "Rhodes wildfire the next day: unrelated.",
+   "gold": {
+    "action": "wildfire",
+    "agents": [],
+    "targets": [
+     "Rhodes"
+    ],
+    "countries": [
+     "Greece"
+    ],
+    "date": "2026-10-03"
+   },
+   "articles": [
+    {
+     "id": "n17h18-1",
+     "source": "aegean.example",
+     "publishedAt": "2026-10-03T11:00:00Z",
+     "title": "Wildfire on Rhodes forces hotel evacuations",
+     "excerpt": "Tourists were moved by boat from beaches near Lindos."
+    },
+    {
+     "id": "n17h18-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-03T15:00:00Z",
+     "title": "Greek island of Rhodes battles new forest fire",
+     "excerpt": "Greece's fire service said strong winds were hampering water-bombing planes."
+    }
+   ]
+  },
+  {
+   "key": "H19",
+   "family": "greece-fires",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "PM visits Evia and promises compensation: related to H17.",
+   "gold": {
+    "action": "visit and compensation",
+    "agents": [
+     "Greek prime minister"
+    ],
+    "targets": [
+     "Evia fire victims"
+    ],
+    "countries": [
+     "Greece"
+    ],
+    "date": "2026-10-06"
+   },
+   "articles": [
+    {
+     "id": "n17h19-1",
+     "source": "aegean.example",
+     "publishedAt": "2026-10-06T12:00:00Z",
+     "title": "Greek prime minister visits fire-hit Evia, promises aid",
+     "excerpt": "Farmers who lost olive groves will receive compensation within two months."
+    },
+    {
+     "id": "n17h19-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-06T15:00:00Z",
+     "title": "Greece pledges €50 million for Evia wildfire victims",
+     "excerpt": "The government said the money would also fund replanting."
+    }
+   ]
+  },
+  {
+   "key": "H20",
+   "family": "france-strikes",
+   "tags": [],
+   "note": "Rail strike.",
+   "gold": {
+    "action": "strike",
+    "agents": [
+     "rail unions"
+    ],
+    "targets": [
+     "SNCF"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-10-08"
+   },
+   "articles": [
+    {
+     "id": "n17h20-1",
+     "source": "paris.example",
+     "publishedAt": "2026-10-08T07:00:00Z",
+     "title": "French rail strike halts most TGV services",
+     "excerpt": "Unions at SNCF walked out over pension changes."
+    },
+    {
+     "id": "n17h20-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-08T12:00:00Z",
+     "title": "Commuters stranded as France's rail workers strike",
+     "excerpt": "Only one in three regional trains ran on Thursday."
+    }
+   ]
+  },
+  {
+   "key": "H21",
+   "family": "france-strikes",
+   "tags": [
+    "same-country-same-action"
+   ],
+   "note": "Air traffic control strike the next day: unrelated.",
+   "gold": {
+    "action": "strike",
+    "agents": [
+     "air traffic controllers"
+    ],
+    "targets": [
+     "French airspace"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-10-09"
+   },
+   "articles": [
+    {
+     "id": "n17h21-1",
+     "source": "paris.example",
+     "publishedAt": "2026-10-09T06:30:00Z",
+     "title": "Air traffic controllers' strike grounds flights across France",
+     "excerpt": "Ryanair and easyJet cancelled hundreds of flights over French airspace."
+    },
+    {
+     "id": "n17h21-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-09T11:00:00Z",
+     "title": "French controllers walk out over staffing",
+     "excerpt": "Paris airports were told to cut schedules by half."
+    }
+   ]
+  },
+  {
+   "key": "H22",
+   "family": "hungary-bank",
+   "tags": [],
+   "note": "Rate hike.",
+   "gold": {
+    "action": "interest rate rise",
+    "agents": [
+     "Hungarian central bank"
+    ],
+    "targets": [
+     "base rate"
+    ],
+    "countries": [
+     "Hungary"
+    ],
+    "date": "2026-10-20"
+   },
+   "articles": [
+    {
+     "id": "n17h22-1",
+     "source": "markets.example",
+     "publishedAt": "2026-10-20T13:00:00Z",
+     "title": "Hungary's central bank raises rates by 50 basis points",
+     "excerpt": "The base rate rises to 7.25% to defend the forint."
+    },
+    {
+     "id": "n17h22-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-20T14:30:00Z",
+     "title": "Hungary surprises with rate hike",
+     "excerpt": "Most economists had expected the bank to hold rates."
+    }
+   ]
+  },
+  {
+   "key": "H23",
+   "family": "hungary-bank",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Currency reaction the next day: related.",
+   "gold": {
+    "action": "currency rally",
+    "agents": [
+     "investors"
+    ],
+    "targets": [
+     "forint"
+    ],
+    "countries": [
+     "Hungary"
+    ],
+    "date": "2026-10-21"
+   },
+   "articles": [
+    {
+     "id": "n17h23-1",
+     "source": "markets.example",
+     "publishedAt": "2026-10-21T09:00:00Z",
+     "title": "Forint rallies after Hungary's surprise rate hike",
+     "excerpt": "The currency gained 1.5% against the euro."
+    },
+    {
+     "id": "n17h23-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-21T11:00:00Z",
+     "title": "Hungarian forint at three-month high",
+     "excerpt": "Traders cited Tuesday's 50 basis point increase."
+    }
+   ]
+  },
+  {
+   "key": "H24",
+   "family": "hungary-bank",
+   "tags": [
+    "same-actor-different-action"
+   ],
+   "note": "Governor reappointed four days later: unrelated.",
+   "gold": {
+    "action": "appointment",
+    "agents": [
+     "Hungarian government"
+    ],
+    "targets": [
+     "central bank governor"
+    ],
+    "countries": [
+     "Hungary"
+    ],
+    "date": "2026-10-24"
+   },
+   "articles": [
+    {
+     "id": "n17h24-1",
+     "source": "markets.example",
+     "publishedAt": "2026-10-24T10:00:00Z",
+     "title": "Hungary reappoints central bank governor Bence Tóth",
+     "excerpt": "Tóth will serve a second six-year term."
+    },
+    {
+     "id": "n17h24-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-24T13:00:00Z",
+     "title": "Tóth to stay at Hungary's central bank",
+     "excerpt": "The president signed the reappointment on Saturday."
+    }
+   ]
+  },
+  {
+   "key": "H25",
+   "family": "sa-mines",
+   "tags": [
+    "late-report"
+   ],
+   "note": "Collapse and rescue two days later: one event.",
+   "gold": {
+    "action": "mine collapse",
+    "agents": [],
+    "targets": [
+     "miners"
+    ],
+    "countries": [
+     "South Africa"
+    ],
+    "date": "2026-10-15"
+   },
+   "articles": [
+    {
+     "id": "n17h25-1",
+     "source": "joburg.example",
+     "publishedAt": "2026-10-15T10:00:00Z",
+     "title": "Twenty miners trapped after gold mine collapse in Gauteng",
+     "excerpt": "The rockfall happened 1.2 km underground near Carletonville."
+    },
+    {
+     "id": "n17h25-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-15T18:00:00Z",
+     "title": "South Africa races to reach trapped gold miners",
+     "excerpt": "Rescue teams drilled toward a refuge chamber where the 20 workers are sheltering."
+    },
+    {
+     "id": "n17h25-3",
+     "source": "joburg.example",
+     "publishedAt": "2026-10-17T07:00:00Z",
+     "title": "All 20 trapped Carletonville miners brought to surface",
+     "excerpt": "The workers had been underground since Thursday's rockfall."
+    }
+   ]
+  },
+  {
+   "key": "H26",
+   "family": "sa-mines",
+   "tags": [
+    "same-country-same-action"
+   ],
+   "note": "Separate collapse in another province: unrelated.",
+   "gold": {
+    "action": "mine collapse",
+    "agents": [],
+    "targets": [
+     "miners"
+    ],
+    "countries": [
+     "South Africa"
+    ],
+    "date": "2026-10-18"
+   },
+   "articles": [
+    {
+     "id": "n17h26-1",
+     "source": "joburg.example",
+     "publishedAt": "2026-10-18T09:00:00Z",
+     "title": "Platinum mine collapse kills three in North West province",
+     "excerpt": "The accident at a shaft near Rustenburg is under investigation."
+    },
+    {
+     "id": "n17h26-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-18T13:00:00Z",
+     "title": "Three die in South African platinum mine accident",
+     "excerpt": "The mineral resources ministry said it would inspect the Rustenburg shaft."
+    }
+   ]
+  },
+  {
+   "key": "H27",
+   "family": "scs",
+   "tags": [],
+   "note": "Collision.",
+   "gold": {
+    "action": "ship collision",
+    "agents": [
+     "Chinese coast guard"
+    ],
+    "targets": [
+     "Philippine supply boat"
+    ],
+    "countries": [
+     "China",
+     "Philippines"
+    ],
+    "date": "2026-10-22"
+   },
+   "articles": [
+    {
+     "id": "n17h27-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-10-22T04:00:00Z",
+     "title": "Chinese and Philippine vessels collide near Second Thomas Shoal",
+     "excerpt": "Manila said a Chinese coast guard ship rammed its supply boat."
+    },
+    {
+     "id": "n17h27-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-22T09:00:00Z",
+     "title": "Philippines accuses China of ramming resupply boat",
+     "excerpt": "Beijing said the Philippine vessel entered Chinese waters."
+    }
+   ]
+  },
+  {
+   "key": "H28",
+   "family": "scs",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Diplomatic protest the next day: related.",
+   "gold": {
+    "action": "diplomatic protest",
+    "agents": [
+     "Philippines"
+    ],
+    "targets": [
+     "Chinese ambassador"
+    ],
+    "countries": [
+     "China",
+     "Philippines"
+    ],
+    "date": "2026-10-23"
+   },
+   "articles": [
+    {
+     "id": "n17h28-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-10-23T05:00:00Z",
+     "title": "Philippines summons Chinese ambassador over collision",
+     "excerpt": "Manila lodged a protest over the incident at Second Thomas Shoal."
+    },
+    {
+     "id": "n17h28-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-23T10:00:00Z",
+     "title": "Manila protests to Beijing after shoal clash",
+     "excerpt": "The foreign ministry called the ramming dangerous and illegal."
+    }
+   ]
+  },
+  {
+   "key": "H29",
+   "family": "scs",
+   "tags": [
+    "same-actors-different-event"
+   ],
+   "note": "Water cannon at another shoal days later, no reference: unrelated.",
+   "gold": {
+    "action": "water cannon attack",
+    "agents": [
+     "Chinese coast guard"
+    ],
+    "targets": [
+     "Philippine fisheries ship"
+    ],
+    "countries": [
+     "China",
+     "Philippines"
+    ],
+    "date": "2026-10-27"
+   },
+   "articles": [
+    {
+     "id": "n17h29-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-10-27T03:00:00Z",
+     "title": "China coast guard fires water cannon at Philippine ship near Scarborough Shoal",
+     "excerpt": "The fisheries vessel's mast was damaged."
+    },
+    {
+     "id": "n17h29-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-27T08:00:00Z",
+     "title": "Philippine fisheries boat hit by Chinese water cannon",
+     "excerpt": "Two crew were hurt near Scarborough Shoal, Manila said."
+    }
+   ]
+  },
+  {
+   "key": "H30",
+   "family": "telecom",
+   "tags": [],
+   "note": "Arden bids for Polar.",
+   "gold": {
+    "action": "takeover bid",
+    "agents": [
+     "Arden Telecom"
+    ],
+    "targets": [
+     "Polar Networks"
+    ],
+    "countries": [
+     "Norway"
+    ],
+    "date": "2026-10-05"
+   },
+   "articles": [
+    {
+     "id": "n17h30-1",
+     "source": "biz.example",
+     "publishedAt": "2026-10-05T07:00:00Z",
+     "title": "Arden Telecom bids $6 billion for Polar Networks",
+     "excerpt": "The offer values the Norwegian fibre operator at a 30% premium."
+    },
+    {
+     "id": "n17h30-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-05T11:00:00Z",
+     "title": "Polar Networks receives takeover offer from Arden",
+     "excerpt": "Arden said the deal would create the largest broadband group in Norway."
+    }
+   ]
+  },
+  {
+   "key": "H31",
+   "family": "telecom",
+   "tags": [
+    "role-swap",
+    "follow-up"
+   ],
+   "note": "Polar rejects the bid: roles reversed, related.",
+   "gold": {
+    "action": "bid rejection",
+    "agents": [
+     "Polar Networks"
+    ],
+    "targets": [
+     "Arden Telecom"
+    ],
+    "countries": [
+     "Norway"
+    ],
+    "date": "2026-10-07"
+   },
+   "articles": [
+    {
+     "id": "n17h31-1",
+     "source": "biz.example",
+     "publishedAt": "2026-10-07T08:00:00Z",
+     "title": "Polar Networks rejects Arden's $6 billion offer",
+     "excerpt": "Polar's board said the bid undervalued the company."
+    },
+    {
+     "id": "n17h31-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-07T12:00:00Z",
+     "title": "Polar board turns down Arden Telecom",
+     "excerpt": "Arden said it was considering its options."
+    }
+   ]
+  },
+  {
+   "key": "H32",
+   "family": "telecom",
+   "tags": [
+    "same-actor-different-target"
+   ],
+   "note": "Polar buys a small firm: same company, unrelated.",
+   "gold": {
+    "action": "acquisition",
+    "agents": [
+     "Polar Networks"
+    ],
+    "targets": [
+     "Fjord Fiber"
+    ],
+    "countries": [
+     "Norway"
+    ],
+    "date": "2026-10-12"
+   },
+   "articles": [
+    {
+     "id": "n17h32-1",
+     "source": "biz.example",
+     "publishedAt": "2026-10-12T07:30:00Z",
+     "title": "Polar Networks buys regional operator Fjord Fiber",
+     "excerpt": "The $120 million deal adds 80,000 customers in western Norway."
+    },
+    {
+     "id": "n17h32-2",
+     "source": "wire.example",
+     "publishedAt": "2026-10-12T10:00:00Z",
+     "title": "Polar expands with Fjord Fiber purchase",
+     "excerpt": "The Norwegian company said the deal would close in January."
+    }
+   ]
+  },
+  {
+   "key": "H33",
+   "family": "singleton",
+   "tags": [],
+   "note": "Distractor.",
+   "gold": {
+    "action": "metro opening",
+    "agents": [
+     "Mexico City"
+    ],
+    "targets": [
+     "metro line"
+    ],
+    "countries": [
+     "Mexico"
+    ],
+    "date": "2026-10-10"
+   },
+   "articles": [
+    {
+     "id": "n17h33-1",
+     "source": "latam.example",
+     "publishedAt": "2026-10-10T15:00:00Z",
+     "title": "Mexico City opens new metro line to the airport",
+     "excerpt": "Line 13 links the centre with Felipe Ángeles airport."
+    }
+   ]
+  },
+  {
+   "key": "H34",
+   "family": "singleton",
+   "tags": [],
+   "note": "India, same week as H01, unrelated.",
+   "gold": {
+    "action": "rocket test",
+    "agents": [
+     "ISRO"
+    ],
+    "targets": [
+     "reusable rocket"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-10-06"
+   },
+   "articles": [
+    {
+     "id": "n17h34-1",
+     "source": "deccan.example",
+     "publishedAt": "2026-10-06T05:00:00Z",
+     "title": "India tests reusable rocket stage off Sriharikota",
+     "excerpt": "The booster landed on a barge in the Bay of Bengal, ISRO said."
+    }
+   ]
+  },
+  {
+   "key": "H35",
+   "family": "singleton",
+   "tags": [],
+   "note": "Egypt, same day as H02, unrelated.",
+   "gold": {
+    "action": "museum opening",
+    "agents": [
+     "Egypt"
+    ],
+    "targets": [
+     "museum wing"
+    ],
+    "countries": [
+     "Egypt"
+    ],
+    "date": "2026-10-05"
+   },
+   "articles": [
+    {
+     "id": "n17h35-1",
+     "source": "nilenews.example",
+     "publishedAt": "2026-10-05T09:00:00Z",
+     "title": "Egypt opens royal mummies wing at Grand Egyptian Museum",
+     "excerpt": "Twenty-two mummies were moved to the new hall near Giza."
+    }
+   ]
+  },
+  {
+   "key": "H36",
+   "family": "singleton",
+   "tags": [],
+   "note": "Yemen, same week as H05, unrelated.",
+   "gold": {
+    "action": "currency fall",
+    "agents": [],
+    "targets": [
+     "Yemeni rial"
+    ],
+    "countries": [
+     "Yemen"
+    ],
+    "date": "2026-10-13"
+   },
+   "articles": [
+    {
+     "id": "n17h36-1",
+     "source": "gulfdesk.example",
+     "publishedAt": "2026-10-13T10:00:00Z",
+     "title": "Yemeni rial hits record low in Aden",
+     "excerpt": "The currency traded at 2,100 to the dollar."
+    }
+   ]
+  }
+ ]
+}

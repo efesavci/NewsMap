@@ -1,0 +1,29 @@
+{
+  "model": "qwen3-0.6b",
+  "hfName": "Qwen/Qwen3-Embedding-0.6B",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "fp16": false,
+  "kinds": {
+    "general": 37.61,
+    "action": 19.84,
+    "actors": 19.759999999999998,
+    "inst-action": 43.38,
+    "inst-actors": 40.08,
+    "inst-place": 37.660000000000004
+  },
+  "loadSeconds": 11.394,
+  "loadPeakRssMiB": 3965.2,
+  "modelCommit": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "embedSeconds": 200.869,
+  "embedPeakRssMiB": 3218.4,
+  "texts": 1656,
+  "textsPerSecond": 8.2
+}

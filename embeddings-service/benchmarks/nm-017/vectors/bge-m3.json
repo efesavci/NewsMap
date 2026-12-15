@@ -1,0 +1,26 @@
+{
+  "model": "bge-m3",
+  "hfName": "BAAI/bge-m3",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "fp16": false,
+  "kinds": {
+    "general": 21.130000000000003,
+    "action": 7.9399999999999995,
+    "actors": 7.3100000000000005
+  },
+  "loadSeconds": 15.849,
+  "loadPeakRssMiB": 1843.0,
+  "modelCommit": "5617a9f61b028005a4858fdac845db406aefb181",
+  "embedSeconds": 39.257,
+  "embedPeakRssMiB": 3233.8,
+  "texts": 828,
+  "textsPerSecond": 21.1
+}

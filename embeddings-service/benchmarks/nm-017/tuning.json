@@ -1,0 +1,1344 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names, countries and well-known organisations are real. Sources use the reserved .example domain.",
+ "description": "NM-017 tuning set: hard same, related and unrelated event pairs that share actors, countries, actions or weeks. Fit and tune on this set only.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Updated tolls, later reports and rescues of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, investigation, return leg, countersuit or a later round. Separate incidents in one conflict or one company count as related only when an article refers to the other one.",
+  "unrelated": "Everything else, including look-alikes that share the actors, country, action or week but no explicit link."
+ },
+ "related": [
+  {
+   "a": "T01",
+   "b": "T03"
+  },
+  {
+   "a": "T05",
+   "b": "T06"
+  },
+  {
+   "a": "T08",
+   "b": "T09"
+  },
+  {
+   "a": "T11",
+   "b": "T12"
+  },
+  {
+   "a": "T15",
+   "b": "T17"
+  },
+  {
+   "a": "T18",
+   "b": "T19"
+  },
+  {
+   "a": "T23",
+   "b": "T24"
+  },
+  {
+   "a": "T25",
+   "b": "T26"
+  },
+  {
+   "a": "T28",
+   "b": "T29"
+  },
+  {
+   "a": "T30",
+   "b": "T31"
+  },
+  {
+   "a": "T32",
+   "b": "T33"
+  }
+ ],
+ "events": [
+  {
+   "key": "T01",
+   "family": "helicopter",
+   "tags": [
+    "toll-update"
+   ],
+   "note": "Somali army helicopter crash; the toll changes between reports.",
+   "gold": {
+    "action": "helicopter crash",
+    "agents": [],
+    "targets": [
+     "Somali army"
+    ],
+    "countries": [
+     "Somalia"
+    ],
+    "date": "2026-09-07"
+   },
+   "articles": [
+    {
+     "id": "n17t01-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-07T08:00:00Z",
+     "title": "Military helicopter crashes near Baidoa, killing four soldiers",
+     "excerpt": "The Somali army aircraft went down shortly after take-off on Monday, officials said."
+    },
+    {
+     "id": "n17t01-2",
+     "source": "daily.example",
+     "publishedAt": "2026-09-07T11:30:00Z",
+     "title": "Somali army helicopter goes down in Bay region",
+     "excerpt": "Four crew members died when the Mi-17 came down outside Baidoa, a military spokesman said."
+    },
+    {
+     "id": "n17t01-3",
+     "source": "hornpost.example",
+     "publishedAt": "2026-09-08T06:00:00Z",
+     "title": "Death toll in Baidoa helicopter crash rises to six",
+     "excerpt": "Two more soldiers died of their injuries after Monday's crash in southern Somalia."
+    }
+   ]
+  },
+  {
+   "key": "T02",
+   "family": "helicopter",
+   "tags": [
+    "cross-country-lookalike"
+   ],
+   "note": "Indonesian helicopter crash on the same day as T01.",
+   "gold": {
+    "action": "helicopter crash",
+    "agents": [],
+    "targets": [
+     "election officials"
+    ],
+    "countries": [
+     "Indonesia"
+    ],
+    "date": "2026-09-07"
+   },
+   "articles": [
+    {
+     "id": "n17t02-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-07T09:15:00Z",
+     "title": "Helicopter carrying election officials crashes in Indonesia's Papua",
+     "excerpt": "Five people were on board the civilian aircraft that lost contact over the highlands near Wamena."
+    },
+    {
+     "id": "n17t02-2",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-09-07T14:00:00Z",
+     "title": "Rescuers reach helicopter wreck in Papua highlands",
+     "excerpt": "Indonesian search teams found the aircraft on Monday afternoon; all five on board are feared dead."
+    }
+   ]
+  },
+  {
+   "key": "T03",
+   "family": "helicopter",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Investigation of T01: related, not the same event.",
+   "gold": {
+    "action": "crash investigation",
+    "agents": [
+     "Somali defence ministry"
+    ],
+    "targets": [
+     "Mi-17 fleet"
+    ],
+    "countries": [
+     "Somalia"
+    ],
+    "date": "2026-09-10"
+   },
+   "articles": [
+    {
+     "id": "n17t03-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-10T10:00:00Z",
+     "title": "Engine failure blamed for Baidoa military helicopter crash",
+     "excerpt": "A preliminary Somali defence ministry report said the Mi-17 that killed six soldiers last week lost power in one engine."
+    },
+    {
+     "id": "n17t03-2",
+     "source": "hornpost.example",
+     "publishedAt": "2026-09-10T15:00:00Z",
+     "title": "Somalia grounds Mi-17 helicopters after report on Baidoa crash",
+     "excerpt": "The army suspended flights of its remaining helicopters pending inspection, the defence ministry said."
+    }
+   ]
+  },
+  {
+   "key": "T04",
+   "family": "helicopter",
+   "tags": [
+    "same-country-same-week"
+   ],
+   "note": "Same country, same week and same aviation topic as T01, unrelated story.",
+   "gold": {
+    "action": "airport opening",
+    "agents": [
+     "Somali government"
+    ],
+    "targets": [
+     "Mogadishu airport terminal"
+    ],
+    "countries": [
+     "Somalia"
+    ],
+    "date": "2026-09-08"
+   },
+   "articles": [
+    {
+     "id": "n17t04-1",
+     "source": "daily.example",
+     "publishedAt": "2026-09-08T07:30:00Z",
+     "title": "Somalia opens rebuilt terminal at Mogadishu airport",
+     "excerpt": "The new passenger hall can handle two million travellers a year, the transport ministry said."
+    },
+    {
+     "id": "n17t04-2",
+     "source": "hornpost.example",
+     "publishedAt": "2026-09-08T12:10:00Z",
+     "title": "Mogadishu's Aden Adde airport unveils new terminal",
+     "excerpt": "Somali officials said the expansion would bring more foreign airlines to the capital."
+    }
+   ]
+  },
+  {
+   "key": "T05",
+   "family": "sudan-drones",
+   "tags": [],
+   "note": "RSF drones hit Port Sudan fuel depot.",
+   "gold": {
+    "action": "drone attack",
+    "agents": [
+     "Rapid Support Forces"
+    ],
+    "targets": [
+     "Port Sudan fuel depot"
+    ],
+    "countries": [
+     "Sudan"
+    ],
+    "date": "2026-09-14"
+   },
+   "articles": [
+    {
+     "id": "n17t05-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-14T06:20:00Z",
+     "title": "Drones hit fuel depot in Port Sudan",
+     "excerpt": "The paramilitary Rapid Support Forces were blamed for the dawn attack that set storage tanks ablaze, the army said."
+    },
+    {
+     "id": "n17t05-2",
+     "source": "nilenews.example",
+     "publishedAt": "2026-09-14T10:45:00Z",
+     "title": "Fire rages at Port Sudan fuel terminal after drone attack",
+     "excerpt": "Thick smoke rose over the Red Sea city on Monday after several drones struck the depot."
+    }
+   ]
+  },
+  {
+   "key": "T06",
+   "family": "sudan-drones",
+   "tags": [
+    "same-actor-different-target"
+   ],
+   "note": "Second RSF strike two days later; one article refers to T05, so related.",
+   "gold": {
+    "action": "drone attack",
+    "agents": [
+     "Rapid Support Forces"
+    ],
+    "targets": [
+     "Atbara power station"
+    ],
+    "countries": [
+     "Sudan"
+    ],
+    "date": "2026-09-16"
+   },
+   "articles": [
+    {
+     "id": "n17t06-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-16T07:00:00Z",
+     "title": "Drones knock out power station in Atbara",
+     "excerpt": "Sudan's northern city lost electricity after drones struck the main substation, two days after the attack on Port Sudan's fuel depot."
+    },
+    {
+     "id": "n17t06-2",
+     "source": "nilenews.example",
+     "publishedAt": "2026-09-16T13:30:00Z",
+     "title": "Atbara plunged into darkness after drone strike on power plant",
+     "excerpt": "The army blamed the RSF for the strike on Wednesday, which cut water pumping across the city."
+    }
+   ]
+  },
+  {
+   "key": "T07",
+   "family": "sudan-drones",
+   "tags": [
+    "role-swap"
+   ],
+   "note": "Army drone strike on a Darfur market: attacker and target roles reversed.",
+   "gold": {
+    "action": "drone attack",
+    "agents": [
+     "Sudanese army"
+    ],
+    "targets": [
+     "El Fasher market"
+    ],
+    "countries": [
+     "Sudan"
+    ],
+    "date": "2026-09-15"
+   },
+   "articles": [
+    {
+     "id": "n17t07-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-15T12:00:00Z",
+     "title": "Army drone strike on El Fasher market kills 21",
+     "excerpt": "The Rapid Support Forces accused Sudan's army of bombing the crowded market in North Darfur."
+    },
+    {
+     "id": "n17t07-2",
+     "source": "nilenews.example",
+     "publishedAt": "2026-09-15T18:40:00Z",
+     "title": "Sudanese military denies hitting El Fasher market",
+     "excerpt": "At least 21 people were killed in Tuesday's strike, local medics said, as the army rejected responsibility."
+    }
+   ]
+  },
+  {
+   "key": "T08",
+   "family": "kenya-uganda",
+   "tags": [],
+   "note": "First leg: Kenya beat Uganda.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Kenya"
+    ],
+    "targets": [
+     "Uganda"
+    ],
+    "countries": [
+     "Kenya",
+     "Uganda"
+    ],
+    "date": "2026-09-05"
+   },
+   "articles": [
+    {
+     "id": "n17t08-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-09-05T19:00:00Z",
+     "title": "Kenya beat Uganda 2-1 in World Cup qualifier",
+     "excerpt": "Harambee Stars came from behind in Nairobi with a late header."
+    },
+    {
+     "id": "n17t08-2",
+     "source": "daily.example",
+     "publishedAt": "2026-09-05T21:30:00Z",
+     "title": "Late header lifts Kenya past Uganda",
+     "excerpt": "Uganda led at half-time but lost 2-1 at Nyayo Stadium on Saturday."
+    }
+   ]
+  },
+  {
+   "key": "T09",
+   "family": "kenya-uganda",
+   "tags": [
+    "role-swap",
+    "follow-up"
+   ],
+   "note": "Return leg: roles swapped, refers to T08, so related.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Uganda"
+    ],
+    "targets": [
+     "Kenya"
+    ],
+    "countries": [
+     "Kenya",
+     "Uganda"
+    ],
+    "date": "2026-09-09"
+   },
+   "articles": [
+    {
+     "id": "n17t09-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-09-09T19:10:00Z",
+     "title": "Uganda thrash Kenya 3-0 in Kampala return leg",
+     "excerpt": "The Cranes avenged Saturday's defeat in Nairobi with three second-half goals."
+    },
+    {
+     "id": "n17t09-2",
+     "source": "daily.example",
+     "publishedAt": "2026-09-09T21:00:00Z",
+     "title": "Kenya crash to heavy defeat against Uganda",
+     "excerpt": "Uganda won 3-0 at Mandela National Stadium to top the qualifying group."
+    }
+   ]
+  },
+  {
+   "key": "T10",
+   "family": "kenya-uganda",
+   "tags": [
+    "same-actors-different-event"
+   ],
+   "note": "Rugby sevens final between the same countries: unrelated.",
+   "gold": {
+    "action": "rugby match",
+    "agents": [
+     "Uganda"
+    ],
+    "targets": [
+     "Kenya"
+    ],
+    "countries": [
+     "Kenya",
+     "Uganda"
+    ],
+    "date": "2026-09-12"
+   },
+   "articles": [
+    {
+     "id": "n17t10-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-09-12T17:30:00Z",
+     "title": "Uganda edge Kenya to win Africa Sevens title",
+     "excerpt": "The rugby sevens final in Kampala ended 19-17 after a last-minute try."
+    },
+    {
+     "id": "n17t10-2",
+     "source": "eastafrica.example",
+     "publishedAt": "2026-09-12T20:00:00Z",
+     "title": "Kenya's sevens side lose continental final to Uganda",
+     "excerpt": "Uganda's Rugby Cranes held on 19-17 on Saturday to qualify for the world series."
+    }
+   ]
+  },
+  {
+   "key": "T11",
+   "family": "peru-minister",
+   "tags": [],
+   "note": "Minister resigns after protest deaths.",
+   "gold": {
+    "action": "resignation",
+    "agents": [
+     "Rosa Quispe"
+    ],
+    "targets": [
+     "interior ministry"
+    ],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-09-03"
+   },
+   "articles": [
+    {
+     "id": "n17t11-1",
+     "source": "andes.example",
+     "publishedAt": "2026-09-03T15:00:00Z",
+     "title": "Peru's interior minister Rosa Quispe resigns after protest deaths",
+     "excerpt": "Quispe stepped down on Thursday following the deaths of three protesters in Puno."
+    },
+    {
+     "id": "n17t11-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-03T19:20:00Z",
+     "title": "Quispe quits as Peru interior minister",
+     "excerpt": "The president's office accepted the resignation amid outrage over the police response in Puno."
+    }
+   ]
+  },
+  {
+   "key": "T12",
+   "family": "peru-minister",
+   "tags": [
+    "follow-up",
+    "role-swap"
+   ],
+   "note": "Charges a week later, a consequence of T11's events: related.",
+   "gold": {
+    "action": "criminal charges",
+    "agents": [
+     "Peruvian prosecutors"
+    ],
+    "targets": [
+     "Rosa Quispe"
+    ],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-09-11"
+   },
+   "articles": [
+    {
+     "id": "n17t12-1",
+     "source": "andes.example",
+     "publishedAt": "2026-09-11T11:00:00Z",
+     "title": "Peru prosecutors charge former minister Quispe over Puno deaths",
+     "excerpt": "The former interior minister faces charges of aggravated homicide by omission."
+    },
+    {
+     "id": "n17t12-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-11T16:30:00Z",
+     "title": "Ex-interior minister Rosa Quispe charged in Lima",
+     "excerpt": "Prosecutors said Quispe ignored warnings before police opened fire in Puno this month."
+    }
+   ]
+  },
+  {
+   "key": "T13",
+   "family": "peru-minister",
+   "tags": [
+    "same-person-different-action"
+   ],
+   "note": "Same minister a week earlier, unrelated ribbon-cutting.",
+   "gold": {
+    "action": "facility opening",
+    "agents": [
+     "Rosa Quispe"
+    ],
+    "targets": [
+     "police academy"
+    ],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-08-28"
+   },
+   "articles": [
+    {
+     "id": "n17t13-1",
+     "source": "andes.example",
+     "publishedAt": "2026-08-28T10:00:00Z",
+     "title": "Interior minister Quispe opens police academy in Arequipa",
+     "excerpt": "Rosa Quispe said the academy would train 2,000 officers a year."
+    },
+    {
+     "id": "n17t13-2",
+     "source": "daily.example",
+     "publishedAt": "2026-08-28T14:00:00Z",
+     "title": "Peru inaugurates southern police training centre",
+     "excerpt": "Interior minister Rosa Quispe cut the ribbon in Arequipa on Friday."
+    }
+   ]
+  },
+  {
+   "key": "T15",
+   "family": "korvane",
+   "tags": [],
+   "note": "Brake recall.",
+   "gold": {
+    "action": "product recall",
+    "agents": [
+     "Korvane"
+    ],
+    "targets": [
+     "Terra SUVs"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-09-02"
+   },
+   "articles": [
+    {
+     "id": "n17t15-1",
+     "source": "autos.example",
+     "publishedAt": "2026-09-02T13:00:00Z",
+     "title": "Korvane recalls 120,000 SUVs over brake hose defect",
+     "excerpt": "The recall covers Terra models built between 2023 and 2025, US regulators said."
+    },
+    {
+     "id": "n17t15-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-02T17:45:00Z",
+     "title": "Brake fault prompts Korvane to recall Terra SUVs",
+     "excerpt": "About 120,000 vehicles in the United States need new brake hoses, the carmaker said."
+    }
+   ]
+  },
+  {
+   "key": "T16",
+   "family": "korvane",
+   "tags": [
+    "same-actor-same-action"
+   ],
+   "note": "A different recall by the same carmaker a week later: unrelated.",
+   "gold": {
+    "action": "product recall",
+    "agents": [
+     "Korvane"
+    ],
+    "targets": [
+     "Lyra sedans"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-09-09"
+   },
+   "articles": [
+    {
+     "id": "n17t16-1",
+     "source": "autos.example",
+     "publishedAt": "2026-09-09T12:30:00Z",
+     "title": "Korvane recalls 45,000 Lyra sedans over airbag sensor",
+     "excerpt": "Owners in the United States will be notified next month, the company said."
+    },
+    {
+     "id": "n17t16-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-09T15:00:00Z",
+     "title": "Airbag sensor flaw forces Korvane sedan recall",
+     "excerpt": "The carmaker said 45,000 Lyra cars may fail to deploy front airbags."
+    }
+   ]
+  },
+  {
+   "key": "T17",
+   "family": "korvane",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Quarterly results that cite the brake recall: related to T15.",
+   "gold": {
+    "action": "earnings report",
+    "agents": [
+     "Korvane"
+    ],
+    "targets": [],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-09-03"
+   },
+   "articles": [
+    {
+     "id": "n17t17-1",
+     "source": "markets.example",
+     "publishedAt": "2026-09-03T21:15:00Z",
+     "title": "Korvane profit falls as brake recall costs mount",
+     "excerpt": "The carmaker set aside $300 million for the Terra recall announced on Wednesday."
+    },
+    {
+     "id": "n17t17-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-03T22:00:00Z",
+     "title": "Korvane cuts forecast after quarterly profit drop",
+     "excerpt": "Third-quarter net income fell 18%, the company said."
+    }
+   ]
+  },
+  {
+   "key": "T18",
+   "family": "turkey-quakes",
+   "tags": [
+    "toll-update",
+    "late-report"
+   ],
+   "note": "Malatya quake; damage figure changes on day two.",
+   "gold": {
+    "action": "earthquake",
+    "agents": [],
+    "targets": [
+     "Malatya"
+    ],
+    "countries": [
+     "Turkey"
+    ],
+    "date": "2026-09-20"
+   },
+   "articles": [
+    {
+     "id": "n17t18-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-20T01:30:00Z",
+     "title": "Magnitude 5.4 earthquake shakes eastern Turkey",
+     "excerpt": "The quake struck Malatya province at 03:12 local time; no deaths were reported."
+    },
+    {
+     "id": "n17t18-2",
+     "source": "anatolia.example",
+     "publishedAt": "2026-09-20T07:00:00Z",
+     "title": "Malatya residents spend night outdoors after 5.4 quake",
+     "excerpt": "Turkey's disaster agency said 14 buildings were damaged."
+    },
+    {
+     "id": "n17t18-3",
+     "source": "daily.example",
+     "publishedAt": "2026-09-21T09:00:00Z",
+     "title": "Damage assessed after Sunday's quake in Malatya",
+     "excerpt": "Inspectors found 40 buildings unsafe after the magnitude 5.4 tremor."
+    }
+   ]
+  },
+  {
+   "key": "T19",
+   "family": "turkey-quakes",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Aftershock of T18: related.",
+   "gold": {
+    "action": "aftershock",
+    "agents": [],
+    "targets": [
+     "Malatya"
+    ],
+    "countries": [
+     "Turkey"
+    ],
+    "date": "2026-09-21"
+   },
+   "articles": [
+    {
+     "id": "n17t19-1",
+     "source": "anatolia.example",
+     "publishedAt": "2026-09-21T16:20:00Z",
+     "title": "Magnitude 4.6 aftershock rattles Malatya",
+     "excerpt": "The tremor followed Sunday's 5.4 quake; one more damaged building collapsed."
+    },
+    {
+     "id": "n17t19-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "title": "Strong aftershock hits Turkey's Malatya province",
+     "excerpt": "The disaster agency measured the aftershock at 4.6."
+    }
+   ]
+  },
+  {
+   "key": "T20",
+   "family": "turkey-quakes",
+   "tags": [
+    "same-country-same-action"
+   ],
+   "note": "Another Turkish quake a week later: unrelated.",
+   "gold": {
+    "action": "earthquake",
+    "agents": [],
+    "targets": [
+     "Izmir"
+    ],
+    "countries": [
+     "Turkey"
+    ],
+    "date": "2026-09-27"
+   },
+   "articles": [
+    {
+     "id": "n17t20-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-27T10:00:00Z",
+     "title": "Magnitude 5.0 quake strikes off Izmir coast",
+     "excerpt": "Buildings swayed in Turkey's third-largest city but no damage was reported."
+    },
+    {
+     "id": "n17t20-2",
+     "source": "aegean.example",
+     "publishedAt": "2026-09-27T12:30:00Z",
+     "title": "Earthquake off western Turkey felt in Izmir and Greek islands",
+     "excerpt": "The 5.0 tremor was centred in the Aegean Sea at a depth of 10 km."
+    }
+   ]
+  },
+  {
+   "key": "T21",
+   "family": "nairobi-protests",
+   "tags": [],
+   "note": "Fuel tax protest.",
+   "gold": {
+    "action": "protest",
+    "agents": [
+     "protesters"
+    ],
+    "targets": [
+     "fuel tax"
+    ],
+    "countries": [
+     "Kenya"
+    ],
+    "date": "2026-09-22"
+   },
+   "articles": [
+    {
+     "id": "n17t21-1",
+     "source": "eastafrica.example",
+     "publishedAt": "2026-09-22T12:00:00Z",
+     "title": "Police fire tear gas at Nairobi fuel tax protest",
+     "excerpt": "Hundreds marched against the new levy on petrol in central Nairobi."
+    },
+    {
+     "id": "n17t21-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-22T16:00:00Z",
+     "title": "Kenya fuel tax protesters clash with police",
+     "excerpt": "Demonstrators in Nairobi demanded parliament scrap the levy passed last week."
+    }
+   ]
+  },
+  {
+   "key": "T22",
+   "family": "nairobi-protests",
+   "tags": [
+    "same-place-same-action"
+   ],
+   "note": "Doctors' wage protest two days later, over two days: unrelated to T21.",
+   "gold": {
+    "action": "protest",
+    "agents": [
+     "doctors"
+    ],
+    "targets": [
+     "unpaid wages"
+    ],
+    "countries": [
+     "Kenya"
+    ],
+    "date": "2026-09-24"
+   },
+   "articles": [
+    {
+     "id": "n17t22-1",
+     "source": "eastafrica.example",
+     "publishedAt": "2026-09-24T11:00:00Z",
+     "title": "Striking doctors march in Nairobi over unpaid wages",
+     "excerpt": "Kenyan medics demanded three months of salary arrears."
+    },
+    {
+     "id": "n17t22-2",
+     "source": "daily.example",
+     "publishedAt": "2026-09-25T10:30:00Z",
+     "title": "Doctors' protest in Nairobi enters second day",
+     "excerpt": "The doctors' union said public hospitals would stay closed until wages are paid."
+    }
+   ]
+  },
+  {
+   "key": "T23",
+   "family": "bolivia-vote",
+   "tags": [],
+   "note": "First round.",
+   "gold": {
+    "action": "election",
+    "agents": [
+     "Bolivian voters"
+    ],
+    "targets": [
+     "Ana Mamani",
+     "Luis Torrico"
+    ],
+    "countries": [
+     "Bolivia"
+    ],
+    "date": "2026-09-06"
+   },
+   "articles": [
+    {
+     "id": "n17t23-1",
+     "source": "andes.example",
+     "publishedAt": "2026-09-07T02:00:00Z",
+     "title": "Bolivia presidential election heads to runoff",
+     "excerpt": "Candidates Ana Mamani and Luis Torrico finished first and second with 38% and 29%."
+    },
+    {
+     "id": "n17t23-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-07T08:00:00Z",
+     "title": "Mamani leads Bolivia first round, faces Torrico in runoff",
+     "excerpt": "No candidate passed the 50% threshold in Sunday's vote."
+    }
+   ]
+  },
+  {
+   "key": "T24",
+   "family": "bolivia-vote",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Runoff two weeks later: related.",
+   "gold": {
+    "action": "election",
+    "agents": [
+     "Bolivian voters"
+    ],
+    "targets": [
+     "Ana Mamani",
+     "Luis Torrico"
+    ],
+    "countries": [
+     "Bolivia"
+    ],
+    "date": "2026-09-20"
+   },
+   "articles": [
+    {
+     "id": "n17t24-1",
+     "source": "andes.example",
+     "publishedAt": "2026-09-21T01:30:00Z",
+     "title": "Mamani wins Bolivia runoff with 54%",
+     "excerpt": "Ana Mamani defeated Luis Torrico two weeks after the first round."
+    },
+    {
+     "id": "n17t24-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-21T06:00:00Z",
+     "title": "Torrico concedes as Mamani elected Bolivia's president",
+     "excerpt": "The former mayor of El Alto will take office in November."
+    }
+   ]
+  },
+  {
+   "key": "T25",
+   "family": "nigeria-kidnap",
+   "tags": [],
+   "note": "Aid workers abducted.",
+   "gold": {
+    "action": "kidnapping",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "aid workers"
+    ],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-09-08"
+   },
+   "articles": [
+    {
+     "id": "n17t25-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-08T14:00:00Z",
+     "title": "Gunmen kidnap 12 aid workers in Nigeria's Borno state",
+     "excerpt": "The workers were seized from a convoy near Monguno, their agency said."
+    },
+    {
+     "id": "n17t25-2",
+     "source": "lagosdaily.example",
+     "publishedAt": "2026-09-08T19:00:00Z",
+     "title": "Twelve humanitarian staff abducted near Monguno",
+     "excerpt": "Nigerian troops were searching the area after the convoy was ambushed."
+    }
+   ]
+  },
+  {
+   "key": "T26",
+   "family": "nigeria-kidnap",
+   "tags": [
+    "follow-up"
+   ],
+   "note": "Release of T25's hostages: related.",
+   "gold": {
+    "action": "hostage release",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "aid workers"
+    ],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-09-19"
+   },
+   "articles": [
+    {
+     "id": "n17t26-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-19T09:30:00Z",
+     "title": "Kidnapped aid workers freed in northeast Nigeria",
+     "excerpt": "All 12 staff seized near Monguno this month were released unharmed, the army said."
+    },
+    {
+     "id": "n17t26-2",
+     "source": "lagosdaily.example",
+     "publishedAt": "2026-09-19T13:00:00Z",
+     "title": "Borno hostages return home after 11 days",
+     "excerpt": "The humanitarian workers were handed over to officials in Maiduguri."
+    }
+   ]
+  },
+  {
+   "key": "T27",
+   "family": "nigeria-kidnap",
+   "tags": [
+    "same-country-same-action"
+   ],
+   "note": "Different kidnapping in another state: unrelated.",
+   "gold": {
+    "action": "kidnapping",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "students"
+    ],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-09-12"
+   },
+   "articles": [
+    {
+     "id": "n17t27-1",
+     "source": "wire.example",
+     "publishedAt": "2026-09-12T08:00:00Z",
+     "title": "Gunmen abduct 30 students from school in Nigeria's Zamfara",
+     "excerpt": "The attackers stormed the boarding school before dawn, police said."
+    },
+    {
+     "id": "n17t27-2",
+     "source": "lagosdaily.example",
+     "publishedAt": "2026-09-12T15:00:00Z",
+     "title": "Thirty pupils missing after Zamfara school raid",
+     "excerpt": "Parents gathered at the school in Kaura Namoda as the search continued."
+    }
+   ]
+  },
+  {
+   "key": "T28",
+   "family": "tankers",
+   "tags": [],
+   "note": "Iran seizes a tanker.",
+   "gold": {
+    "action": "ship seizure",
+    "agents": [
+     "Iran"
+    ],
+    "targets": [
+     "tanker Marisol"
+    ],
+    "countries": [
+     "Iran"
+    ],
+    "date": "2026-09-01"
+   },
+   "articles": [
+    {
+     "id": "n17t28-1",
+     "source": "maritime.example",
+     "publishedAt": "2026-09-01T11:00:00Z",
+     "title": "Iran seizes tanker Marisol in Strait of Hormuz",
+     "excerpt": "Revolutionary Guard boats escorted the Panama-flagged ship to Bandar Abbas."
+    },
+    {
+     "id": "n17t28-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-01T15:30:00Z",
+     "title": "Iranian forces board oil tanker in Hormuz",
+     "excerpt": "The Marisol was carrying crude to Singapore when it was stopped, its manager said."
+    }
+   ]
+  },
+  {
+   "key": "T29",
+   "family": "tankers",
+   "tags": [
+    "same-actor-different-target",
+    "follow-up"
+   ],
+   "note": "Second seizure eight days later, refers to T28: related.",
+   "gold": {
+    "action": "ship seizure",
+    "agents": [
+     "Iran"
+    ],
+    "targets": [
+     "tanker Ocean Pearl"
+    ],
+    "countries": [
+     "Iran"
+    ],
+    "date": "2026-09-09"
+   },
+   "articles": [
+    {
+     "id": "n17t29-1",
+     "source": "maritime.example",
+     "publishedAt": "2026-09-09T10:00:00Z",
+     "title": "Iran seizes second tanker in eight days",
+     "excerpt": "The Ocean Pearl was boarded in the Gulf of Oman, following last week's seizure of the Marisol."
+    },
+    {
+     "id": "n17t29-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-09T14:00:00Z",
+     "title": "Iranian navy detains Ocean Pearl tanker",
+     "excerpt": "The Liberia-flagged vessel was taken to the port of Jask."
+    }
+   ]
+  },
+  {
+   "key": "T30",
+   "family": "patent-suits",
+   "tags": [],
+   "note": "Novex sues Brightline.",
+   "gold": {
+    "action": "lawsuit",
+    "agents": [
+     "Novex"
+    ],
+    "targets": [
+     "Brightline Pharma"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-09-14"
+   },
+   "articles": [
+    {
+     "id": "n17t30-1",
+     "source": "biz.example",
+     "publishedAt": "2026-09-14T15:00:00Z",
+     "title": "Novex sues Brightline Pharma over insulin pen patent",
+     "excerpt": "The lawsuit filed in Delaware seeks to block sales of Brightline's new device."
+    },
+    {
+     "id": "n17t30-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-14T18:30:00Z",
+     "title": "Brightline accused of copying Novex insulin pen",
+     "excerpt": "Novex said the rival device infringes three of its US patents."
+    }
+   ]
+  },
+  {
+   "key": "T31",
+   "family": "patent-suits",
+   "tags": [
+    "role-swap",
+    "follow-up"
+   ],
+   "note": "Countersuit three days later: roles swapped, related.",
+   "gold": {
+    "action": "lawsuit",
+    "agents": [
+     "Brightline Pharma"
+    ],
+    "targets": [
+     "Novex"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-09-17"
+   },
+   "articles": [
+    {
+     "id": "n17t31-1",
+     "source": "biz.example",
+     "publishedAt": "2026-09-17T14:00:00Z",
+     "title": "Brightline Pharma countersues Novex",
+     "excerpt": "Brightline accused Novex of antitrust violations in a filing that answers this week's patent suit."
+    },
+    {
+     "id": "n17t31-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-17T17:00:00Z",
+     "title": "Brightline hits back at Novex with antitrust claim",
+     "excerpt": "The drugmaker says Novex used patents to keep cheaper pens off the market."
+    }
+   ]
+  },
+  {
+   "key": "T32",
+   "family": "vietnam-floods",
+   "tags": [],
+   "note": "Typhoon floods in Quang Ngai.",
+   "gold": {
+    "action": "flood",
+    "agents": [
+     "Typhoon Kalmaegi"
+    ],
+    "targets": [
+     "Quang Ngai"
+    ],
+    "countries": [
+     "Vietnam"
+    ],
+    "date": "2026-09-25"
+   },
+   "articles": [
+    {
+     "id": "n17t32-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-09-25T05:00:00Z",
+     "title": "Typhoon floods leave thousands stranded in Quang Ngai",
+     "excerpt": "Vietnamese soldiers used boats to reach villages cut off by the Tra Khuc river."
+    },
+    {
+     "id": "n17t32-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-25T09:00:00Z",
+     "title": "Quang Ngai under water as typhoon lashes central Vietnam",
+     "excerpt": "Seven people died in the province, local officials said."
+    }
+   ]
+  },
+  {
+   "key": "T33",
+   "family": "vietnam-floods",
+   "tags": [
+    "same-cause-different-place"
+   ],
+   "note": "Same typhoon floods Hue: related.",
+   "gold": {
+    "action": "flood",
+    "agents": [
+     "Typhoon Kalmaegi"
+    ],
+    "targets": [
+     "Hue"
+    ],
+    "countries": [
+     "Vietnam"
+    ],
+    "date": "2026-09-25"
+   },
+   "articles": [
+    {
+     "id": "n17t33-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-09-25T07:30:00Z",
+     "title": "Hue's old city flooded as Typhoon Kalmaegi moves inland",
+     "excerpt": "Water reached the walls of the citadel in the former imperial capital."
+    },
+    {
+     "id": "n17t33-2",
+     "source": "wire.example",
+     "publishedAt": "2026-09-25T12:00:00Z",
+     "title": "Floods swamp Hue, tourists evacuated",
+     "excerpt": "Vietnam's weather agency warned of landslides in Thua Thien Hue province."
+    }
+   ]
+  },
+  {
+   "key": "T34",
+   "family": "singleton",
+   "tags": [],
+   "note": "Distractor.",
+   "gold": {
+    "action": "satellite launch",
+    "agents": [
+     "Japan"
+    ],
+    "targets": [
+     "weather satellite"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "date": "2026-09-10"
+   },
+   "articles": [
+    {
+     "id": "n17t34-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-09-10T03:00:00Z",
+     "title": "Japan launches new weather satellite from Tanegashima",
+     "excerpt": "The H3 rocket placed the satellite in orbit 30 minutes after lift-off."
+    }
+   ]
+  },
+  {
+   "key": "T35",
+   "family": "singleton",
+   "tags": [],
+   "note": "Somalia, same week as T01, unrelated.",
+   "gold": {
+    "action": "currency reform",
+    "agents": [
+     "Central Bank of Somalia"
+    ],
+    "targets": [
+     "banknotes"
+    ],
+    "countries": [
+     "Somalia"
+    ],
+    "date": "2026-09-07"
+   },
+   "articles": [
+    {
+     "id": "n17t35-1",
+     "source": "hornpost.example",
+     "publishedAt": "2026-09-07T13:00:00Z",
+     "title": "Somalia's central bank unveils first new banknotes in 30 years",
+     "excerpt": "The notes will replace counterfeit-ridden shillings over two years."
+    }
+   ]
+  },
+  {
+   "key": "T36",
+   "family": "singleton",
+   "tags": [],
+   "note": "Indonesia, same week as T02, unrelated.",
+   "gold": {
+    "action": "volcanic eruption",
+    "agents": [],
+    "targets": [
+     "Mount Merapi"
+    ],
+    "countries": [
+     "Indonesia"
+    ],
+    "date": "2026-09-08"
+   },
+   "articles": [
+    {
+     "id": "n17t36-1",
+     "source": "asiadesk.example",
+     "publishedAt": "2026-09-08T04:00:00Z",
+     "title": "Indonesia's Mount Merapi spews ash over Yogyakarta villages",
+     "excerpt": "Authorities kept the alert at the second-highest level."
+    }
+   ]
+  },
+  {
+   "key": "T37",
+   "family": "singleton",
+   "tags": [],
+   "note": "Kenya, same week as T21, unrelated.",
+   "gold": {
+    "action": "rail opening",
+    "agents": [
+     "Kenya"
+    ],
+    "targets": [
+     "Malaba rail line"
+    ],
+    "countries": [
+     "Kenya"
+    ],
+    "date": "2026-09-23"
+   },
+   "articles": [
+    {
+     "id": "n17t37-1",
+     "source": "eastafrica.example",
+     "publishedAt": "2026-09-23T09:00:00Z",
+     "title": "Kenya opens rail link to Ugandan border at Malaba",
+     "excerpt": "The first freight train left Naivasha for the border crossing."
+    }
+   ]
+  }
+ ]
+}
