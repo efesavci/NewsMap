@@ -1,0 +1,205 @@
+{
+  "description": "Synthetic geography holdout v1. One event site or abstain when no unique site is supported.",
+  "events": [
+    {
+      "key": "G1",
+      "articles": [
+        {
+          "title": "Nairobi condemns attacks in Dakar",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 14.72,
+        "lon": -17.47,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G2",
+      "articles": [
+        {
+          "title": "Paris says rescue crews arrived in Manila",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 14.6,
+        "lon": 120.98,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G3",
+      "articles": [
+        {
+          "title": "Ottawa warns of further flooding in Brisbane",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": -27.47,
+        "lon": 153.03,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G4",
+      "articles": [
+        {
+          "title": "Rome airport closes after storm",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 41.9,
+        "lon": 12.5,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G5",
+      "articles": [
+        {
+          "title": "Roads reopen near Helsinki",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 60.17,
+        "lon": 24.94,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G6",
+      "articles": [
+        {
+          "title": "Bridge collapses outside Calgary",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 51.05,
+        "lon": -114.07,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G7",
+      "articles": [
+        {
+          "title": "Blackout hits Lagos",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 6.5,
+        "lon": 3.38,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G8",
+      "articles": [
+        {
+          "title": "Power restored across Tallinn",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 59.44,
+        "lon": 24.75,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G9",
+      "articles": [
+        {
+          "title": "Buses halted in Quito",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": -0.18,
+        "lon": -78.47,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G10",
+      "articles": [
+        {
+          "title": "Festival opens in Osaka",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": {
+        "lat": 34.69,
+        "lon": 135.5,
+        "toleranceKm": 50
+      }
+    },
+    {
+      "key": "G11",
+      "articles": [
+        {
+          "title": "Berlin and London report simultaneous outages",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    },
+    {
+      "key": "G12",
+      "articles": [
+        {
+          "title": "Scientists release global rainfall study",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    },
+    {
+      "key": "G13",
+      "articles": [
+        {
+          "title": "Tokyo denies reports of an imminent trade pact",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    },
+    {
+      "key": "G14",
+      "articles": [
+        {
+          "title": "Markets react to new interest rate projections",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    },
+    {
+      "key": "G15",
+      "articles": [
+        {
+          "title": "Floods in Madrid and in Vienna",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    },
+    {
+      "key": "G16",
+      "articles": [
+        {
+          "title": "Airline opens route between Chicago and Dublin",
+          "source": "synthetic.example"
+        }
+      ],
+      "location": null
+    }
+  ]
+}
