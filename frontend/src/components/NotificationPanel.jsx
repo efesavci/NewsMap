@@ -3,6 +3,7 @@ import { inboxBrief } from './inboxBrief.mjs';
 import './InboxBrief.css';
 
 export default function NotificationPanel({
+  initialSettings = false,
   open,
   notifications,
   unreadCount,
@@ -16,7 +17,7 @@ export default function NotificationPanel({
   onUpdateFollowLevel,
 }) {
   const [briefOnly, setBriefOnly] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(initialSettings);
   const [draft, setDraft] = useState(preferences);
   const [saveState, setSaveState] = useState('idle');
   const [savingFollow, setSavingFollow] = useState('');

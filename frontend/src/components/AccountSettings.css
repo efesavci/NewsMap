@@ -39,3 +39,13 @@
 .account-sheet input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font-size: 16px; }
 .account-sheet .danger, .account-sheet [role=alert] { color: #ffad9f; }
 .account-sheet .danger { background: #301c1a; border-color: #784239; }
+.desk-defaults label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0; flex-wrap:wrap }
+.desk-defaults select { font-size:16px; color:inherit; background:#202928; border:1px solid #45524f; border-radius:8px; min-height:44px; padding:6px; min-width:140px }
+.desk-defaults button { margin:6px 6px 0 0 }
+.account-sheet form button[type=submit] { margin:10px 10px 0 0 }
+.account-sheet [role=status] { color:#bcead3 }
+@media (max-width: 520px) {
+  .account-sheet { max-height: 90dvh; scroll-padding-block: 16px }
+  .account-sheet footer button { flex:1 1 100% }
+  .desk-defaults select { width:100% }
+}

@@ -29,7 +29,7 @@ function FlatMap({ hotspots, onSelectHotspot }) {
 }
 
 export default class MapSurface extends Component {
-  mode = new URLSearchParams(location.search).get('map');
+  mode = this.props.preferredMode;
   state = {flat: this.mode === '2d', canvas: this.mode === 'canvas'};
   useFlat = () => this.setState({flat:true});
   static getDerivedStateFromError() { return {flat:true}; }
