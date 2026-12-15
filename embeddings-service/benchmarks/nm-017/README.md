@@ -1,5 +1,7 @@
 # NM-017 multi-aspect event representations
 
+Results: [RESULTS.md](RESULTS.md) · Findings and recommendations: [FINDINGS.md](FINDINGS.md)
+
 Experimental and CPU only. Nothing here changes the production worker, its thresholds, the frontend, accounts or notifications.
 
 NM-013 showed that one embedding per article cannot separate look-alike events: two helicopter crashes in different countries, a minister's resignation and the charges against them a week later, or two recalls by one carmaker all sit close together in every model's space. NM-017 splits each article into aspects, scores each aspect separately for a pair of articles, and lets a small classifier decide between three outcomes:
