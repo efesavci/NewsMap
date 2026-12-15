@@ -73,6 +73,14 @@ class NotificationServiceTest {
         assertEquals(0, service.refreshUser(USER, feed).created());
     }
 
+    @Test void lateBackfilledReportNeverAlerts() throws Exception {
+        store.follow(USER, "CATEGORY", "DISASTER");
+        store.follow(USER, "EVENT", "evt_flood");
+        var feed = List.of(event(List.of(
+                update("u1", "REPORT_BACKFILLED", "a-late", Map.of("source", "gamma.test", "sourceAdded", true)))));
+        assertEquals(0, service.refreshUser(USER, feed).created());
+    }
+
     @Test void refreshingTheSameFeedTwiceIsIdempotent() throws Exception {
         store.follow(USER, "EVENT", "evt_flood");
         var feed = List.of(event(List.of(

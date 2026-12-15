@@ -77,6 +77,10 @@ def utc_now() -> str:
 
 
 LIFECYCLE_CLOCK = "lifecycle_reference_time"
+DORMANT_AFTER_HOURS = 72
+# A same-source copy must be near-identical in content as well as headline.
+REPEAT_MIN_SEMANTIC = 0.97
+PLACEHOLDER_TITLES = {"", "untitled article"}
 
 
 def _parse_stored_time(value: str) -> datetime:
@@ -179,7 +183,7 @@ class EventStore:
         score: float,
         signals: dict[str, float],
         reference_time: datetime | None = None,
-        dormant_after_hours: int = 72,
+        dormant_after_hours: int = DORMANT_AFTER_HOURS,
     ) -> None:
         """Attach a report. With `reference_time`, a report that is already older than the
         dormancy window (a late backfill or a replayed batch) is kept without reopening."""
@@ -194,21 +198,34 @@ class EventStore:
         entities = set(json.loads(row["entities"])) | title_entities(article["title"])
         old_sources = set(json.loads(row["sources"]))
         sources = old_sources | {article["source"]}
-        first_published = min(row["first_published_at"], article["publish_time"])
-        last_published = max(row["last_published_at"], article["publish_time"])
-        reopens = row["status"] != "ACTIVE"
-        if reopens and reference_time is not None:
+        headline = _headline_key(article["title"])
+        repeated = (
+            headline not in PLACEHOLDER_TITLES
+            and float(signals.get("semantic", 0.0)) >= REPEAT_MIN_SEMANTIC
+            and headline in {
+                _headline_key(existing["title"])
+                for existing in self.connection.execute(
+                    "SELECT title FROM event_articles WHERE event_id = ? AND source = ?",
+                    (event_id, article["source"]),
+                )
+            }
+        )
+        stale = False
+        if row["status"] != "ACTIVE" and reference_time is not None:
             reference = self.lifecycle_reference(reference_time)
             age_hours = (reference - _parse_stored_time(article["publish_time"])).total_seconds() / 3600
-            reopens = age_hours < dormant_after_hours
+            stale = age_hours >= dormant_after_hours
+        reopens = row["status"] != "ACTIVE" and not stale and not repeated
+        first_published = min(row["first_published_at"], article["publish_time"])
+        # A repeated copy is not fresh activity, so it must not keep the event alive.
+        last_published = row["last_published_at"] if repeated else max(row["last_published_at"], article["publish_time"])
         status = "ACTIVE" if reopens else row["status"]
-        repeated = _headline_key(article["title"]) in {
-            _headline_key(existing["title"])
-            for existing in self.connection.execute(
-                "SELECT title FROM event_articles WHERE event_id = ? AND source = ?",
-                (event_id, article["source"]),
-            )
-        }
+        if repeated:
+            update_type, summary = "REPORT_REPEATED", f"Repeated report from {article['source']}"
+        elif stale:
+            update_type, summary = "REPORT_BACKFILLED", f"Late report from {article['source']}"
+        else:
+            update_type, summary = "REPORT_ADDED", f"New report from {article['source']}"
 
         self.connection.execute(
             """UPDATE events SET status = ?, updated_at = ?, first_published_at = ?, last_published_at = ?,
@@ -221,14 +238,14 @@ class EventStore:
             ),
         )
         self._insert_article(event_id, article, score, signals)
-        # A same-source copy with an unchanged headline (one story in two feeds, or a
-        # re-slugged URL) is kept for the record but is not a new report to alert on.
+        # Same-source copies (one story in two feeds, a re-slugged URL) and reports that
+        # arrive after their event went dormant are kept for the record. Their update
+        # types are not alert triggers, and neither reopens the event.
         self._append_update(
             event_id=event_id,
-            update_type="REPORT_REPEATED" if repeated else "REPORT_ADDED",
+            update_type=update_type,
             article_id=article["article_id"],
-            summary=(f"Repeated report from {article['source']}" if repeated
-                     else f"New report from {article['source']}"),
+            summary=summary,
             metadata={
                 "source": article["source"],
                 "sourceAdded": article["source"] not in old_sources,
@@ -249,7 +266,7 @@ class EventStore:
         self,
         *,
         reference_time: datetime,
-        dormant_after_hours: int = 72,
+        dormant_after_hours: int = DORMANT_AFTER_HOURS,
         archive_after_hours: int = 336,
     ) -> dict[str, int]:
         counts = {"active": 0, "dormant": 0, "archived": 0, "changed": 0}

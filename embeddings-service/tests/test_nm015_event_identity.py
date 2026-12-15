@@ -98,6 +98,13 @@ class ReplayCase(unittest.TestCase):
 
 
 class RetryTest(ReplayCase):
+    def test_naive_clock_is_treated_as_utc(self) -> None:
+        item = article("f1", "Floods hit Valencia region", "alpha.test", 0, FLOOD)
+        save_embeddings_h5(str(self.replay.root / "naive.h5"), [item[0]], np.vstack([item[1]]))
+        run_event_pipeline(input_h5=str(self.replay.root / "naive.h5"), state_db=str(self.replay.root / "events.db"),
+                           output_json=str(self.replay.root / "events.json"), now=NOW.replace(tzinfo=None))
+        self.assertEqual(len(self.replay.events()), 1)
+
     def test_retrying_a_committed_batch_changes_nothing(self) -> None:
         first = self.replay.run(
             article("f1", "Floods hit Valencia region", "alpha.test", 0, FLOOD),
@@ -135,7 +142,10 @@ class RetryTest(ReplayCase):
             output_json=str(self.replay.root / "events.json"),
             now=clock,
         )
-        self.assertEqual(self.replay.events()[stable_event_id("f1")]["status"], "ACTIVE")
+        events = self.replay.events()
+        self.assertEqual(events[stable_event_id("f1")]["status"], "ACTIVE")
+        # The bad article itself is dated at the capped clock, so it can still age out.
+        self.assertLessEqual(events[stable_event_id("s1")]["lastPublishedAt"], (clock + timedelta(hours=1)).isoformat())
 
 
 class DuplicateFeedTest(ReplayCase):
@@ -157,6 +167,30 @@ class DuplicateFeedTest(ReplayCase):
         self.assertEqual(counts["REPORT_ADDED"], 0, "an identical same-source copy is not a new report")
         self.assertEqual(counts["REPORT_REPEATED"], 1)
         self.assertEqual(events[stable_event_id("f1")]["articleCount"], 2)
+
+    def test_same_source_repeat_does_not_reopen_a_dormant_event(self) -> None:
+        self.replay.run(article("f1", "Floods hit Valencia region", "alpha.test", 0, FLOOD))
+        self.replay.run(article("s1", "Leaders open climate summit in Nairobi", "alpha.test", 96, SUMMIT))
+        self.replay.run(article("f1-copy", "Floods hit Valencia region", "alpha.test", 95, near(FLOOD, 0.999)))
+        event = self.replay.events()[stable_event_id("f1")]
+        kinds = [u["type"] for u in event["updates"]]
+        self.assertEqual(event["status"], "DORMANT")
+        self.assertNotIn("REOPENED", kinds)
+        self.assertIn("REPORT_REPEATED", kinds)
+
+    def test_generic_or_rewritten_same_source_reports_are_not_repeats(self) -> None:
+        self.replay.run(article("f1", "Untitled article", "alpha.test", 0, FLOOD))
+        self.replay.run(article("f2", "Untitled article", "alpha.test", 1, near(FLOOD, 0.999)))
+        self.replay.run(article("f3", "Untitled article", "alpha.test", 2, near(FLOOD, 0.95, axis=DIM - 2)))
+        kinds = Counter(kind for _, kind, _ in self.replay.updates())
+        self.assertEqual(kinds["REPORT_REPEATED"], 0)
+        self.assertEqual(kinds["REPORT_ADDED"], 2)
+
+    def test_same_headline_with_different_body_is_a_new_report(self) -> None:
+        self.replay.run(article("f1", "Live updates: Valencia floods", "alpha.test", 0, FLOOD))
+        self.replay.run(article("f2", "Live updates: Valencia floods", "alpha.test", 6, near(FLOOD, 0.93)))
+        kinds = Counter(kind for _, kind, _ in self.replay.updates())
+        self.assertEqual((kinds["REPORT_ADDED"], kinds["REPORT_REPEATED"]), (1, 0))
 
     def test_other_source_with_same_headline_is_still_a_new_source(self) -> None:
         self.replay.run(article("f1", "Floods hit Valencia region", "alpha.test", 0, FLOOD))
@@ -208,6 +242,8 @@ class ReopenTest(ReplayCase):
         kinds = [u["type"] for u in event["updates"]]
         self.assertEqual(event["status"], "DORMANT")
         self.assertNotIn("REOPENED", kinds)
+        self.assertNotIn("REPORT_ADDED", kinds, "a late new source must not raise a HIGH new-source alert")
+        self.assertIn("REPORT_BACKFILLED", kinds)
         self.assertEqual(event["articleCount"], 2, "the late report is still kept on the event")
         self.assertEqual(kinds.count("STATUS_CHANGED"), 1, "no ACTIVE→DORMANT bounce")
 

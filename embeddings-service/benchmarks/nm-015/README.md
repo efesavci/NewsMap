@@ -8,14 +8,15 @@ Synthetic replays of the production pipeline (`run_event_pipeline`, threshold 0.
 | --- | --- | --- |
 | Retry a committed batch | Stable ID, no new updates | Unchanged |
 | Retry an older batch after a newer one | Dormant event flipped to ACTIVE with a `STATUS_CHANGED` update, then back on the next run. Event followers got two alerts per flap | Lifecycle clock never moves backwards. No update |
-| Article dated a year ahead (bad feed time zone or year) | Every current event was ARCHIVED and dropped from matching | Lifecycle clock capped at wall clock plus 1 h |
+| Article dated a year ahead (bad feed time zone or year) | Every current event was ARCHIVED and dropped from matching | Article times and the lifecycle clock are capped at wall clock plus 1 h |
 | Same canonical URL from two feeds | Counted once | Unchanged |
-| Same source, same headline, new URL (two feeds of one outlet, re-slugged link) | `REPORT_ADDED` and an alert for event followers | Kept on the event as `REPORT_REPEATED`, which never alerts |
+| Same source, same headline, near-identical body (cosine ≥ 0.97), new URL (two feeds of one outlet, re-slugged link) | `REPORT_ADDED` and an alert for event followers. Could also reopen a dormant event | Kept on the event as `REPORT_REPEATED`, which never alerts, reopens or extends the event |
+| Same source, same generic headline ("Untitled article", "Live updates") with a different body | New report | Unchanged, still a new report |
 | Other outlet with an identical headline | New source, HIGH alert | Unchanged. Syndication is B4 |
 | Same source, changed headline, near-identical body | Same event, one `REPORT_ADDED` | Unchanged. Alert now says "new report" instead of "new source" |
 | Same source, heavy rewrite (cosine 0.90, new wording) | Opens a second event | Unchanged. Finding below |
 | New report after dormancy | Same ID, `REOPENED` | Unchanged |
-| Late backfill of an old report into a dormant event | `REOPENED` HIGH alert, then lifecycle used the old time as "now" | Report kept, event stays DORMANT, no alert |
+| Late backfill of an old report into a dormant event | `REOPENED` HIGH alert (plus a HIGH new-source alert), then lifecycle used the old time as "now" | Kept as `REPORT_BACKFILLED`, event stays DORMANT, no alert |
 | A report that reopens an event | Two alerts for one article (`REPORT_ADDED` new source and `REOPENED`) | One `REOPENED` alert |
 | Same headline template, different country, cosine 0.85 | Separate events | Unchanged |
 | Same headline template, different country, cosine 0.90 | Merged | Unchanged. Finding below |

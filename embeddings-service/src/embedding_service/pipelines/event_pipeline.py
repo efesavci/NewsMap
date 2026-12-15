@@ -33,17 +33,19 @@ def run_event_pipeline(
     active_window_hours: int = 336,
     now: datetime | None = None,
 ) -> dict:
-    wall_clock = (now or datetime.now(timezone.utc)) + MAX_CLOCK_SKEW
+    now = now or datetime.now(timezone.utc)
+    now = now.replace(tzinfo=now.tzinfo or timezone.utc)
+    wall_clock = now + MAX_CLOCK_SKEW
     vectors, article_ids, metadata = load_embeddings_h5(input_h5)
     records = []
     for vector, article_id, raw in zip(vectors, article_ids, metadata, strict=True):
         publish_time = str(raw.get("publishTime") or raw.get("crawledAt") or "")
-        records.append((parse_timestamp(publish_time), article_id, vector, raw))
+        records.append((min(parse_timestamp(publish_time), wall_clock), article_id, vector, raw))
     records.sort(key=lambda item: (item[0], item[1]))
 
     matcher = EventMatcher(threshold=threshold, active_window_hours=active_window_hours)
     created = matched = skipped = comparisons = 0
-    batch_time = min(records[-1][0], wall_clock) if records else wall_clock
+    batch_time = records[-1][0] if records else now
     with EventStore(state_db) as store:
         reference_time = store.lifecycle_reference(batch_time)
         index = EventCandidateIndex(store.matchable_events(), vectors.shape[1])
