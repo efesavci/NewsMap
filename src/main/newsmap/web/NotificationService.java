@@ -10,8 +10,10 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class NotificationService {
@@ -22,19 +24,26 @@ public class NotificationService {
     }
 
     public NotificationRefreshDTO refreshUser(String userId) {
+        return refreshUser(userId, EventController.readFeed().events());
+    }
+
+    NotificationRefreshDTO refreshUser(String userId, List<EventDTO> events) {
         var profile = store.getProfile(userId);
         if (profile.follows().isEmpty()) return new NotificationRefreshDTO(userId, 0);
         NotificationPreferencesDTO preferences = store.getNotificationPreferences(userId);
 
         int created = 0;
-        for (EventDTO event : EventController.readFeed().events()) {
+        for (EventDTO event : events) {
             if (event.updates() == null) continue;
+            Set<String> reopenedBy = reopeningArticles(event.updates());
             for (EventUpdateDTO update : event.updates()) {
+                // One report that reopens an event yields one alert, not "new source" plus "active again".
+                if ("REPORT_ADDED".equals(update.type()) && reopenedBy.contains(update.articleId())) continue;
                 String priority = priorityFor(update);
                 List<String> reasons = matchingReasons(event, update, profile.follows(), priority);
                 if (reasons.isEmpty()) continue;
                 var write = store.insertNotification(
-                        userId, event.id(), update.updateId(), update.type(), priority, titleFor(update.type()),
+                        userId, event.id(), update.updateId(), update.type(), priority, titleFor(update),
                         event.title(), reasons, update.createdAt()
                 );
                 if (write.created()) created++;
@@ -47,6 +56,14 @@ public class NotificationService {
             }
         }
         return new NotificationRefreshDTO(userId, created);
+    }
+
+    private static Set<String> reopeningArticles(List<EventUpdateDTO> updates) {
+        Set<String> articleIds = new HashSet<>();
+        for (EventUpdateDTO update : updates) {
+            if ("REOPENED".equals(update.type()) && update.articleId() != null) articleIds.add(update.articleId());
+        }
+        return articleIds;
     }
 
     private boolean shouldQueueDelivery(NotificationPreferencesDTO preferences, String priority) {
@@ -114,10 +131,12 @@ public class NotificationService {
         return metadata != null && Boolean.TRUE.equals(metadata.get("sourceAdded"));
     }
 
-    private String titleFor(String updateType) {
-        return switch (updateType) {
+    private String titleFor(EventUpdateDTO update) {
+        return switch (update.type()) {
             case "CREATED" -> "New event on your Radar";
-            case "REPORT_ADDED" -> "A followed event has a new source";
+            case "REPORT_ADDED" -> sourceWasAdded(update.metadata())
+                    ? "A followed event has a new source"
+                    : "A followed event has a new report";
             case "REOPENED" -> "A followed event is active again";
             case "STATUS_CHANGED" -> "A followed event changed status";
             default -> "Event update";

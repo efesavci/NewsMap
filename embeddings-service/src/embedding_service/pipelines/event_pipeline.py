@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from datetime import datetime, timedelta, timezone
 
 from embedding_service.events.event_matcher import EventMatcher, parse_timestamp
 from embedding_service.events.event_store import EventStore
@@ -12,6 +13,10 @@ from embedding_service.io.embeddings import load_embeddings_h5
 
 
 logger = logging.getLogger(__name__)
+
+# Feeds sometimes publish times in a wrong zone or year. Such a timestamp may still date
+# its own article, but it must not push the lifecycle clock past the real present.
+MAX_CLOCK_SKEW = timedelta(hours=1)
 
 
 def stable_event_id(article_id: str) -> str:
@@ -26,7 +31,9 @@ def run_event_pipeline(
     output_json: str,
     threshold: float = 0.82,
     active_window_hours: int = 336,
+    now: datetime | None = None,
 ) -> dict:
+    wall_clock = (now or datetime.now(timezone.utc)) + MAX_CLOCK_SKEW
     vectors, article_ids, metadata = load_embeddings_h5(input_h5)
     records = []
     for vector, article_id, raw in zip(vectors, article_ids, metadata, strict=True):
@@ -36,7 +43,9 @@ def run_event_pipeline(
 
     matcher = EventMatcher(threshold=threshold, active_window_hours=active_window_hours)
     created = matched = skipped = comparisons = 0
+    batch_time = min(records[-1][0], wall_clock) if records else wall_clock
     with EventStore(state_db) as store:
+        reference_time = store.lifecycle_reference(batch_time)
         index = EventCandidateIndex(store.matchable_events(), vectors.shape[1])
         for published_at, article_id, vector, raw in records:
             if store.has_article(article_id):
@@ -66,6 +75,7 @@ def run_event_pipeline(
                     vector=vector,
                     score=decision.score,
                     signals=decision.signals(),
+                    reference_time=reference_time,
                 )
                 matched += 1
             else:
@@ -74,7 +84,6 @@ def run_event_pipeline(
 
             index.update(store.matching_event(decision.event_id if decision.accepted else stable_event_id(article_id)))
 
-        reference_time = records[-1][0] if records else parse_timestamp("")
         lifecycle = store.refresh_lifecycle(reference_time=reference_time)
         projection = store.export_json(output_json, engine_version="persistent-events-v2")
 

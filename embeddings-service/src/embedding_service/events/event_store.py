@@ -55,6 +55,10 @@ CREATE TABLE IF NOT EXISTS event_updates (
     metadata TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_event_updates_event_id ON event_updates(event_id, created_at);
+CREATE TABLE IF NOT EXISTS engine_state (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 INSERT OR IGNORE INTO event_updates (
     update_id, event_id, update_type, created_at, article_id, summary, metadata
 )
@@ -70,6 +74,18 @@ WHERE NOT EXISTS (
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+LIFECYCLE_CLOCK = "lifecycle_reference_time"
+
+
+def _parse_stored_time(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return parsed.replace(tzinfo=parsed.tzinfo or timezone.utc)
+
+
+def _headline_key(title: str) -> str:
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in title.casefold()).split())
 
 
 class EventStore:
@@ -98,6 +114,17 @@ class EventStore:
             "SELECT 1 FROM event_articles WHERE article_id = ?", (article_id,)
         ).fetchone()
         return row is not None
+
+    def lifecycle_clock(self) -> datetime | None:
+        """Latest reference time used for lifecycle; it never moves backwards."""
+        row = self.connection.execute(
+            "SELECT value FROM engine_state WHERE key = ?", (LIFECYCLE_CLOCK,)
+        ).fetchone()
+        return None if row is None else _parse_stored_time(row["value"])
+
+    def lifecycle_reference(self, candidate: datetime) -> datetime:
+        stored = self.lifecycle_clock()
+        return candidate if stored is None or candidate > stored else stored
 
     def active_events(self) -> list[dict]:
         rows = self.connection.execute("SELECT * FROM events WHERE status = 'ACTIVE'").fetchall()
@@ -151,7 +178,11 @@ class EventStore:
         vector: np.ndarray,
         score: float,
         signals: dict[str, float],
+        reference_time: datetime | None = None,
+        dormant_after_hours: int = 72,
     ) -> None:
+        """Attach a report. With `reference_time`, a report that is already older than the
+        dormancy window (a late backfill or a replayed batch) is kept without reopening."""
         row = self.connection.execute("SELECT * FROM events WHERE event_id = ?", (event_id,)).fetchone()
         if row is None:
             raise KeyError(f"Unknown event: {event_id}")
@@ -165,30 +196,46 @@ class EventStore:
         sources = old_sources | {article["source"]}
         first_published = min(row["first_published_at"], article["publish_time"])
         last_published = max(row["last_published_at"], article["publish_time"])
+        reopens = row["status"] != "ACTIVE"
+        if reopens and reference_time is not None:
+            reference = self.lifecycle_reference(reference_time)
+            age_hours = (reference - _parse_stored_time(article["publish_time"])).total_seconds() / 3600
+            reopens = age_hours < dormant_after_hours
+        status = "ACTIVE" if reopens else row["status"]
+        repeated = _headline_key(article["title"]) in {
+            _headline_key(existing["title"])
+            for existing in self.connection.execute(
+                "SELECT title FROM event_articles WHERE event_id = ? AND source = ?",
+                (event_id, article["source"]),
+            )
+        }
 
         self.connection.execute(
-            """UPDATE events SET status = 'ACTIVE', updated_at = ?, first_published_at = ?, last_published_at = ?,
+            """UPDATE events SET status = ?, updated_at = ?, first_published_at = ?, last_published_at = ?,
                 article_count = ?, confidence_sum = ?, centroid = ?, centroid_dim = ?,
                 title_tokens = ?, entities = ?, sources = ? WHERE event_id = ?""",
             (
-                utc_now(), first_published, last_published, old_count + 1,
+                status, utc_now(), first_published, last_published, old_count + 1,
                 float(row["confidence_sum"]) + score, centroid.astype("float32").tobytes(), centroid.size,
                 json.dumps(sorted(tokens)), json.dumps(sorted(entities)), json.dumps(sorted(sources)), event_id,
             ),
         )
         self._insert_article(event_id, article, score, signals)
+        # A same-source copy with an unchanged headline (one story in two feeds, or a
+        # re-slugged URL) is kept for the record but is not a new report to alert on.
         self._append_update(
             event_id=event_id,
-            update_type="REPORT_ADDED",
+            update_type="REPORT_REPEATED" if repeated else "REPORT_ADDED",
             article_id=article["article_id"],
-            summary=f"New report from {article['source']}",
+            summary=(f"Repeated report from {article['source']}" if repeated
+                     else f"New report from {article['source']}"),
             metadata={
                 "source": article["source"],
                 "sourceAdded": article["source"] not in old_sources,
                 "matchScore": round(score, 6),
             },
         )
-        if row["status"] != "ACTIVE":
+        if reopens:
             self._append_update(
                 event_id=event_id,
                 update_type="REOPENED",
@@ -206,6 +253,14 @@ class EventStore:
         archive_after_hours: int = 336,
     ) -> dict[str, int]:
         counts = {"active": 0, "dormant": 0, "archived": 0, "changed": 0}
+        # Replayed or late batches carry older timestamps; never move the clock back,
+        # otherwise dormant events flap to ACTIVE and back with spurious updates.
+        reference_time = self.lifecycle_reference(reference_time)
+        self.connection.execute(
+            "INSERT INTO engine_state (key, value) VALUES (?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            (LIFECYCLE_CLOCK, reference_time.isoformat()),
+        )
         rows = self.connection.execute("SELECT * FROM events").fetchall()
         for row in rows:
             last_published = datetime.fromisoformat(row["last_published_at"].replace("Z", "+00:00"))
