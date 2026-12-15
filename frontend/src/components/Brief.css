@@ -21,3 +21,8 @@
  .app-container .filters-container{max-width:calc(100vw - 220px)}
  .app-container .sidebar.open{width:100vw}
 }
+.brief .catchup { display:block; padding:12px; background:#20282b; border-radius:8px; margin-bottom:12px }
+.brief .catchup[aria-pressed=true] { box-shadow:inset 0 0 0 1px #f39579 }
+.brief .catchup small { display:block; margin-top:5px; line-height:1.5 }
+.brief .brief-inner { overflow-y:auto; overscroll-behavior:contain }
+.brief .brief-list { flex:1 0 120px }

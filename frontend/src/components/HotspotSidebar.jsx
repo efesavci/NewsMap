@@ -46,9 +46,12 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
       {stacked && <h3 className="event-title">{group.eventTitle}</h3>}
 
       {group.radarReasons?.length > 0 && (
-        <div className="radar-reasons">
-          {group.radarReasons.map(reason => <span key={reason}>{reason}</span>)}
-        </div>
+        <details className="radar-explanation">
+          <summary>Why am I seeing this?</summary>
+          <div className="radar-reasons">
+            {group.radarReasons.map(reason => <span key={reason}>{reason}</span>)}
+          </div>
+        </details>
       )}
 
       <div className="event-overview">
@@ -101,7 +104,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
 
       <div className="event-section-label">Tune My Radar</div>
       <div className="event-actions radar-tuning" aria-label="Tune My Radar">
-        <button onClick={() => tuneRadar('EVENT', group.eventId, 'MUTE', 'Event muted on My Radar')}>Mute event</button>
+        <button onClick={() => tuneRadar('EVENT', group.eventId, 'MUTE', 'Event muted on My Radar')}>Not interested · Mute event</button>
         <button onClick={() => tuneRadar('CATEGORY', group.category, 'LESS', `Showing less ${group.category}`)}
           title={`Rank ${group.category} events lower on My Radar`}>Show less like this</button>
         {(group.entities || []).slice(0, 3).map(entity => (
@@ -230,4 +233,3 @@ export default function HotspotSidebar(props) {
   const { hotspot } = props;
   return <HotspotSidebarContent key={hotspot?.eventId ?? 'closed'} {...props} />;
 }
-

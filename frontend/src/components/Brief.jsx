@@ -1,8 +1,9 @@
+import { updated } from '../desk.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, Search } from 'lucide-react';
 import './Brief.css';
 
-export default function Brief({ stories, onPick, onClose, radar, hours, isMapped }) {
+export default function Brief({ since, stories, onPick, onClose, radar, hours, isMapped }) {
   const panel = useRef(null);
   const [query, setQuery] = useState('');
   const [unmapped, setUnmapped] = useState(false);
@@ -11,7 +12,9 @@ export default function Brief({ stories, onPick, onClose, radar, hours, isMapped
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  const visible = stories.filter(s => (!unmapped || !isMapped(s)) &&
+  const [away, setAway] = useState(false);
+  const changes = updated(stories, since);
+  const visible = (away ? changes : stories).filter(s => (!unmapped || !isMapped(s)) &&
     [s.eventTitle, s.location, s.category, ...s.articles.map(a => a.source)]
       .join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   return <dialog ref={panel} className="brief" aria-labelledby="brief-heading"
@@ -20,11 +23,15 @@ export default function Brief({ stories, onPick, onClose, radar, hours, isMapped
       <header><span>{radar ? 'MY RADAR' : 'WORLD DESK'} / {hours}H</span>
         <button aria-label="Close briefing" onClick={onClose}><X size={20}/></button></header>
       <h2 id="brief-heading">The briefing</h2>
+      {since && <button className="catchup" aria-pressed={away} onClick={() => setAway(!away)}>
+        While you were away · {changes.length}
+        <small>Stories with new reports since {new Date(since).toLocaleString()} in this view · {away ? 'Show all' : 'Filter'}</small>
+      </button>}
       <label><Search size={16}/><input type="search" aria-label="Search stories" placeholder="Search stories, places or sources"
         value={query} onChange={e => setQuery(e.target.value)}/></label>
       <div className="brief-tools"><span aria-live="polite">{visible.length} stories</span>
         <button aria-pressed={unmapped} onClick={() => setUnmapped(!unmapped)}>Off the map only</button></div>
-      <div className="brief-list" key={query + unmapped}>
+      <div className="brief-list" key={query + unmapped + away}>
         {visible.map(s => {
           const latest = new Date(Math.max(...s.articles.map(a => a.timestamp)));
           const sources = new Set(s.articles.map(a => a.source));

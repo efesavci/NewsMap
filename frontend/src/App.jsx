@@ -1,6 +1,7 @@
+import AccountSettings from './components/AccountSettings';
+import { defaults, previousVisit, save } from './desk.mjs';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
-import AccountSettings from './components/AccountSettings';
 import Brief from './components/Brief';
 import FeedStatus from './components/FeedStatus';
 import MapSurface from './components/MapSurface';
@@ -35,11 +36,11 @@ function eventToHotspot(event, radar = {}) {
     locationMethod: event.locationMethod,
     locationScope: event.locationScope,
     locationEvidence: event.locationEvidence || [],
+    entities: event.entities || [],
     tags: event.tags || [],
     category: event.category || 'OTHER',
     confidence: event.confidence,
     sources: event.sources,
-    entities: event.entities || [],
     updates: event.updates || [],
     radarScore: radar.score,
     radarReasons: radar.reasons || [],
@@ -72,6 +73,32 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [engineOpen, setEngineOpen] = useState(false);
   const userId = account?.userId;
+  const [mapMode, setMapMode] = useState('3d');
+  const [visits, setVisits] = useState({});
+  const [alertSettings, setAlertSettings] = useState(0);
+  const applyDefaults = useCallback(d => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('map')) {
+      url.searchParams.delete('map');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    setMapMode(d.map);
+    setHoursRange(d.hours);
+    setViewMode(d.view);
+    setSelectedHotspot(null);
+    setSelectedCategory('ALL');
+  }, []);
+  const login = useCallback(user => {
+    const saved = defaults(user.userId);
+    setMapMode(new URLSearchParams(window.location.search).get('map') || saved.map);
+    setHoursRange(saved.hours);
+    setViewMode(saved.view);
+    setSelectedHotspot(null);
+    setSelectedCategory('ALL');
+    setVisits(previewMode ? {} : Object.fromEntries(['WORLD','RADAR'].map(view =>
+      [view,previousVisit(user.userId,view,Date.now())])));
+    setAccount(user);
+  }, []);
   const scope = JSON.stringify([userId, viewMode]);
   const allHotspots = feed?.scope === scope ? feed.events : EMPTY_EVENTS;
 
@@ -81,12 +108,12 @@ function App() {
         axios.defaults.headers.common[response.data.headerName] = response.data.token;
         return axios.get(`${API_BASE}/api/auth/me`);
       })
-      .then(response => setAccount(response.data))
+      .then(response => login(response.data))
       .catch(error => {
         if (error.response?.status !== 401) console.error('Error restoring account session:', error);
         setAccount(null);
       });
-  }, []);
+  }, [login]);
 
   const loadInbox = useCallback(async () => {
     if (!userId) return;
@@ -123,7 +150,8 @@ function App() {
     if (!userId) return;
     const controller = new AbortController();
     const loadEvents = async () => {
-      setNow(Date.now());
+      const requestedAt = Date.now();
+      setNow(requestedAt);
       const radar = viewMode === 'RADAR';
       const url = radar
         ? `${API_BASE}/api/radar?userId=${encodeURIComponent(userId)}&limit=250`
@@ -135,7 +163,7 @@ function App() {
           ? data.items.map(item => eventToHotspot(item.event, item))
           : data.events.map(event => eventToHotspot(event));
         setFeedTime(data.generatedAt || null);
-        setFeed({ scope, events, failed: false });
+        setFeed({ scope, events, failed: false, requestedAt });
       } catch {
         if (controller.signal.aborted) return;
         setFeed(previous => ({
@@ -277,6 +305,10 @@ function App() {
     const csrf = await axios.get(`${API_BASE}/api/auth/csrf`);
     axios.defaults.headers.common[csrf.data.headerName] = csrf.data.token;
     setAccount(null);
+    setBriefOpen(false);
+    setInboxOpen(false);
+    setFeed(null);
+    setNotificationPreferences(null);
     setSavedEvents([]);
     setLibraryOpen(false);
     setProfile(null);
@@ -319,6 +351,17 @@ function App() {
       });
   }, [allHotspots, hoursRange, selectedCategory, feedTime, now]);
 
+  const ready = !!profile?.onboardingComplete && !setup && feed?.scope === scope && !feed.failed;
+  useEffect(() => {
+    if (previewMode || !ready || !userId) return;
+    function remember() {
+      if (document.visibilityState === 'visible') save(userId, viewMode, feed.requestedAt);
+    }
+    remember();
+    document.addEventListener('visibilitychange', remember);
+    return () => document.removeEventListener('visibilitychange', remember);
+  }, [ready, userId, viewMode, feed]);
+
   const mapped = useMemo(() => filteredHotspots.filter(hasMapLocation), [filteredHotspots]);
 
   if (account === undefined) {
@@ -326,7 +369,7 @@ function App() {
   }
 
   if (account === null) {
-    return <AuthScreen apiBase={API_BASE} onAuthenticated={setAccount} />;
+    return <AuthScreen apiBase={API_BASE} onAuthenticated={login} />;
   }
 
   if (profile === null) {
@@ -363,7 +406,7 @@ function App() {
         </button>
         <button
           className={`notification-trigger ${inboxOpen ? 'active' : ''}`}
-          onClick={() => setInboxOpen(open => !open)}
+          onClick={() => {setAlertSettings(0); setInboxOpen(open => !open);}}
           aria-label={`${unreadCount} unread notifications`}
         >
           <span className="notification-label">Updates</span>
@@ -373,13 +416,19 @@ function App() {
           <span>Saved news</span><b>{savedEvents.length}</b>
         </button>
         {previewMode && <button className="account-trigger" onClick={() => setSetup(true)}>Choose topics</button>}
-        <AccountSettings name={account.displayName} preview={previewMode} apiBase={API_BASE} signOut={signOut} />
+        <AccountSettings key={userId} userId={userId} name={account.displayName}
+          preview={previewMode} apiBase={API_BASE} signOut={signOut}
+          renamed={user => {
+            setAccount(user);
+            setProfile(current => current && ({ ...current, displayName: user.displayName }));
+          }}
+          apply={applyDefaults} alerts={() => {setAlertSettings(n => n + 1); setInboxOpen(true);}} />
         {!previewMode && <button className="engine-trigger" onClick={() => setEngineOpen(open => !open)}>
           <span>Engine</span><b>Health →</b>
         </button>}
       </div>
 
-      {briefOpen && <Brief stories={filteredHotspots} hours={hoursRange} radar={viewMode === 'RADAR'}
+      {briefOpen && <Brief since={visits[viewMode]} stories={filteredHotspots} hours={hoursRange} radar={viewMode === 'RADAR'}
         isMapped={hasMapLocation} onClose={() => setBriefOpen(false)}
         onPick={story => {setBriefOpen(false); setSelectedHotspot(story);}} />}
       {libraryOpen && <SavedLibrary items={savedEvents} onClose={() => setLibraryOpen(false)}
@@ -389,7 +438,7 @@ function App() {
 
       <EnginePanel open={engineOpen} onClose={() => setEngineOpen(false)} />
 
-      <NotificationPanel
+      <NotificationPanel key={userId + String(alertSettings)} initialSettings={!!alertSettings}
         open={inboxOpen}
         notifications={notifications}
         unreadCount={unreadCount}
@@ -408,8 +457,8 @@ function App() {
         setSelectedCategory={setSelectedCategory} 
       />
 
-      <MapSurface 
-        hotspots={mapped} 
+      <MapSurface key={mapMode} preferredMode={mapMode}
+        hotspots={mapped}
         onSelectHotspot={(hotspot) => setSelectedHotspot(hotspot)} 
       />
 

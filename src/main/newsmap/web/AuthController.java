@@ -70,6 +70,19 @@ public class AuthController {
         if (session != null) session.invalidate();
     }
 
+    public record ProfileEdit(String displayName) {}
+
+    @PostMapping("/profile")
+    public AccountDTO editProfile(Principal principal, @RequestBody ProfileEdit edit) {
+        if (principal == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        try {
+            return accounts.rename(principal.getName(), edit == null ? null : edit.displayName())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        } catch (IllegalArgumentException invalid) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, invalid.getMessage());
+        }
+    }
+
     @GetMapping("/me")
     public AccountDTO me(Principal principal) {
         if (principal == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);

@@ -134,6 +134,20 @@ public class AccountStore {
         }
     }
 
+    public synchronized Optional<AccountDTO> rename(String userId, String name) {
+        String displayName = normalizeDisplayName(name);
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(
+                     "UPDATE users SET display_name = ? WHERE user_id = ? AND user_id IN (SELECT user_id FROM accounts)")) {
+            statement.setString(1, displayName);
+            statement.setString(2, userId);
+            if (statement.executeUpdate() == 0) return Optional.empty();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not update display name", e);
+        }
+        return findByUserId(userId);
+    }
+
     public synchronized Optional<AccountDTO> findByUserId(String userId) {
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement("""
