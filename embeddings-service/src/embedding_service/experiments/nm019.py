@@ -68,8 +68,9 @@ def vectors(fixture: nm017.Fixture, model: str, vectors_dir: Path) -> dict[str, 
 
 # --- features -----------------------------------------------------------------------------------------
 
-MATCH_VARIANTS = {"asymmetric": MatchOptions(), "symmetric": MatchOptions(asymmetric=False),
-                  "no confidence": MatchOptions(confidence=False)}
+MATCH_VARIANTS = {"candidate": MatchOptions(), "7-day window": MatchOptions(late_days=7),
+                  "symmetric": MatchOptions(asymmetric=False), "no confidence": MatchOptions(confidence=False),
+                  "no repair": MatchOptions(repair=False)}
 NM19_NAMES = TIME_FEATURES + ROLE_FEATURES
 
 
@@ -84,9 +85,36 @@ def feature_table(fixture: nm017.Fixture, vec: dict, pairs: np.ndarray, extracti
     entities = [x.entities for x in fixture.aspects]
     for variant, options in MATCH_VARIANTS.items():
         rows = pair_rows(extraction.times, extraction.roles, titles, entities, pairs, options)
-        suffix = "" if variant == "asymmetric" else f"@{variant}"
+        suffix = "" if variant == "candidate" else f"@{variant}"
         table |= {name + suffix: rows[:, k] for k, name in enumerate(NM19_NAMES)}
+        table |= aligned(table, suffix)
+    table |= aligned(table, "", window_only_days=True)
     return table
+
+
+ALIGNED = ("same_day18", "within_day18", "log_day_gap18", "log_hours_apart18")
+
+
+def aligned(table: dict, suffix: str, window_only_days: bool = False) -> dict:
+    """NM-018 time columns with explained gaps removed: when the later article is a late report of
+    the earlier one's day, or the earlier one previews the later one's day, the pair is fed to the
+    NM-018 classifier as if both were dated alike and published within a day. Everything else, firm
+    conflicts and pairs that are merely compatible, keeps NM-018's time evidence, so look-alikes
+    are judged as before. `window_only_days` (an ablation) also removes the day gap for pairs that
+    are only compatible because one day was defaulted to publication."""
+    explained = (table["t_late_report" + suffix] > 0) | (table["t_preview" + suffix] > 0)
+    window_only = (table["t_within" + suffix] > 0) & (table["t_firm_conflict" + suffix] == 0) & ~explained
+    if not window_only_days:
+        window_only &= False
+    out = {}
+    for name in ALIGNED:
+        col = table[name].copy()
+        if name == "log_hours_apart18":
+            col[explained] = np.minimum(col[explained], np.log1p(24.0))
+        else:
+            col[explained | window_only] = {"same_day18": 1.0, "within_day18": 1.0, "log_day_gap18": 0.0}[name]
+        out[name + "@aligned" + suffix + ("+window" if window_only_days else "")] = col
+    return out
 
 
 def group(name: str) -> list[str]:
@@ -117,23 +145,34 @@ class PairConfig:
 BASE = ("general", "action", "location", "quantities")
 
 
+CANDIDATE = "NM-019: NM-018 with explained gaps aligned"
+
+
+def _aligned(columns: tuple[str, ...], suffix: str = "") -> tuple[str, ...]:
+    return tuple(f"{c}@aligned{suffix}" if c in ALIGNED else c for c in columns)
+
+
 def pair_configs() -> list[PairConfig]:
     nm018_all = cols(*BASE, "actors18", "time18")
     out = [
         PairConfig("NM-017 all aspects", cols(*BASE, "actors", "time")),
         PairConfig("NM-018 all aspects", nm018_all),
         PairConfig("NM-018 without publication gap", cols(*BASE, "actors18", "time18", drop=("log_hours_apart18",))),
-        PairConfig("NM-019 time, NM-018 actors", cols(*BASE, "actors18", "time19")),
-        PairConfig("NM-019 time, symmetric windows", cols(*BASE, "actors18", "time19", suffix="@symmetric")),
-        PairConfig("NM-019 time, no confidence", cols(*BASE, "actors18", "time19", suffix="@no confidence")),
-        PairConfig("NM-019 time and role-aware matching", cols(*BASE, "time19", "roles19")),
-        PairConfig("NM-019 time, role-aware and NM-018 actors", cols(*BASE, "actors18", "time19", "roles19")),
-        PairConfig("no time, role-aware", cols(*BASE, "roles19")),
+        PairConfig(CANDIDATE, _aligned(nm018_all)),
+        PairConfig("NM-019, 7-day window", _aligned(nm018_all, "@7-day window")),
+        PairConfig("NM-019, also align window-compatible days", _aligned(nm018_all, "+window")),
+        PairConfig("NM-019, symmetric windows", _aligned(nm018_all, "@symmetric")),
+        PairConfig("NM-019, no confidence", _aligned(nm018_all, "@no confidence")),
+        PairConfig("NM-019, no time repair", _aligned(nm018_all, "@no repair")),
+        PairConfig("NM-019 with role-aware matching", _aligned(nm018_all) + tuple(ROLE_FEATURES)),
+        PairConfig("NM-019 time features instead of NM-018's", cols(*BASE, "actors18", "time19")),
+        PairConfig("NM-019 time features and role-aware matching instead", cols(*BASE, "time19", "roles19")),
     ]
-    for name in ("NM-018 all aspects", "NM-019 time, NM-018 actors", "NM-019 time and role-aware matching",
-                 "NM-019 time, role-aware and NM-018 actors", "no time, role-aware"):
+    for name in ("NM-018 all aspects", CANDIDATE, "NM-019 with role-aware matching",
+                 "NM-019 time features and role-aware matching instead"):
         config = next(c for c in out if c.name == name)
         out.append(PairConfig(name + " + NM-019 tuning", config.columns, True))
+    out.append(PairConfig("no time, role-aware + NM-019 tuning", cols(*BASE, "roles19"), True))
     return out
 
 
@@ -175,7 +214,7 @@ def missed_by_tag(fixture: nm017.Fixture, pairs: np.ndarray, y: np.ndarray, pred
     return {t: {"missed": m, "same": s} for t, (m, s) in sorted(out.items())}
 
 
-def evaluate_model(model: str, fixtures, extractions, vectors_dir: Path) -> dict:
+def evaluate_model(model: str, fixtures, extractions, vectors_dir: Path, skip_clustering: bool = False) -> dict:
     names = list(fixtures)
     vec = {n: vectors(fixtures[n], model, vectors_dir) for n in names}
     data = {n: nm017.pairs_and_labels(fixtures[n]) for n in names}
@@ -194,7 +233,7 @@ def evaluate_model(model: str, fixtures, extractions, vectors_dir: Path) -> dict
             entry[n] = nm017.pair_report(data[n][1], pred, data[n][2], three_way=n in THREE_WAY)
             if n in ("nm019-holdout", "nm018-holdout"):
                 entry[n]["missedSameByTag"] = missed_by_tag(fixtures[n], data[n][0], data[n][1], pred)
-        if config.name in ("NM-018 all aspects", "NM-019 time and role-aware matching + NM-019 tuning"):
+        if config.name in ("NM-018 all aspects", CANDIDATE, "NM-019 with role-aware matching"):
             entry["weights"] = {col: [round(float(w), 3) for w in clf[-1].coef_[:, k]]
                                 for k, col in enumerate(config.columns)}
         out["configs"][config.name] = entry
@@ -203,14 +242,13 @@ def evaluate_model(model: str, fixtures, extractions, vectors_dir: Path) -> dict
             pairs, y, _ = data[n]
             out["configs"][config.name].setdefault("bootstrapVsNM018", {})[n] = nm017.bootstrap(
                 fixtures[n], pairs, y, preds[(config.name, n)], preds[("NM-018 all aspects", n)])
-    if model in nm017.NEURAL:
+    if model in nm017.NEURAL and not skip_clustering:
         out["clustering"] = clustering(model, fixtures, vec, data, tables, models, extractions)
     return out
 
 
-CLUSTER_CONFIGS = ("NM-017 all aspects", "NM-018 all aspects", "NM-019 time, NM-018 actors",
-                   "NM-019 time and role-aware matching", "NM-019 time and role-aware matching + NM-019 tuning",
-                   "NM-019 time, role-aware and NM-018 actors + NM-019 tuning")
+CLUSTER_CONFIGS = ("NM-017 all aspects", "NM-018 all aspects", CANDIDATE, "NM-019 with role-aware matching",
+                   CANDIDATE + " + NM-019 tuning", "NM-019 time features and role-aware matching instead + NM-019 tuning")
 VETO_CONFIG = "no time, role-aware + NM-019 tuning"
 
 
@@ -279,7 +317,7 @@ def evaluate(args) -> None:
             logger.warning("No NM-019 vectors for %s in %s, skipping", model, args.vectors_dir)
             continue
         logger.info("Evaluating %s", model)
-        results["models"][model] = evaluate_model(model, fixtures, extractions, args.vectors_dir)
+        results["models"][model] = evaluate_model(model, fixtures, extractions, args.vectors_dir, args.pairs_only)
     results["evaluateSeconds"] = round(time.perf_counter() - started, 1)
     args.output_json.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     args.output_md.write_text(to_markdown(results), encoding="utf-8")
@@ -329,7 +367,7 @@ def to_markdown(results: dict) -> str:
             r = entry["nm-011"]["same"]
             lines.append(f"| {m} | {name} | {_f(r['precision'])} | {_f(r['recall'])} | {_f(r['f1'])} |")
     lines += ["", "## Missed same pairs by phenomenon, NM-019 held-out", ""]
-    focus = ("NM-018 all aspects", "NM-019 time and role-aware matching + NM-019 tuning")
+    focus = ("NM-018 all aspects", CANDIDATE, "NM-019 with role-aware matching")
     for m in models:
         tags = results["models"][m]["configs"][focus[0]]["nm019-holdout"]["missedSameByTag"]
         lines += [f"{m}:", "", "| Tag | Same pairs | " + " | ".join(f"missed, {f}" for f in focus) + " |",
@@ -400,6 +438,7 @@ def main() -> None:
     p.add_argument("--vectors-dir", type=Path, default=VECTORS_DIR)
     p.add_argument("--output-json", type=Path, default=NM019_DIR / "results.json")
     p.add_argument("--output-md", type=Path, default=NM019_DIR / "RESULTS.md")
+    p.add_argument("--pairs-only", action="store_true", help="skip the clustering sweep")
     p.add_argument("--dev-only", action="store_true", help="score the NM-018 dev set in place of the NM-019 held-out set")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
