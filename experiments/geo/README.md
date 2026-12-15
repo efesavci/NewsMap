@@ -42,3 +42,19 @@ Mac pilot on 25 frozen examples and 371 unlabeled events, 447 articles. Every me
 | Agreement |12|0|2|10|130|
 
 The two contextual methods can agree on the same wrong place. Paris, Texas and Camden, London require regional disambiguation. Freeze these results and validate changes on fresh labels before deployment. No production defaults changed.
+
+## Evaluation boundaries
+
+Treat NM-011 as exploratory for geography because its labels were visible during rule development. Use it for tuning. The separate synthetic holdout below was first scored with fixed rules. Keep it as regression coverage after this run. Use fresh blind labels to evaluate future tuning.
+
+    export GEO_FIXTURE=experiments/geo/holdout.json
+    export GEO_OUT=data/geo-lab/holdout-v1
+    export GEO_FEED=data/experiment-1000/snapshot-447/events-0.82.json
+    bash experiments/geo/run.sh
+    python3 experiments/geo/audit.py --feed "$GEO_FEED" --out "$GEO_OUT"
+
+Omit GEO_FEED and the audit command for synthetic-only evaluation. The private audit samples up to ten examples per group, hides the predictions and refuses to overwrite a review. Label the event site or abstain before inspecting model outputs. Review mixed clusters separately. This stratified sample overrepresents disagreements. Do not report its raw success rate as population accuracy.
+
+First CPU run, 10 unique sites and 6 abstentions. Gazetteer context found 10 sites, spaCy context and their agreement found 9. All three abstained on all six ambiguous or global stories. These are small, hand-written English cases. On the unlabeled 447-article replay there were 130 identical pins, 8 disagreements, 21 exclusive pins per method and 191 shared abstentions. Coverage alone cannot establish accuracy.
+
+Mordecai PPL features receive city weighting and PCL features country weighting. ISO3 codes map to ISO2 via world.json. Unknown codes confer no agreement bonus. Margin is the point difference to the strongest competing site, not a probability. Sources count distinct publisher labels, which may share syndicated text. Mordecai end-to-end testing still needs its index.

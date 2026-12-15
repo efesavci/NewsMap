@@ -85,7 +85,7 @@ def predict(articles, annotations, mode, countries, db):
                 score += 2*(pos < text.index('\n')) + 5*cue + int(loc[4]=='CITY')
                 if re.match(r"(?:’s|'s)? (?:says|urges|condemns|warns|accuses|calls on|denies|vows)\b",after,re.I):
                     score -= 5
-                if before.endswith(('from ','against ','according to ')):
+                if before.casefold().endswith(('from ','against ','according to ')):
                     score -= 2
             if score > best.get(loc,(0,''))[0]:
                 best[loc] = (score, text[max(0,pos-42):pos+len(name)+46])
@@ -96,15 +96,16 @@ def predict(articles, annotations, mode, countries, db):
         return {}
     if mode != 'mentions':
         for loc in votes:
-            if loc[4]=='CITY' and any(x[4]=='COUNTRY' and x[1]==loc[1] for x in votes):
+            if loc[4]=='CITY' and loc[1] and any(x[4]=='COUNTRY' and x[1]==loc[1] for x in votes):
                 votes[loc] += 2
     winner,score = votes.most_common(1)[0]
     runner = max((v for k,v in votes.items() if k!=winner and not
-                  (winner[4]=='CITY' and k[4]=='COUNTRY' and k[1]==winner[1])),default=0)
+                  (winner[4]=='CITY' and winner[1] and k[4]=='COUNTRY' and k[1]==winner[1])),default=0)
     if mode != 'mentions' and (score < 5 or score-runner < 2):
         return {}
     name,cc,lat,lon,scope = winner
-    return dict(location=name,lat=lat,lon=lon,locationScope=scope,points=score,evidence=proof[winner])
+    return dict(location=name,lat=lat,lon=lon,locationScope=scope,points=score,evidence=proof[winner],
+                margin=score-runner, sources=len(proof[winner]), countryCode=cc)
 
 
 def outcome(expected, guess):
@@ -120,17 +121,42 @@ def outcome(expected, guess):
     return 'coarse' if guess['location'] in expected.get('coarseNames',[]) else 'wrong'
 
 
+def country_codes():
+    codes = {}
+    for feature in json.loads((ROOT/'resources/world.json').read_text())['features']:
+        p = feature['properties']
+        for suffix in ('', '_eh'):
+            short, long = (p.get('iso_a'+n+suffix) for n in ('2','3'))
+            if (short and long and len(short)==2 and len(long)==3
+                    and short.isalpha() and long.isalpha()):
+                codes[long.upper()] = short.upper()
+    return codes
+
+
+def mordecai_place(entity, codes):
+    feature = (entity.get('feature_code') or '').upper()
+    if feature.startswith('PCL'):
+        scope = 'COUNTRY'
+    elif feature.startswith('PPL'):
+        scope = 'CITY'
+    else:
+        scope = 'PLACE'
+    code = (entity.get('country_code3') or entity.get('country_code2') or '').upper()
+    cc = code if len(code)==2 and code.isalpha() else codes.get(code, '')
+    return entity['name'], cc, float(entity['lat']), float(entity['lon']), scope
+
+
 def annotate(texts,backend):
     if backend=='mordecai':
         from mordecai3 import Geoparser
         docs = Geoparser().geoparse_batch(texts,batch_size=4,chunk_size=32,show_progress=False)
+        codes = country_codes()
         results = {}
         for text,doc in zip(texts,docs,strict=True):
             if doc.get('error'):
                 raise RuntimeError(doc['error'])
             results[text]=[(text[x['start_char']:x['end_char']],x['start_char'],
-                (x['name'],x.get('country_code3',''),float(x['lat']),float(x['lon']),
-                 'COUNTRY' if x.get('feature_code','').startswith('PCL') else 'PLACE'))
+                mordecai_place(x, codes))
                 for x in doc['geolocated_ents'] if not x.get('no_match') and x.get('score',0)>=0.7]
         return results
     if backend=='spacy':
@@ -157,7 +183,13 @@ def main():
     inputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
             (args.archive,args.fixture,args.feed,ROOT/'resources/world.json') if p}
     examples=json.loads(args.fixture.read_text())['events']
+    if not examples or not any(e.get('location') for e in examples):
+        raise ValueError('Provide a labeled geographic fixture, not an unlabeled clustering set')
+    if len({e['key'] for e in examples}) != len(examples):
+        raise ValueError('Duplicate geographic fixture keys')
     feed=json.loads(args.feed.read_text())['events'] if args.feed else []
+    if len({e['id'] for e in feed}) != len(feed):
+        raise ValueError('Duplicate private event IDs')
     groups=[representatives(e) for e in examples+feed]
     texts=list(dict.fromkeys(t for group in groups for _,t in group))
     start=time.perf_counter()
