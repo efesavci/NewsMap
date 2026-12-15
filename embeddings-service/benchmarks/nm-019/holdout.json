@@ -1,0 +1,980 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names, countries and well-known organisations are real. The 2016 Ikeja stampede and the 2019 Auckland measles reference are used only as dated references. Sources use the reserved .example domain.",
+ "description": "NM-019 frozen held-out set for same-event recall under advance reporting, delayed coverage, historical references and paraphrases, with precision traps. Written and frozen before any NM-019 code. Score once, after development; never tune on it.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Previews of a scheduled occurrence, updated tolls, restorations, later explainers and analyses of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, release, arrest, return leg or a repeat of the same action that an article refers to.",
+  "unrelated": "Everything else, including look-alikes that share the actors, roles, country, action or week, anniversaries and historical events mentioned in passing."
+ },
+ "related": [
+  {
+   "a": "P01",
+   "b": "P02"
+  },
+  {
+   "a": "P09",
+   "b": "P10"
+  },
+  {
+   "a": "P12",
+   "b": "P13"
+  },
+  {
+   "a": "P17",
+   "b": "P18"
+  },
+  {
+   "a": "P22",
+   "b": "P23"
+  }
+ ],
+ "events": [
+  {
+   "key": "P01",
+   "family": "volcanoes",
+   "tags": [
+    "delayed-coverage",
+    "historical-reference",
+    "continuing-event"
+   ],
+   "note": "Eruption on the day, the morning after, and a six-day-late analysis with a 2021 reference.",
+   "gold": {
+    "action": "volcanic eruption",
+    "agents": [],
+    "targets": [
+     "Grindavik"
+    ],
+    "countries": [
+     "Iceland"
+    ],
+    "date": "2026-06-02"
+   },
+   "articles": [
+    {
+     "id": "n19h01-1",
+     "source": "volcano.example",
+     "publishedAt": "2026-06-02T23:10:00Z",
+     "title": "Fissure eruption opens near Grindavik on Reykjanes peninsula",
+     "excerpt": "REYKJAVIK (wire) - A fissure about two kilometres long opened north of Grindavik late on Tuesday, sending lava fountains into the night sky, Iceland's Met Office said."
+    },
+    {
+     "id": "n19h01-2",
+     "source": "nordic.example",
+     "publishedAt": "2026-06-03T08:00:00Z",
+     "title": "Lava flows toward Grindavik defences as Icelandic eruption continues",
+     "excerpt": "Lava from the eruption that began on Tuesday evening was moving toward the earth barriers that protect the evacuated fishing town."
+    },
+    {
+     "id": "n19h01-3",
+     "source": "science.example",
+     "publishedAt": "2026-06-08T10:00:00Z",
+     "title": "Reykjanes eruption was the largest on the peninsula since 2021, volcanologists say",
+     "excerpt": "Measurements show last Tuesday's fissure released more lava in its first day than any Reykjanes eruption since activity resumed in 2021."
+    }
+   ]
+  },
+  {
+   "key": "P02",
+   "family": "volcanoes",
+   "tags": [
+    "consequence"
+   ],
+   "note": "Evacuation lifted eight days after the eruption: related to P01.",
+   "gold": {
+    "action": "evacuation order lifted",
+    "agents": [
+     "Icelandic civil protection"
+    ],
+    "targets": [
+     "Grindavik residents"
+    ],
+    "countries": [
+     "Iceland"
+    ],
+    "date": "2026-06-10"
+   },
+   "articles": [
+    {
+     "id": "n19h02-1",
+     "source": "nordic.example",
+     "publishedAt": "2026-06-10T14:00:00Z",
+     "title": "Icelandic authorities lift Grindavik evacuation order",
+     "excerpt": "Residents may return from Thursday, eight days after the eruption forced them out, civil protection officials said on Wednesday."
+    }
+   ]
+  },
+  {
+   "key": "P03",
+   "family": "volcanoes",
+   "tags": [
+    "look-alike-action"
+   ],
+   "note": "Another eruption in the same week in another country: unrelated.",
+   "gold": {
+    "action": "volcanic eruption",
+    "agents": [],
+    "targets": [
+     "Catania airport"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "date": "2026-06-04"
+   },
+   "articles": [
+    {
+     "id": "n19h03-1",
+     "source": "medwire.example",
+     "publishedAt": "2026-06-04T09:30:00Z",
+     "title": "Etna eruption closes Catania airport",
+     "excerpt": "Mount Etna spewed ash on Thursday morning, forcing Catania airport to halt flights, Italian authorities said."
+    }
+   ]
+  },
+  {
+   "key": "P04",
+   "family": "referendums",
+   "tags": [
+    "advance-reporting",
+    "preview-without-day",
+    "paraphrase",
+    "delayed-coverage"
+   ],
+   "note": "Two previews (one with no stated day), the result, and a next-day write-up.",
+   "gold": {
+    "action": "referendum",
+    "agents": [
+     "Swiss voters"
+    ],
+    "targets": [
+     "rent cap"
+    ],
+    "countries": [
+     "Switzerland"
+    ],
+    "date": "2026-06-14"
+   },
+   "articles": [
+    {
+     "id": "n19h04-1",
+     "source": "alpine.example",
+     "publishedAt": "2026-06-09T07:00:00Z",
+     "title": "Swiss to vote on Sunday on nationwide rent cap",
+     "excerpt": "ZURICH (wire) - Voters will decide on June 14 whether to limit annual rent increases to the inflation rate, a proposal backed by tenants' unions."
+    },
+    {
+     "id": "n19h04-2",
+     "source": "ledger.example",
+     "publishedAt": "2026-06-12T16:00:00Z",
+     "title": "Polls show rent cap losing support ahead of Swiss referendum",
+     "excerpt": "The latest survey for public broadcaster SRG found 47% in favour of the tenants' initiative, down from 55% a month ago."
+    },
+    {
+     "id": "n19h04-3",
+     "source": "alpine.example",
+     "publishedAt": "2026-06-14T15:30:00Z",
+     "title": "Swiss voters reject cap on rent increases",
+     "excerpt": "Final results showed 54% voting no, with only Geneva, Basel-City and Vaud backing the tenants' initiative."
+    },
+    {
+     "id": "n19h04-4",
+     "source": "euronews.example",
+     "publishedAt": "2026-06-15T06:00:00Z",
+     "title": "Rent cap defeated as Switzerland votes no",
+     "excerpt": "Landlords' associations welcomed Sunday's result; the tenants' union said it would push for cantonal limits instead."
+    }
+   ]
+  },
+  {
+   "key": "P05",
+   "family": "referendums",
+   "tags": [
+    "look-alike-same-day",
+    "historical-reference"
+   ],
+   "note": "Another referendum on the same day in a neighbouring country: unrelated.",
+   "gold": {
+    "action": "referendum",
+    "agents": [
+     "Italian voters"
+    ],
+    "targets": [
+     "citizenship rules"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "date": "2026-06-14"
+   },
+   "articles": [
+    {
+     "id": "n19h05-1",
+     "source": "medwire.example",
+     "publishedAt": "2026-06-15T09:00:00Z",
+     "title": "Italians back easier path to citizenship in referendum",
+     "excerpt": "Turnout cleared the 50% threshold for the first time since 2011, making Sunday's vote on residency rules binding."
+    }
+   ]
+  },
+  {
+   "key": "P06",
+   "family": "referendums",
+   "tags": [
+    "same-country-same-week"
+   ],
+   "note": "Parliament vote on tenant rules three days before the referendum: unrelated.",
+   "gold": {
+    "action": "legislation passed",
+    "agents": [
+     "Swiss parliament"
+    ],
+    "targets": [
+     "tenant protection package"
+    ],
+    "countries": [
+     "Switzerland"
+    ],
+    "date": "2026-06-11"
+   },
+   "articles": [
+    {
+     "id": "n19h06-1",
+     "source": "alpine.example",
+     "publishedAt": "2026-06-11T13:00:00Z",
+     "title": "Swiss parliament approves tenant protection package",
+     "excerpt": "The upper house passed tighter rules on evictions on Thursday, separate from the rent cap put to voters this weekend."
+    }
+   ]
+  },
+  {
+   "key": "P07",
+   "family": "rail-india",
+   "tags": [
+    "delayed-coverage",
+    "historical-reference",
+    "updated-toll"
+   ],
+   "note": "Night derailment, toll update, survivor accounts four days later and a historical comparison.",
+   "gold": {
+    "action": "train derailment",
+    "agents": [],
+    "targets": [
+     "Puri-Howrah Express"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-06-05"
+   },
+   "articles": [
+    {
+     "id": "n19h07-1",
+     "source": "deccan.example",
+     "publishedAt": "2026-06-05T16:30:00Z",
+     "title": "Puri-Howrah Express derails in Odisha, dozens feared dead",
+     "excerpt": "BHUBANESWAR (wire) - Nine coaches left the tracks near Jajpur on Friday evening, railway officials said."
+    },
+    {
+     "id": "n19h07-2",
+     "source": "daily.example",
+     "publishedAt": "2026-06-06T03:00:00Z",
+     "title": "Odisha train crash toll rises to 41",
+     "excerpt": "Rescuers worked through the night to cut passengers from overturned coaches, the state disaster agency said."
+    },
+    {
+     "id": "n19h07-3",
+     "source": "wire.example",
+     "publishedAt": "2026-06-09T12:00:00Z",
+     "title": "Survivors recount moment express left the rails near Jajpur",
+     "excerpt": "Passengers on the Puri-Howrah Express described being thrown from their berths as the train jumped the tracks at full speed."
+    },
+    {
+     "id": "n19h07-4",
+     "source": "national.example",
+     "publishedAt": "2026-06-10T08:00:00Z",
+     "title": "Jajpur derailment is India's deadliest rail accident since Balasore crash",
+     "excerpt": "With 47 confirmed dead, last Friday's accident is the worst on Indian railways since nearly 300 people died in Balasore in June 2023."
+    }
+   ]
+  },
+  {
+   "key": "P08",
+   "family": "rail-india",
+   "tags": [
+    "same-country-same-week",
+    "look-alike-action"
+   ],
+   "note": "Freight derailment in another state three days later: unrelated.",
+   "gold": {
+    "action": "train derailment",
+    "agents": [],
+    "targets": [
+     "coal train"
+    ],
+    "countries": [
+     "India"
+    ],
+    "date": "2026-06-08"
+   },
+   "articles": [
+    {
+     "id": "n19h08-1",
+     "source": "deccan.example",
+     "publishedAt": "2026-06-08T10:00:00Z",
+     "title": "Goods train derails in Bihar, no injuries",
+     "excerpt": "Twelve wagons of a coal train came off the tracks near Gaya on Monday, disrupting services on the eastern line."
+    }
+   ]
+  },
+  {
+   "key": "P09",
+   "family": "cricket",
+   "tags": [
+    "advance-reporting",
+    "role-reversal-paraphrase",
+    "delayed-coverage",
+    "historical-reference"
+   ],
+   "note": "Preview three days ahead, result, reversed-role write-up and a three-day-late analysis.",
+   "gold": {
+    "action": "cricket match",
+    "agents": [
+     "Pakistan"
+    ],
+    "targets": [
+     "England"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-06-06"
+   },
+   "articles": [
+    {
+     "id": "n19h09-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-06-03T10:00:00Z",
+     "title": "England name uncapped Rehan Pike for Saturday's ODI against Pakistan",
+     "excerpt": "LONDON (wire) - The left-arm spinner is set to make his debut at Lord's when the three-match series begins on June 6."
+    },
+    {
+     "id": "n19h09-2",
+     "source": "cricketwire.example",
+     "publishedAt": "2026-06-06T18:30:00Z",
+     "title": "Pakistan beat England by five wickets in first ODI at Lord's",
+     "excerpt": "Haris Qadir's unbeaten 92 guided the visitors home with eight balls to spare."
+    },
+    {
+     "id": "n19h09-3",
+     "source": "ledger.example",
+     "publishedAt": "2026-06-07T08:00:00Z",
+     "title": "England slip to defeat against Pakistan at Lord's",
+     "excerpt": "Pike took two wickets on debut but England's total of 251 proved too few."
+    },
+    {
+     "id": "n19h09-4",
+     "source": "analysis.example",
+     "publishedAt": "2026-06-09T09:00:00Z",
+     "title": "How Qadir's patience won Pakistan the Lord's opener",
+     "excerpt": "Analysis: Saturday's chase showed a side that has learned from its 2019 World Cup exit."
+    }
+   ]
+  },
+  {
+   "key": "P10",
+   "family": "cricket",
+   "tags": [
+    "return-leg",
+    "role-swap"
+   ],
+   "note": "Second match three days later with roles swapped: related.",
+   "gold": {
+    "action": "cricket match",
+    "agents": [
+     "England"
+    ],
+    "targets": [
+     "Pakistan"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-06-09"
+   },
+   "articles": [
+    {
+     "id": "n19h10-1",
+     "source": "cricketwire.example",
+     "publishedAt": "2026-06-09T18:00:00Z",
+     "title": "England level ODI series with win over Pakistan at the Oval",
+     "excerpt": "England bounced back from Saturday's defeat at Lord's, winning by 38 runs."
+    },
+    {
+     "id": "n19h10-2",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-06-10T07:00:00Z",
+     "title": "Pakistan beaten by 38 runs as England square series",
+     "excerpt": "The decider is at Edgbaston on Friday."
+    }
+   ]
+  },
+  {
+   "key": "P11",
+   "family": "cricket",
+   "tags": [
+    "look-alike-actors"
+   ],
+   "note": "Women's match between the same countries the next day: unrelated.",
+   "gold": {
+    "action": "cricket match",
+    "agents": [
+     "England women"
+    ],
+    "targets": [
+     "Pakistan women"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "date": "2026-06-07"
+   },
+   "articles": [
+    {
+     "id": "n19h11-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-06-07T17:00:00Z",
+     "title": "England women crush Pakistan in T20 at Derby",
+     "excerpt": "Amy Croft hit 70 as England won by 52 runs on Sunday."
+    }
+   ]
+  },
+  {
+   "key": "P12",
+   "family": "sahel-hostages",
+   "tags": [
+    "delayed-coverage"
+   ],
+   "note": "Kidnapping on the day and a charity confirmation five days later.",
+   "gold": {
+    "action": "kidnapping",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "aid workers"
+    ],
+    "countries": [
+     "Niger"
+    ],
+    "date": "2026-06-03"
+   },
+   "articles": [
+    {
+     "id": "n19h12-1",
+     "source": "sahelwire.example",
+     "publishedAt": "2026-06-03T19:00:00Z",
+     "title": "Gunmen abduct two aid workers in western Niger",
+     "excerpt": "NIAMEY (wire) - The pair, a Belgian and a Nigerien, were seized at a health centre near Tillaberi on Wednesday afternoon, local officials said."
+    },
+    {
+     "id": "n19h12-2",
+     "source": "charitynews.example",
+     "publishedAt": "2026-06-08T11:00:00Z",
+     "title": "Charity confirms staff kidnapped in Niger last week",
+     "excerpt": "Medics Across Borders said it had been in contact with the families of the two employees taken from its clinic near Tillaberi."
+    }
+   ]
+  },
+  {
+   "key": "P13",
+   "family": "sahel-hostages",
+   "tags": [
+    "consequence",
+    "explicit-reference"
+   ],
+   "note": "Release twelve days later, citing the abduction date: related.",
+   "gold": {
+    "action": "hostage release",
+    "agents": [
+     "Nigerien troops"
+    ],
+    "targets": [
+     "aid workers"
+    ],
+    "countries": [
+     "Niger"
+    ],
+    "date": "2026-06-15"
+   },
+   "articles": [
+    {
+     "id": "n19h13-1",
+     "source": "sahelwire.example",
+     "publishedAt": "2026-06-15T13:00:00Z",
+     "title": "Two aid workers freed in Niger after twelve days in captivity",
+     "excerpt": "The Belgian and Nigerien medics seized on June 3 were handed to Nigerien troops near the Mali border on Monday."
+    }
+   ]
+  },
+  {
+   "key": "P14",
+   "family": "sahel-hostages",
+   "tags": [
+    "look-alike-action"
+   ],
+   "note": "Kidnapping in a neighbouring country two days later: unrelated.",
+   "gold": {
+    "action": "kidnapping",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "Chinese miners"
+    ],
+    "countries": [
+     "Mali"
+    ],
+    "date": "2026-06-05"
+   },
+   "articles": [
+    {
+     "id": "n19h14-1",
+     "source": "sahelwire.example",
+     "publishedAt": "2026-06-05T15:00:00Z",
+     "title": "Gunmen kidnap three Chinese miners in southern Mali",
+     "excerpt": "The workers were taken from a gold site near Kenieba on Friday, a security source said."
+    }
+   ]
+  },
+  {
+   "key": "P15",
+   "family": "bank-deal",
+   "tags": [
+    "advance-reporting",
+    "passive-paraphrase",
+    "possessive-other-day"
+   ],
+   "note": "Preview with a scheduled day, announcement, passive paraphrase that names Friday's share price.",
+   "gold": {
+    "action": "takeover agreement",
+    "agents": [
+     "Ostra Bank"
+    ],
+    "targets": [
+     "Vik Sparebank"
+    ],
+    "countries": [
+     "Norway"
+    ],
+    "date": "2026-06-15"
+   },
+   "articles": [
+    {
+     "id": "n19h15-1",
+     "source": "markets.example",
+     "publishedAt": "2026-06-12T17:00:00Z",
+     "title": "Ostra Bank nears deal for Vik Sparebank, announcement expected Monday",
+     "excerpt": "OSLO (wire) - The two boards are finalising a cash-and-shares offer worth about 40 billion crowns, people familiar with the talks said."
+    },
+    {
+     "id": "n19h15-2",
+     "source": "markets.example",
+     "publishedAt": "2026-06-15T07:30:00Z",
+     "title": "Ostra Bank agrees 41 billion crown takeover of Vik Sparebank",
+     "excerpt": "The combined lender will be Norway's second-largest by assets, the companies said on Monday."
+    },
+    {
+     "id": "n19h15-3",
+     "source": "finans.example",
+     "publishedAt": "2026-06-15T12:00:00Z",
+     "title": "Vik Sparebank to be acquired by rival Ostra in cash-and-shares deal",
+     "excerpt": "Vik shareholders will receive 212 crowns per share, a 28% premium to Friday's close."
+    }
+   ]
+  },
+  {
+   "key": "P16",
+   "family": "bank-deal",
+   "tags": [
+    "look-alike-actors"
+   ],
+   "note": "Regulator fines the buyer three days later, no link: unrelated.",
+   "gold": {
+    "action": "regulatory fine",
+    "agents": [
+     "Norwegian Financial Supervisory Authority"
+    ],
+    "targets": [
+     "Ostra Bank"
+    ],
+    "countries": [
+     "Norway"
+    ],
+    "date": "2026-06-18"
+   },
+   "articles": [
+    {
+     "id": "n19h16-1",
+     "source": "finans.example",
+     "publishedAt": "2026-06-18T09:00:00Z",
+     "title": "Ostra Bank fined over money-laundering checks",
+     "excerpt": "Norway's financial watchdog imposed a 90 million crown penalty on Thursday for failures dating back to 2022."
+    }
+   ]
+  },
+  {
+   "key": "P17",
+   "family": "lagos-crush",
+   "tags": [
+    "delayed-coverage",
+    "updated-toll"
+   ],
+   "note": "Night crush reported after midnight, a paraphrase and a four-day-late explainer with a higher toll.",
+   "gold": {
+    "action": "crowd crush",
+    "agents": [],
+    "targets": [
+     "concertgoers"
+    ],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-06-20"
+   },
+   "articles": [
+    {
+     "id": "n19h17-1",
+     "source": "lagoswire.example",
+     "publishedAt": "2026-06-21T00:30:00Z",
+     "title": "Crush at Lagos beach concert kills at least 14",
+     "excerpt": "LAGOS (wire) - Fans surged toward a closed gate at the Eko Atlantic venue late on Saturday, police said."
+    },
+    {
+     "id": "n19h17-2",
+     "source": "afrinews.example",
+     "publishedAt": "2026-06-21T10:00:00Z",
+     "title": "Fourteen dead in stampede at Lagos music festival",
+     "excerpt": "Survivors said security staff locked exits as the headline act took the stage."
+    },
+    {
+     "id": "n19h17-3",
+     "source": "afrinews.example",
+     "publishedAt": "2026-06-25T09:00:00Z",
+     "title": "Lagos concert crush: what went wrong at Eko Atlantic",
+     "excerpt": "Questions remain over who ordered the gates closed before the stampede that killed 16 people."
+    }
+   ]
+  },
+  {
+   "key": "P18",
+   "family": "lagos-crush",
+   "tags": [
+    "consequence"
+   ],
+   "note": "Promoter arrested three days after the crush: related.",
+   "gold": {
+    "action": "arrest",
+    "agents": [
+     "Lagos police"
+    ],
+    "targets": [
+     "festival promoter"
+    ],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-06-23"
+   },
+   "articles": [
+    {
+     "id": "n19h18-1",
+     "source": "lagoswire.example",
+     "publishedAt": "2026-06-23T15:00:00Z",
+     "title": "Promoter arrested over deadly Lagos concert",
+     "excerpt": "Police detained the organiser of the Afrobeat Waves festival on Tuesday, three days after 16 people died in a crush at the venue."
+    }
+   ]
+  },
+  {
+   "key": "P19",
+   "family": "lagos-crush",
+   "tags": [
+    "historical-reference",
+    "anniversary",
+    "same-country-same-week"
+   ],
+   "note": "Anniversary of a 2016 stampede in the same city: unrelated.",
+   "gold": {
+    "action": "commemoration",
+    "agents": [
+     "families"
+    ],
+    "targets": [],
+    "countries": [
+     "Nigeria"
+    ],
+    "date": "2026-06-24"
+   },
+   "articles": [
+    {
+     "id": "n19h19-1",
+     "source": "afrinews.example",
+     "publishedAt": "2026-06-24T12:00:00Z",
+     "title": "Lagos marks ten years since Ikeja stadium stampede",
+     "excerpt": "Families gathered on Wednesday to remember the 31 people killed at the stadium in June 2016."
+    }
+   ]
+  },
+  {
+   "key": "P20",
+   "family": "chile-grid",
+   "tags": [
+    "delayed-coverage",
+    "continuing-event"
+   ],
+   "note": "Blackout, restoration next day, and a six-day-late analysis.",
+   "gold": {
+    "action": "power blackout",
+    "agents": [],
+    "targets": [
+     "Chile's power grid"
+    ],
+    "countries": [
+     "Chile"
+    ],
+    "date": "2026-06-16"
+   },
+   "articles": [
+    {
+     "id": "n19h20-1",
+     "source": "andeswire.example",
+     "publishedAt": "2026-06-16T19:00:00Z",
+     "title": "Nationwide blackout leaves most of Chile without power",
+     "excerpt": "SANTIAGO (wire) - A fault on a high-voltage line in the Atacama region cut electricity from Arica to Chiloe on Tuesday afternoon, the grid operator said."
+    },
+    {
+     "id": "n19h20-2",
+     "source": "latamnews.example",
+     "publishedAt": "2026-06-17T10:00:00Z",
+     "title": "Power restored across Chile after Tuesday's blackout",
+     "excerpt": "The grid operator said supply had returned to all regions by early Wednesday, about 14 hours after the outage began."
+    },
+    {
+     "id": "n19h20-3",
+     "source": "energy.example",
+     "publishedAt": "2026-06-22T08:00:00Z",
+     "title": "Chile's nationwide outage exposes ageing northern transmission network",
+     "excerpt": "Engineers say the failure that darkened 19 million homes last week could recur without new lines."
+    }
+   ]
+  },
+  {
+   "key": "P21",
+   "family": "chile-grid",
+   "tags": [
+    "same-country-same-week",
+    "look-alike-action"
+   ],
+   "note": "Local metro power cut three days later: unrelated.",
+   "gold": {
+    "action": "power outage",
+    "agents": [],
+    "targets": [
+     "Santiago metro"
+    ],
+    "countries": [
+     "Chile"
+    ],
+    "date": "2026-06-19"
+   },
+   "articles": [
+    {
+     "id": "n19h21-1",
+     "source": "andeswire.example",
+     "publishedAt": "2026-06-19T14:00:00Z",
+     "title": "Santiago metro halted by substation power cut",
+     "excerpt": "Two lines stopped for three hours on Friday after a substation failure, the operator said."
+    }
+   ]
+  },
+  {
+   "key": "P22",
+   "family": "atc-strike",
+   "tags": [
+    "advance-reporting",
+    "relative-future",
+    "delayed-coverage"
+   ],
+   "note": "Announcement three days ahead, a 'tomorrow' preview, the strike day and a next-day cost estimate.",
+   "gold": {
+    "action": "strike",
+    "agents": [
+     "French air traffic controllers"
+    ],
+    "targets": [
+     "flights"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-06-04"
+   },
+   "articles": [
+    {
+     "id": "n19h22-1",
+     "source": "aviation.example",
+     "publishedAt": "2026-06-01T12:00:00Z",
+     "title": "French air traffic controllers to strike on Thursday",
+     "excerpt": "PARIS (wire) - The SNCTA union called a 24-hour walkout for June 4 over staffing at regional control centres."
+    },
+    {
+     "id": "n19h22-2",
+     "source": "travel.example",
+     "publishedAt": "2026-06-03T09:00:00Z",
+     "title": "Airlines cancel 900 flights ahead of French ATC walkout",
+     "excerpt": "Low-cost carriers told passengers to expect further disruption tomorrow as controllers stay off work."
+    },
+    {
+     "id": "n19h22-3",
+     "source": "europewire.example",
+     "publishedAt": "2026-06-04T08:00:00Z",
+     "title": "Flights grounded across Europe as French controllers walk out",
+     "excerpt": "More than 2,000 flights were cancelled as the strike began at 6 a.m., the aviation authority said."
+    },
+    {
+     "id": "n19h22-4",
+     "source": "business.example",
+     "publishedAt": "2026-06-05T07:00:00Z",
+     "title": "Thursday's French ATC strike cost airlines 70 million euros, lobby says",
+     "excerpt": "Airlines for Europe said carriers would seek compensation from the French state."
+    }
+   ]
+  },
+  {
+   "key": "P23",
+   "family": "atc-strike",
+   "tags": [
+    "repeat-event",
+    "same-actors-same-roles"
+   ],
+   "note": "The same union repeats the strike a week later: related, not same.",
+   "gold": {
+    "action": "strike",
+    "agents": [
+     "French air traffic controllers"
+    ],
+    "targets": [
+     "flights"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-06-11"
+   },
+   "articles": [
+    {
+     "id": "n19h23-1",
+     "source": "europewire.example",
+     "publishedAt": "2026-06-11T08:00:00Z",
+     "title": "French controllers stage second walkout in a week",
+     "excerpt": "Hundreds of flights were cancelled again on Thursday as the union repeated last week's 24-hour stoppage."
+    }
+   ]
+  },
+  {
+   "key": "P24",
+   "family": "singleton",
+   "tags": [],
+   "note": "Singleton.",
+   "gold": {
+    "action": "service reopening",
+    "agents": [
+     "Carris"
+    ],
+    "targets": [
+     "tram line 28"
+    ],
+    "countries": [
+     "Portugal"
+    ],
+    "date": "2026-06-08"
+   },
+   "articles": [
+    {
+     "id": "n19h24-1",
+     "source": "iberia.example",
+     "publishedAt": "2026-06-08T09:00:00Z",
+     "title": "Lisbon tram line reopens after two-year upgrade",
+     "excerpt": "Line 28 resumed service on Monday with new rails and accessible stops."
+    }
+   ]
+  },
+  {
+   "key": "P25",
+   "family": "singleton",
+   "tags": [
+    "historical-reference"
+   ],
+   "note": "Sentencing for 2019 events: a historical reference, not a 2019 occurrence.",
+   "gold": {
+    "action": "sentencing",
+    "agents": [
+     "Hong Kong court"
+    ],
+    "targets": [
+     "Kwan Wai-lun"
+    ],
+    "countries": [
+     "China"
+    ],
+    "date": "2026-06-17"
+   },
+   "articles": [
+    {
+     "id": "n19h25-1",
+     "source": "asiawire.example",
+     "publishedAt": "2026-06-17T08:00:00Z",
+     "title": "Hong Kong court jails former lawmaker for 18 months over 2019 protests",
+     "excerpt": "Kwan Wai-lun was convicted on Wednesday of inciting an unlawful assembly in November 2019."
+    }
+   ]
+  },
+  {
+   "key": "P26",
+   "family": "singleton",
+   "tags": [
+    "updated-toll",
+    "historical-reference"
+   ],
+   "note": "Outbreak declared, and a case update four days later.",
+   "gold": {
+    "action": "disease outbreak",
+    "agents": [],
+    "targets": [
+     "Auckland"
+    ],
+    "countries": [
+     "New Zealand"
+    ],
+    "date": "2026-06-08"
+   },
+   "articles": [
+    {
+     "id": "n19h26-1",
+     "source": "pacificwire.example",
+     "publishedAt": "2026-06-08T03:00:00Z",
+     "title": "Auckland declares measles outbreak after 12 cases",
+     "excerpt": "Health New Zealand said on Monday the cluster was linked to a school in Manukau."
+    },
+    {
+     "id": "n19h26-2",
+     "source": "pacificwire.example",
+     "publishedAt": "2026-06-12T05:00:00Z",
+     "title": "Auckland measles cases climb to 31, worst since 2019 epidemic",
+     "excerpt": "Officials urged parents to check vaccination records as the outbreak declared on Monday spread to three more schools."
+    }
+   ]
+  }
+ ]
+}
