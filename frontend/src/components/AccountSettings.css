@@ -49,3 +49,6 @@
   .account-sheet footer button { flex:1 1 100% }
   .desk-defaults select { width:100% }
 }
+.account-security summary { cursor:pointer; padding:14px 0; color:#bcead3 }
+.account-security label { display:block; margin:10px 0 }
+.account-security { margin-bottom:10px }

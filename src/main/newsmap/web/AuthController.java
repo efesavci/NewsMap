@@ -56,10 +56,13 @@ public class AuthController {
     @PostMapping("/login")
     public AccountDTO login(@RequestBody LoginRequest request, HttpServletRequest servletRequest) {
         if (request == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
-        AccountDTO account = accounts.authenticate(request.email(), request.password(), passwordEncoder)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
-        establishSession(account.userId(), servletRequest);
-        return account;
+        // Keep password verification and the session version together on the single backend.
+        synchronized (accounts) {
+            AccountDTO account = accounts.authenticate(request.email(), request.password(), passwordEncoder)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+            establishSession(account.userId(), servletRequest);
+            return account;
+        }
     }
 
     @PostMapping("/logout")
@@ -68,6 +71,31 @@ public class AuthController {
         SecurityContextHolder.clearContext();
         HttpSession session = request.getSession(false);
         if (session != null) session.invalidate();
+    }
+
+    public record PasswordEdit(String currentPassword, String newPassword) {
+        @Override public String toString() { return "PasswordEdit[redacted]"; }
+    }
+
+    @PostMapping("/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(Principal principal, @RequestBody PasswordEdit edit, HttpServletRequest request) {
+        if (principal == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        try {
+            if (edit == null || !accounts.changePassword(principal.getName(), edit.currentPassword(),
+                    edit.newPassword(), passwordEncoder)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        } catch (IllegalArgumentException invalid) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+        logout(request);
+    }
+
+    @PostMapping("/logout-all")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logoutAll(Principal principal, HttpServletRequest request) {
+        if (principal == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        accounts.signOutEverywhere(principal.getName());
+        logout(request);
     }
 
     public record ProfileEdit(String displayName) {}
@@ -100,6 +128,7 @@ public class AuthController {
         request.getSession(true).setAttribute(
                 HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context
         );
+        request.getSession().setAttribute(AccountStore.VERSION, accounts.version(userId).orElseThrow());
         request.changeSessionId();
     }
 }
