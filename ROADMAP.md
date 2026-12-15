@@ -28,7 +28,7 @@ Baseline [3b77c3c](https://github.com/efesavci/NewsMap/commit/3b77c3c5e42ef2d9c1
 - [ ] B1 · Replay A2 with and without embeddings on the same inputs. Report incorrect merges, splits, precision, recall, location accuracy, time and memory. Tune on separate examples from final evaluation.
 - [ ] B2 · Test retries, duplicate feeds, changed headlines and reopened stories. Preserve stable IDs and prevent duplicate alerts.
 - [ ] B3 · Show an event timeline with dated source links and a concise account of what changed since the previous update.
-- [ ] B4 · Compare coverage across outlets. Distinguish repeated wire copy from independent reports and link claims to sources.
+- [ ] B4 · Compare coverage across outlets. Distinguish repeated wire copy from independent reports and link claims to sources. Offline benchmark done by Claude, [#23](https://github.com/efesavci/NewsMap/pull/23). Remaining: a private labeled sample from live feeds, stricter credit phrases, and the outlet versus independent-report display.
 - [ ] B5 · Explain location and matching confidence. Flag uncertainty and avoid presenting guessed coordinates as verified.
   - [x] [#20](https://github.com/efesavci/NewsMap/pull/20) Offline scope normalization, confidence evidence, synthetic regression cases and private blind sampling.
 - [ ] B6 · Test map, saved items and inbox with empty, stale, offline and partial feeds. Clarify archive date versus local briefing date.
