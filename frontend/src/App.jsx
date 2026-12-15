@@ -449,6 +449,13 @@ function App() {
         onOpen={openNotification}
         onMarkAllRead={markAllRead}
         onSavePreferences={saveNotificationPreferences}
+        onRemoveArea={async value => {
+          const response = await axios.delete(`${API_BASE}/api/users/${encodeURIComponent(userId)}/follows`, {params:{type:'AREA',value}});
+          setProfile(response.data);
+          setSelectedHotspot(null);
+          setRefreshKey(key=>key+1);
+          await loadInbox();
+        }}
         onUpdateFollowLevel={updateFollowNotificationLevel}
       />
 

@@ -18,6 +18,7 @@ final class FollowMatcher {
         return switch (type) {
             case "EVENT" -> event.id().equalsIgnoreCase(rawValue);
             case "CATEGORY" -> event.category() != null && event.category().equalsIgnoreCase(rawValue);
+            case "AREA" -> FollowArea.parse(rawValue).contains(event);
             case "LOCATION" -> event.location() != null && event.location().toLowerCase(Locale.ROOT).contains(value);
             case "ENTITY" -> event.entities() != null && event.entities().stream()
                     .anyMatch(entity -> entity.equalsIgnoreCase(rawValue));

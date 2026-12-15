@@ -33,7 +33,7 @@ public class PersonalizationStore {
     private static final Set<String> RADAR_FEEDBACK_ACTIONS = Set.of("MUTE", "LESS");
     private final Path database;
     private static final Set<String> FOLLOW_TYPES = Set.of(
-            "CATEGORY", "LOCATION", "ENTITY", "SOURCE", "EVENT"
+            "AREA", "CATEGORY", "LOCATION", "ENTITY", "SOURCE", "EVENT"
     );
     private static final Set<String> NOTIFICATION_PRIORITIES = Set.of("NORMAL", "HIGH");
     private static final Set<String> FOLLOW_NOTIFICATION_LEVELS = Set.of("ALL", "IMPORTANT", "MUTED");
@@ -204,6 +204,7 @@ public class PersonalizationStore {
         validateUserId(userId);
         String type = normalizeType(rawType);
         String value = normalizeValue(rawValue);
+        if ("AREA".equals(type)) FollowArea.parse(value);
         ensureUser(userId);
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement("""
@@ -225,6 +226,7 @@ public class PersonalizationStore {
         validateUserId(userId);
         String type = normalizeType(rawType);
         String value = normalizeValue(rawValue);
+        if ("AREA".equals(type)) FollowArea.parse(value);
         ensureUser(userId);
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement(
@@ -247,6 +249,7 @@ public class PersonalizationStore {
         validateUserId(userId);
         String type = normalizeType(rawType);
         String value = normalizeValue(rawValue);
+        if ("AREA".equals(type)) FollowArea.parse(value);
         String action = normalizeRadarFeedbackAction(rawAction);
         ensureUser(userId);
         try (Connection connection = open();
@@ -274,6 +277,7 @@ public class PersonalizationStore {
         validateUserId(userId);
         String type = normalizeType(rawType);
         String value = normalizeValue(rawValue);
+        if ("AREA".equals(type)) FollowArea.parse(value);
         ensureUser(userId);
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement(
@@ -706,6 +710,7 @@ public class PersonalizationStore {
         validateUserId(userId);
         String type = normalizeType(rawType);
         String value = normalizeValue(rawValue);
+        if ("AREA".equals(type)) FollowArea.parse(value);
         String level = normalizeFollowNotificationLevel(rawLevel);
         ensureUser(userId);
         try (Connection connection = open();
