@@ -1,0 +1,1118 @@
+{
+ "description": "NM-020 real-news held-out set. Public reports found by web search on 2026-12-22, headlines as published, leads cut to one short sentence.",
+ "events": [
+  {
+   "key": "tibet-m7",
+   "family": "tibet",
+   "tags": [
+    "toll-update",
+    "same-place-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-22",
+    "action": "disaster",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "China"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-tibet-m7-1",
+     "source": "scmp.com",
+     "publishedAt": "2026-10-22T20:26:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "16 killed, 32 hurt after magnitude 7 earthquake strikes China's Tibet",
+     "excerpt": "At least 16 people were killed and 32 more injured when a strong 7.0-magnitude earthquake struck.",
+     "url": "https://www.scmp.com/news/china/article/3371831/casualties-reported-after-70-quake-strikes-chinas-tibet"
+    },
+    {
+     "id": "r-tibet-m7-2",
+     "source": "arynews.tv",
+     "publishedAt": "2026-10-23T07:19:33Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Injuries in China's Tibet rise to 65 after earthquake, death toll remains at 16",
+     "excerpt": "The number of people injured in a magnitude 7 earthquake that struck the southwestern region of China's Tibet has risen.",
+     "url": "https://arynews.tv/injuries-in-chinas-tibet-rise-to-65-after-earthquake-death-toll-remains-at-16"
+    },
+    {
+     "id": "r-tibet-m7-3",
+     "source": "spotlightnepal.com",
+     "publishedAt": "2026-10-23T16:50:00Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Quake in China's Tibet Autonomous Region kills at least 16",
+     "excerpt": "A magnitude 7.0 earthquake struck China's Tibet Autonomous Region on Thursday night, killing at least 16 people.",
+     "url": "https://www.spotlightnepal.com/2026/10/23/quake-chinas-tibet-autonomous-region-kills-least-16/"
+    }
+   ]
+  },
+  {
+   "key": "tibet-m54",
+   "family": "tibet",
+   "tags": [
+    "same-place-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-24",
+    "action": "disaster",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "China"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-tibet-m54-1",
+     "source": "oneindia.com",
+     "publishedAt": "2026-10-24T09:47:16Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Tibet Earthquake: 5.4 Magnitude Quake Strikes Region, National Center For Seismology Confirms",
+     "excerpt": "A 5.4-magnitude earthquake struck Tibet at 2:09:59 pm IST on Saturday, according to the National Center for Seismology (NCS).",
+     "url": "https://oneindia.com/international/tibet-earthquake-5-4-magnitude-quake-strikes-region-national-center-for-seismology-confirms-8242741.html"
+    }
+   ]
+  },
+  {
+   "key": "colombia-m74",
+   "family": "colombia-quake",
+   "tags": [
+    "toll-update"
+   ],
+   "gold": {
+    "date": "2026-08-10",
+    "action": "disaster",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Colombia"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-colombia-m74-1",
+     "source": "latintimes.com",
+     "publishedAt": "2026-08-10T15:52:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Magnitude 7.4 Earthquake Kills At Least 20 in Western Colombia, Splitting Open the Coffee Region",
+     "excerpt": "A 7.4-magnitude earthquake tore through western Colombia early Monday morning, killing at least 20 people.",
+     "url": "https://www.latintimes.com/magnitude-74-earthquake-kills-least-20-western-colombia-splitting-open-coffee-region-598507"
+    },
+    {
+     "id": "r-colombia-m74-2",
+     "source": "npr.org",
+     "publishedAt": "2026-08-10T22:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Magnitude 7.4 quake rocks western Colombia, killing at least 111 people",
+     "excerpt": "A magnitude 7.4 earthquake hit western Colombia on Monday, killing at least 111 people and damaging hundreds of buildings, with many people trapped under debris.",
+     "url": "https://www.npr.org/2026/08/10/nx-s1-5927515/earthquake-western-colombia"
+    },
+    {
+     "id": "r-colombia-m74-3",
+     "source": "theweathernetwork.com",
+     "publishedAt": "2026-08-11T00:18:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Death toll climbs after powerful earthquake strikes Colombia",
+     "excerpt": "At least 111 people were killed after a powerful earthquake struck western Colombia early on Monday.",
+     "url": "https://www.theweathernetwork.com/en/news/weather/severe/powerful-colombia-earthquake-kills-at-least-111?b=33"
+    },
+    {
+     "id": "r-colombia-m74-4",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-08-11T02:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Colombia declares emergency after magnitude 7.4 earthquake kills 132",
+     "excerpt": "At least 132 people have been killed and hundreds remain missing after a magnitude 7.4 earthquake struck Colombia.",
+     "url": "https://www.aljazeera.com/news/2026/8/10/7-4-magnitude-earthquake-hits-colombia-killing-at-least-20"
+    }
+   ]
+  },
+  {
+   "key": "nobel-peace",
+   "family": "nobel",
+   "tags": [
+    "paraphrase",
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-09",
+    "action": "politics",
+    "agents": [
+     "Norwegian Nobel Committee"
+    ],
+    "targets": [
+     "Navi Pillay"
+    ],
+    "countries": [
+     "Norway",
+     "South Africa"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-nobel-peace-1",
+     "source": "cp24.com",
+     "publishedAt": "2026-10-09T09:10:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "The winner of the 2026 Nobel Peace Prize has just been revealed",
+     "excerpt": "Navi Pillay, a South African-born jurist and former UN human rights chief, won the Nobel Peace Prize on Friday.",
+     "url": "https://www.cp24.com/news/world/2026/10/09/the-winner-of-the-2026-nobel-peace-prize-has-just-been-revealed/"
+    },
+    {
+     "id": "r-nobel-peace-2",
+     "source": "khaleejtimes.com",
+     "publishedAt": "2026-10-09T09:03:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Indian-origin Navanethem 'Navi' Pillay wins Nobel Peace Prize 2026",
+     "excerpt": "The Norwegian Nobel Committee announced Navanethem 'Navi' Pillay as the winner of the Peace Prize 2026.",
+     "url": "https://www.khaleejtimes.com/world/navanethem-navi-pillay-wins-nobel-peace-prize-2026"
+    },
+    {
+     "id": "r-nobel-peace-3",
+     "source": "kurs.com.ua",
+     "publishedAt": "2026-10-09T11:35:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Trump again left without the Nobel Peace Prize: the 2026 laureate is known",
+     "excerpt": "The 2026 Nobel Peace Prize went to South African lawyer Navanethem (Navi) Pillay for her work on international law and human rights.",
+     "url": "https://kurs.com.ua/en/novost/1483348-tramp-znovu-zalishivsja-bez-nobelivskoyi-premiyi-miru-vidoma-laureatka-2026-roku"
+    }
+   ]
+  },
+  {
+   "key": "nobel-literature",
+   "family": "nobel",
+   "tags": [
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-08",
+    "action": "politics",
+    "agents": [
+     "Swedish Academy"
+    ],
+    "targets": [
+     "Anne Carson"
+    ],
+    "countries": [
+     "Canada",
+     "Sweden"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-nobel-literature-1",
+     "source": "koreatimes.co.kr",
+     "publishedAt": "2026-10-08T11:48:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Canadian poet Anne Carson wins Nobel Prize in literature",
+     "excerpt": "The Nobel Prize in Literature was awarded on Thursday to Canadian poet Anne Carson, an essayist and classicist.",
+     "url": "https://www.koreatimes.co.kr/world/20261008/canadian-poet-anne-carson-wins-nobel-prize-in-literature"
+    },
+    {
+     "id": "r-nobel-literature-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-08T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "quoted",
+     "title": "Canadian Anne Carson wins 2026 Nobel Prize in Literature",
+     "excerpt": "Canadian poet and writer Anne Carson has won the 2026 Nobel Prize in Literature, the award-giving body has announced.",
+     "url": "https://www.aljazeera.com/amp/news/2026/10/8/canadian-anne-carson-wins-2026-nobel-prize-in-literature"
+    }
+   ]
+  },
+  {
+   "key": "nobel-physics",
+   "family": "nobel",
+   "tags": [
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-06",
+    "action": "politics",
+    "agents": [
+     "Royal Swedish Academy of Sciences"
+    ],
+    "targets": [
+     "Francis Halzen"
+    ],
+    "countries": [
+     "Sweden"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-nobel-physics-1",
+     "source": "deccanherald.com",
+     "publishedAt": "2026-10-06T10:45:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Francis Halzen wins 2026 Nobel Physics Prize for neutrino discovery",
+     "excerpt": "Belgian-American particle physicist Francis Halzen won the 2026 Nobel Physics Prize for decisive contributions to the IceCube Neutrino Observatory, the award body said Tuesday.",
+     "url": "https://www.deccanherald.com/science/francis-halzen-wins-2026-nobel-physics-prize-for-neutrino-discovery-4172243"
+    },
+    {
+     "id": "r-nobel-physics-2",
+     "source": "hurriyetdailynews.com",
+     "publishedAt": "2026-10-06T12:55:13Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Nobel Prize in physics goes to Francis Halzen for work on neutrino observatory",
+     "excerpt": "Francis Halzen won the 2026 physics Nobel on Oct. 6 for his work on the IceCube Neutrino Observatory and for discovering high-energy neutrinos of astrophysical origin.",
+     "url": "https://www.hurriyetdailynews.com/nobel-prize-in-physics-goes-to-francis-halzen-for-work-on-neutrino-observatory-227804"
+    }
+   ]
+  },
+  {
+   "key": "france-train",
+   "family": "france-train",
+   "tags": [
+    "paraphrase",
+    "follow-up"
+   ],
+   "gold": {
+    "date": "2026-09-11",
+    "action": "accident",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "France"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-france-train-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-09-12T06:00:00Z",
+     "timeKnown": false,
+     "leadKind": "quoted",
+     "title": "Passenger train derails in France, leaving 44 injured, 1 critical",
+     "excerpt": "A passenger train derailed in northwestern France on Friday, injuring 44 people, one critically, local authorities said.",
+     "url": "https://aljazeera.com/news/2026/9/12/passenger-train-derails-in-france-leaving-44-injured-1-critical"
+    },
+    {
+     "id": "r-france-train-2",
+     "source": "gulfnews.com",
+     "publishedAt": "2026-09-12T09:28:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "French police suspect train derailment was sabotage",
+     "excerpt": "Investigators suspect that a train derailment in northwest France which injured 44, one gravely.",
+     "url": "https://gulfnews.com/world/europe/french-police-suspect-train-derailment-was-sabotage-1.500672050"
+    },
+    {
+     "id": "r-france-train-3",
+     "source": "scmp.com",
+     "publishedAt": "2026-09-12T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "quoted",
+     "title": "French police probe if sabotage derailed train and injured 44",
+     "excerpt": "Investigators suspect that a train derailment in northwest France which injured 44, one gravely, was the result of sabotage.",
+     "url": "https://www.scmp.com/news/world/europe/article/3367310/french-police-probe-if-sabotage-derailed-train-and-injured-44"
+    }
+   ]
+  },
+  {
+   "key": "france-train-caution",
+   "family": "france-train",
+   "tags": [
+    "follow-up"
+   ],
+   "gold": {
+    "date": "2026-09-13",
+    "action": "politics",
+    "agents": [
+     "Interior Minister"
+    ],
+    "targets": [],
+    "countries": [
+     "France"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-france-train-caution-1",
+     "source": "citizen.digital",
+     "publishedAt": "2026-09-14T04:00:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "French interior minister urges caution over mystery train derailment",
+     "excerpt": "On Sunday, France's interior minister urged caution while authorities investigated a derailment that injured 44 people, as questions arose about whether it was sabotage.",
+     "url": "https://citizen.digital/article/french-interior-minister-urges-caution-over-mystery-train-derailment-1-n390118"
+    }
+   ]
+  },
+  {
+   "key": "java-ferry",
+   "family": "ferry",
+   "tags": [
+    "toll-update",
+    "late-report",
+    "same-day-lookalike"
+   ],
+   "gold": {
+    "date": "2026-09-13",
+    "action": "accident",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Indonesia"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-java-ferry-1",
+     "source": "npr.org",
+     "publishedAt": "2026-09-13T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Indonesian passenger ship overturns, sparking search for about 130 missing",
+     "excerpt": "Indonesian rescuers say about 130 passengers and crew are missing after a ferry carrying more than 240 people overturned.",
+     "url": "https://www.npr.org/2026/09/13/g-s1-143114/over-130-missing-after-indonesian-passenger-ship-overturns"
+    },
+    {
+     "id": "r-java-ferry-2",
+     "source": "khaleejtimes.com",
+     "publishedAt": "2026-09-13T13:53:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "6 killed, 129 missing after ferry capsizes off Indonesia's Java",
+     "excerpt": "Rescuers in Indonesia said at least six people were killed and 129 others were missing on Sunday after a ferry capsized.",
+     "url": "https://www.khaleejtimes.com/world/asia/several-killed-over-100-missing-ferry-capsizes-indonesia-java"
+    },
+    {
+     "id": "r-java-ferry-3",
+     "source": "ksl.com",
+     "publishedAt": "2026-09-23T04:55:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Death toll from capsized Indonesian ship climbs as search widens for 107 missing",
+     "excerpt": "The death toll from a passenger ship that capsized and sank off Indonesia 10 days ago rose to 28 on Wednesday.",
+     "url": "https://www.ksl.com/article/51627441/death-toll-from-capsized-ship-in-indonesia-rises-to-26-as-search-continues-for-109-missing-passengers"
+    }
+   ]
+  },
+  {
+   "key": "vanuatu-ferry",
+   "family": "ferry",
+   "tags": [
+    "same-day-lookalike"
+   ],
+   "gold": {
+    "date": "2026-09-13",
+    "action": "accident",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Vanuatu"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-vanuatu-ferry-1",
+     "source": "inquirer.net",
+     "publishedAt": "2026-09-13T06:13:05Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Vanuatu: One dead, 30 missing after ferry sinks",
+     "excerpt": "Vanuatu's government said Sunday that one person died and 30 people are missing after a ferry sank off the country's coast.",
+     "url": "https://globalnation.inquirer.net/337959/vanuatu-one-dead-30-missing-after-ferry-sinks"
+    }
+   ]
+  },
+  {
+   "key": "ukraine-sep27",
+   "family": "ukraine-strikes",
+   "tags": [
+    "serial-attacks"
+   ],
+   "gold": {
+    "date": "2026-09-27",
+    "action": "attack",
+    "agents": [
+     "Russia"
+    ],
+    "targets": [
+     "Ukraine"
+    ],
+    "countries": [
+     "Russia",
+     "Ukraine"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-ukraine-sep27-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-27T08:39:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Russian attacks kill 14, injure 57 across Ukraine, with Odesa Oblast targeted in 'mass strike'",
+     "excerpt": "At least 14 people were killed and 57 others injured in Russian attacks across Ukraine over the past day.",
+     "url": "https://kyivindependent.com/russian-attacks-kill-14-injure-57-across-ukraine-with-odesa-oblast-targeted-in-mass-strike/"
+    }
+   ]
+  },
+  {
+   "key": "ukraine-oct7",
+   "family": "ukraine-strikes",
+   "tags": [
+    "serial-attacks"
+   ],
+   "gold": {
+    "date": "2026-10-07",
+    "action": "attack",
+    "agents": [
+     "Russia"
+    ],
+    "targets": [
+     "Ukraine"
+    ],
+    "countries": [
+     "Russia",
+     "Ukraine"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-ukraine-oct7-1",
+     "source": "united24media.com",
+     "publishedAt": "2026-10-07T07:27:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Russia Fires Massive Missile-and-Drone Salvo at Ukraine, Leaving Dead and Damage Across Multiple Regions",
+     "excerpt": "Russia unleashed a massive overnight missile-and-drone barrage across Ukraine, killing at least 13 people.",
+     "url": "https://united24media.com/war-in-ukraine/russia-fires-massive-missile-and-drone-salvo-at-ukraine-leaving-dead-and-damage-across-multiple-regions-23187"
+    },
+    {
+     "id": "r-ukraine-oct7-2",
+     "source": "hurriyetdailynews.com",
+     "publishedAt": "2026-10-07T10:42:18Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Heavy casualties in Ukraine after Russian strikes",
+     "excerpt": "At least 15 people were killed in Russian strikes across Ukraine on Oct. 7, the authorities said.",
+     "url": "https://www.hurriyetdailynews.com/heavy-casualties-in-ukraine-after-russian-strikes-227837"
+    },
+    {
+     "id": "r-ukraine-oct7-3",
+     "source": "dailysabah.com",
+     "publishedAt": "2026-10-07T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Massive Russian overnight strikes kill at least 20 across Ukraine",
+     "excerpt": "Massive Russian drone and missile barrage killed at least 20 people across Ukraine overnight into Wednesday.",
+     "url": "https://www.dailysabah.com/world/europe/massive-russian-overnight-strikes-kill-at-least-20-across-ukraine"
+    },
+    {
+     "id": "r-ukraine-oct7-4",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-07T13:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "At least 20 killed as Russia launches 'massive' attack on Ukraine",
+     "excerpt": "Ukrainian authorities report that a Russian barrage of drones and missiles across the country has killed a minimum of 20 people, children among them.",
+     "url": "https://www.aljazeera.com/news/2026/10/7/at-least-two-killed-in-kyiv-as-russia-launches-massive-attack-on-ukraine"
+    },
+    {
+     "id": "r-ukraine-oct7-5",
+     "source": "adn.com",
+     "publishedAt": "2026-10-07T20:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Russian strikes on Ukrainian cities kill at least 24 in a major attack that Kyiv saw coming",
+     "excerpt": "Russian missiles and drones pounded Kyiv and a dozen other Ukrainian regions overnight into Wednesday.",
+     "url": "https://www.adn.com/nation-world/2026/10/07/russian-strikes-on-ukrainian-cities-kill-at-least-24-in-a-major-attack-that-kyiv-saw-coming/"
+    }
+   ]
+  },
+  {
+   "key": "ukraine-oct9",
+   "family": "ukraine-strikes",
+   "tags": [
+    "serial-attacks"
+   ],
+   "gold": {
+    "date": "2026-10-09",
+    "action": "attack",
+    "agents": [
+     "Russia"
+    ],
+    "targets": [
+     "Ukraine"
+    ],
+    "countries": [
+     "Russia",
+     "Ukraine"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-ukraine-oct9-1",
+     "source": "cp24.com",
+     "publishedAt": "2026-10-09T12:08:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russian strikes across Ukraine kill 3 people as Kyiv struggles to counter escalating attacks",
+     "excerpt": "On Friday, Russian attacks across Ukraine left three dead and at least eight wounded, while Kyiv struggles to fend off bombardments that have killed more than 50 people over the past three days.",
+     "url": "https://www.cp24.com/news/world/2026/10/09/russian-strikes-across-ukraine-kill-3-people-as-kyiv-struggles-to-counter-escalating-attacks/"
+    }
+   ]
+  },
+  {
+   "key": "ukraine-oct14",
+   "family": "ukraine-strikes",
+   "tags": [
+    "serial-attacks"
+   ],
+   "gold": {
+    "date": "2026-10-14",
+    "action": "attack",
+    "agents": [
+     "Russia"
+    ],
+    "targets": [
+     "Ukraine"
+    ],
+    "countries": [
+     "Russia",
+     "Ukraine"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-ukraine-oct14-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-10-14T11:33:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Russian attacks kill at least 10, injure 91 across Ukraine over past day as ballistic missiles strike Kyiv for second straight night",
+     "excerpt": "At least 10 people were killed and 91 others injured across Ukraine over the past day.",
+     "url": "https://kyivindependent.com/russian-attacks-kill-at-least-10-injure-91-across-ukraine-over-past-day-as-ballistic-missiles-strike-kyiv-for-second-straight-night/"
+    }
+   ]
+  },
+  {
+   "key": "ukraine-oct17",
+   "family": "ukraine-strikes",
+   "tags": [
+    "serial-attacks"
+   ],
+   "gold": {
+    "date": "2026-10-17",
+    "action": "attack",
+    "agents": [
+     "Russia"
+    ],
+    "targets": [
+     "Ukraine"
+    ],
+    "countries": [
+     "Russia",
+     "Ukraine"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-ukraine-oct17-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-17T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Russian attacks in Ukraine kill at least 8, cut power to 1 million",
+     "excerpt": "Russian attacks killed at least eight people and injured 60 across Ukraine, hit two shopping centres and cut power.",
+     "url": "https://www.aljazeera.com/news/2026/10/17/russian-attacks-in-ukraine-kill-at-least-8-cut-power-to-1-million"
+    }
+   ]
+  },
+  {
+   "key": "florida-learjet",
+   "family": "florida-learjet",
+   "tags": [
+    "paraphrase",
+    "follow-up-detail"
+   ],
+   "gold": {
+    "date": "2026-11-01",
+    "action": "accident",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "United States"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-florida-learjet-1",
+     "source": "aviation24.be",
+     "publishedAt": "2026-11-01T21:58:28Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Nine killed as Bahamas-bound Learjet crashes in Florida",
+     "excerpt": "All nine people aboard a Learjet 60 registered N722BD died when it crashed in Palm Beach County, Florida.",
+     "url": "https://www.aviation24.be/manufacturers/learjet/nine-killed-as-bahamas-bound-learjet-crashes-in-florida/"
+    },
+    {
+     "id": "r-florida-learjet-2",
+     "source": "scmp.com",
+     "publishedAt": "2026-11-02T05:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "'We're out of time': 9 dead as private jet crashes in fireball in Florida",
+     "excerpt": "A Learjet crashed on Sunday afternoon in a residential area in Palm Beach County, Florida.",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3372912/private-jet-carrying-9-crashes-florida-roadside-erupting-massive-fireball"
+    },
+    {
+     "id": "r-florida-learjet-3",
+     "source": "interaksyon.philstar.com",
+     "publishedAt": "2026-11-03T03:21:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Nine people dead in Learjet crash in south Florida, officials say",
+     "excerpt": "US transport officials said a Learjet came down on a Sunday afternoon in a residential part of Palm Beach County, Florida, and all nine people on board died.",
+     "url": "https://interaksyon.philstar.com/trends-spotlights/2026/11/03/321362/nine-people-dead-in-learjet-crash-in-south-florida-officials-say/"
+    },
+    {
+     "id": "r-florida-learjet-4",
+     "source": "khaleejtimes.com",
+     "publishedAt": "2026-11-03T05:09:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Florida plane crash that killed 9 carried family, including 2 children, on vacation",
+     "excerpt": "Nine people aboard a private jet that crashed Sunday afternoon in Florida included a 20-year-old co-pilot and a Texas family with two young children.",
+     "url": "https://www.khaleejtimes.com/world/americas/florida-plane-crash-victims-identified-texas-family-children-nanny-pilots"
+    }
+   ]
+  },
+  {
+   "key": "rbnz-hold",
+   "family": "rate-decisions",
+   "tags": [
+    "same-day-lookalike",
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-28",
+    "action": "economy",
+    "agents": [
+     "Reserve Bank of New Zealand"
+    ],
+    "targets": [],
+    "countries": [
+     "New Zealand"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-rbnz-hold-1",
+     "source": "tradingeconomics.com",
+     "publishedAt": "2026-10-28T01:15:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "RBNZ Holds Cash Rate at 2.75% in Surprise 4-3 Vote",
+     "excerpt": "The Reserve Bank of New Zealand kept its official cash rate unchanged at 2.75% at its October 2026 meeting.",
+     "url": "https://tradingeconomics.com/new-zealand/interest-rate/news/595574"
+    },
+    {
+     "id": "r-rbnz-hold-2",
+     "source": "investinglive.com",
+     "publishedAt": "2026-10-28T01:20:00Z",
+     "timeKnown": false,
+     "leadKind": "quoted",
+     "title": "RBNZ leaves its cash rate unchanged, they were expected to hike",
+     "excerpt": "Reserve Bank of New Zealand leaves cash rate at 2.75%",
+     "url": "https://investinglive.com/central-banks/rbnz-leaves-its-cash-rate-unchanged-they-were-expected-to-hike/"
+    },
+    {
+     "id": "r-rbnz-hold-3",
+     "source": "canberratimes.com.au",
+     "publishedAt": "2026-10-28T03:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "New Zealand interest rates held in surprise call",
+     "excerpt": "New Zealand's central bank has defied market expectations and held interest rates in a shock move.",
+     "url": "https://www.canberratimes.com.au/story/9381547/new-zealand-interest-rates-held-in-surprise-call/"
+    }
+   ]
+  },
+  {
+   "key": "boc-hike",
+   "family": "rate-decisions",
+   "tags": [
+    "same-day-lookalike",
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-28",
+    "action": "economy",
+    "agents": [
+     "Bank of Canada"
+    ],
+    "targets": [],
+    "countries": [
+     "Canada"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-boc-hike-1",
+     "source": "investinglive.com",
+     "publishedAt": "2026-10-28T13:45:00Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Bank of Canada rate decision: Hike to 2.50%",
+     "excerpt": "Highlights of the October 28 Bank of Canada rate decision: A 25 basis point hike expected",
+     "url": "https://investinglive.com/central-banks/bank-of-canada-rate-decision"
+    },
+    {
+     "id": "r-boc-hike-2",
+     "source": "advisor.ca",
+     "publishedAt": "2026-10-28T16:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Bank of Canada delivers 1st hike in three years",
+     "excerpt": "On Wednesday, the central bank raised its benchmark rate for the first time in over three years, trying to get ahead of expected price increases.",
+     "url": "https://www.advisor.ca/economy/policy/bank-of-canada-delivers-1st-hike-in-three-years/"
+    }
+   ]
+  },
+  {
+   "key": "fed-hold",
+   "family": "rate-decisions",
+   "tags": [
+    "same-day-lookalike",
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-28",
+    "action": "economy",
+    "agents": [
+     "Federal Reserve"
+    ],
+    "targets": [],
+    "countries": [
+     "United States"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-fed-hold-1",
+     "source": "gvwire.com",
+     "publishedAt": "2026-10-28T19:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Fed Holds Rates Steady as It Awaits 'Accumulation of More Information'",
+     "excerpt": "The Federal Reserve held interest rates steady on Wednesday, as expected, opting to delay any changes to borrowing costs.",
+     "url": "https://gvwire.com/2026/10/28/fed-holds-rates-steady-as-it-awaits-accumulation-of-more-information/"
+    },
+    {
+     "id": "r-fed-hold-2",
+     "source": "opb.org",
+     "publishedAt": "2026-10-28T20:44:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Fed holds interest rates steady even as inflation remains stubborn",
+     "excerpt": "The Federal Reserve opted not to raise interest rates Wednesday, but signaled that it's not retreating.",
+     "url": "https://www.opb.org/article/2026/10/28/fed-holds-interest-rates-steady-despite-stubborn-inflation/"
+    },
+    {
+     "id": "r-fed-hold-3",
+     "source": "nationthailand.com",
+     "publishedAt": "2026-10-29T00:48:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "US Fed holds rates at 3.75%–4% after October 28 vote, scales back future meeting schedule",
+     "excerpt": "The Fed held rates at 3.75%–4% on October 28 by a 10–2 vote.",
+     "url": "https://www.nationthailand.com/news/world/40072859"
+    }
+   ]
+  },
+  {
+   "key": "lseg-octus",
+   "family": "lseg-octus",
+   "tags": [
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-22",
+    "action": "business",
+    "agents": [
+     "LSEG"
+    ],
+    "targets": [
+     "Octus"
+    ],
+    "countries": [
+     "United Kingdom"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-lseg-octus-1",
+     "source": "finimize.com",
+     "publishedAt": "2026-10-22T15:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "LSEG Is Paying $3.5 Billion For Octus' Credit Data",
+     "excerpt": "LSEG says it will buy credit-data firm Octus for $3.54 billion, betting that specialized, proprietary information will stay valuable even as AI reshapes how investors research credit.",
+     "url": "https://finimize.com/content/lseg-is-buying-octus-for-35-billion"
+    },
+    {
+     "id": "r-lseg-octus-2",
+     "source": "fintechfutures.com",
+     "publishedAt": "2026-10-23T09:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "LSEG to acquire Octus in $3.5bn all-cash deal",
+     "excerpt": "The London Stock Exchange Group (LSEG) has agreed to purchase US-based credit intelligence platform Octus.",
+     "url": "https://www.fintechfutures.com/m-a/lseg-to-acquire-octus"
+    }
+   ]
+  },
+  {
+   "key": "taraba-attack",
+   "family": "taraba-attack",
+   "tags": [
+    "toll-update",
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-23",
+    "action": "attack",
+    "agents": [
+     "gunmen"
+    ],
+    "targets": [
+     "Binnari community"
+    ],
+    "countries": [
+     "Nigeria"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-taraba-attack-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-24T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "truncated",
+     "title": "Gunmen kill at least 10 people in eastern Nigeria, police say",
+     "excerpt": "Gunmen have killed at least 10 people in an attack on a village in eastern Nigeria, police said.",
+     "url": "https://aljazeera.com/news/2026/10/24/gunmen-kill-at-least-10-people-in-eastern-nigeria-police-say"
+    },
+    {
+     "id": "r-taraba-attack-2",
+     "source": "anews.com.tr",
+     "publishedAt": "2026-10-24T21:29:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Gunmen kill at least 20 in northeast Nigeria: survivors",
+     "excerpt": "Gunmen swarmed a rural Nigerian village on motorcycles and killed at least 20 people, survivors told AFP on Saturday.",
+     "url": "https://www.anews.com.tr/world/2026/10/24/gunmen-kill-at-least-20-in-northeast-nigeria-survivors"
+    },
+    {
+     "id": "r-taraba-attack-3",
+     "source": "saudigazette.com.sa",
+     "publishedAt": "2026-10-25T14:17:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Up to 40 killed in gunmen attack on Nigerian village",
+     "excerpt": "Amnesty International says up to 40 people were killed when armed men attacked a rural community in northeastern Taraba State, Nigeria, though state authorities reported 25 deaths.",
+     "url": "https://saudigazette.com.sa/article/665715/world/up-to-40-killed-in-gunmen-attack-on-village-in-nigerias-taraba-state"
+    },
+    {
+     "id": "r-taraba-attack-4",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-10-26T07:44:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Nigeria: Atleast 58 killed in attack on Binnari community by unknown gunmen",
+     "excerpt": "In Nigeria, at least 58 bodies have been recovered so far after unknown gunmen attacked the Binnari community.",
+     "url": "https://newsonair.gov.in/nigeria-atleast-58-killed-in-attack-on-binnari-community-by-unknown-gunmen/"
+    }
+   ]
+  },
+  {
+   "key": "turkey-mine-collapse",
+   "family": "mines",
+   "tags": [
+    "toll-update",
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-01",
+    "action": "collapse",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Turkey"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-turkey-mine-collapse-1",
+     "source": "thestar.com.my",
+     "publishedAt": "2026-10-01T19:40:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "2 dead, 2 injured, 3 trapped in W. Türkiye mine collapse",
+     "excerpt": "Two miners died and two were injured, with three still trapped, after a cave-in at a private mine in western Türkiye on Thursday, according to Justice Minister Akin Gurlek.",
+     "url": "https://www.thestar.com.my/news/world/2026/10/02/2-dead-2-injured-3-trapped-in-w-trkiye-mine-collapse"
+    },
+    {
+     "id": "r-turkey-mine-collapse-2",
+     "source": "inquirer.net",
+     "publishedAt": "2026-10-02T23:48:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Five dead as mine collapses in west Turkey",
+     "excerpt": "Turkish rescuers on Friday recovered the bodies of three miners trapped in a mine collapse in western Turkey.",
+     "url": "https://globalnation.inquirer.net/340333/five-dead-as-mine-collapses-in-west-turkey"
+    }
+   ]
+  },
+  {
+   "key": "zonguldak-blast",
+   "family": "mines",
+   "tags": [
+    "same-kind-lookalike",
+    "paraphrase"
+   ],
+   "gold": {
+    "date": "2026-10-23",
+    "action": "disaster",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Turkey"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-zonguldak-blast-1",
+     "source": "turkiyetoday.com",
+     "publishedAt": "2026-10-23T08:07:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Explosion at coal mine leaves 3 dead, 5 injured in Türkiye's Black Sea region",
+     "excerpt": "A firedamp explosion at a private coal mine in Zonguldak's Kilimli district killed three miners and injured five others, two of them seriously.",
+     "url": "https://www.turkiyetoday.com/nation/explosion-at-coal-mine-leaves-2-dead-5-injured-in-turkiyes-black-sea-region-3230862"
+    },
+    {
+     "id": "r-zonguldak-blast-2",
+     "source": "bianet.org",
+     "publishedAt": "2026-10-23T08:31:00Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Three killed in firedamp explosion at coal mine in northern Turkey",
+     "excerpt": "Three workers were killed and five others injured in an explosion at a coal mine in Zonguldak, northern Turkey.",
+     "url": "https://bianet.org/haber/two-killed-in-firedamp-explosion-at-coal-mine-in-northern-turkey-324731"
+    },
+    {
+     "id": "r-zonguldak-blast-3",
+     "source": "hurriyetdailynews.com",
+     "publishedAt": "2026-10-23T11:21:30Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Three killed in mine explosion in northern Türkiye",
+     "excerpt": "Three miners were killed and five others injured in a firedamp explosion at a private coal mine in Zonguldak.",
+     "url": "https://www.hurriyetdailynews.com/three-killed-in-mine-explosion-in-northern-turkiye-228513"
+    }
+   ]
+  },
+  {
+   "key": "colombia-mine",
+   "family": "mines",
+   "tags": [
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-10-18",
+    "action": "collapse",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Colombia"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-colombia-mine-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-19T20:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Colombia illegal gold mine collapse kills 14 people",
+     "excerpt": "A collapse at an illegal gold mine in southwestern Colombia killed 14 people and injured seven others, local authorities said on Monday.",
+     "url": "https://www.aljazeera.com/amp/news/2026/10/19/colombia-illegal-gold-mine-collapse-kills-14-people"
+    },
+    {
+     "id": "r-colombia-mine-2",
+     "source": "newcastleherald.com.au",
+     "publishedAt": "2026-10-20T00:56:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Colombia gold mine collapse kills at least 14",
+     "excerpt": "At least 14 miners died after an open pit gold mine operating without permits collapsed in a remote area of Colombia's Nariño province.",
+     "url": "https://www.newcastleherald.com.au/story/9371758/colombia-gold-mine-collapse-kills-at-least-14/"
+    }
+   ]
+  },
+  {
+   "key": "sudan-mine",
+   "family": "mines",
+   "tags": [
+    "same-kind-lookalike"
+   ],
+   "gold": {
+    "date": "2026-09-15",
+    "action": "collapse",
+    "agents": [],
+    "targets": [],
+    "countries": [
+     "Sudan"
+    ]
+   },
+   "articles": [
+    {
+     "id": "r-sudan-mine-1",
+     "source": "abcnews.com",
+     "publishedAt": "2026-09-16T10:27:00Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Gold mine collapse has killed at least 67 people in a remote area in Sudan",
+     "excerpt": "A gold mine collapse killed at least 67 people in a remote area in Sudan, a medical group and survivors said Wednesday.",
+     "url": "https://abcnews.com/International/wireStory/gold-mine-collapse-killed-67-people-remote-area-136488522"
+    },
+    {
+     "id": "r-sudan-mine-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-09-16T13:15:22Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Gold mine collapse kills at least 70 people in Sudan's West Kordofan",
+     "excerpt": "At least 70 people have been killed after a gold mine collapsed in Sudan's West Kordofan state.",
+     "url": "https://www.aljazeera.com/news/2026/9/16/gold-mine-collapse-kills-at-least-70-people-in-sudans-west-kordofan"
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "a": "france-train",
+   "b": "france-train-caution"
+  }
+ ]
+}
