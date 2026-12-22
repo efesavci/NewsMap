@@ -1,0 +1,725 @@
+{
+ "version": 1,
+ "license": "CC0-1.0. Synthetic headlines written for this repository. People, companies and incidents are fictional; place names, countries, central banks and well-known clubs are real. Sources use the reserved .example domain.",
+ "description": "NM-019 tuning set: previews, delayed coverage, historical references, paraphrases and repeat-event traps, written after the NM-019 held-out freeze with different stories in May 2026. Used only to fit the pair classifier together with the NM-017 tuning set.",
+ "labels": {
+  "same": "Articles report the same occurrence: same action, by and against the same parties, at the same place and time. Previews of a scheduled occurrence, updated tolls, restorations, later explainers and analyses of the same incident count as the same event.",
+  "related": "Distinct occurrences that a reader would want linked: a direct consequence, response, release, arrest, return leg or a repeat of the same action that an article refers to.",
+  "unrelated": "Everything else, including look-alikes that share the actors, roles, country, action or week, anniversaries and historical events mentioned in passing."
+ },
+ "related": [
+  {
+   "a": "T01",
+   "b": "T02"
+  },
+  {
+   "a": "T11",
+   "b": "T12"
+  },
+  {
+   "a": "T13",
+   "b": "T14"
+  }
+ ],
+ "events": [
+  {
+   "key": "T01",
+   "family": "andes-quakes",
+   "tags": [
+    "delayed-coverage",
+    "historical-reference",
+    "updated-toll"
+   ],
+   "note": "Quake, toll update and a week-late rebuilding report.",
+   "gold": {
+    "action": "earthquake",
+    "agents": [],
+    "targets": [
+     "Arequipa"
+    ],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-05-05"
+   },
+   "articles": [
+    {
+     "id": "n19t01-1",
+     "source": "andeswire.example",
+     "publishedAt": "2026-05-05T15:00:00Z",
+     "title": "Magnitude 7.1 earthquake strikes southern Peru near Arequipa",
+     "excerpt": "LIMA (wire) - The quake hit at 9:40 a.m. on Tuesday, collapsing adobe homes in several highland towns, the geophysical institute said."
+    },
+    {
+     "id": "n19t01-2",
+     "source": "latamnews.example",
+     "publishedAt": "2026-05-06T09:00:00Z",
+     "title": "Peru quake death toll climbs to 23",
+     "excerpt": "Rescue teams reached remote villages in the Colca valley overnight, the civil defence agency said."
+    },
+    {
+     "id": "n19t01-3",
+     "source": "andeswire.example",
+     "publishedAt": "2026-05-11T10:00:00Z",
+     "title": "Arequipa begins rebuilding after strongest quake since 2001",
+     "excerpt": "Engineers have inspected 4,000 homes damaged by last Tuesday's earthquake, the regional government said."
+    }
+   ]
+  },
+  {
+   "key": "T02",
+   "family": "andes-quakes",
+   "tags": [
+    "consequence",
+    "offset-reference"
+   ],
+   "note": "Aftershock four days after the main quake: related.",
+   "gold": {
+    "action": "aftershock",
+    "agents": [],
+    "targets": [
+     "Arequipa"
+    ],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-05-09"
+   },
+   "articles": [
+    {
+     "id": "n19t02-1",
+     "source": "andeswire.example",
+     "publishedAt": "2026-05-09T13:00:00Z",
+     "title": "Strong aftershock rattles Arequipa",
+     "excerpt": "The magnitude 5.8 tremor on Saturday came four days after the main quake and sent residents back into the streets."
+    }
+   ]
+  },
+  {
+   "key": "T03",
+   "family": "andes-quakes",
+   "tags": [
+    "look-alike-action"
+   ],
+   "note": "Quake in a neighbouring country two days later: unrelated.",
+   "gold": {
+    "action": "earthquake",
+    "agents": [],
+    "targets": [
+     "Esmeraldas"
+    ],
+    "countries": [
+     "Ecuador"
+    ],
+    "date": "2026-05-07"
+   },
+   "articles": [
+    {
+     "id": "n19t03-1",
+     "source": "latamnews.example",
+     "publishedAt": "2026-05-07T18:00:00Z",
+     "title": "Quake damages homes in northern Ecuador",
+     "excerpt": "A magnitude 6.0 earthquake shook Esmeraldas province on Thursday afternoon; no deaths were reported."
+    }
+   ]
+  },
+  {
+   "key": "T04",
+   "family": "central-banks",
+   "tags": [
+    "advance-reporting",
+    "delayed-coverage"
+   ],
+   "note": "Preview with a stated day, the decision and a two-day-late analysis.",
+   "gold": {
+    "action": "interest rate decision",
+    "agents": [
+     "National Bank of Poland"
+    ],
+    "targets": [
+     "interest rate"
+    ],
+    "countries": [
+     "Poland"
+    ],
+    "date": "2026-05-06"
+   },
+   "articles": [
+    {
+     "id": "n19t04-1",
+     "source": "markets.example",
+     "publishedAt": "2026-05-04T08:00:00Z",
+     "title": "Poland's central bank expected to cut rates on Wednesday",
+     "excerpt": "WARSAW (wire) - All 24 economists polled expect the Monetary Policy Council to lower the reference rate by a quarter point."
+    },
+    {
+     "id": "n19t04-2",
+     "source": "markets.example",
+     "publishedAt": "2026-05-06T13:00:00Z",
+     "title": "Poland cuts benchmark interest rate to 4.5%",
+     "excerpt": "The National Bank of Poland lowered borrowing costs for the second time this year, citing slowing inflation."
+    },
+    {
+     "id": "n19t04-3",
+     "source": "business.example",
+     "publishedAt": "2026-05-08T09:00:00Z",
+     "title": "Economists split over Wednesday's Polish rate cut",
+     "excerpt": "Some warned the council moved too fast as wage growth remains above 8%."
+    }
+   ]
+  },
+  {
+   "key": "T05",
+   "family": "central-banks",
+   "tags": [
+    "look-alike-action",
+    "same-week"
+   ],
+   "note": "Another central bank decision the next day: unrelated.",
+   "gold": {
+    "action": "interest rate decision",
+    "agents": [
+     "Czech National Bank"
+    ],
+    "targets": [
+     "interest rate"
+    ],
+    "countries": [
+     "Czechia"
+    ],
+    "date": "2026-05-07"
+   },
+   "articles": [
+    {
+     "id": "n19t05-1",
+     "source": "markets.example",
+     "publishedAt": "2026-05-07T12:30:00Z",
+     "title": "Czech central bank holds rates steady",
+     "excerpt": "The Czech National Bank kept its main rate at 3.5% on Thursday, as expected."
+    }
+   ]
+  },
+  {
+   "key": "T07",
+   "family": "iberian-football",
+   "tags": [
+    "advance-reporting",
+    "role-reversal-paraphrase",
+    "delayed-coverage"
+   ],
+   "note": "Preview, result, reversed-role report and a three-day-late season review.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Benfica"
+    ],
+    "targets": [
+     "Porto"
+    ],
+    "countries": [
+     "Portugal"
+    ],
+    "date": "2026-05-16"
+   },
+   "articles": [
+    {
+     "id": "n19t07-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-05-13T10:00:00Z",
+     "title": "Porto and Benfica meet in Saturday's cup final at Jamor",
+     "excerpt": "LISBON (wire) - Both coaches will name full-strength sides for the Taca de Portugal final."
+    },
+    {
+     "id": "n19t07-2",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-05-16T20:30:00Z",
+     "title": "Benfica beat Porto 2-1 to win Portuguese Cup",
+     "excerpt": "A late header settled the final at the Estadio Nacional."
+    },
+    {
+     "id": "n19t07-3",
+     "source": "iberia.example",
+     "publishedAt": "2026-05-17T08:00:00Z",
+     "title": "Porto fall to Benfica in Jamor final",
+     "excerpt": "Porto had led at half-time before conceding twice in the last 20 minutes."
+    },
+    {
+     "id": "n19t07-4",
+     "source": "analysis.example",
+     "publishedAt": "2026-05-19T09:00:00Z",
+     "title": "Benfica's cup triumph caps a season of rebuilding",
+     "excerpt": "Analysis: the win over Porto was the club's first major trophy under its new coach."
+    }
+   ]
+  },
+  {
+   "key": "T08",
+   "family": "iberian-football",
+   "tags": [
+    "look-alike-actors"
+   ],
+   "note": "League match between the same clubs 13 days earlier, not referenced: unrelated.",
+   "gold": {
+    "action": "football match",
+    "agents": [
+     "Porto"
+    ],
+    "targets": [
+     "Benfica"
+    ],
+    "countries": [
+     "Portugal"
+    ],
+    "date": "2026-05-03"
+   },
+   "articles": [
+    {
+     "id": "n19t08-1",
+     "source": "sportsdesk.example",
+     "publishedAt": "2026-05-03T21:00:00Z",
+     "title": "Porto edge Benfica in league clasico",
+     "excerpt": "Porto won 1-0 at the Dragao on Sunday to stay top of the table."
+    }
+   ]
+  },
+  {
+   "key": "T09",
+   "family": "phone-launch",
+   "tags": [
+    "advance-reporting",
+    "passive-paraphrase",
+    "delayed-coverage"
+   ],
+   "note": "Preview, launch, passive paraphrase and a three-day-late review roundup.",
+   "gold": {
+    "action": "product launch",
+    "agents": [
+     "Arcadia Mobile"
+    ],
+    "targets": [
+     "A9 phone"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-05-12"
+   },
+   "articles": [
+    {
+     "id": "n19t09-1",
+     "source": "techwire.example",
+     "publishedAt": "2026-05-08T16:00:00Z",
+     "title": "Arcadia to unveil A9 phone at Tuesday event",
+     "excerpt": "SAN JOSE (wire) - Invitations sent to reporters point to a foldable design, people familiar with the plans said."
+    },
+    {
+     "id": "n19t09-2",
+     "source": "techwire.example",
+     "publishedAt": "2026-05-12T18:00:00Z",
+     "title": "Arcadia Mobile unveils foldable A9 phone",
+     "excerpt": "The device goes on sale on May 29 at 1,299 dollars, the company said at its launch event."
+    },
+    {
+     "id": "n19t09-3",
+     "source": "gadgets.example",
+     "publishedAt": "2026-05-12T21:00:00Z",
+     "title": "A9 foldable unveiled by Arcadia with bigger battery",
+     "excerpt": "Arcadia showed the phone alongside a new smartwatch at its San Jose headquarters."
+    },
+    {
+     "id": "n19t09-4",
+     "source": "gadgets.example",
+     "publishedAt": "2026-05-15T12:00:00Z",
+     "title": "Reviewers weigh Arcadia's A9 after launch",
+     "excerpt": "Early hands-on reports praise the hinge but question the price."
+    }
+   ]
+  },
+  {
+   "key": "T10",
+   "family": "phone-launch",
+   "tags": [
+    "look-alike-actors"
+   ],
+   "note": "Same company recalls chargers two days later: unrelated.",
+   "gold": {
+    "action": "product recall",
+    "agents": [
+     "Arcadia Mobile"
+    ],
+    "targets": [
+     "chargers"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "date": "2026-05-14"
+   },
+   "articles": [
+    {
+     "id": "n19t10-1",
+     "source": "techwire.example",
+     "publishedAt": "2026-05-14T15:00:00Z",
+     "title": "Arcadia recalls 200,000 chargers over overheating risk",
+     "excerpt": "The company said on Thursday the faulty units were sold with older models."
+    }
+   ]
+  },
+  {
+   "key": "T11",
+   "family": "caspian-pipeline",
+   "tags": [
+    "delayed-coverage",
+    "continuing-event"
+   ],
+   "note": "Evening blast, fire put out next day and villagers' accounts four days later.",
+   "gold": {
+    "action": "pipeline explosion",
+    "agents": [],
+    "targets": [
+     "gas pipeline"
+    ],
+    "countries": [
+     "Kazakhstan"
+    ],
+    "date": "2026-05-20"
+   },
+   "articles": [
+    {
+     "id": "n19t11-1",
+     "source": "centralasia.example",
+     "publishedAt": "2026-05-20T15:00:00Z",
+     "title": "Gas pipeline explodes in western Kazakhstan",
+     "excerpt": "ALMATY (wire) - A blast on a trunk line near Atyrau on Wednesday evening sent flames hundreds of metres high, the emergencies ministry said."
+    },
+    {
+     "id": "n19t11-2",
+     "source": "energy.example",
+     "publishedAt": "2026-05-21T09:00:00Z",
+     "title": "Kazakh pipeline fire put out after 18 hours",
+     "excerpt": "Firefighters extinguished the blaze near Atyrau, and gas flows were rerouted through a parallel line."
+    },
+    {
+     "id": "n19t11-3",
+     "source": "centralasia.example",
+     "publishedAt": "2026-05-24T10:00:00Z",
+     "title": "Atyrau villagers recall the night the pipeline exploded",
+     "excerpt": "Residents of nearby farms said windows shattered and livestock fled as the fireball rose."
+    }
+   ]
+  },
+  {
+   "key": "T12",
+   "family": "caspian-pipeline",
+   "tags": [
+    "consequence"
+   ],
+   "note": "Executive arrested six days later: related.",
+   "gold": {
+    "action": "arrest",
+    "agents": [
+     "Kazakh prosecutors"
+    ],
+    "targets": [
+     "pipeline executive"
+    ],
+    "countries": [
+     "Kazakhstan"
+    ],
+    "date": "2026-05-26"
+   },
+   "articles": [
+    {
+     "id": "n19t12-1",
+     "source": "centralasia.example",
+     "publishedAt": "2026-05-26T08:00:00Z",
+     "title": "Pipeline operator executive arrested over Atyrau blast",
+     "excerpt": "Prosecutors detained the deputy director on Tuesday, six days after the explosion, on suspicion of skipping inspections."
+    }
+   ]
+  },
+  {
+   "key": "T13",
+   "family": "belgrade-marches",
+   "tags": [
+    "delayed-coverage",
+    "historical-reference"
+   ],
+   "note": "Saturday march and a two-day-late crowd estimate with a 2024 comparison.",
+   "gold": {
+    "action": "protest march",
+    "agents": [
+     "protesters"
+    ],
+    "targets": [
+     "lithium mine project"
+    ],
+    "countries": [
+     "Serbia"
+    ],
+    "date": "2026-05-09"
+   },
+   "articles": [
+    {
+     "id": "n19t13-1",
+     "source": "balkanwire.example",
+     "publishedAt": "2026-05-09T17:00:00Z",
+     "title": "Thousands march in Belgrade against lithium mine",
+     "excerpt": "BELGRADE (wire) - Protesters filled the city centre on Saturday, demanding the government scrap the Jadar project."
+    },
+    {
+     "id": "n19t13-2",
+     "source": "balkanwire.example",
+     "publishedAt": "2026-05-11T09:00:00Z",
+     "title": "Belgrade mine protest was the largest since 2024, monitors say",
+     "excerpt": "An independent count put Saturday's crowd at 60,000."
+    }
+   ]
+  },
+  {
+   "key": "T14",
+   "family": "belgrade-marches",
+   "tags": [
+    "repeat-event",
+    "advance-reporting",
+    "same-actors-same-roles"
+   ],
+   "note": "Second march a week later, with its preview: related to T13.",
+   "gold": {
+    "action": "protest march",
+    "agents": [
+     "protesters"
+    ],
+    "targets": [
+     "lithium mine project"
+    ],
+    "countries": [
+     "Serbia"
+    ],
+    "date": "2026-05-16"
+   },
+   "articles": [
+    {
+     "id": "n19t14-1",
+     "source": "balkanwire.example",
+     "publishedAt": "2026-05-14T12:00:00Z",
+     "title": "Serbian opposition calls new mine march for Saturday",
+     "excerpt": "Organisers expect an even bigger turnout than last week's rally."
+    },
+    {
+     "id": "n19t14-2",
+     "source": "europewire.example",
+     "publishedAt": "2026-05-16T18:00:00Z",
+     "title": "Belgrade protesters march again against Jadar mine",
+     "excerpt": "Tens of thousands returned to the streets on Saturday, a week after the first rally."
+    }
+   ]
+  },
+  {
+   "key": "T15",
+   "family": "brazil-floods",
+   "tags": [
+    "delayed-coverage",
+    "paraphrase",
+    "historical-reference",
+    "updated-toll"
+   ],
+   "note": "Floods, paraphrase next day and a three-day-late toll.",
+   "gold": {
+    "action": "flood",
+    "agents": [],
+    "targets": [
+     "Rio Grande do Sul"
+    ],
+    "countries": [
+     "Brazil"
+    ],
+    "date": "2026-05-25"
+   },
+   "articles": [
+    {
+     "id": "n19t15-1",
+     "source": "latamnews.example",
+     "publishedAt": "2026-05-25T20:00:00Z",
+     "title": "Floods kill 12 in southern Brazil",
+     "excerpt": "SAO PAULO (wire) - Rivers burst their banks across Rio Grande do Sul on Monday after three days of rain, the state government said."
+    },
+    {
+     "id": "n19t15-2",
+     "source": "brazilwire.example",
+     "publishedAt": "2026-05-26T10:00:00Z",
+     "title": "Heavy rain triggers deadly flooding in Rio Grande do Sul",
+     "excerpt": "Thousands of residents were moved to shelters as the Taquari river rose."
+    },
+    {
+     "id": "n19t15-3",
+     "source": "brazilwire.example",
+     "publishedAt": "2026-05-28T11:00:00Z",
+     "title": "Rio Grande do Sul flood toll reaches 19 as waters recede",
+     "excerpt": "It is the state's worst flooding since 2024, officials said."
+    }
+   ]
+  },
+  {
+   "key": "T16",
+   "family": "brazil-floods",
+   "tags": [
+    "look-alike-action",
+    "same-week"
+   ],
+   "note": "Floods across the border two days later: unrelated.",
+   "gold": {
+    "action": "flood",
+    "agents": [],
+    "targets": [
+     "Rivera"
+    ],
+    "countries": [
+     "Uruguay"
+    ],
+    "date": "2026-05-27"
+   },
+   "articles": [
+    {
+     "id": "n19t16-1",
+     "source": "latamnews.example",
+     "publishedAt": "2026-05-27T15:00:00Z",
+     "title": "Floods force hundreds from homes in northern Uruguay",
+     "excerpt": "The Tacuarembo river rose four metres on Wednesday, officials said."
+    }
+   ]
+  },
+  {
+   "key": "T17",
+   "family": "summits",
+   "tags": [
+    "advance-reporting",
+    "paraphrase"
+   ],
+   "note": "Preview, summit day and a next-day paraphrase.",
+   "gold": {
+    "action": "summit agreement",
+    "agents": [
+     "European Union",
+     "Japan"
+    ],
+    "targets": [
+     "digital trade pact"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "date": "2026-05-21"
+   },
+   "articles": [
+    {
+     "id": "n19t17-1",
+     "source": "asiawire.example",
+     "publishedAt": "2026-05-18T03:00:00Z",
+     "title": "Tokyo to host EU-Japan summit on Thursday",
+     "excerpt": "TOKYO (wire) - Officials hope to conclude a data-flow agreement that has been under negotiation for two years."
+    },
+    {
+     "id": "n19t17-2",
+     "source": "asiawire.example",
+     "publishedAt": "2026-05-21T07:00:00Z",
+     "title": "EU and Japan sign digital trade pact at Tokyo summit",
+     "excerpt": "The deal removes data-localisation requirements for most companies, the two sides said."
+    },
+    {
+     "id": "n19t17-3",
+     "source": "europewire.example",
+     "publishedAt": "2026-05-22T06:00:00Z",
+     "title": "Japan and EU agree data deal at summit",
+     "excerpt": "European Commission officials said the pact would take effect next year."
+    }
+   ]
+  },
+  {
+   "key": "T18",
+   "family": "singleton",
+   "tags": [],
+   "note": "Singleton.",
+   "gold": {
+    "action": "ferry grounding",
+    "agents": [],
+    "targets": [
+     "ferry"
+    ],
+    "countries": [
+     "France"
+    ],
+    "date": "2026-05-27"
+   },
+   "articles": [
+    {
+     "id": "n19t18-1",
+     "source": "medwire.example",
+     "publishedAt": "2026-05-27T09:00:00Z",
+     "title": "Ferry runs aground off Corsica, passengers evacuated",
+     "excerpt": "All 300 passengers were taken off safely on Wednesday, the coast guard said."
+    }
+   ]
+  },
+  {
+   "key": "T19",
+   "family": "singleton",
+   "tags": [
+    "historical-reference"
+   ],
+   "note": "Acquittal over a 2018 scandal: historical reference only.",
+   "gold": {
+    "action": "acquittal",
+    "agents": [
+     "Milan court"
+    ],
+    "targets": [
+     "former chief executive"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "date": "2026-05-14"
+   },
+   "articles": [
+    {
+     "id": "n19t19-1",
+     "source": "medwire.example",
+     "publishedAt": "2026-05-14T11:00:00Z",
+     "title": "Court acquits ex-CEO over 2018 accounting scandal",
+     "excerpt": "Judges in Milan ruled on Thursday that prosecutors had not proved intent."
+    }
+   ]
+  },
+  {
+   "key": "T20",
+   "family": "andes-quakes",
+   "tags": [
+    "historical-reference",
+    "anniversary",
+    "same-country-same-week"
+   ],
+   "note": "Memorial to 2001 quake victims a week after the new quake: unrelated.",
+   "gold": {
+    "action": "memorial",
+    "agents": [
+     "Arequipa city"
+    ],
+    "targets": [],
+    "countries": [
+     "Peru"
+    ],
+    "date": "2026-05-12"
+   },
+   "articles": [
+    {
+     "id": "n19t20-1",
+     "source": "andeswire.example",
+     "publishedAt": "2026-05-12T14:00:00Z",
+     "title": "Arequipa unveils memorial to victims of 2001 earthquake",
+     "excerpt": "The monument lists the names of the 145 people who died in June 2001."
+    }
+   ]
+  }
+ ]
+}
