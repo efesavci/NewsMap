@@ -1,0 +1,64 @@
+{
+ "phase": "tuning",
+ "embedderLoadSeconds": 12.487,
+ "embedderLoadPeakRssMiB": 4119.0,
+ "embedHlgd-trainSeconds": 535.482,
+ "embedHlgd-trainPeakRssMiB": 5302.0,
+ "hlgd-train-texts": 2691,
+ "hlgd-train": {
+  "pairs": 3000,
+  "same": 428,
+  "atFloor": 1845,
+  "sameAtFloor": 422
+ },
+ "embedHlgd-validationSeconds": 192.468,
+ "embedHlgd-validationPeakRssMiB": 5468.5,
+ "hlgd-validation-texts": 1101,
+ "hlgd-validation": {
+  "pairs": 1500,
+  "same": 534,
+  "atFloor": 1194,
+  "sameAtFloor": 515
+ },
+ "rerankers": {
+  "msmarco": {
+   "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+   "threads": 2,
+   "pairs": 9782,
+   "loadSeconds": 1.977,
+   "loadPeakRssMiB": 621.7,
+   "commit": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "parameters": 22713601,
+   "rerankSeconds": 52.75,
+   "rerankPeakRssMiB": 756.6,
+   "pairsPerSecond": 185.4,
+   "singleThreadMsPer20Pairs": 386.0
+  },
+  "stsb": {
+   "model": "cross-encoder/stsb-distilroberta-base",
+   "threads": 2,
+   "pairs": 9782,
+   "loadSeconds": 3.225,
+   "loadPeakRssMiB": 877.7,
+   "commit": "6b71347df6e2b34246b53e06d6bce70ef67de368",
+   "parameters": 82119169,
+   "rerankSeconds": 200.954,
+   "rerankPeakRssMiB": 1113.2,
+   "pairsPerSecond": 48.7,
+   "singleThreadMsPer20Pairs": 1357.0
+  },
+  "nli": {
+   "model": "cross-encoder/nli-MiniLM2-L6-H768",
+   "threads": 2,
+   "pairs": 9782,
+   "loadSeconds": 3.084,
+   "loadPeakRssMiB": 864.9,
+   "commit": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+   "parameters": 82120707,
+   "rerankSeconds": 207.662,
+   "rerankPeakRssMiB": 1053.0,
+   "pairsPerSecond": 47.1,
+   "singleThreadMsPer20Pairs": 1361.0
+  }
+ }
+}

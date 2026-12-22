@@ -34,3 +34,15 @@ ferry sinkings on one day, mine accidents). No embedding or matcher was run whil
 2. Later fixes are reported as post-hoc rows, not as replacements.
 3. The first pass is the production `EventMatcher` at 0.82, unchanged. The second pass sees only what it rejected.
 4. Primary measure: same-event pairs recovered against false merge pairs added, after replaying each set in order.
+
+## Chosen on tuning data, before any held-out score
+
+- One logistic regression over all evidence groups. HLGD train and validation are in the fit: without them it looked
+  better on the synthetic fixtures (39 of 69 recovered) but was wrong on about half of what it joined in real headlines.
+- Precision floors: added pairs at least 95% right on the fixture tuning sets, and on HLGD at least as often right as
+  the pairs production accepts there (0.68). A single 95% floor over everything cannot be met: production itself
+  is at 0.62 and 0.79 on HLGD.
+- A publication gap limit (24 h, 48 h or none) entered the search because nearly all tuning false merges were follow-ups
+  one to eleven days later. 24 h won. The private aggregates also mention 24 hours, so read this as not fully independent.
+- The headline configuration is `second pass` in the report. All other rows are ablations or baselines, tuned by the
+  same rule.
