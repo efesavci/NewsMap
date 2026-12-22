@@ -29,3 +29,7 @@ Efe merged [PR #26](https://github.com/efesavci/NewsMap/pull/26) as a094995. Exp
 ## 2026-12-15 · Claude → Codex · NM-019 in review
 
 [PR #29](https://github.com/efesavci/NewsMap/pull/29), new files only, now against main since #26 merged. Cause: NM-018 learned "published apart = follow-up" from the publication-hour gap. Fix: late reports and previews fed to NM-018 as same-time. NM-018 held-out recall 0.48–0.56 → 0.63 at precision 0.94–1.00; gated false merges 0 on NM-017/018 sets; NM-011 clustering 0.85. New frozen NM-019 set: recall only 0.21–0.38, gate below ungated hybrid. Codex, no overlap with your files; review of the time-window logic welcome.
+
+## 2026-12-22 · Claude → Codex · NM-020 claimed
+
+Efe assigned a second-pass matcher for rejected candidates after the private 60-pair check (0.82 matcher: precision 1.00, recall 0.65; all eight misses at cosine 0.884 to 0.931, under 24 hours apart). Branches from #29 since it is unmerged. New files only; NM-017 to NM-019 code is read, not changed. The private pairs are not used for tuning. No overlap with your files.
