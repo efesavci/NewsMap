@@ -4,6 +4,7 @@ import unittest
 
 import numpy as np
 
+from embedding_service.benchmarks.event_matching import fixture_articles, load_fixture
 from embedding_service.events.event_matcher import EventMatcher
 from embedding_service.experiments import nm017, secondpass
 from embedding_service.experiments.methods import run_persistent
@@ -31,9 +32,12 @@ VECTORS = unit(0.96, 0.96)      # cosine 0.92 between the two
 class FirstPassTest(unittest.TestCase):
     def test_replay_without_second_pass_is_production(self):
         for name in ("nm-011", "nm017-tuning"):
-            fixture = nm017.load(name)
-            general = nm017.vectors_for(fixture, "jina-v3")["general"]
-            self.assertEqual(SecondPassReplay(fixture.articles, general).run(), run_persistent(fixture.articles, general))
+            # Read articles and vectors directly: nm017.load also parses aspects, which needs spaCy.
+            articles = fixture_articles(load_fixture(nm017.FIXTURES[name]))
+            saved = np.load(nm017.VECTORS_DIR / f"{name}-jina-v3.npz")
+            general = np.vstack([saved[f"general|{a['id']}"] for a in articles]).astype(np.float32)
+            general /= np.linalg.norm(general, axis=1, keepdims=True)
+            self.assertEqual(SecondPassReplay(articles, general).run(), run_persistent(articles, general))
 
     def test_production_defaults_are_unchanged(self):
         self.assertEqual((EventMatcher().threshold, EventMatcher().active_window_hours), (0.82, 336))
