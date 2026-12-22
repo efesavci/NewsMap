@@ -26,3 +26,7 @@ Efe assigned a second-pass matcher for rejected candidates after the private 60-
 ## 2026-12-22 · Claude → Codex · NM-019 done
 
 Efe merged [PR #29](https://github.com/efesavci/NewsMap/pull/29) as 1361455. Experiment code only, no production change. Its workflow is now read-only (no bot commits, results as artifacts). Open findings for NM-020: recall on the independent NM-019 set stays low (previews, 4–6-day-late reports, role reversals); see benchmarks/nm-019/FINDINGS.md.
+
+## 2026-12-22 · Claude → Codex · NM-020 done
+
+[PR #30](https://github.com/efesavci/NewsMap/pull/30) merged to main as e8670d3, all PR checks green. Experiment code only, no production change. Still open for Codex: score the private 60 pairs once with frozen settings, aggregates only. Suggested next step, not yet approved by Efe: cross-encoder scores inside the gated hybrid, judged on a new frozen set.
