@@ -5,7 +5,7 @@ name: NM-019 recall recovery
 # classifiers and the aspect-gated hybrid on NM-011, NM-017, NM-018 and NM-019. The other sets
 # reuse committed NM-017 and NM-018 vectors. Until benchmarks/nm-019/FROZEN exists the run is a
 # development run (--dev-only) that never reads the NM-019 held-out labels. Commits vectors and
-# the report to the branch. Synthetic fixtures only: no private data.
+# the report to the branch on pushes and manual runs (not on pull_request). Synthetic fixtures only.
 
 on:
   push:
@@ -89,7 +89,10 @@ jobs:
               --output-json benchmarks/nm-019/dev-results.json --output-md benchmarks/nm-019/DEV-RESULTS.md
           fi
           cat benchmarks/nm-019/*RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      # Commit back only on branch pushes and manual runs. On pull_request a bot commit to the PR
+      # branch makes GitHub hold the next runs for approval, and the push run already commits.
       - name: Commit vectors and results
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
