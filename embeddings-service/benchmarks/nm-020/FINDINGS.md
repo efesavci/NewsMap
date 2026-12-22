@@ -106,7 +106,7 @@ Each row is tuned again by the same rule, so rows sit at different thresholds. D
 - **HLGD:** 41 added, about one in four of the pairs it joins, from only two story timelines where every pair is on one
   running topic. Headlines alone rarely say which development they mean.
 - **Already in production:** on the real-news set the first pass makes 11 false pairs of its own. It joins separate Russian
-  strikes on Ukraine up to 13 days apart, because their headlines share words, and joins a minister's reaction to the
+  strikes on Ukraine up to 12 days apart, because their headlines share words, and joins a minister's reaction to the
   train derailment itself. The second pass cannot undo these, and in replay it adds to one (9 to 12 false merge pairs).
   The private sample's 100% precision may not hold for serial events.
 
