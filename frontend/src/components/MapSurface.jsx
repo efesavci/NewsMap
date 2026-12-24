@@ -1,10 +1,29 @@
-import { PureComponent, lazy, Suspense } from 'react';
+import { PureComponent, lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import './MapSurface.css';
 
 const NewsGlobe = lazy(() => import('./NewsGlobe'));
 const CanvasGlobe = lazy(() => import('./CanvasGlobe'));
 
 function FlatMap({ hotspots, onSelectHotspot }) {
+  const [zoom, setZoom] = useState(1);
+  const viewport = useRef(null);
+  const center = useRef([0.5, 0.5]);
+
+  function changeZoom(next) {
+    const view = viewport.current;
+    center.current = [
+      (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth,
+      (view.scrollTop + view.clientHeight / 2) / view.scrollHeight,
+    ];
+    setZoom(next);
+  }
+
+  useLayoutEffect(() => {
+    const view = viewport.current;
+    view.scrollLeft = center.current[0] * view.scrollWidth - view.clientWidth / 2;
+    view.scrollTop = center.current[1] * view.scrollHeight - view.clientHeight / 2;
+  }, [zoom]);
+
   const groups = new Map();
   for (const story of hotspots) {
     const key = story.lat + '/' + story.lon;
@@ -12,7 +31,8 @@ function FlatMap({ hotspots, onSelectHotspot }) {
     groups.get(key).push(story);
   }
   return <section className="flat-atlas" aria-label="World map">
-    <div>
+    <div className="atlas-window" ref={viewport} tabIndex={0} role="region" aria-label="Scroll to explore the map">
+    <div className="atlas-sheet" style={{'--zoom': zoom}}>
       <img src="/borders.png" alt="World borders" />
       {Array.from(groups, ([key, stories]) => {
         const first = stories[0];
@@ -24,7 +44,15 @@ function FlatMap({ hotspots, onSelectHotspot }) {
         </button>;
       })}
     </div>
-    <a href="?map=3d">2D map · Try globe</a>
+    </div>
+    <div className="atlas-controls" role="group" aria-label="Map controls">
+      <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => changeZoom(zoom / 2)}>−</button>
+      <button aria-label="Reset map" disabled={zoom === 1} onClick={() => changeZoom(1)}>
+        <span aria-live="polite">{zoom}×</span>
+      </button>
+      <button aria-label="Zoom in" disabled={zoom === 8} onClick={() => changeZoom(zoom * 2)}>+</button>
+      <a href="?map=3d">Try globe</a>
+    </div>
   </section>;
 }
 
