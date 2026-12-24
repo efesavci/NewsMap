@@ -1,7 +1,7 @@
 .flat-atlas,.map-progress{position:absolute;inset:0;display:grid;place-content:center;color:#ddd}
 .atlas-window {
   position: absolute;
-  inset: 100px 0 165px;
+  inset: 100px 0 174px;
   overflow: auto;
   overscroll-behavior: contain;
   display: flex;
@@ -16,7 +16,7 @@
 }
 .atlas-controls {
   position: absolute;
-  bottom: 112px;
+  bottom: 120px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -48,11 +48,18 @@
 .atlas-controls button:disabled { opacity: .5; cursor: default; }
 .atlas-controls :enabled:hover, .atlas-controls a:hover { background: #324249; }
 @media (max-width: 650px) {
-  .atlas-window { top: min(32dvh, 220px); }
+  .app-container:has(.flat-atlas) .app-header {
+    max-height: min(42dvh, 330px);
+    overflow-y: auto;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+  }
+  .app-container:has(.flat-atlas) .app-header > * { flex-shrink: 0; }
+  .atlas-window { top: min(calc(42dvh + 24px), 354px); }
 }
 @media (max-height: 500px) {
-  .atlas-window { top: 76px; bottom: 95px; }
-  .atlas-controls { left: auto; right: 8px; bottom: 96px; transform: none; }
+  .atlas-window { top: 76px; bottom: 116px; left: min(36vw, 240px); }
+  .atlas-controls { left: auto; right: 8px; bottom: 120px; transform: none; }
 }
 .flat-atlas img{width:100%;height:100%;display:block}
 .atlas-sheet button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#f27d5f;color:#111;min-width:16px;height:16px;border:1px solid #101519;cursor:pointer;font:11px monospace}
