@@ -1,9 +1,70 @@
 .flat-atlas,.map-progress{position:absolute;inset:0;display:grid;place-content:center;color:#ddd}
-.flat-atlas>div{position:relative;width:min(96vw,142vh);aspect-ratio:2}
+.atlas-window {
+  position: absolute;
+  inset: 100px 0 174px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  padding: 14px;
+}
+.atlas-sheet {
+  position: relative;
+  flex: none;
+  width: calc(min(100%, max(300px, 200dvh - 590px)) * var(--zoom));
+  aspect-ratio: 2;
+  margin: auto;
+}
+.atlas-controls {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  border: 1px solid #495359;
+  border-radius: 14px;
+  background: #17212a;
+  overflow: hidden;
+  z-index: 5;
+}
+.atlas-controls :is(button, a) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  color: #eee9df;
+  background: transparent;
+  cursor: pointer;
+  font: 18px system-ui;
+  outline-offset: -4px;
+}
+.atlas-controls a {
+  white-space: nowrap;
+  padding: 0 14px;
+  border-left: 1px solid #495359;
+  font-size: 13px;
+  text-decoration: none;
+}
+.atlas-controls button:disabled { opacity: .5; cursor: default; }
+.atlas-controls :enabled:hover, .atlas-controls a:hover { background: #324249; }
+@media (max-width: 650px) {
+  .app-container:has(.flat-atlas) .app-header {
+    max-height: min(42dvh, 330px);
+    overflow-y: auto;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+  }
+  .app-container:has(.flat-atlas) .app-header > * { flex-shrink: 0; }
+  .atlas-window { top: min(calc(42dvh + 24px), 354px); }
+}
+@media (max-height: 500px) {
+  .atlas-window { top: 76px; bottom: 116px; left: min(36vw, 240px); }
+  .atlas-controls { left: auto; right: 8px; bottom: 120px; transform: none; }
+}
 .flat-atlas img{width:100%;height:100%;display:block}
-.flat-atlas button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#f27d5f;color:#111;min-width:16px;height:16px;border:1px solid #101519;cursor:pointer;font:11px monospace}
-.flat-atlas a,.map-switch{position:absolute;right:20px;bottom:40px;color:#ddd;font-size:12px;z-index:5}
-@media(max-width:650px){.flat-atlas>div{margin-top:24vh}.flat-atlas a,.map-switch{bottom:105px}}
+.atlas-sheet button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#f27d5f;color:#111;min-width:16px;height:16px;border:1px solid #101519;cursor:pointer;font:11px monospace}
+.map-switch{position:absolute;right:20px;bottom:40px;color:#ddd;font-size:12px;z-index:5}
+@media(max-width:650px){.map-switch{bottom:105px}}
 .sphere-stage{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 .sphere{position:relative;width:min(78vh,83vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 42px #829eac33,inset 0 0 3px #a0b7bc;background:radial-gradient(circle at 38% 30%,#243644,#101921 58%,#0b1118 80%)}
 .sphere svg{width:100%;height:100%;touch-action:none;cursor:grab;border-radius:50%}
