@@ -62,3 +62,7 @@ Claim MapSurface.jsx and MapSurface.css for 2D zoom, pan and reset controls.
 ## 2026-12-24 · Codex · NM-025 in progress
 
 Claim frontend/src/components/Brief.jsx for multi-term search across sources, places and headlines and a filter reset.
+
+## 2026-12-24 · Codex · NM-025 review
+
+[#34](https://github.com/efesavci/NewsMap/pull/34) · Six search cases passed. Check cross-field queries and reset in archive preview.
