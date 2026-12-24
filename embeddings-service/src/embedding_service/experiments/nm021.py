@@ -263,15 +263,29 @@ def freeze(args) -> None:
     print(f"Candidate: {name} ({why})")
 
 
-def frozen_rows(frozen: dict, tuning: dict[str, Data], names=None) -> dict[str, tuple[Row, HybridParams, float]]:
-    out = {}
-    for name in names or frozen["rows"]:
-        entry = frozen["rows"][name]
-        row = fit_row(*name.split(" | "), tuning)
-        if not np.allclose(row.weights(), entry["weights"], atol=1e-3):      # platforms differ in the last digits
-            raise SystemExit(f"{name}: refitted coefficients differ from frozen.json")
-        out[name] = (row, HybridParams(**entry["params"]), entry["gate"])
-    return out
+class FrozenRow:
+    """A row as frozen: probabilities come from the committed weights, nothing is refitted."""
+
+    def __init__(self, name: str, weights: list[float]) -> None:
+        self.name, self.columns = name, row_columns(name.split(" | ")[1])
+        n = len(self.columns)
+        values = np.array(weights)
+        self.mean, self.scale = values[:n], values[n:2 * n]
+        self.coef, self.intercept = values[2 * n:-3].reshape(3, n), values[-3:]
+
+    def proba(self, name: str, data: Data) -> np.ndarray:
+        x = np.column_stack([data.table[c] for c in self.columns])
+        z = (x - self.mean) / self.scale @ self.coef.T + self.intercept
+        e = np.exp(z - z.max(axis=1, keepdims=True))
+        return e / e.sum(axis=1, keepdims=True)
+
+    def same(self, name: str, data: Data) -> np.ndarray:
+        return nm017.same_matrix(len(data.fixture.articles), data.pairs, self.proba(name, data))
+
+
+def frozen_rows(frozen: dict, names=None) -> dict[str, tuple[FrozenRow, HybridParams, float]]:
+    return {n: (FrozenRow(n, frozen["rows"][n]["weights"]), HybridParams(**frozen["rows"][n]["params"]), frozen["rows"][n]["gate"])
+            for n in names or frozen["rows"]}
 
 
 # --- replay --------------------------------------------------------------------------------------------
@@ -290,7 +304,7 @@ class CountingHybrid(nm017.AspectGatedHybrid):
         return failed
 
 
-def replay(row: Row, params: HybridParams, gate: float, name: str, d: Data) -> tuple[dict[str, str], set]:
+def replay(row: Row | FrozenRow, params: HybridParams, gate: float, name: str, d: Data) -> tuple[dict[str, str], set]:
     run = CountingHybrid(d.fixture.articles, d.general, params, row.same(name, d), gate)
     return run.run(), run.read
 
@@ -354,7 +368,7 @@ def runtime(args) -> None:
     """NM-019's own steps against the cross-encoder calls the gate asks for, on the fresh set."""
     frozen = require_frozen()
     names = [frozen["baseline"], frozen["candidate"]]
-    rows = frozen_rows(frozen, tuning_data(), names)
+    rows = frozen_rows(frozen, names)
     args.work_dir.mkdir(parents=True, exist_ok=True)
     began = time.perf_counter()
     fixture = load(("fresh",))["fresh"]
@@ -384,7 +398,7 @@ def runtime(args) -> None:
 
 def evaluate(args) -> None:
     frozen = require_frozen()
-    rows = frozen_rows(frozen, tuning_data())
+    rows = frozen_rows(frozen)
     held = {n: build(n, f, "heldout") for n, f in load(HELDOUT).items()}
     results: dict = {"candidate": frozen["candidate"], "baseline": frozen["baseline"], "rows": {}, "slices": {}, "pairs": {},
                      "fixtures": {n: {"articles": len(d.fixture.articles), "same": int((d.y == 2).sum())} for n, d in held.items()}}

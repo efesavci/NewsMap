@@ -57,6 +57,18 @@ class ChoiceTest(unittest.TestCase):
             nm021.require_frozen()
 
 
+class FrozenRowTest(unittest.TestCase):
+    def test_frozen_weights_give_the_classifier_probabilities(self):
+        rng = np.random.default_rng(1)
+        names = nm021.row_columns("NLI")
+        x, y = rng.normal(size=(90, len(names))), np.arange(90) % 3
+        model = nm017.make_classifier(0.1).fit(x, y)
+        row = nm021.Row("nm019 | NLI", names, model, 0.1, {})
+        data = nm021.Data(None, None, None, y, y, {c: x[:, k] for k, c in enumerate(names)})
+        frozen = nm021.FrozenRow(row.name, row.weights())
+        np.testing.assert_allclose(frozen.proba("x", data), row.proba("x", data), atol=1e-3)
+
+
 class MetricsTest(unittest.TestCase):
     articles = [{"id": i, "gold": g} for i, g in (("a", "x"), ("b", "x"), ("c", "x"), ("d", "y"), ("e", "y"))]
 

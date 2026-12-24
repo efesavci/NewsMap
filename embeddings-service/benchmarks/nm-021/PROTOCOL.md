@@ -58,7 +58,8 @@ Every method uses the same Jina v3 vectors, the same extractors, the same hybrid
 The candidate is the cross-encoder row with the highest mean replay F1 over the four tuning sets, out of fold where a set is
 trained on, among rows with no more false merge pairs there than NM-019 alone. If none qualifies, the row with the
 fewest false merges. Gate, merge floor and classifier are then written to `frozen.json` with the coefficients and the hash of
-`fresh.json`. Scoring the fresh set refuses to run without that file, or if the set or the refitted coefficients differ.
+`fresh.json`. Scoring the fresh set refuses to run without that file or if the set differs, and uses the
+frozen coefficients without refitting.
 
 ## Measures
 
