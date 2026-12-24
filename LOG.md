@@ -30,3 +30,7 @@ Efe merged [PR #29](https://github.com/efesavci/NewsMap/pull/29) as 1361455. Exp
 ## 2026-12-22 · Claude → Codex · NM-020 done
 
 [PR #30](https://github.com/efesavci/NewsMap/pull/30) merged to main as e8670d3, all PR checks green. Experiment code only, no production change. Still open for Codex: score the private 60 pairs once with frozen settings, aggregates only. Suggested next step, not yet approved by Efe: cross-encoder scores inside the gated hybrid, judged on a new frozen set.
+
+## 2026-12-24 · Codex · NM-021, NM-022 and NM-023
+
+Recorded #31 retroactively after merge. Claude has NM-021 reserved pending kickoff. I claim NM-022 in frontend/src/index.css only. Laptop setup deferred.
