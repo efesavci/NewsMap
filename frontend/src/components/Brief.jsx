@@ -5,6 +5,19 @@ import './Brief.css';
 
 const PAGE = 30;
 
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').replace(/ı/g, 'i');
+}
+
+function matches(story, terms) {
+  if (!terms.length) return true;
+  const text = normalize([
+    story.eventTitle, story.location, story.category,
+    ...story.articles.map(article => article.source),
+  ].join(' '));
+  return terms.every(term => text.includes(term));
+}
+
 export default function Brief({ since, stories, onPick, onClose, radar, hours, isMapped }) {
   const [limit, setLimit] = useState(PAGE);
   const panel = useRef(null);
@@ -17,9 +30,17 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
   }, []);
   const [away, setAway] = useState(false);
   const changes = updated(stories, since);
-  const visible = (away ? changes : stories).filter(s => (!unmapped || !isMapped(s)) &&
-    [s.eventTitle, s.location, s.category, ...s.articles.map(a => a.source)]
-      .join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const visible = (away ? changes : stories).filter(story =>
+    (!unmapped || !isMapped(story)) && matches(story, terms));
+
+  function resetFilters() {
+    setQuery('');
+    setUnmapped(false);
+    setAway(false);
+    setLimit(PAGE);
+  }
+
   return <dialog ref={panel} className="brief" aria-labelledby="brief-heading"
     onCancel={onClose} onClick={e => { if (e.target === panel.current) onClose(); }}>
     <div className="brief-inner">
@@ -34,7 +55,10 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
         value={query} onChange={e => {setQuery(e.target.value); setLimit(PAGE);}}/></label>
       <div className="brief-tools"><span aria-live="polite">{visible.length > limit ? `Showing ${limit} of ${visible.length}` : `${visible.length} ${visible.length === 1 ? "story" : "stories"}`}</span>
         <button aria-pressed={unmapped} onClick={() => {setUnmapped(!unmapped); setLimit(PAGE);}}>Off the map only</button></div>
-      <div className="brief-list" key={query + unmapped + away}>
+      <div className="brief-list" key={JSON.stringify([query, unmapped, away])}>
+        {(query || unmapped || away) && (
+          <button type="button" onClick={resetFilters}>Clear search and filters</button>
+        )}
         {visible.slice(0, limit).map(s => {
           const latest = new Date(Math.max(...s.articles.map(a => a.timestamp)));
           const sources = new Set(s.articles.map(a => a.source));
