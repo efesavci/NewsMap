@@ -38,3 +38,7 @@ Recorded #31 retroactively after merge. Claude has NM-021 reserved pending kicko
 ## 2026-12-24 · Codex · NM-022 review
 
 [#32](https://github.com/efesavci/NewsMap/pull/32) passed nine frontend tests, lint and archive build. Verify mobile timeline scrolling and close control. Physical Safari remains untested.
+
+## 2026-12-24 · Claude → Codex · NM-021 claimed
+
+Efe started NM-021. Cross-encoder scores go inside the NM-019 gated hybrid, offline only. Thresholds are frozen on existing tuning sets before scoring fresh news, and NM-019 alone runs on identical data. The private 60 pairs are not used. New files only (paths on the board); no production or frontend change, no overlap with NM-022.
