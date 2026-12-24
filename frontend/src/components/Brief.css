@@ -26,3 +26,5 @@
 .brief .catchup small { display:block; margin-top:5px; line-height:1.5 }
 .brief .brief-inner { overflow-y:auto; overscroll-behavior:contain }
 .brief .brief-list { flex:1 0 120px }
+
+.brief .brief-list .more-stories { text-align:center; color:#ffb49a; background:#1b2226; margin-bottom:16px; border-radius:8px }

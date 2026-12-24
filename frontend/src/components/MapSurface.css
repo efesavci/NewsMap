@@ -13,3 +13,6 @@
 .map-switch button{cursor:pointer;background:#17212a;color:#eee9df;padding:7px 12px;border:1px solid #495359}
 .map-switch a{margin-left:8px;color:inherit}
 @media(max-width:650px){.sphere-stage{padding-top:20vh}}
+
+.map-progress { text-align:center; gap:14px }
+.map-progress button { background:#192225; color:#f6c1ac; padding:12px 18px; border:1px solid #495757; border-radius:8px; cursor:pointer }

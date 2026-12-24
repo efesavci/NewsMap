@@ -1,8 +1,8 @@
-import { Component } from 'react';
-import CanvasGlobe from './CanvasGlobe';
+import { PureComponent, lazy, Suspense } from 'react';
 import './MapSurface.css';
 
-import NewsGlobe from './NewsGlobe';
+const NewsGlobe = lazy(() => import('./NewsGlobe'));
+const CanvasGlobe = lazy(() => import('./CanvasGlobe'));
 
 function FlatMap({ hotspots, onSelectHotspot }) {
   const groups = new Map();
@@ -28,14 +28,20 @@ function FlatMap({ hotspots, onSelectHotspot }) {
   </section>;
 }
 
-export default class MapSurface extends Component {
+export default class MapSurface extends PureComponent {
   mode = this.props.preferredMode;
   state = {flat: this.mode === '2d', canvas: this.mode === 'canvas'};
   useFlat = () => this.setState({flat:true});
   static getDerivedStateFromError() { return {flat:true}; }
   render() {
     if (this.state.flat) return <FlatMap {...this.props} />;
-    if (this.state.canvas) return <CanvasGlobe {...this.props} onUnavailable={this.useFlat}/>;
-    return <NewsGlobe {...this.props} />;
+    return <Suspense fallback={
+      <div className="map-progress" role="status">
+        Loading globe…
+        <button onClick={this.useFlat}>Use flat map</button>
+      </div>
+    }>
+      {this.state.canvas ? <CanvasGlobe {...this.props} onUnavailable={this.useFlat}/> : <NewsGlobe {...this.props} />}
+    </Suspense>;
   }
 }
