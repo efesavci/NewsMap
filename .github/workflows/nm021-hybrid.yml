@@ -22,7 +22,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: nm021-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
@@ -64,10 +63,8 @@ jobs:
         if: steps.phase.outputs.phase != 'none'
         env:
           HF_HUB_DISABLE_PROGRESS_BARS: '1'
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # Temporary: reuse the scores of run 51638465872, which finished scoring and then stopped in the timing step.
-          gh run download 51638465872 -R ${{ github.repository }} -n nm021-51638465872 -D /tmp/finished && cp /tmp/finished/scores/* benchmarks/nm-021/scores/
+          python -m embedding_service.experiments.nm021 score ${{ steps.phase.outputs.phase == 'heldout' && '--heldout' || '' }}
           ${{ steps.phase.outputs.phase == 'heldout' && 'python -m embedding_service.experiments.nm021 runtime' || 'true' }} || failed=1      # still hand the scores back
           pip freeze > benchmarks/nm-021/scores/pip-freeze-ci.txt
           echo "BEGIN-SCORES"; tar -C benchmarks/nm-021 -cJ scores | base64 -w 4000; echo "END-SCORES"

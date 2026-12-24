@@ -10,7 +10,7 @@ cloudpathlib==0.26.0
 confection==1.3.4
 cymem==2.0.16
 einops==0.8.1
--e git+https://github.com/efesavci/NewsMap@21ed2ab9bf50d162181fc937cb77aba9936f9310#egg=embedding_service&subdirectory=embeddings-service
+-e git+https://github.com/efesavci/NewsMap@6613ca640138b0c18cdd87ea851b5d068e8d8376#egg=embedding_service&subdirectory=embeddings-service
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
 filelock==4.6.1
 fsspec==2026.9.0
