@@ -1756,3 +1756,56 @@ body {
 .area-follow select, .remove-area { color:#eee9df; background:#1b2226; border:1px solid #53615e; padding:8px; border-radius:8px; min-height:44px; font-size:16px }
 .remove-area { cursor:pointer; font-size:13px; margin-bottom:12px }
 .coverage-note { border-left:2px solid #806458; padding-left:10px }
+
+/* One scroll area keeps the timeline reachable even with a long headline. */
+@media (max-width: 650px), (max-height: 500px) {
+  .app-container .sidebar.open {
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .app-container .sidebar-header {
+    padding: 18px 16px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .app-container .sidebar-header > div { flex: 1; min-width: 0; }
+  .app-container .sidebar-title { font-size: 1.2rem; }
+  .app-container .sidebar-content { overflow: visible; padding: 18px 16px 32px; }
+  .app-container .sidebar .close-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    color: var(--desk-paper);
+    border-color: var(--desk-line);
+  }
+
+  .app-container .sidebar :is(.event-actions, .match-review, .timeline-card) button {
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    font-size: .8125rem;
+    white-space: normal;
+  }
+
+  .app-container .sidebar :is(.match-review, .timeline-topline, .article-meta, .match-evidence) {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .app-container .sidebar :is(.event-location, .article-meta, .timeline-topline, .timeline-topline time, .match-review) {
+    font-size: .75rem;
+    color: #adb2ad;
+  }
+
+  .app-container .event-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app-container .event-stat { padding: 10px 6px; }
+  .app-container .timeline-card { padding: 12px; }
+  .app-container .timeline-card .article-title { font-size: 1rem; line-height: 1.4; }
+}
