@@ -50,3 +50,7 @@ Merged #32 at 839379e after green CI and main and overlap checks. Verified timel
 ## 2026-12-24 · Codex · NM-024 in progress
 
 Claim MapSurface.jsx and MapSurface.css for 2D zoom, pan and reset controls.
+
+## 2026-12-24 · Codex · NM-024 review
+
+[#33](https://github.com/efesavci/NewsMap/pull/33) · Lint, nine tests and archive build passed. Check zoom, reset and marker selection on mobile.
