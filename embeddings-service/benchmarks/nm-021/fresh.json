@@ -1,0 +1,1159 @@
+{
+ "description": "NM-021 fresh held-out set. Public reports of 7 November to 14 December 2026. The event label of each report is the Wikipedia event article (or the paragraph on one attack) whose editors cited it. See PROTOCOL.md.",
+ "events": [
+  {
+   "key": "elayyat-train",
+   "family": "elayyat",
+   "tags": [
+    "elayyat"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_El_Ayyat_train_collision",
+   "labelScope": "page",
+   "startDate": "2026-11-08",
+   "articles": [
+    {
+     "id": "w-elayyat-train-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Collision between 2 trains in Egypt kills 7 and injures more than 100",
+     "excerpt": "",
+     "url": "https://apnews.com/article/egypt-train-crash-giza-collision-cairo-injuries-4ad591268ce015d85ae302e22185b235"
+    },
+    {
+     "id": "w-elayyat-train-2",
+     "source": "thisisthecoast.co.uk",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Seven dead and 114 injured in train crash near Cairo",
+     "excerpt": "At least seven people have died and more than 100 have been left injured in a major train crash south of Cairo. Authorities said one train heading from Giza to Fayoum hit the rear of a Cairo-to-Aswan train.",
+     "url": "https://www.thisisthecoast.co.uk/news/world-news/seven-dead-and-114-injured-in-train-crash-near-cairo/"
+    },
+    {
+     "id": "w-elayyat-train-3",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-11-08T16:37:20Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Train crash kills seven, injures dozens near Egypt's Cairo city",
+     "excerpt": "At least seven people have been killed and more than 125 injured in a crash on Cairo's outskirts in Giza province, per Egypt's Health Ministry. A Giza-to-Fayoum train hit the back of an Aswan-bound train, which derailed onto a countryside road in al-Ayyat.",
+     "url": "https://www.aljazeera.com/news/2026/11/8/train-crash-kills-four-injures-dozens-near-egypts-cairo-city"
+    },
+    {
+     "id": "w-elayyat-train-4",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Collision of two trains in Egypt kills at least seven",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/nov/08/egypt-two-trains-deadly-collision"
+    },
+    {
+     "id": "w-elayyat-train-5",
+     "source": "news.sky.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Seven dead and 114 injured in train crash near Cairo",
+     "excerpt": "",
+     "url": "https://news.sky.com/story/four-dead-and-88-injured-in-train-crash-near-cairo-13609748"
+    },
+    {
+     "id": "w-elayyat-train-6",
+     "source": "punchng.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Train collision in Egypt kills four, injures 88",
+     "excerpt": "",
+     "url": "https://punchng.com/train-collision-in-egypt-kills-four-injures-88/"
+    },
+    {
+     "id": "w-elayyat-train-7",
+     "source": "arabnews.com",
+     "publishedAt": "2026-11-08T17:25:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Saudi Arabia expresses condolences after fatal train collision in Egypt",
+     "excerpt": "Saudi Arabia's Ministry of Foreign Affairs offered its deepest condolences. It expressed the Kingdom's solidarity with the government and people of Egypt.",
+     "url": "https://www.arabnews.com/saudi-arabia/saudi-arabia-expresses-condolences-after-fatal-train-collision-in-egypt-3010549",
+     "sideStory": "reaction by a third country"
+    }
+   ]
+  },
+  {
+   "key": "krakow-shooting",
+   "family": "krakow",
+   "tags": [
+    "krakow"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Krak%C3%B3w_shooting",
+   "labelScope": "page",
+   "startDate": "2026-11-07",
+   "articles": [
+    {
+     "id": "w-krakow-shooting-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Polish gunman who killed 6 people in Krakow has 'ultranationalistic' views, authorities say",
+     "excerpt": "",
+     "url": "https://apnews.com/article/poland-shooting-krakow-market-dead-076b972f107df14a1f71e12a74d4d8e5"
+    },
+    {
+     "id": "w-krakow-shooting-2",
+     "source": "lasicilia.it",
+     "publishedAt": "2026-11-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Mass shooting in downtown Krakow: what we know about the 24-year-old in camouflage who opened fire with an AR-15",
+     "excerpt": "",
+     "url": "https://en.lasicilia.it/news/italy-world/3088381/mass-shooting-in-downtown-krakow-what-we-know-about-the-24-year-old-in-camouflage-who-opened-fire-with-an-ar-15.html"
+    },
+    {
+     "id": "w-krakow-shooting-3",
+     "source": "burgasmedia.com",
+     "publishedAt": "2026-11-08T06:29:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Six killed in shooting in central Krakow, Poland declares two days of mourning",
+     "excerpt": "Six people died after a 24-year-old man opened fire on random people in Krakow's Main Market Square. The gunman was wounded and detained.",
+     "url": "https://burgasmedia.com/news/strelba-v-centara-na-krakov-shestima-ubiti-polsha-obyavi-dva-dni-traur?lang=en"
+    },
+    {
+     "id": "w-krakow-shooting-4",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Five killed in shooting in main square of Polish city of Krakow, police say",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/europe/two-kiled-least-10-injured-shooting-polish-city-krakow-tvn24-reports-2026-11-07/"
+    },
+    {
+     "id": "w-krakow-shooting-5",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-11-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know so far after Krakow gun attack",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/cmd7q15drwgeo"
+    },
+    {
+     "id": "w-krakow-shooting-6",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What to know about the shooting in the Polish city of Krakow that killed 6 people",
+     "excerpt": "",
+     "url": "https://apnews.com/article/poland-krakow-shooting-dead-guns-7f0f816ff970e37557130bd74fd92939"
+    },
+    {
+     "id": "w-krakow-shooting-7",
+     "source": "cnn.com",
+     "publishedAt": "2026-11-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Poland stunned as suspect with far-right views kills 6 in Kraków mass shooting",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/11/07/europe/krakow-shooting-poland-killed-intl"
+    }
+   ]
+  },
+  {
+   "key": "giza-tanker",
+   "family": "giza-tanker",
+   "tags": [
+    "giza-tanker"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Giza_fuel_tanker_explosion",
+   "labelScope": "page",
+   "startDate": "2026-11-25",
+   "articles": [
+    {
+     "id": "w-giza-tanker-1",
+     "source": "bloomberg.com",
+     "publishedAt": "2026-11-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Egypt Road Accident Kills at Least 31 in Greater Cairo",
+     "excerpt": "",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-25/egypt-road-accident-kills-at-least-30-in-greater-cairo"
+    },
+    {
+     "id": "w-giza-tanker-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-11-26T21:08:44Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "Egypt detains driver over Cairo fuel tanker fire that killed 31",
+     "excerpt": "Prosecutors in Egypt have ordered the detention of a 21-year-old driver suspected of causing a collision on Wednesday.",
+     "url": "https://www.aljazeera.com/news/2026/11/26/egypt-detains-driver-over-cairo-fuel-tanker-fire-that-killed-31"
+    },
+    {
+     "id": "w-giza-tanker-3",
+     "source": "bnonews.com",
+     "publishedAt": "2026-11-26T00:23:41Z",
+     "timeKnown": true,
+     "leadKind": "quoted",
+     "title": "Fuel truck explosion kills 31 on highway near Cairo, Egypt",
+     "excerpt": "A fuel truck caught fire and exploded on a highway near Cairo, Egypt, killing 31 people and injuring 21 others, according to Egypt's health ministry. The flames spread to nearby cars and minibuses.",
+     "url": "https://bnonews.com/index.php/2026/11/fuel-truck-explosion-kills-31-on-highway-near-cairo-egypt/"
+    },
+    {
+     "id": "w-giza-tanker-4",
+     "source": "cnn.com",
+     "publishedAt": "2026-11-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 31 killed in fuel tanker fire near Cairo, Egyptian authorities say",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/11/25/middleeast/cairo-egypt-tanker-fire-latam-intl"
+    },
+    {
+     "id": "w-giza-tanker-5",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Thirty-one killed in massive fire as fuel tanker crashes on Cairo highway",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cqy7rn30v314o"
+    },
+    {
+     "id": "w-giza-tanker-6",
+     "source": "thenationalnews.com",
+     "publishedAt": "2026-11-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "At least 30 killed after tanker explosion in Cairo",
+     "excerpt": "At least 31 people were killed and 25 injured when a fuel tanker overturned and caught fire on Cairo's busy ring road. The fire erupted on Wednesday above a tunnel in Al Warraq district of Giza, on the western bank of the Nile.",
+     "url": "https://www.thenationalnews.com/news/mena/2026/11/25/at-least-21-killed-after-tanker-explosion-near-cairo/"
+    },
+    {
+     "id": "w-giza-tanker-7",
+     "source": "mezha.net",
+     "publishedAt": "2026-11-25T18:47:00Z",
+     "timeKnown": true,
+     "leadKind": "truncated",
+     "title": "At least 21 killed, 15 injured in Egypt tanker fire, Health Ministry says",
+     "excerpt": "At least 21 people were killed and 15 injured Wednesday in a fire involving a tanker truck.",
+     "url": "https://mezha.net/eng/news/mezha-5eb2d9412c29b9980d93781a_at_least_21/"
+    },
+    {
+     "id": "w-giza-tanker-8",
+     "source": "gulfnews.com",
+     "publishedAt": "2026-11-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Death toll rises to 30 in Egypt Ring Road tanker fire",
+     "excerpt": "The death toll of the fuel tanker fire on Cairo's Ring Road in the Al Warraq area of Giza Governorate rose to 30, according to the Health Ministry and local media, and is expected to climb further.",
+     "url": "https://gulfnews.com/world/mena/death-toll-rises-to-30-in-egypt-ring-road-tanker-fire-1.500761119"
+    }
+   ]
+  },
+  {
+   "key": "huining-quake",
+   "family": "huining",
+   "tags": [
+    "huining"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
+   "labelScope": "page",
+   "startDate": "2026-12-14",
+   "articles": [
+    {
+     "id": "w-huining-quake-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Earthquake in northwest China kills 39, trapping dozens",
+     "excerpt": "",
+     "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+    },
+    {
+     "id": "w-huining-quake-2",
+     "source": "people.cn",
+     "publishedAt": "2026-12-14T01:53:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "14 killed in 5.8-magnitude quake in China's Gansu, rescue underway",
+     "excerpt": "A magnitude 5.8 quake hit Huining County in Gansu, northwest China, early Monday, and officials counted 14 dead by 8:30 a.m. It struck at 5:13 a.m. at a shallow depth of 10 km, with witnesses reporting collapsed or damaged houses and people trapped.",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528948.html"
+    },
+    {
+     "id": "w-huining-quake-3",
+     "source": "news.cn",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "14 killed in 5.8-magnitude quake in China's Gansu, rescue underway",
+     "excerpt": "",
+     "url": "https://english.news.cn/20261214/849fce9820d54e2aa6de28947b6df89b/c.html"
+    },
+    {
+     "id": "w-huining-quake-4",
+     "source": "news.cn",
+     "publishedAt": "2026-12-14T07:32:45Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "China upgrades emergency response to Level II after deadly earthquake in NW China",
+     "excerpt": "Chinese authorities raised the national earthquake response from Level III to Level II, the second-highest tier, after a deadly quake hit a northwestern county. The State Council relief headquarters and the Ministry of Emergency Management made the decision together.",
+     "url": "https://english.news.cn/20261214/4ca49f65b34d4411b0eb9706eff14edf/c.html"
+    },
+    {
+     "id": "w-huining-quake-5",
+     "source": "apnews.com",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Strong earthquake in northwest China kills at least 39",
+     "excerpt": "",
+     "url": "https://apnews.com/article/china-earthquake-gansu-17c515ea2df9f7b137cbeb358d00471f"
+    },
+    {
+     "id": "w-huining-quake-6",
+     "source": "news.cn",
+     "publishedAt": "2026-12-14T08:07:30Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Death toll rises to 61 in 5.8-magnitude quake in northwest China, 121 injured",
+     "excerpt": "As of 1 p.m. Monday, local authorities reported 61 deaths from a 5.8-magnitude quake that hit Huining County in Gansu Province early that morning. Of those killed, 59 were in Gansu and two in neighboring Ningxia's Xiji County.",
+     "url": "https://english.news.cn/20261214/13d2541955274f65887782341cce2d5a/c.html"
+    },
+    {
+     "id": "w-huining-quake-7",
+     "source": "news.cn",
+     "publishedAt": "2026-12-14T15:55:45Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "China Focus: Relief efforts underway as deadly quake kills 62, injures 148 in northwest China",
+     "excerpt": "Rescuers in northwest China are working through freezing cold and snow on relief and resettlement after a magnitude 5.8 quake left 62 dead as of Monday afternoon. The quake hit at 5:13 a.m. Monday, about 10 km deep in Huining County, Gansu Province.",
+     "url": "https://english.news.cn/20261214/b7512a24c5cd43d89ebbc24bc99e420a/c.html"
+    }
+   ]
+  },
+  {
+   "key": "neworleans-ship",
+   "family": "neworleans",
+   "tags": [
+    "neworleans"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_New_Orleans_ship_collision",
+   "labelScope": "page",
+   "startDate": "2026-11-13",
+   "articles": [
+    {
+     "id": "w-neworleans-ship-1",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Rescue underway after a tanker collides with a New Orleans river boat",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/news/us-news/rescue-underway-oil-tanker-collides-new-orleans-river-boat-rcna609235"
+    },
+    {
+     "id": "w-neworleans-ship-2",
+     "source": "wdsu.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "A dozen taken to hospital after tanker collides with cruise ship on Mississippi River",
+     "excerpt": "",
+     "url": "https://www.wdsu.com/article/mississippi-river-boat-crash-new-orleans/74426309"
+    },
+    {
+     "id": "w-neworleans-ship-3",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New Orleans port sues to get control of tanker that crashed into cruise ship on Mississippi River",
+     "excerpt": "",
+     "url": "https://apnews.com/article/new-orleans-cruise-ship-tanker-crash-0c1cbee9c9b3f3103d84b8bb17b5073f",
+     "sideStory": "lawsuit the next day"
+    },
+    {
+     "id": "w-neworleans-ship-4",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'Miracle on Mississippi' - All passengers rescued after New Orleans cruise ship collision",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cw20xmy0m5yyo"
+    },
+    {
+     "id": "w-neworleans-ship-5",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "All passengers and crew on New Orleans cruise ship survive crash with tanker on Mississippi River",
+     "excerpt": "",
+     "url": "https://apnews.com/article/new-orleans-tanker-river-cruise-rescue-passengers-757bed7a70ceb72f0d7140143fe2a764"
+    },
+    {
+     "id": "w-neworleans-ship-6",
+     "source": "wdsu.com",
+     "publishedAt": "2026-11-13T21:06:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Current Mississippi River water temperatures could lead to hypothermia",
+     "excerpt": "The US Army Corps of Engineers reports the Mississippi River at New Orleans is currently 66°F. With 12 people reported in the water after a tanker hit a cruise ship there, the water is cold enough to cause hypothermia with prolonged exposure.",
+     "url": "https://www.wdsu.com/article/new-orleans-mississippi-river-water-temperatures-rescues/74426794",
+     "sideStory": "background on conditions"
+    },
+    {
+     "id": "w-neworleans-ship-7",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New Orleans port files $1m lawsuit over 'miracle on the Mississippi' tanker collision",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cwe89y2r5j20o",
+     "sideStory": "lawsuit the next day"
+    }
+   ]
+  },
+  {
+   "key": "brooklyn-collapse",
+   "family": "brooklyn",
+   "tags": [
+    "brooklyn"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_New_York_City_building_collapse",
+   "labelScope": "page",
+   "startDate": "2026-11-11",
+   "articles": [
+    {
+     "id": "w-brooklyn-collapse-1",
+     "source": "abcnews.com",
+     "publishedAt": "2026-11-13T01:10:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "8 dead, including 2 children, after building collapses in Brooklyn, New York",
+     "excerpt": "Eight people died, two of them children, and more than a dozen were hurt when a three-story building fell into an open construction site in Brooklyn. Firefighters and police spent almost a full day combing through debris in a dangerous search-and-rescue effort.",
+     "url": "https://abcnews.com/US/rescue-operations-underway-after-building-collapses-brooklyn-new/story?id=138059620"
+    },
+    {
+     "id": "w-brooklyn-collapse-2",
+     "source": "ny1.com",
+     "publishedAt": "2026-11-11T21:30:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "FDNY: 2 people dead, 4 critically injured in Brooklyn building collapse",
+     "excerpt": "The FDNY reported two dead, four critically injured, and over ten more hurt after a Wednesday Brooklyn building collapse. Shortly after 4 p.m., crews were dispatched to 2625 Bedford Ave. for a major technical rescue after reports of people trapped inside.",
+     "url": "https://ny1.com/nyc/all-boroughs/news/2026/11/11/people-trapped-in-collapsed-brooklyn-building--fdny-says"
+    },
+    {
+     "id": "w-brooklyn-collapse-3",
+     "source": "curbed.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "On the Scene at the Building Collapse on Flatbush Avenue",
+     "excerpt": "",
+     "url": "https://www.curbed.com/article/on-the-scene-at-the-collapse-at-1321-flatbush-avenue.html"
+    },
+    {
+     "id": "w-brooklyn-collapse-4",
+     "source": "usatoday.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "NYC building collapse cause under criminal investigation",
+     "excerpt": "",
+     "url": "https://www.usatoday.com/story/news/nation/2026/11/13/brooklyn-building-collapse-cause-updates/92755881007/"
+    },
+    {
+     "id": "w-brooklyn-collapse-5",
+     "source": "gothamist.com",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "FDNY ends search at Brooklyn building collapse: 6 adults, 2 children dead, 18 injured",
+     "excerpt": "",
+     "url": "https://gothamist.com/news/death-toll-from-brooklyn-building-collapse-continues-to-rise-amid-ongoing-search"
+    },
+    {
+     "id": "w-brooklyn-collapse-6",
+     "source": "npr.org",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Casualties continue to rise after Brooklyn building collapses",
+     "excerpt": "",
+     "url": "https://www.npr.org/sections/the-picture-show/2026/11/12/g-s1-153229/brooklyn-building-collapse-photos"
+    },
+    {
+     "id": "w-brooklyn-collapse-7",
+     "source": "nytimes.com",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "When Disaster Hit Next Door in Flatbush",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/11/14/nyregion/flatbush-building-collapse-neighbors.html",
+     "sideStory": "feature on neighbours"
+    },
+    {
+     "id": "w-brooklyn-collapse-8",
+     "source": "nytimes.com",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Brooklyn Building Collapse Victims: What We Know About the Eight People Killed",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/11/12/nyregion/brooklyn-building-collapse-victims.html"
+    }
+   ]
+  },
+  {
+   "key": "ocean-county-shootings",
+   "family": "ocean-county",
+   "tags": [
+    "ocean-county"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Ocean_County_shootings",
+   "labelScope": "page",
+   "startDate": "2026-12-01",
+   "articles": [
+    {
+     "id": "w-ocean-county-shootings-1",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New Jersey man kills his 2 children and a police officer in hourlong shooting spree across 3 towns",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/news/us-news/new-jersey-man-kills-2-children-police-officer-dies-gunfight-authoriti-rcna612370"
+    },
+    {
+     "id": "w-ocean-county-shootings-2",
+     "source": "6abc.com",
+     "publishedAt": "2026-12-02T10:30:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Officer, 2 children killed; suspect shot dead by police after shooting rampage in Ocean County",
+     "excerpt": "Four people, including two children and a police officer, died in a rampage across three Ocean County, New Jersey towns. The violence spanned Stafford, Barnegat, and Lacey townships, beginning late Tuesday and continuing into Wednesday.",
+     "url": "https://6abc.com/post/officer-shot-killed-barnegat-township-ocean-county-suspect-custody-police/20109809/"
+    },
+    {
+     "id": "w-ocean-county-shootings-3",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Officer, 2 children killed in Ocean County, New Jersey; suspect dead in police shootout, authorities say",
+     "excerpt": "Authorities said a man accused of killing two children and a Barnegat police officer died in a Wednesday shootout with police, tying together violent incidents across Ocean County since Tuesday night. Prosecutors identified him as 40-year-old Landy Acevedo-Rodriguez of Barnegat.",
+     "url": "https://www.cbsnews.com/philadelphia/news/officer-shot-barnegat-township-new-jersey/"
+    },
+    {
+     "id": "w-ocean-county-shootings-4",
+     "source": "nj.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Barnegat cop killed, 2 children killed in overnight shooting",
+     "excerpt": "",
+     "url": "https://www.nj.com/ocean/2026/12/police-officer-killed-2-people-wounded-in-overnight-route-9-shooting.html"
+    },
+    {
+     "id": "w-ocean-county-shootings-5",
+     "source": "nbcphiladelphia.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Timeline of NJ shootings that left 2 children, officer and gunman dead",
+     "excerpt": "A man accused of killing his two children and an officer was shot dead by police in Ocean County, New Jersey, early Wednesday. NBC10's Ted Greenberg reports on how the rampage unfolded, and Siobhan McGirl profiles the slain officer.",
+     "url": "https://www.nbcphiladelphia.com/news/local/timeline-of-nj-shootings-that-left-2-children-officer-and-gunman-dead/4506271/"
+    },
+    {
+     "id": "w-ocean-county-shootings-6",
+     "source": "abcnews.com",
+     "publishedAt": "2026-12-03T02:11:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "New Jersey officer killed in late-night shooting, authorities say",
+     "excerpt": "Early Wednesday in Barnegat Township, New Jersey, a police officer was fatally shot trying to stop a vehicle linked to a man suspected of killing two children and injuring two adults. Officer Evan Sands, a married father of two, was identified as the slain officer.",
+     "url": "https://abcnews.com/US/new-jersey-officer-killed-late-night-shooting-authorities/story?id=138593882"
+    },
+    {
+     "id": "w-ocean-county-shootings-7",
+     "source": "nytimes.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Officer and 2 Children Killed in New Jersey Shootings",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/12/02/nyregion/new-jersey-shootings-officer.html"
+    },
+    {
+     "id": "w-ocean-county-shootings-8",
+     "source": "nypost.com",
+     "publishedAt": "2026-12-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Disturbing details of NJ gunman's rampage that left his kids, cop dead emerge",
+     "excerpt": "",
+     "url": "https://nypost.com/2026/12/02/us-news/disturbing-details-of-nj-gunmans-rampage-that-left-his-kids-cop-dead-emerge/"
+    }
+   ]
+  },
+  {
+   "key": "chinakuri-mine",
+   "family": "chinakuri",
+   "tags": [
+    "chinakuri"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
+   "labelScope": "page",
+   "startDate": "2026-12-13",
+   "articles": [
+    {
+     "id": "w-chinakuri-mine-1",
+     "source": "ndtv.com",
+     "publishedAt": "2026-12-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Worker Killed, 60 Others Feared Trapped After Coal Mine Blast In Bengal",
+     "excerpt": "",
+     "url": "https://www.ndtv.com/india-news/at-least-60-workers-feared-trapped-after-blast-in-coal-mine-in-bengals-asansol-12458848"
+    },
+    {
+     "id": "w-chinakuri-mine-2",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-14T02:43:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "One dead, four injured in explosion at coal mine in West Bengal; 49 feared trapped",
+     "excerpt": "One worker was killed and four more were hurt in a major blast at the Chinakuri Number Three underground coal mine in Asansol, Paschim Bardhaman district, the previous evening. Up to 49 miners are believed to be stuck underground.",
+     "url": "https://newsonair.gov.in/one-dead-four-injured-in-explosion-at-coal-mine-in-west-bengal-49-feared-trapped/"
+    },
+    {
+     "id": "w-chinakuri-mine-3",
+     "source": "indiatoday.in",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bengal mine blast: Rescuers race to free 58 workers as anxious families wait outside",
+     "excerpt": "",
+     "url": "https://www.indiatoday.in/india/story/west-bengal-coal-mine-explosion-race-against-time-to-rescue-58-workers-families-allege-lapses-iaf-joins-search-operations-3060671-2026-12-14"
+    },
+    {
+     "id": "w-chinakuri-mine-4",
+     "source": "firstpost.com",
+     "publishedAt": "2026-12-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "West Bengal coal mine blast: Around 60 workers feared trapped, rescue teams rushed to Asansol site",
+     "excerpt": "",
+     "url": "https://www.firstpost.com/india/west-bengal-coal-mine-blast-around-60-workers-feared-trapped-rescue-teams-rushed-to-asansol-site-14066431.html"
+    },
+    {
+     "id": "w-chinakuri-mine-5",
+     "source": "indianexpress.com",
+     "publishedAt": "2026-12-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Over 70 workers feared trapped after coal mine blast in West Bengal's Asansol",
+     "excerpt": "",
+     "url": "https://indianexpress.com/article/cities/kolkata/bengal-mine-blast-workers-feared-trapped-coal-mine-blast-west-bengals-asansol-11004289/"
+    },
+    {
+     "id": "w-chinakuri-mine-6",
+     "source": "thehindu.com",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "PM Modi 'very concerned' over Bengal mine explosion, Centre assures all help: Minister",
+     "excerpt": "",
+     "url": "https://www.thehindu.com/news/national/west-bengal/pm-modi-very-concerned-over-bengal-mine-explosion-centre-assures-all-help-minister/article71812889.ece"
+    },
+    {
+     "id": "w-chinakuri-mine-7",
+     "source": "newindianexpress.com",
+     "publishedAt": "2026-12-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bengal coal mine blast: 51 trapped, two dead as rescue operations continue; two arrested for negligence",
+     "excerpt": "",
+     "url": "https://www.newindianexpress.com/states/west-bengal/2026/Dec/14/bengal-coal-mine-blast-51-trapped-two-dead-as-rescue-operations-continue-two-arrested-for-negligence"
+    }
+   ]
+  },
+  {
+   "key": "milwaukee-mosque",
+   "family": "milwaukee",
+   "tags": [
+    "milwaukee"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Milwaukee_mosque_shooting",
+   "labelScope": "page",
+   "startDate": "2026-12-11",
+   "articles": [
+    {
+     "id": "w-milwaukee-mosque-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-12-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about the deadly shooting at an Islamic centre in Milwaukee",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cjy5xd7173v7o"
+    },
+    {
+     "id": "w-milwaukee-mosque-2",
+     "source": "jsonline.com",
+     "publishedAt": "2026-12-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Milwaukee mosque shooting suspect identified",
+     "excerpt": "",
+     "url": "https://www.jsonline.com/story/news/local/2026/12/12/suspect-in-milwaukee-mosque-shooting-identified-as-kaiden-fitterer-19/93199951007/"
+    },
+    {
+     "id": "w-milwaukee-mosque-3",
+     "source": "newsnationnow.com",
+     "publishedAt": "2026-12-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Milwaukee mosque shooting has 'multiple victims': Mayor",
+     "excerpt": "",
+     "url": "https://www.newsnationnow.com/us-news/milwaukee-mosque-shooting-has-multiple-victims-mayor/"
+    },
+    {
+     "id": "w-milwaukee-mosque-4",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-12-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Deadly shooting at Milwaukee Islamic center was 'targeted attack on Muslim community,' police say; suspect dead",
+     "excerpt": "Authorities said one person was killed and another injured in a Friday afternoon shooting at the Islamic Dawah Center in Milwaukee. Police added that the suspect, who wore body armor and white supremacist symbols, is also dead.",
+     "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/"
+    },
+    {
+     "id": "w-milwaukee-mosque-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-12-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Details emerge of deadly Milwaukee mosque shooting – and heroic response of security guards",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting"
+    },
+    {
+     "id": "w-milwaukee-mosque-6",
+     "source": "cnn.com",
+     "publishedAt": "2026-12-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "He died confronting an armed attacker outside of his Milwaukee mosque. He's now being hailed as the hero he strived to be",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/12/13/us/milwaukee-mosque-shooting-david-alston",
+     "sideStory": "profile of a victim"
+    },
+    {
+     "id": "w-milwaukee-mosque-7",
+     "source": "okcfox.com",
+     "publishedAt": "2026-12-11T20:39:51Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "2 dead, including 19-year-old suspect, in shooting at Islamic center in Milwaukee: police",
+     "excerpt": "Authorities say a shooting at the Milwaukee Islamic Da'wa Center on Friday left two dead, including the 19-year-old gunman, and a third person injured. Police said the gunman shot one person and wounded another in the parking lot before an armed observer fired on him.",
+     "url": "https://okcfox.com/news/nation-world/milwaukee-police-responding-to-shooting-with-multiple-victims-at-islamic-center-shot-hurt-injuries-islamic-dawa-center-islam-failth-religion"
+    },
+    {
+     "id": "w-milwaukee-mosque-8",
+     "source": "apnews.com",
+     "publishedAt": "2026-12-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman, saying he saved lives",
+     "excerpt": "",
+     "url": "https://apnews.com/article/mosque-milwaukee-gunman-attack-killing-cair-3eafc6c93d83aa463b01d92f7d2e2edf"
+    }
+   ]
+  },
+  {
+   "key": "us-ground-stop",
+   "family": "november-outages",
+   "tags": [
+    "november-outages"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_FAA_nationwide_ground_stop",
+   "labelScope": "page",
+   "startDate": "2026-11-13",
+   "articles": [
+    {
+     "id": "w-us-ground-stop-1",
+     "source": "latintimes.com",
+     "publishedAt": "2026-11-13T21:39:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Only the Third Time in U.S. History: FAA Halts All American Departures With No End Time. What We Know So Far",
+     "excerpt": "Airports nationwide are completely halted on Friday, with no conclusion in sight. The Federal Aviation Administration imposed a far-reaching nationwide ground stop, citing extraordinary circumstances and reasons of safety, in a brief official notice that did not explain the order.",
+     "url": "https://www.latintimes.com/faa-freezes-us-departures-nationwide-communications-failure-601322"
+    },
+    {
+     "id": "w-us-ground-stop-2",
+     "source": "nampa.org",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Eurocontrol suspends U.S.-bound flight departures from member states",
+     "excerpt": "Eurocontrol said Friday it halted all departures from its member states bound for U.S. airports, at the FAA's request, citing technical problems. The pause runs from 2200 GMT Friday to 0500 GMT Saturday, according to a notice the agency issued at 2303 GMT.",
+     "url": "https://www.nampa.org/text/23065987"
+    },
+    {
+     "id": "w-us-ground-stop-3",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "FAA issues nationwide ground stop due to \"extraordinary circumstances,\" White House says no indication of \"nefarious act\"",
+     "excerpt": "U.S. airspace has returned to normal following a Friday nationwide halt that stopped all departing domestic flights and rattled the airline industry. Officials blamed the problem on a telecommunication outage.",
+     "url": "https://www.cbsnews.com/news/faa-issues-nationwide-ground-stop/"
+    },
+    {
+     "id": "w-us-ground-stop-4",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about the longest US nationwide flight ground stoppage since 9/11",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cqx2wyvyr3zzo"
+    },
+    {
+     "id": "w-us-ground-stop-5",
+     "source": "globalnews.ca",
+     "publishedAt": "2026-11-13T21:23:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "U.S. grounds flights nationwide after air traffic control communication outage",
+     "excerpt": "The FAA has lifted a nationwide ground stop caused by communications failures at air traffic control centres, though delays could persist as operations normalize. Planes grounded Friday, only the third such halt in American aviation history, disrupted thousands of flights, including U.S.-Canada travel.",
+     "url": "https://globalnews.ca/news/12150274/faa-usa-ground-stop-order/"
+    },
+    {
+     "id": "w-us-ground-stop-6",
+     "source": "wjla.com",
+     "publishedAt": "2026-11-14T01:39:35Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Passengers scramble for alternatives as FAA ground stop snarled flights nationwide",
+     "excerpt": "Thousands of airline travelers rushed to find other ways to reach their destinations, which made booking other transport hard. A nationwide ground stop was issued late Friday as many commuters were trying to travel.",
+     "url": "https://wjla.com/news/nation-world/train-alternative-ground-stop-airplane-amtrak-reports-high-demand-for-train-service-with-air-travel-suspended"
+    },
+    {
+     "id": "w-us-ground-stop-7",
+     "source": "foxsports.com",
+     "publishedAt": "2026-11-13T23:51:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "How The FAA Ground Stop Is Affecting CFB, NFL This Weekend",
+     "excerpt": "The FAA's Friday decision to ground all flights nationwide threw the sports world into chaos, stranding NBA, NHL and college teams trying to reach destinations while NFL teams worried about weekend travel. The agency's notice cited extraordinary circumstances and safety reasons.",
+     "url": "https://www.foxsports.com/stories/college-football/how-sudden-faa-air-travel-ground-stop-impact-college-football-nfl-weekend",
+     "sideStory": "knock-on effect on sport"
+    },
+    {
+     "id": "w-us-ground-stop-8",
+     "source": "wsj.com",
+     "publishedAt": "2026-11-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "How a Friday Groundstop Threw College Football Saturday Into Chaos",
+     "excerpt": "",
+     "url": "https://www.wsj.com/sports/football/faa-ground-stop-college-football-travel-7124a125",
+     "sideStory": "knock-on effect on sport"
+    }
+   ]
+  },
+  {
+   "key": "microsoft-outage",
+   "family": "november-outages",
+   "tags": [
+    "november-outages"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Microsoft_outage",
+   "labelScope": "page",
+   "startDate": "2026-11-12",
+   "articles": [
+    {
+     "id": "w-microsoft-outage-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about the global Microsoft outage",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cwvg238zrnm5o"
+    },
+    {
+     "id": "w-microsoft-outage-2",
+     "source": "theregister.com",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Microsoft struggling to fix massive cloud outage that's taken down email and Intune",
+     "excerpt": "",
+     "url": "https://www.theregister.com/saas/2026/11/12/microsoft-struggling-to-fix-massive-cloud-outage-thats-taken-down-email-and-intune/5309531"
+    },
+    {
+     "id": "w-microsoft-outage-3",
+     "source": "securityweek.com",
+     "publishedAt": "2026-11-12T20:55:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Microsoft 365 Outage Disrupts Outlook, Exchange Online and Teams",
+     "excerpt": "A widespread Microsoft 365 outage that began Thursday carried into Friday, cutting off business email and other cloud services in several regions. Microsoft first said users in the Americas could not connect to Exchange Online mailboxes.",
+     "url": "https://www.securityweek.com/microsoft-365-outage-disrupts-outlook-exchange-online-and-teams/"
+    },
+    {
+     "id": "w-microsoft-outage-4",
+     "source": "forbes.com",
+     "publishedAt": "2026-11-13T20:28:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Microsoft 365 Outage Extends Into Friday—Governments, Airlines Report Disruptions",
+     "excerpt": "Microsoft's widespread outage hitting Outlook, Teams and other Microsoft 365 services carried into Friday, disrupting businesses, airlines and government agencies worldwide, while the company apologized as it restored more services. Outlook and several other key Microsoft cloud services stayed disrupted into Friday.",
+     "url": "https://www.forbes.com/sites/antoniopequenoiv/2026/11/13/microsoft-outlook-teams-outage-enters-second-day-company-reports-progress-on-fix/"
+    },
+    {
+     "id": "w-microsoft-outage-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "A global Microsoft 365 outage has hit millions – what happened and when will it be fixed?",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/australia-news/2026/nov/13/global-microsoft-outage-what-happened-and-why"
+    },
+    {
+     "id": "w-microsoft-outage-6",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Microsoft says services fully restored after day-long global outage",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/c6rrg51rkz09o"
+    },
+    {
+     "id": "w-microsoft-outage-7",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Microsoft scrambles to fix global outage affecting Teams and Outlook",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/technology/2026/nov/13/microsoft-outage-outlook-teams-word-excel-reports"
+    },
+    {
+     "id": "w-microsoft-outage-8",
+     "source": "cnbc.com",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Widespread Microsoft outage takes down Outlook and other 365 services",
+     "excerpt": "",
+     "url": "https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html"
+    }
+   ]
+  },
+  {
+   "key": "kerch-attack-1",
+   "family": "kerch-bridge",
+   "tags": [
+    "kerch-bridge"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Crimean_Bridge_attacks",
+   "labelScope": "paragraph on the 16 November attack",
+   "startDate": "2026-11-16",
+   "articles": [
+    {
+     "id": "w-kerch-attack-1-1",
+     "source": "meduza.io",
+     "publishedAt": "2026-11-16T11:58:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian drone attack damages Crimea Bridge, shutting down road traffic for hours. Kremlin says damage is 'minor.'",
+     "excerpt": "Occupied Crimea's Kremlin-installed leader Sergei Aksyonov announced that Ukrainian drones hit the Crimean Bridge, linking Krasnodar Krai and the peninsula, on the morning of November 16. He wrote on social media that traffic would be limited until about noon.",
+     "url": "https://meduza.io/en/feature/2026/11/16/ukrainian-drone-attack-damages-crimea-bridge-shutting-down-road-traffic-for-hours-kremlin-says-damage-is-minor"
+    },
+    {
+     "id": "w-kerch-attack-1-2",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukraine hits Kerch bridge between Russia and occupied Crimea",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/nov/16/ukraine-drone-kerch-bridge-russia-occupied-crimea"
+    },
+    {
+     "id": "w-kerch-attack-1-3",
+     "source": "meduza.io",
+     "publishedAt": "2026-11-16T14:58:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "After Ukraine's latest attack, Moscow calls damage to the Crimean Bridge 'insignificant,' but OSINT analysts say its main road span is visibly deformed",
+     "excerpt": "Russian Deputy PM Marat Khusnullin says cars are again moving across the Crimean Bridge in part, after a Ukrainian attack had stopped traffic. For now, only certain lanes are open, and vehicles take turns going each way.",
+     "url": "https://meduza.io/en/news/2026/11/16/after-ukraine-s-latest-attack-moscow-calls-damage-to-the-crimean-bridge-insignificant-but-osint-analysts-say-its-main-road-span-is-visibly-deformed"
+    }
+   ]
+  },
+  {
+   "key": "kerch-attack-2",
+   "family": "kerch-bridge",
+   "tags": [
+    "kerch-bridge"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Crimean_Bridge_attacks",
+   "labelScope": "paragraphs on the 17 November attack",
+   "startDate": "2026-11-17",
+   "articles": [
+    {
+     "id": "w-kerch-attack-2-1",
+     "source": "meduza.io",
+     "publishedAt": "2026-11-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukrainian monitoring channels claim missile strike sends Crimea bridge road arch into the water",
+     "excerpt": "",
+     "url": "https://meduza.io/en/news/2026/11/17/ukrainian-monitoring-channels-claim-missile-strike-sends-crimea-bridge-road-arch-into-the-water"
+    },
+    {
+     "id": "w-kerch-attack-2-2",
+     "source": "meduza.io",
+     "publishedAt": "2026-11-17T05:31:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine strikes Crimea bridge for second time in two days, sending an arch crashing into the water and halting traffic",
+     "excerpt": "Ukrainian forces hit the Crimean Bridge overnight on November 17, marking the second strike in two days. Sergey Aksyonov, Russia's installed Crimea head, posted on Max that the enemy hit the bridge again and traffic was halted for now.",
+     "url": "https://meduza.io/en/feature/2026/11/17/ukraine-strikes-crimea-bridge-for-second-time-in-two-days-sending-an-arch-crashing-into-the-water-and-halting-traffic"
+    },
+    {
+     "id": "w-kerch-attack-2-3",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-11-17T00:40:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Entire section of Crimean Bridge collapses after 'seven-phase operation,' Zelensky reveals",
+     "excerpt": "A section of the Crimean Bridge linking occupied Crimea to Russia collapsed after an overnight Ukrainian Flamingo missile strike on Nov. 17, the last phase of a seven-phase operation Zelensky described. Social media pictures show an arch and its roadway completely gone, with debris below.",
+     "url": "https://kyivindependent.com/ukrainian-forces-reportedly-strike-crimean-bridge-after-russian-missiles-hit-kyiv-bridges"
+    },
+    {
+     "id": "w-kerch-attack-2-4",
+     "source": "euronews.com",
+     "publishedAt": "2026-11-17T11:07:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "How Ukrainian forces struck Putin's prized and heavily defended Crimean bridge",
+     "excerpt": "Ukrainian forces used drones and missiles to hit the Crimean Bridge's road and rail sections overnight into Tuesday. Zelenskyy said the strike was the final stage of a seven-stage operation, following weeks of attacks on Russian air defences.",
+     "url": "https://www.euronews.com/2026/11/17/how-ukrainian-forces-struck-putins-prized-and-heavily-defended-crimean-bridge"
+    },
+    {
+     "id": "w-kerch-attack-2-5",
+     "source": "pravda.com.ua",
+     "publishedAt": "2026-11-17T10:12:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine's Security Service on Crimean Bridge strike: Road section is destroyed and no vehicles can cross it",
+     "excerpt": "The Security Service of Ukraine revealed a successful multi-stage special operation against the Crimean Bridge, carried out jointly with other defence branches. The strikes fully destroyed one metal arch of the bridge and the road span beneath it.",
+     "url": "https://www.pravda.com.ua/eng/news/2026/11/17/8063248/"
+    },
+    {
+     "id": "w-kerch-attack-2-6",
+     "source": "defence-industry.eu",
+     "publishedAt": "2026-11-17T11:44:17Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Destinus says seven Ruta cruise missiles hit the Kerch Bridge on the second day of strikes, causing a span to collapse",
+     "excerpt": "Dutch missile maker Destinus said in a social media post that seven Ruta cruise missiles hit the Kerch Bridge on the second day of strikes, and one span collapsed. Earlier strikes the night before had reportedly damaged the bridge's upper load-bearing structure, the company added.",
+     "url": "https://defence-industry.eu/destinus-says-seven-ruta-cruise-missiles-hit-the-kerch-bridge-on-the-second-day-of-strikes-causing-a-span-to-collapse/"
+    },
+    {
+     "id": "w-kerch-attack-2-7",
+     "source": "thetimes.com",
+     "publishedAt": "2026-11-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukrainian attack partly collapses Putin's crucial bridge to Crimea",
+     "excerpt": "",
+     "url": "https://www.thetimes.com/world/russia-ukraine-war/article/ukraine-strike-kerch-bridge-crimea-putin-trump-xi-qms7b9lp9"
+    },
+    {
+     "id": "w-kerch-attack-2-8",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "How Ukraine struck the Kerch bridge, a symbol of Putin's rule",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/nov/17/how-ukraine-struck-kerch-bridge-symbol-vladimir-putin-rule"
+    }
+   ]
+  },
+  {
+   "key": "kerch-attack-3",
+   "family": "kerch-bridge",
+   "tags": [
+    "kerch-bridge"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Crimean_Bridge_attacks",
+   "labelScope": "paragraph on the 19 November attack",
+   "startDate": "2026-11-19",
+   "articles": [
+    {
+     "id": "w-kerch-attack-3-1",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Crimea bridge has been attacked again, says Russian-installed governor",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/nov/19/kerch-bridge-crimea-russia-attacked-again-ukraine"
+    },
+    {
+     "id": "w-kerch-attack-3-2",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-11-19T00:04:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian forces once more hit Russia's Crimean Bridge, days after devastating strike",
+     "excerpt": "Ukraine's Defense Ministry confirmed that Ukrainian forces struck the Crimean Bridge with Neptune missiles on Nov. 19, less than two days after a strike collapsed a section. Hits were confirmed near the arch and railway tracks, and train traffic was halted.",
+     "url": "https://kyivindependent.com/ukrainian-forces-once-more-hit-russias-crimean-bridge-days-after-devastating-strike/"
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "a": "kerch-attack-1",
+   "b": "kerch-attack-2"
+  },
+  {
+   "a": "kerch-attack-2",
+   "b": "kerch-attack-3"
+  },
+  {
+   "a": "kerch-attack-1",
+   "b": "kerch-attack-3"
+  },
+  {
+   "a": "us-ground-stop",
+   "b": "microsoft-outage"
+  }
+ ]
+}
