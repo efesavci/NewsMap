@@ -66,3 +66,7 @@ Claim frontend/src/components/Brief.jsx for multi-term search across sources, pl
 ## 2026-12-24 · Codex · NM-025 review
 
 [#34](https://github.com/efesavci/NewsMap/pull/34) · Six search cases passed. Check cross-field queries and reset in archive preview.
+
+## 2026-12-24 · Codex · NM-025 done
+
+[#34](https://github.com/efesavci/NewsMap/pull/34) merged 3fdbf43 after green CI. Verified BBC Nigeria election, empty results and reset to 212 stories in preview.
