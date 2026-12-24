@@ -238,21 +238,25 @@ def tuning_data() -> dict[str, Data]:
     return {n: build(n, f, "tuning") for n, f in load(TUNING).items()}
 
 
+def tuned_row(pool: str, evidence: str, tuning: dict[str, Data]) -> tuple[str, dict]:
+    sets = ("nm017-tuning", "nm-013") if pool == "nm019" else TUNING      # nm019: exactly as merged
+    row = fit_row(pool, evidence, tuning)
+    params, gate = tune_gate(row, tuning, sets)
+    runs = {n: nm017.cluster(d.fixture, d.general, params, row.same(n, d), gate) for n, d in tuning.items()}
+    return row.name, {
+        "C": row.c, "gate": gate, "params": params.__dict__, "label": params.label(), "weights": row.weights(),
+        "meanF1": round(float(np.mean([r["f1"] for r in runs.values()])), 4),
+        "falseMergePairs": sum(r["falseMergePairs"] for r in runs.values()),
+        "tuning": {n: {k: r[k] for k in ("precision", "recall", "f1", "falseMergePairs", "falseSplitPairs")} for n, r in runs.items()}}
+
+
 def freeze(args) -> None:
+    from joblib import Parallel, delayed
+
     tuning = tuning_data()
-    rows = {}
-    for pool in POOLS:
-        sets = ("nm017-tuning", "nm-013") if pool == "nm019" else TUNING      # nm019: exactly as merged
-        for evidence in EVIDENCE:
-            row = fit_row(pool, evidence, tuning)
-            params, gate = tune_gate(row, tuning, sets)
-            runs = {n: nm017.cluster(d.fixture, d.general, params, row.same(n, d), gate) for n, d in tuning.items()}
-            rows[row.name] = {
-                "C": row.c, "gate": gate, "params": params.__dict__, "label": params.label(), "weights": row.weights(),
-                "meanF1": round(float(np.mean([r["f1"] for r in runs.values()])), 4),
-                "falseMergePairs": sum(r["falseMergePairs"] for r in runs.values()),
-                "tuning": {n: {k: r[k] for k in ("precision", "recall", "f1", "falseMergePairs", "falseSplitPairs")} for n, r in runs.items()}}
-            logger.info("%s: mean F1 %.3f, false merges %d", row.name, rows[row.name]["meanF1"], rows[row.name]["falseMergePairs"])
+    rows = dict(Parallel(n_jobs=args.jobs)(delayed(tuned_row)(pool, evidence, tuning) for pool in POOLS for evidence in EVIDENCE))
+    for name, entry in rows.items():
+        print(f"{name}: mean F1 {entry['meanF1']:.3f}, false merge pairs {entry['falseMergePairs']}")
     name, why = choose(rows)
     FROZEN.write_text(json.dumps({"candidate": name, "why": why, "baseline": BASELINE,
                                   "freshSha256": hashlib.sha256(FRESH.read_bytes()).hexdigest(), "rows": rows}, indent=1) + "\n", encoding="utf-8")
@@ -478,7 +482,7 @@ def main() -> None:
         p.add_argument("--work-dir", type=Path, default=Path("/tmp/nm021"))
         if name == "score":
             p.add_argument("--heldout", action="store_true")
-    sub.add_parser("freeze")
+    sub.add_parser("freeze").add_argument("--jobs", type=int, default=4)
     sub.add_parser("evaluate")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
