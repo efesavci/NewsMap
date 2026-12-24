@@ -58,3 +58,7 @@ Claim MapSurface.jsx and MapSurface.css for 2D zoom, pan and reset controls.
 ## 2026-12-24 · Codex · NM-024 done
 
 [#33](https://github.com/efesavci/NewsMap/pull/33) merged cc7277f after CI and overlap checks. Verified 8× selection and reset at 375×667. Physical Safari pending.
+
+## 2026-12-24 · Codex · NM-025 in progress
+
+Claim frontend/src/components/Brief.jsx for multi-term search across sources, places and headlines and a filter reset.
