@@ -15,10 +15,11 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-022 | Mobile story details | Codex | done | codex/nm-022-mobile-details | frontend/src/index.css | [#32](https://github.com/efesavci/NewsMap/pull/32) · Merged 839379e · CI and mobile viewport checks passed |
 | NM-023 | Map loading and briefing pagination | Codex | done | codex/map-loading-dec24 | frontend/src/App.jsx, components/MapSurface.*, components/Brief.* | [#31](https://github.com/efesavci/NewsMap/pull/31) merged, CI and archive smoke passed |
 
+| NM-024 | Flat map navigation | Codex | in progress | codex/nm-024-map | frontend/src/components/MapSurface.* | Claim MapSurface.jsx and MapSurface.css for 2D zoom, pan and reset controls. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-023. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `d2cf179d4226645e8577e3ed0d5771d323709f0e`.
+Highest ID issued: NM-024. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `d2cf179d4226645e8577e3ed0d5771d323709f0e`.

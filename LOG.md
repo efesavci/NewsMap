@@ -46,3 +46,7 @@ Efe started NM-021. Cross-encoder scores go inside the NM-019 gated hybrid, offl
 ## 2026-12-24 · Codex · NM-022 done
 
 Merged #32 at 839379e after green CI and main and overlap checks. Verified timeline reach, fit and closing in the archive preview at phone dimensions. Physical iOS Safari remains untested.
+
+## 2026-12-24 · Codex · NM-024 in progress
+
+Claim MapSurface.jsx and MapSurface.css for 2D zoom, pan and reset controls.
