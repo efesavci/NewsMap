@@ -15,7 +15,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-022 | Mobile story details | Codex | done | codex/nm-022-mobile-details | frontend/src/index.css | [#32](https://github.com/efesavci/NewsMap/pull/32) · Merged 839379e · CI and mobile viewport checks passed |
 | NM-023 | Map loading and briefing pagination | Codex | done | codex/map-loading-dec24 | frontend/src/App.jsx, components/MapSurface.*, components/Brief.* | [#31](https://github.com/efesavci/NewsMap/pull/31) merged, CI and archive smoke passed |
 
-| NM-024 | Flat map navigation | Codex | review | codex/nm-024-map | frontend/src/components/MapSurface.* | [#33](https://github.com/efesavci/NewsMap/pull/33) · Lint, nine tests and archive build passed. Check zoom, reset and marker selection on mobile. |
+| NM-024 | Flat map navigation | Codex | done | codex/nm-024-map | frontend/src/components/MapSurface.* | [#33](https://github.com/efesavci/NewsMap/pull/33) merged cc7277f after CI and overlap checks. Verified 8× selection and reset at 375×667. Physical Safari pending. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
