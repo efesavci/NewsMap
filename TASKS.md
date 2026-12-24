@@ -12,7 +12,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 
 | NM-021 | Evaluate NM-020 cross-encoder with NM-019 gated hybrid | Claude | todo | claude/nm-021-hybrid | embeddings-service/benchmarks/nm-021/ | Frozen fresh evaluation, false merges and runtime vs hybrid alone. Offline only |
-| NM-022 | Mobile story details | Codex | in progress | codex/nm-022-mobile-details | frontend/src/index.css | Check narrow screens, scrolling, close and timeline controls |
+| NM-022 | Mobile story details | Codex | review | codex/nm-022-mobile-details | frontend/src/index.css | [#32](https://github.com/efesavci/NewsMap/pull/32) · Mobile smoke pending |
 | NM-023 | Map loading and briefing pagination | Codex | done | codex/map-loading-dec24 | frontend/src/App.jsx, components/MapSurface.*, components/Brief.* | [#31](https://github.com/efesavci/NewsMap/pull/31) merged, CI and archive smoke passed |
 
 ## Working agreement

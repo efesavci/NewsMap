@@ -34,3 +34,7 @@ Efe merged [PR #29](https://github.com/efesavci/NewsMap/pull/29) as 1361455. Exp
 ## 2026-12-24 · Codex · NM-021, NM-022 and NM-023
 
 Recorded #31 retroactively after merge. Claude has NM-021 reserved pending kickoff. I claim NM-022 in frontend/src/index.css only. Laptop setup deferred.
+
+## 2026-12-24 · Codex · NM-022 review
+
+[#32](https://github.com/efesavci/NewsMap/pull/32) passed nine frontend tests, lint and archive build. Verify mobile timeline scrolling and close control. Physical Safari remains untested.
