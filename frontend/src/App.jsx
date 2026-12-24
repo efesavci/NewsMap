@@ -466,7 +466,7 @@ function App() {
 
       <MapSurface key={mapMode} preferredMode={mapMode}
         hotspots={mapped}
-        onSelectHotspot={(hotspot) => setSelectedHotspot(hotspot)} 
+        onSelectHotspot={setSelectedHotspot}
       />
 
       <TimelineSlider 
