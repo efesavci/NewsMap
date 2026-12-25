@@ -47,7 +47,57 @@
 }
 .atlas-controls button:disabled { opacity: .5; cursor: default; }
 .atlas-controls :enabled:hover, .atlas-controls a:hover { background: #324249; }
-@media (max-width: 650px) {
+@media (max-width: 650px) and (min-height: 501px) {
+  .app-container:has(.flat-atlas) .app-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    inset: 12px 14px auto;
+    width: auto;
+    max-height: 208px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+  }
+  .app-container:has(.flat-atlas) .filters-container {
+    top: 14px;
+    right: 14px;
+    max-width: calc(100vw - 194px);
+    z-index: 1000;
+    gap: 14px;
+    padding-bottom: 4px;
+  }
+  .flat-atlas .atlas-window { top: 226px; }
+  .app-container:has(.flat-atlas) .brand-block {
+    grid-column: 1 / -1;
+    width: 156px;
+    min-height: 64px;
+  }
+  .app-container:has(.flat-atlas) .brand-kicker { margin-bottom: 4px; letter-spacing: .12em; }
+  .app-container:has(.flat-atlas) .app-logo { font-size: 19px; }
+  .app-container:has(.flat-atlas) .header-scope { margin-top: 4px; color: #a7ada9; }
+  .app-container:has(.flat-atlas) .view-switch { padding: 0; }
+  .app-container:has(.flat-atlas) .view-switch span { display: none; }
+  .app-container:has(.flat-atlas) .app-header > button,
+  .app-container:has(.flat-atlas) .view-switch button {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 12px;
+    padding: 0;
+  }
+  .app-container:has(.flat-atlas) .app-header > button span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+  .app-container:has(.flat-atlas) .app-header > button b { color: #bfbbb3; }
+  .app-container:has(.flat-atlas) .timeline-container {
+    box-sizing: border-box;
+    max-width: calc(100vw - 28px);
+  }
+}
+@media (max-width: 650px) and (max-height: 500px) {
   .app-container:has(.flat-atlas) .app-header {
     max-height: min(42dvh, 330px);
     overflow-y: auto;
@@ -55,7 +105,7 @@
     overscroll-behavior: contain;
   }
   .app-container:has(.flat-atlas) .app-header > * { flex-shrink: 0; }
-  .atlas-window { top: min(calc(42dvh + 24px), 354px); }
+
 }
 @media (max-height: 500px) {
   .atlas-window { top: 76px; bottom: 116px; left: min(36vw, 240px); }
