@@ -263,7 +263,7 @@ def result(d: Data, g: Generator) -> tuple[dict, dict[str, str]]:
 # --- trace -------------------------------------------------------------------------------------------
 
 OUTCOMES = ("never proposed: not shortlisted at attach either", "never proposed: shortlisted at attach, below the matcher's score",
-            "proposed through other members, rejected", "proposed and accepted at some point")
+            "proposed, rejected", "proposed and accepted at some point")
 
 
 def fate(history: set[tuple[str, str]]) -> tuple[str, str]:

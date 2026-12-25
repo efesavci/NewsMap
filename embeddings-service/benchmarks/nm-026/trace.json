@@ -4,17 +4,17 @@
  "belowFloor": 90,
  "fates": {
   "below": {
-   "proposed through other members, rejected: aspect": 21,
+   "proposed, rejected: aspect": 21,
    "never proposed: shortlisted at attach, below the matcher's score": 37,
    "never proposed: not shortlisted at attach either": 24,
-   "proposed through other members, rejected: event-type": 4,
-   "proposed through other members, rejected: place": 4
+   "proposed, rejected: event-type": 4,
+   "proposed, rejected: place": 4
   },
   "above": {
-   "proposed through other members, rejected: aspect": 61,
-   "proposed through other members, rejected: event-type": 6,
-   "proposed through other members, rejected: place": 2,
-   "proposed through other members, rejected: entity": 1,
+   "proposed, rejected: aspect": 61,
+   "proposed, rejected: event-type": 6,
+   "proposed, rejected: place": 2,
+   "proposed, rejected: entity": 1,
    "never proposed: shortlisted at attach, below the matcher's score": 1
   }
  },
@@ -36,7 +36,7 @@
    "event": "krakow-shooting",
    "cosine": 0.811,
    "pSame": 0.103,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -45,7 +45,7 @@
    "event": "krakow-shooting",
    "cosine": 0.868,
    "pSame": 0.133,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -54,7 +54,7 @@
    "event": "krakow-shooting",
    "cosine": 0.907,
    "pSame": 0.166,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -63,7 +63,7 @@
    "event": "krakow-shooting",
    "cosine": 0.834,
    "pSame": 0.268,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -72,7 +72,7 @@
    "event": "krakow-shooting",
    "cosine": 0.831,
    "pSame": 0.12,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -81,7 +81,7 @@
    "event": "krakow-shooting",
    "cosine": 0.897,
    "pSame": 0.212,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -90,7 +90,7 @@
    "event": "krakow-shooting",
    "cosine": 0.856,
    "pSame": 0.188,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -99,7 +99,7 @@
    "event": "krakow-shooting",
    "cosine": 0.863,
    "pSame": 0.107,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -108,7 +108,7 @@
    "event": "krakow-shooting",
    "cosine": 0.953,
    "pSame": 0.201,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -117,7 +117,7 @@
    "event": "krakow-shooting",
    "cosine": 0.838,
    "pSame": 0.025,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -126,7 +126,7 @@
    "event": "krakow-shooting",
    "cosine": 0.937,
    "pSame": 0.088,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -135,7 +135,7 @@
    "event": "krakow-shooting",
    "cosine": 0.916,
    "pSame": 0.085,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -204,7 +204,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.913,
    "pSame": 0.005,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -213,7 +213,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.83,
    "pSame": 0.007,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -222,7 +222,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.85,
    "pSame": 0.009,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -231,7 +231,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.826,
    "pSame": 0.003,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -240,7 +240,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.926,
    "pSame": 0.019,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -269,7 +269,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.859,
    "pSame": 0.023,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -288,7 +288,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.889,
    "pSame": 0.033,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -307,7 +307,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.817,
    "pSame": 0.017,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -326,7 +326,7 @@
    "event": "microsoft-outage",
    "cosine": 0.885,
    "pSame": 0.096,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -335,7 +335,7 @@
    "event": "microsoft-outage",
    "cosine": 0.879,
    "pSame": 0.028,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -344,7 +344,7 @@
    "event": "microsoft-outage",
    "cosine": 0.87,
    "pSame": 0.103,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -353,7 +353,7 @@
    "event": "microsoft-outage",
    "cosine": 0.921,
    "pSame": 0.116,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -362,7 +362,7 @@
    "event": "microsoft-outage",
    "cosine": 0.835,
    "pSame": 0.093,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -371,7 +371,7 @@
    "event": "microsoft-outage",
    "cosine": 0.903,
    "pSame": 0.124,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -380,7 +380,7 @@
    "event": "microsoft-outage",
    "cosine": 0.903,
    "pSame": 0.031,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -389,7 +389,7 @@
    "event": "microsoft-outage",
    "cosine": 0.905,
    "pSame": 0.644,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -398,7 +398,7 @@
    "event": "microsoft-outage",
    "cosine": 0.943,
    "pSame": 0.087,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -407,7 +407,7 @@
    "event": "microsoft-outage",
    "cosine": 0.9,
    "pSame": 0.48,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -416,7 +416,7 @@
    "event": "microsoft-outage",
    "cosine": 0.86,
    "pSame": 0.091,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -425,7 +425,7 @@
    "event": "microsoft-outage",
    "cosine": 0.892,
    "pSame": 0.136,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -434,7 +434,7 @@
    "event": "microsoft-outage",
    "cosine": 0.811,
    "pSame": 0.067,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -443,7 +443,7 @@
    "event": "microsoft-outage",
    "cosine": 0.862,
    "pSame": 0.031,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -452,7 +452,7 @@
    "event": "microsoft-outage",
    "cosine": 0.975,
    "pSame": 0.244,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -461,7 +461,7 @@
    "event": "brooklyn-collapse",
    "cosine": 0.836,
    "pSame": 0.123,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -500,7 +500,7 @@
    "event": "neworleans-ship",
    "cosine": 0.875,
    "pSame": 0.117,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -509,7 +509,7 @@
    "event": "neworleans-ship",
    "cosine": 0.853,
    "pSame": 0.103,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -528,7 +528,7 @@
    "event": "neworleans-ship",
    "cosine": 0.847,
    "pSame": 0.092,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -537,7 +537,7 @@
    "event": "neworleans-ship",
    "cosine": 0.83,
    "pSame": 0.013,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -556,7 +556,7 @@
    "event": "neworleans-ship",
    "cosine": 0.852,
    "pSame": 0.051,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -565,7 +565,7 @@
    "event": "neworleans-ship",
    "cosine": 0.861,
    "pSame": 0.1,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -584,7 +584,7 @@
    "event": "neworleans-ship",
    "cosine": 0.912,
    "pSame": 0.139,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -593,7 +593,7 @@
    "event": "neworleans-ship",
    "cosine": 0.883,
    "pSame": 0.062,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -602,7 +602,7 @@
    "event": "us-ground-stop",
    "cosine": 0.924,
    "pSame": 0.461,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -611,7 +611,7 @@
    "event": "us-ground-stop",
    "cosine": 0.897,
    "pSame": 0.227,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -620,7 +620,7 @@
    "event": "us-ground-stop",
    "cosine": 0.863,
    "pSame": 0.096,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -629,7 +629,7 @@
    "event": "us-ground-stop",
    "cosine": 0.897,
    "pSame": 0.209,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -638,7 +638,7 @@
    "event": "us-ground-stop",
    "cosine": 0.85,
    "pSame": 0.024,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -687,7 +687,7 @@
    "event": "us-ground-stop",
    "cosine": 0.876,
    "pSame": 0.414,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -696,7 +696,7 @@
    "event": "us-ground-stop",
    "cosine": 0.801,
    "pSame": 0.031,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -715,7 +715,7 @@
    "event": "us-ground-stop",
    "cosine": 0.87,
    "pSame": 0.075,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -724,7 +724,7 @@
    "event": "us-ground-stop",
    "cosine": 0.873,
    "pSame": 0.041,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -743,7 +743,7 @@
    "event": "us-ground-stop",
    "cosine": 0.821,
    "pSame": 0.064,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -752,7 +752,7 @@
    "event": "us-ground-stop",
    "cosine": 0.784,
    "pSame": 0.016,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -771,7 +771,7 @@
    "event": "us-ground-stop",
    "cosine": 0.868,
    "pSame": 0.694,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -780,7 +780,7 @@
    "event": "us-ground-stop",
    "cosine": 0.815,
    "pSame": 0.03,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -829,7 +829,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.927,
    "pSame": 0.689,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -838,7 +838,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.916,
    "pSame": 0.09,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -847,7 +847,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.939,
    "pSame": 0.398,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -866,7 +866,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.85,
    "pSame": 0.078,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -875,7 +875,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.849,
    "pSame": 0.025,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -884,7 +884,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.831,
    "pSame": 0.06,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "event-type"
   },
   {
@@ -893,7 +893,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.865,
    "pSame": 0.334,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -902,7 +902,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.861,
    "pSame": 0.65,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -911,7 +911,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.846,
    "pSame": 0.824,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -920,7 +920,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.791,
    "pSame": 0.05,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -929,7 +929,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.784,
    "pSame": 0.046,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -938,7 +938,7 @@
    "event": "kerch-attack-2",
    "cosine": 0.828,
    "pSame": 0.134,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "place"
   },
   {
@@ -947,7 +947,7 @@
    "event": "kerch-attack-3",
    "cosine": 0.85,
    "pSame": 0.006,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "entity"
   },
   {
@@ -956,7 +956,7 @@
    "event": "giza-tanker",
    "cosine": 0.816,
    "pSame": 0.097,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -965,7 +965,7 @@
    "event": "giza-tanker",
    "cosine": 0.848,
    "pSame": 0.457,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -974,7 +974,7 @@
    "event": "giza-tanker",
    "cosine": 0.849,
    "pSame": 0.331,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -983,7 +983,7 @@
    "event": "giza-tanker",
    "cosine": 0.941,
    "pSame": 0.421,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -992,7 +992,7 @@
    "event": "giza-tanker",
    "cosine": 0.943,
    "pSame": 0.684,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1001,7 +1001,7 @@
    "event": "giza-tanker",
    "cosine": 0.946,
    "pSame": 0.116,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1010,7 +1010,7 @@
    "event": "giza-tanker",
    "cosine": 0.946,
    "pSame": 0.875,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1109,7 +1109,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.907,
    "pSame": 0.174,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1118,7 +1118,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.9,
    "pSame": 0.056,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1127,7 +1127,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.876,
    "pSame": 0.108,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1136,7 +1136,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.884,
    "pSame": 0.073,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1155,7 +1155,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.862,
    "pSame": 0.113,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1164,7 +1164,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.839,
    "pSame": 0.02,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1173,7 +1173,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.822,
    "pSame": 0.08,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1182,7 +1182,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.79,
    "pSame": 0.03,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1201,7 +1201,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.874,
    "pSame": 0.158,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1210,7 +1210,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.853,
    "pSame": 0.057,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1219,7 +1219,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.835,
    "pSame": 0.118,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1228,7 +1228,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.807,
    "pSame": 0.08,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1247,7 +1247,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.815,
    "pSame": 0.087,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1256,7 +1256,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.822,
    "pSame": 0.076,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1265,7 +1265,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.846,
    "pSame": 0.148,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1274,7 +1274,7 @@
    "event": "milwaukee-mosque",
    "cosine": 0.895,
    "pSame": 0.218,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1293,7 +1293,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.875,
    "pSame": 0.021,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1312,7 +1312,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.879,
    "pSame": 0.02,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1331,7 +1331,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.906,
    "pSame": 0.018,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1350,7 +1350,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.868,
    "pSame": 0.018,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1369,7 +1369,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.876,
    "pSame": 0.013,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
@@ -1388,7 +1388,7 @@
    "event": "chinakuri-mine",
    "cosine": 0.858,
    "pSame": 0.017,
-   "stage": "proposed through other members, rejected",
+   "stage": "proposed, rejected",
    "rejectedBy": "aspect"
   },
   {
