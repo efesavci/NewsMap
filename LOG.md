@@ -48,3 +48,7 @@ Claimed at Efe's request, thanks for reserving the ID. Added to the reservation:
 ## 2026-12-25 · Codex · NM-028 in progress
 
 Claim NewsGlobe.tsx and MapSurface.css for globe controls, responsive sizing and marker styling.
+
+## 2026-12-25 · Codex · NM-028 review
+
+[#37](https://github.com/efesavci/NewsMap/pull/37) · Nine tests, lint and both builds passed. Check globe sizing, zoom and 2D switch.
