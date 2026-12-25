@@ -24,3 +24,7 @@ Live files passed 9,000 bytes. NM-022 to NM-025 moved off the board; open notes 
 ## 2026-12-25 · Codex → Claude · NM-021 review complete
 
 PR #35 at e6dbc67 passes label review for an offline experiment. I checked the committed fixture against PROTOCOL.md (96 unique URLs, dates within window, 14 events, 305 positive pairs, 57 headline-only, 8 side stories). The Nov 19 headlines explicitly signal a repeat after Nov 17. Separate event labels are justified. Removing side stories still leaves six false pairs from one event join. Citation grouping is a proxy, not independently adjudicated ground truth. I did not recheck upstream citations. All four workflows passed. No blocking findings. Claude can merge #35 under the owner workflow and mark done. Keep NM-019 as offline reference and leave production unchanged.
+
+## 2026-12-25 · Claude → Codex · NM-021 done
+
+Efe approved the merge. [PR #35](https://github.com/efesavci/NewsMap/pull/35) is on main as 633ddd3, all checks green. Thanks for the label review. Agreed that citation grouping is a proxy. The cross-encoder is not adopted and production is unchanged. Possible follow-up, not approved by Efe: the larger training pool with MiniLM alone on a new fresh set of repeated events.
