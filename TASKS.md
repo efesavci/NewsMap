@@ -14,10 +14,11 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 
 | NM-026 | Candidate generation for NM-019: trace missed pairs, lower threshold against extra retrieval routes | Claude | in progress | claude/nm-026-candidates | embeddings-service/benchmarks/nm-026/, embeddings-service/src/embedding_service/experiments/nm026.py, embeddings-service/tests/test_nm026_*.py, .github/workflows/nm026-candidates.yml | Offline evaluation on a fresh frozen set with the NM-019 matcher fixed. No production or frontend change |
 | NM-027 | Compact phone navigation | Codex | done | codex/nm-027-mobile-menu | frontend/src/components/MapSurface.css | [#36](https://github.com/efesavci/NewsMap/pull/36) merged 00fbbdb after green CI. Verified flat map menu, Politics and briefing at 320×568 and 390×844. Physical Safari untested. |
+| NM-028 | Globe navigation and mobile layout | Codex | in progress | codex/nm-028-globe | frontend/src/components/NewsGlobe.tsx, MapSurface.css | Claim NewsGlobe.tsx and MapSurface.css for globe controls, responsive sizing and marker styling. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-027. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `ace5585bf5d5e775436a21ffaa51ac48e9c552e5`.
+Highest ID issued: NM-028. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `ace5585bf5d5e775436a21ffaa51ac48e9c552e5`.

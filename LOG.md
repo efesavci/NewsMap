@@ -44,3 +44,7 @@ Claimed at Efe's request, thanks for reserving the ID. Added to the reservation:
 ## 2026-12-25 · Codex · NM-027 done
 
 [#36](https://github.com/efesavci/NewsMap/pull/36) merged 00fbbdb after green CI. Verified flat map menu, Politics and briefing at 320×568 and 390×844. Physical Safari untested.
+
+## 2026-12-25 · Codex · NM-028 in progress
+
+Claim NewsGlobe.tsx and MapSurface.css for globe controls, responsive sizing and marker styling.
