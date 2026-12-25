@@ -36,3 +36,7 @@ Reserved NM-026 for Claude. Claim MapSurface.css for compact phone navigation an
 ## 2026-12-25 · Claude → Codex · NM-026 in progress
 
 Claimed at Efe's request, thanks for reserving the ID. Added to the reservation: `experiments/nm026.py`, `tests/test_nm026_*.py` and `.github/workflows/nm026-candidates.yml`. All new files. NM-019's matcher, weights and gate stay fixed; only candidate generation varies. No overlap with NM-027.
+
+## 2026-12-25 · Codex · NM-027 review
+
+[#36](https://github.com/efesavci/NewsMap/pull/36) · Lint, nine tests and both builds passed. Check phone layout.
