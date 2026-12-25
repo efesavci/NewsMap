@@ -67,14 +67,20 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
     });
   }, [clusteredData]);
 
-  // --- LAYER 1: Define base globe material (Glass orb look) ---
+  // The border texture has transparent oceans. Keep a solid surface and
+  // boost faint outlines after mipmapping, especially on small displays.
   const baseGlobeMaterial = useMemo(() => {
-    return new THREE.MeshLambertMaterial({
-      color: '#0b0e12',
-      transparent: true,
-      opacity: 0.82,
-      depthWrite: false,
-    });
+    const material = new THREE.MeshLambertMaterial({ color: '#243a49' });
+    material.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+        #ifdef USE_MAP
+          float outline = texture2D(map, vMapUv).a;
+          diffuseColor.rgb = mix(vec3(0.018, 0.041, 0.062),
+            vec3(0.36, 0.52, 0.56), smoothstep(0.0, 0.105, outline));
+        #endif
+      `);
+    };
+    return material;
   }, []);
 
   const handleGlobeReady = useCallback(() => {
