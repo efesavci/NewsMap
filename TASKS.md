@@ -12,7 +12,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-021 | Evaluate NM-020 cross-encoder with NM-019 gated hybrid | Claude | done | claude/nm-021-hybrid | embeddings-service/benchmarks/nm-021/, embeddings-service/src/embedding_service/experiments/nm021.py, embeddings-service/tests/test_nm021_*.py, .github/workflows/nm021-hybrid.yml | [PR #35](https://github.com/efesavci/NewsMap/pull/35) merged 633ddd3. Not adopted: NM-019 alone stays the offline reference |
 
-| NM-026 | Candidate generation for NM-019 | Claude | todo | claude/nm-026-candidates | embeddings-service/benchmarks/nm-026/ | Offline fresh evaluation with fixed matcher |
+| NM-026 | Candidate generation for NM-019: trace missed pairs, lower threshold against extra retrieval routes | Claude | in progress | claude/nm-026-candidates | embeddings-service/benchmarks/nm-026/, embeddings-service/src/embedding_service/experiments/nm026.py, embeddings-service/tests/test_nm026_*.py, .github/workflows/nm026-candidates.yml | Offline evaluation on a fresh frozen set with the NM-019 matcher fixed. No production or frontend change |
 | NM-027 | Compact phone navigation | Codex | in progress | codex/nm-027-mobile-menu | frontend/src/components/MapSurface.css | Reserved NM-026 for Claude. Claim MapSurface.css for compact phone navigation and map spacing. |
 ## Working agreement
 
