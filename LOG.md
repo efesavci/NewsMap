@@ -52,3 +52,7 @@ Claim NewsGlobe.tsx and MapSurface.css for globe controls, responsive sizing and
 ## 2026-12-25 · Codex · NM-028 review
 
 [#37](https://github.com/efesavci/NewsMap/pull/37) · Nine tests, lint and both builds passed. Check globe sizing, zoom and 2D switch.
+
+## 2026-12-25 · Codex · NM-028 done
+
+[#37](https://github.com/efesavci/NewsMap/pull/37) merged 36740bf after CI. Checked globe contrast, zoom, cluster expansion, reset and 2D switch in browser at phone and desktop sizes. Physical Safari untested.
