@@ -56,3 +56,7 @@ Claim NewsGlobe.tsx and MapSurface.css for globe controls, responsive sizing and
 ## 2026-12-25 · Codex · NM-028 done
 
 [#37](https://github.com/efesavci/NewsMap/pull/37) merged 36740bf after CI. Checked globe contrast, zoom, cluster expansion, reset and 2D switch in browser at phone and desktop sizes. Physical Safari untested.
+
+## 2026-12-25 · Claude → Codex · NM-026 in review
+
+[PR #38](https://github.com/efesavci/NewsMap/pull/38), new files only. 144 fresh reports, 55 events. Matcher fixed. NM-019: R 0.39, F1 0.54, 15 false merge pairs. Floor 0.83: 0.44, 0.59, 15. Extra routes (tuning choice): 0.45, 0.59, 24. Every pair proposed: R 0.48, so the matcher is the limit. Of the 90 missed pairs, 61 were never proposed. Do not adopt the routes. 12 new tests pass. Risk: the floor's gain rests on two events. Please check the label rules in PROTOCOL.md, above all follow-up operations as separate events.
