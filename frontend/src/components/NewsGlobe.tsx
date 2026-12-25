@@ -1,8 +1,11 @@
-import React, { useRef, useMemo, useCallback } from 'react';
+import React, { useRef, useEffect, useState, useMemo, useCallback } from 'react';
 import Globe from 'react-globe.gl';
 import * as THREE from 'three';
 import useClustering, { DETAIL_ZOOM } from '../hooks/useClustering';
 import useGlobeCamera from '../hooks/useGlobeCamera';
+
+const HOME = { lat: 25, lng: 15, altitude: 1.8 };
+const motionTime = (ms: number) => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms;
 
 // --- Types ---
 export interface Hotspot {
@@ -19,6 +22,27 @@ interface NewsGlobeProps {
 
 export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps) {
   const globeEl = useRef<any>(null);
+
+  const stage = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{width: number; height: number} | null>(null);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height) setSize({ width, height });
+    });
+    observer.observe(stage.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  function navigate(factor?: number) {
+    const globe = globeEl.current;
+    if (!globe) return;
+    const target = factor
+      ? { altitude: Math.min(5, Math.max(0.045, globe.pointOfView().altitude * factor)) }
+      : HOME;
+    globe.pointOfView(target, motionTime(factor ? 280 : 550));
+  }
 
   // Camera Controller — debounced
   const { zoomLevel, onCameraChange, setCameraAltitude } = useGlobeCamera(1.5);
@@ -43,26 +67,32 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
     });
   }, [clusteredData]);
 
-  // --- LAYER 1: Define base globe material (Glass orb look) ---
+  // The border texture has transparent oceans. Keep a solid surface and
+  // boost faint outlines after mipmapping, especially on small displays.
   const baseGlobeMaterial = useMemo(() => {
-    return new THREE.MeshLambertMaterial({
-      color: '#0b0e12',
-      transparent: true,
-      opacity: 0.82,
-      depthWrite: false,
-    });
+    const material = new THREE.MeshLambertMaterial({ color: '#243a49' });
+    material.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+        #ifdef USE_MAP
+          float outline = texture2D(map, vMapUv).a;
+          diffuseColor.rgb = mix(vec3(0.018, 0.041, 0.062),
+            vec3(0.36, 0.52, 0.56), smoothstep(0.0, 0.105, outline));
+        #endif
+      `);
+    };
+    return material;
   }, []);
 
   const handleGlobeReady = useCallback(() => {
     if (!globeEl.current) return;
 
-    globeEl.current.pointOfView({ altitude: 1.5 });
+    globeEl.current.pointOfView(HOME);
 
     const controls = globeEl.current.controls();
     controls.enableDamping = true;
     controls.dampingFactor = 0.12;
-    controls.addEventListener('change', () => onCameraChange(globeEl));
-  }, [onCameraChange]);
+  }, []);
+  const trackCamera = useCallback(() => onCameraChange(globeEl), [onCameraChange]);
 
   // Click handler
   const handleMarkerClick = useCallback((marker: any) => {
@@ -73,12 +103,12 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
       setCameraAltitude(targetAltitude);
       globeEl.current.pointOfView(
         { lat: marker.lat, lng: marker.lon, altitude: targetAltitude },
-        800
+        motionTime(800)
       );
     } else {
       onSelectHotspot(marker);
     }
-  }, [onSelectHotspot, setCameraAltitude, zoomLevel]);
+  }, [onSelectHotspot, setCameraAltitude]);
 
   // Stable callbacks
   const ringLat = useCallback((d: any) => d.lat, []);
@@ -96,7 +126,7 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
   // Transparent points provide hit targets for the animated rings.
   const pointRadius = useCallback((d: any) => d.isCluster ? 1.1 : 0.56, []);
   const pointLabel = useCallback((d: any) => d.isCluster
-    ? `${d.point_count} events — click to expand`
+    ? `${d.point_count} events — select to expand`
     : d.locationStack
       ? `${d.point_count} events at ${d.location}`
       : `${d.eventTitle || d.location} — ${d.articles?.length ?? 0} reports${d.radarScore ? ` · Radar ${Math.round(d.radarScore * 100)}%` : ''}`, []);
@@ -128,8 +158,12 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
   }, [handleMarkerClick, pointLabel]);
 
   return (
-    <div className="map-container" style={{ cursor: 'grab' }}>
-      <Globe
+    <div className="map-container globe-view">
+      <div className="globe-stage" ref={stage}>
+      {size && <Globe
+        width={size.width}
+        height={size.height}
+        onZoom={trackCamera}
         ref={globeEl}
         backgroundColor="#080b0f"
         onGlobeReady={handleGlobeReady}
@@ -162,7 +196,14 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
         htmlLng={htmlLng}
         htmlAltitude={htmlAltitude}
         htmlElement={htmlElement}
-      />
+      />}
+      </div>
+      <div className="atlas-controls" role="group" aria-label="Globe controls">
+        <button aria-label="Zoom out" onClick={() => navigate(1.7)}>−</button>
+        <button className="globe-reset" onClick={() => navigate()}>Reset</button>
+        <button aria-label="Zoom in" onClick={() => navigate(1 / 1.7)}>+</button>
+        <a href="?map=2d">2D map</a>
+      </div>
     </div>
   );
 }
