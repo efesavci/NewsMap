@@ -1,0 +1,1865 @@
+{
+ "candidate": "extra routes",
+ "arms": {
+  "NM-019": {
+   "label": "cosine at least 0.847",
+   "nm026-fresh": {
+    "precision": 0.88,
+    "recall": 0.3887,
+    "f1": 0.5392,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 173,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.6714,
+    "pairRecall": 0.5088,
+    "pairsPerArticle": 2.35,
+    "eventPairsPerArticle": 1.42,
+    "checksPerArticle": 8.83
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.82,
+    "eventPairsPerArticle": 0.4,
+    "checksPerArticle": 3.82
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.72,
+    "eventPairsPerArticle": 1.11,
+    "checksPerArticle": 12.68
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 0.9259,
+    "pairRecall": 0.9259,
+    "pairsPerArticle": 1.22,
+    "eventPairsPerArticle": 0.83,
+    "checksPerArticle": 11.37
+   },
+   "nm019-holdout": {
+    "precision": 0.8571,
+    "recall": 0.1538,
+    "f1": 0.2609,
+    "falseMergePairs": 1,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10"
+    ],
+    "candidateRecall": 0.8205,
+    "pairRecall": 0.8205,
+    "pairsPerArticle": 1.14,
+    "eventPairsPerArticle": 1.02,
+    "checksPerArticle": 10.53
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.9821,
+    "pairsPerArticle": 1.75,
+    "eventPairsPerArticle": 0.92,
+    "checksPerArticle": 5.34
+   }
+  },
+  "lower threshold": {
+   "label": "cosine at least 0.83",
+   "nm026-fresh": {
+    "precision": 0.8921,
+    "recall": 0.4382,
+    "f1": 0.5877,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 159,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.7527,
+    "pairRecall": 0.6148,
+    "pairsPerArticle": 2.92,
+    "eventPairsPerArticle": 1.84,
+    "checksPerArticle": 11.15
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.89,
+    "eventPairsPerArticle": 0.42,
+    "checksPerArticle": 4.55
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.93,
+    "eventPairsPerArticle": 1.21,
+    "checksPerArticle": 13.46
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 0.9259,
+    "pairRecall": 0.9259,
+    "pairsPerArticle": 1.33,
+    "eventPairsPerArticle": 0.92,
+    "checksPerArticle": 12.93
+   },
+   "nm019-holdout": {
+    "precision": 0.8571,
+    "recall": 0.1538,
+    "f1": 0.2609,
+    "falseMergePairs": 1,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10"
+    ],
+    "candidateRecall": 0.8462,
+    "pairRecall": 0.8462,
+    "pairsPerArticle": 1.31,
+    "eventPairsPerArticle": 1.14,
+    "checksPerArticle": 12.73
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.9821,
+    "pairsPerArticle": 2.08,
+    "eventPairsPerArticle": 1.14,
+    "checksPerArticle": 6.42
+   }
+  },
+  "extra routes": {
+   "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at cosine 0.7 or more",
+   "nm026-fresh": {
+    "precision": 0.8421,
+    "recall": 0.4523,
+    "f1": 0.5885,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 155,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.7986,
+    "pairRecall": 0.629,
+    "pairsPerArticle": 2.72,
+    "eventPairsPerArticle": 1.47,
+    "checksPerArticle": 8.95
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.82,
+    "eventPairsPerArticle": 0.4,
+    "checksPerArticle": 3.82
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.73,
+    "eventPairsPerArticle": 1.13,
+    "checksPerArticle": 13.28
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.3,
+    "eventPairsPerArticle": 0.93,
+    "checksPerArticle": 13.18
+   },
+   "nm019-holdout": {
+    "precision": 0.75,
+    "recall": 0.1538,
+    "f1": 0.2553,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10",
+     "P09+P11"
+    ],
+    "candidateRecall": 0.8205,
+    "pairRecall": 0.8205,
+    "pairsPerArticle": 1.18,
+    "eventPairsPerArticle": 1.08,
+    "checksPerArticle": 10.61
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 2.0,
+    "eventPairsPerArticle": 1.0,
+    "checksPerArticle": 5.59
+   }
+  },
+  "only place": {
+   "label": "cosine at least 0.847 or place at cosine 0.7 or more",
+   "nm026-fresh": {
+    "precision": 0.8921,
+    "recall": 0.4382,
+    "f1": 0.5877,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 159,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.788,
+    "pairRecall": 0.6254,
+    "pairsPerArticle": 2.62,
+    "eventPairsPerArticle": 1.57,
+    "checksPerArticle": 9.33
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.91,
+    "eventPairsPerArticle": 0.44,
+    "checksPerArticle": 4.56
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.8,
+    "eventPairsPerArticle": 1.15,
+    "checksPerArticle": 13.62
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 0.9259,
+    "pairRecall": 0.9259,
+    "pairsPerArticle": 1.22,
+    "eventPairsPerArticle": 0.83,
+    "checksPerArticle": 11.37
+   },
+   "nm019-holdout": {
+    "precision": 0.7778,
+    "recall": 0.1795,
+    "f1": 0.2917,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 32,
+    "eventsJoined": [
+     "P09+P10",
+     "P09+P11"
+    ],
+    "candidateRecall": 0.8462,
+    "pairRecall": 0.8462,
+    "pairsPerArticle": 1.24,
+    "eventPairsPerArticle": 1.12,
+    "checksPerArticle": 10.67
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.9821,
+    "pairsPerArticle": 1.75,
+    "eventPairsPerArticle": 0.92,
+    "checksPerArticle": 5.34
+   }
+  },
+  "only entity": {
+   "label": "cosine at least 0.847 or entity at cosine 0.7 or more",
+   "nm026-fresh": {
+    "precision": 0.8897,
+    "recall": 0.4276,
+    "f1": 0.5776,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 162,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.7173,
+    "pairRecall": 0.53,
+    "pairsPerArticle": 2.42,
+    "eventPairsPerArticle": 1.47,
+    "checksPerArticle": 9.07
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.82,
+    "eventPairsPerArticle": 0.4,
+    "checksPerArticle": 3.82
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.72,
+    "eventPairsPerArticle": 1.11,
+    "checksPerArticle": 12.68
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.963,
+    "pairsPerArticle": 1.28,
+    "eventPairsPerArticle": 0.93,
+    "checksPerArticle": 13.18
+   },
+   "nm019-holdout": {
+    "precision": 0.8571,
+    "recall": 0.1538,
+    "f1": 0.2609,
+    "falseMergePairs": 1,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10"
+    ],
+    "candidateRecall": 0.8205,
+    "pairRecall": 0.8205,
+    "pairsPerArticle": 1.14,
+    "eventPairsPerArticle": 1.02,
+    "checksPerArticle": 10.53
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.9821,
+    "pairsPerArticle": 1.76,
+    "eventPairsPerArticle": 0.93,
+    "checksPerArticle": 5.36
+   }
+  },
+  "only time": {
+   "label": "cosine at least 0.847 or time at cosine 0.7 or more",
+   "nm026-fresh": {
+    "precision": 0.8235,
+    "recall": 0.3958,
+    "f1": 0.5346,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 171,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.7102,
+    "pairRecall": 0.5583,
+    "pairsPerArticle": 2.55,
+    "eventPairsPerArticle": 1.38,
+    "checksPerArticle": 8.6
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.82,
+    "eventPairsPerArticle": 0.4,
+    "checksPerArticle": 3.82
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.72,
+    "eventPairsPerArticle": 1.11,
+    "checksPerArticle": 12.68
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 0.9259,
+    "pairRecall": 0.9259,
+    "pairsPerArticle": 1.22,
+    "eventPairsPerArticle": 0.83,
+    "checksPerArticle": 11.37
+   },
+   "nm019-holdout": {
+    "precision": 0.75,
+    "recall": 0.1538,
+    "f1": 0.2553,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10",
+     "P09+P11"
+    ],
+    "candidateRecall": 0.8205,
+    "pairRecall": 0.8205,
+    "pairsPerArticle": 1.18,
+    "eventPairsPerArticle": 1.08,
+    "checksPerArticle": 10.61
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.76,
+    "eventPairsPerArticle": 0.92,
+    "checksPerArticle": 5.34
+   }
+  },
+  "only headline": {
+   "label": "cosine at least 0.847 or headline (2+ terms) at cosine 0.7 or more",
+   "nm026-fresh": {
+    "precision": 0.8846,
+    "recall": 0.4064,
+    "f1": 0.5569,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 168,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "candidateRecall": 0.7208,
+    "pairRecall": 0.5689,
+    "pairsPerArticle": 2.48,
+    "eventPairsPerArticle": 1.48,
+    "checksPerArticle": 9.06
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 0.82,
+    "eventPairsPerArticle": 0.4,
+    "checksPerArticle": 3.82
+   },
+   "nm017-holdout": {
+    "precision": 1.0,
+    "recall": 0.7632,
+    "f1": 0.8657,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 9,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 1.73,
+    "eventPairsPerArticle": 1.13,
+    "checksPerArticle": 13.28
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.963,
+    "pairsPerArticle": 1.25,
+    "eventPairsPerArticle": 0.87,
+    "checksPerArticle": 12.4
+   },
+   "nm019-holdout": {
+    "precision": 0.8571,
+    "recall": 0.1538,
+    "f1": 0.2609,
+    "falseMergePairs": 1,
+    "falseSplitPairs": 33,
+    "eventsJoined": [
+     "P09+P10"
+    ],
+    "candidateRecall": 0.8205,
+    "pairRecall": 0.8205,
+    "pairsPerArticle": 1.14,
+    "eventPairsPerArticle": 1.02,
+    "checksPerArticle": 10.53
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 0.9821,
+    "pairsPerArticle": 1.98,
+    "eventPairsPerArticle": 1.0,
+    "checksPerArticle": 5.59
+   }
+  },
+  "every pair": {
+   "label": "cosine at least -1",
+   "nm026-fresh": {
+    "precision": 0.7654,
+    "recall": 0.4841,
+    "f1": 0.5931,
+    "falseMergePairs": 42,
+    "falseSplitPairs": 146,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "karak-attack+trappes-shootings",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant",
+     "yahodyn-fuel+yahodyn-train"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 20.96,
+    "eventPairsPerArticle": 8.09,
+    "checksPerArticle": 48.31
+   },
+   "nm-011": {
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "E23+E24"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 25.15,
+    "eventPairsPerArticle": 13.58,
+    "checksPerArticle": 132.45
+   },
+   "nm017-holdout": {
+    "precision": 0.9355,
+    "recall": 0.7632,
+    "f1": 0.8406,
+    "falseMergePairs": 2,
+    "falseSplitPairs": 9,
+    "eventsJoined": [
+     "H02+H35"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 29.46,
+    "eventPairsPerArticle": 17.68,
+    "checksPerArticle": 188.59
+   },
+   "nm018-holdout": {
+    "precision": 1.0,
+    "recall": 0.6296,
+    "f1": 0.7727,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 10,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 25.3,
+    "eventPairsPerArticle": 18.22,
+    "checksPerArticle": 207.67
+   },
+   "nm019-holdout": {
+    "precision": 0.7,
+    "recall": 0.1795,
+    "f1": 0.2857,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 32,
+    "eventsJoined": [
+     "P08+P24",
+     "P09+P10",
+     "P09+P11"
+    ],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 21.06,
+    "eventPairsPerArticle": 16.57,
+    "checksPerArticle": 179.71
+   },
+   "real": {
+    "precision": 1.0,
+    "recall": 0.6607,
+    "f1": 0.7957,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 19,
+    "eventsJoined": [],
+    "candidateRecall": 1.0,
+    "pairRecall": 1.0,
+    "pairsPerArticle": 11.02,
+    "eventPairsPerArticle": 6.47,
+    "checksPerArticle": 32.36
+   }
+  }
+ },
+ "slices": {
+  "NM-019": {
+   "all": {
+    "precision": 0.88,
+    "recall": 0.3887,
+    "f1": 0.5392,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 173,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5833,
+    "recall": 0.3684,
+    "f1": 0.4516,
+    "falseMergePairs": 5,
+    "falseSplitPairs": 12,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.9492,
+    "recall": 0.3916,
+    "f1": 0.5545,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 87,
+    "eventsJoined": [
+     "jordan-syria-strikes+karak-raid"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.88,
+    "recall": 0.4264,
+    "f1": 0.5744,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 148,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "lower threshold": {
+   "all": {
+    "precision": 0.8921,
+    "recall": 0.4382,
+    "f1": 0.5877,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 159,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5833,
+    "recall": 0.3684,
+    "f1": 0.4516,
+    "falseMergePairs": 5,
+    "falseSplitPairs": 12,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.9531,
+    "recall": 0.4266,
+    "f1": 0.5894,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 82,
+    "eventsJoined": [
+     "jordan-syria-strikes+karak-raid"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.8828,
+    "recall": 0.438,
+    "f1": 0.5855,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 145,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "extra routes": {
+   "all": {
+    "precision": 0.8421,
+    "recall": 0.4523,
+    "f1": 0.5885,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 155,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5625,
+    "recall": 0.4737,
+    "f1": 0.5143,
+    "falseMergePairs": 7,
+    "falseSplitPairs": 10,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.875,
+    "recall": 0.4406,
+    "f1": 0.586,
+    "falseMergePairs": 9,
+    "falseSplitPairs": 80,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.8298,
+    "recall": 0.4535,
+    "f1": 0.5865,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 141,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "only place": {
+   "all": {
+    "precision": 0.8921,
+    "recall": 0.4382,
+    "f1": 0.5877,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 159,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5833,
+    "recall": 0.3684,
+    "f1": 0.4516,
+    "falseMergePairs": 5,
+    "falseSplitPairs": 12,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.9531,
+    "recall": 0.4266,
+    "f1": 0.5894,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 82,
+    "eventsJoined": [
+     "jordan-syria-strikes+karak-raid"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.8889,
+    "recall": 0.4651,
+    "f1": 0.6107,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 138,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "only entity": {
+   "all": {
+    "precision": 0.8897,
+    "recall": 0.4276,
+    "f1": 0.5776,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 162,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5833,
+    "recall": 0.3684,
+    "f1": 0.4516,
+    "falseMergePairs": 5,
+    "falseSplitPairs": 12,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.9531,
+    "recall": 0.4266,
+    "f1": 0.5894,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 82,
+    "eventsJoined": [
+     "jordan-syria-strikes+karak-raid"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.88,
+    "recall": 0.4264,
+    "f1": 0.5744,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 148,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "only time": {
+   "all": {
+    "precision": 0.8235,
+    "recall": 0.3958,
+    "f1": 0.5346,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 171,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5625,
+    "recall": 0.4737,
+    "f1": 0.5143,
+    "falseMergePairs": 7,
+    "falseSplitPairs": 10,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.8615,
+    "recall": 0.3916,
+    "f1": 0.5385,
+    "falseMergePairs": 9,
+    "falseSplitPairs": 87,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.8235,
+    "recall": 0.4341,
+    "f1": 0.5685,
+    "falseMergePairs": 24,
+    "falseSplitPairs": 146,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "only headline": {
+   "all": {
+    "precision": 0.8846,
+    "recall": 0.4064,
+    "f1": 0.5569,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 168,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5833,
+    "recall": 0.3684,
+    "f1": 0.4516,
+    "falseMergePairs": 5,
+    "falseSplitPairs": 12,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.9508,
+    "recall": 0.4056,
+    "f1": 0.5686,
+    "falseMergePairs": 3,
+    "falseSplitPairs": 85,
+    "eventsJoined": [
+     "jordan-syria-strikes+karak-raid"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.8846,
+    "recall": 0.4457,
+    "f1": 0.5928,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 143,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ]
+   }
+  },
+  "every pair": {
+   "all": {
+    "precision": 0.7654,
+    "recall": 0.4841,
+    "f1": 0.5931,
+    "falseMergePairs": 42,
+    "falseSplitPairs": 146,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "karak-attack+trappes-shootings",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant",
+     "yahodyn-fuel+yahodyn-train"
+    ]
+   },
+   "repeated events at one place": {
+    "precision": 0.5,
+    "recall": 0.4737,
+    "f1": 0.4865,
+    "falseMergePairs": 9,
+    "falseSplitPairs": 10,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "riyadh-oct10+riyadh-oct11",
+     "yahodyn-fuel+yahodyn-train"
+    ]
+   },
+   "with a lead": {
+    "precision": 0.6522,
+    "recall": 0.6522,
+    "f1": 0.6522,
+    "falseMergePairs": 8,
+    "falseSplitPairs": 8,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "novorossiysk-sep09+sochi-sep10",
+     "saratov-sep11+volgograd-plant"
+    ]
+   },
+   "headline only": {
+    "precision": 0.7416,
+    "recall": 0.4615,
+    "f1": 0.569,
+    "falseMergePairs": 23,
+    "falseSplitPairs": 77,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "jordan-syria-strikes+karak-raid",
+     "karak-attack+trappes-shootings",
+     "kyiv-sep04+sterlitamak-plants",
+     "riyadh-oct10+riyadh-oct11",
+     "yahodyn-fuel+yahodyn-train"
+    ]
+   },
+   "without side stories": {
+    "precision": 0.7439,
+    "recall": 0.4729,
+    "f1": 0.5782,
+    "falseMergePairs": 42,
+    "falseSplitPairs": 136,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "karak-attack+trappes-shootings",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant",
+     "yahodyn-fuel+yahodyn-train"
+    ]
+   }
+  }
+ },
+ "rejections": {
+  "NM-019": {
+   "never proposed": 93,
+   "aspect": 60,
+   "time": 12,
+   "entity": 6,
+   "place": 2
+  },
+  "lower threshold": {
+   "never proposed": 70,
+   "aspect": 68,
+   "time": 12,
+   "entity": 7,
+   "place": 2
+  },
+  "extra routes": {
+   "aspect": 76,
+   "never proposed": 57,
+   "time": 12,
+   "entity": 6,
+   "aspect and event-type": 2,
+   "place": 2
+  },
+  "only place": {
+   "aspect": 77,
+   "never proposed": 60,
+   "time": 12,
+   "entity": 6,
+   "aspect and event-type": 2,
+   "place": 2
+  },
+  "only entity": {
+   "never proposed": 80,
+   "aspect": 60,
+   "time": 12,
+   "entity": 6,
+   "event-type": 2,
+   "place": 2
+  },
+  "only time": {
+   "never proposed": 82,
+   "aspect": 69,
+   "time": 12,
+   "entity": 6,
+   "place": 2
+  },
+  "only headline": {
+   "never proposed": 79,
+   "aspect": 67,
+   "time": 12,
+   "entity": 6,
+   "aspect and event-type": 2,
+   "place": 2
+  },
+  "every pair": {
+   "aspect": 102,
+   "entity": 20,
+   "time": 12,
+   "aspect and event-type": 4,
+   "event-type": 4,
+   "aspect and entity": 2,
+   "place": 2
+  }
+ },
+ "difference": {
+  "lower threshold": {
+   "precision": [
+    0.0,
+    0.034
+   ],
+   "recall": [
+    0.0,
+    0.123
+   ],
+   "f1": [
+    0.0,
+    0.114
+   ]
+  },
+  "extra routes": {
+   "precision": [
+    -0.139,
+    0.018
+   ],
+   "recall": [
+    0.01,
+    0.137
+   ],
+   "f1": [
+    -0.006,
+    0.117
+   ]
+  },
+  "only place": {
+   "precision": [
+    0.0,
+    0.038
+   ],
+   "recall": [
+    0.006,
+    0.103
+   ],
+   "f1": [
+    0.005,
+    0.109
+   ]
+  },
+  "only entity": {
+   "precision": [
+    0.0,
+    0.03
+   ],
+   "recall": [
+    0.0,
+    0.113
+   ],
+   "f1": [
+    0.0,
+    0.106
+   ]
+  },
+  "only time": {
+   "precision": [
+    -0.166,
+    0.0
+   ],
+   "recall": [
+    0.0,
+    0.022
+   ],
+   "f1": [
+    -0.031,
+    0.013
+   ]
+  },
+  "only headline": {
+   "precision": [
+    0.0,
+    0.015
+   ],
+   "recall": [
+    0.0,
+    0.037
+   ],
+   "f1": [
+    0.0,
+    0.039
+   ]
+  },
+  "every pair": {
+   "precision": [
+    -0.29,
+    0.021
+   ],
+   "recall": [
+    0.022,
+    0.176
+   ],
+   "f1": [
+    -0.047,
+    0.152
+   ]
+  }
+ },
+ "joined": {},
+ "fixtures": {
+  "nm026-fresh": {
+   "articles": 144,
+   "same": 283,
+   "events": 55
+  },
+  "nm-011": {
+   "articles": 55,
+   "same": 36,
+   "events": 25
+  },
+  "nm017-holdout": {
+   "articles": 71,
+   "same": 38,
+   "events": 36
+  },
+  "nm018-holdout": {
+   "articles": 60,
+   "same": 27,
+   "events": 35
+  },
+  "nm019-holdout": {
+   "articles": 49,
+   "same": 39,
+   "events": 26
+  },
+  "real": {
+   "articles": 59,
+   "same": 56,
+   "events": 25
+  }
+ },
+ "curve": [
+  {
+   "label": "cosine at least 0.847",
+   "precision": 0.88,
+   "recall": 0.3887,
+   "f1": 0.5392,
+   "falseMergePairs": 15,
+   "falseSplitPairs": 173,
+   "eventsJoined": [
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant"
+   ],
+   "candidateRecall": 0.6714,
+   "pairRecall": 0.5088,
+   "pairsPerArticle": 2.35,
+   "eventPairsPerArticle": 1.42,
+   "checksPerArticle": 8.83
+  },
+  {
+   "label": "cosine at least 0.84",
+   "precision": 0.8828,
+   "recall": 0.3993,
+   "f1": 0.5499,
+   "falseMergePairs": 15,
+   "falseSplitPairs": 170,
+   "eventsJoined": [
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant"
+   ],
+   "candidateRecall": 0.7173,
+   "pairRecall": 0.5724,
+   "pairsPerArticle": 2.6,
+   "eventPairsPerArticle": 1.54,
+   "checksPerArticle": 9.59
+  },
+  {
+   "label": "cosine at least 0.83",
+   "precision": 0.8921,
+   "recall": 0.4382,
+   "f1": 0.5877,
+   "falseMergePairs": 15,
+   "falseSplitPairs": 159,
+   "eventsJoined": [
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant"
+   ],
+   "candidateRecall": 0.7527,
+   "pairRecall": 0.6148,
+   "pairsPerArticle": 2.92,
+   "eventPairsPerArticle": 1.84,
+   "checksPerArticle": 11.15
+  },
+  {
+   "label": "cosine at least 0.82",
+   "precision": 0.8707,
+   "recall": 0.4523,
+   "f1": 0.5953,
+   "falseMergePairs": 19,
+   "falseSplitPairs": 155,
+   "eventsJoined": [
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.8163,
+   "pairRecall": 0.682,
+   "pairsPerArticle": 3.38,
+   "eventPairsPerArticle": 2.18,
+   "checksPerArticle": 12.95
+  },
+  {
+   "label": "cosine at least 0.81",
+   "precision": 0.8533,
+   "recall": 0.4523,
+   "f1": 0.5912,
+   "falseMergePairs": 22,
+   "falseSplitPairs": 155,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.8375,
+   "pairRecall": 0.7173,
+   "pairsPerArticle": 3.9,
+   "eventPairsPerArticle": 2.33,
+   "checksPerArticle": 14.43
+  },
+  {
+   "label": "cosine at least 0.8",
+   "precision": 0.8533,
+   "recall": 0.4523,
+   "f1": 0.5912,
+   "falseMergePairs": 22,
+   "falseSplitPairs": 155,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.8516,
+   "pairRecall": 0.7527,
+   "pairsPerArticle": 4.36,
+   "eventPairsPerArticle": 2.51,
+   "checksPerArticle": 16.01
+  },
+  {
+   "label": "cosine at least 0.79",
+   "precision": 0.7751,
+   "recall": 0.4629,
+   "f1": 0.5796,
+   "falseMergePairs": 38,
+   "falseSplitPairs": 152,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.8799,
+   "pairRecall": 0.788,
+   "pairsPerArticle": 4.94,
+   "eventPairsPerArticle": 2.98,
+   "checksPerArticle": 18.11
+  },
+  {
+   "label": "cosine at least 0.78",
+   "precision": 0.7572,
+   "recall": 0.4629,
+   "f1": 0.5746,
+   "falseMergePairs": 42,
+   "falseSplitPairs": 152,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "crimea-missile-system+sterlitamak-plants",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "kyiv-sep04+sterlitamak-plants",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.8975,
+   "pairRecall": 0.8127,
+   "pairsPerArticle": 5.51,
+   "eventPairsPerArticle": 3.19,
+   "checksPerArticle": 19.49
+  },
+  {
+   "label": "cosine at least 0.76",
+   "precision": 0.7654,
+   "recall": 0.4841,
+   "f1": 0.5931,
+   "falseMergePairs": 42,
+   "falseSplitPairs": 146,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "crimea-missile-system+sterlitamak-plants",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "kyiv-sep04+sterlitamak-plants",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.9717,
+   "pairRecall": 0.9046,
+   "pairsPerArticle": 7.1,
+   "eventPairsPerArticle": 3.92,
+   "checksPerArticle": 24.53
+  },
+  {
+   "label": "cosine at least 0.74",
+   "precision": 0.7654,
+   "recall": 0.4841,
+   "f1": 0.5931,
+   "falseMergePairs": 42,
+   "falseSplitPairs": 146,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "crimea-missile-system+sterlitamak-plants",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "kyiv-sep04+sterlitamak-plants",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.9823,
+   "pairRecall": 0.9435,
+   "pairsPerArticle": 8.8,
+   "eventPairsPerArticle": 4.6,
+   "checksPerArticle": 29.35
+  },
+  {
+   "label": "cosine at least 0.72",
+   "precision": 0.7654,
+   "recall": 0.4841,
+   "f1": 0.5931,
+   "falseMergePairs": 42,
+   "falseSplitPairs": 146,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "crimea-missile-system+sterlitamak-plants",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "kyiv-sep04+sterlitamak-plants",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.9929,
+   "pairRecall": 0.9823,
+   "pairsPerArticle": 10.24,
+   "eventPairsPerArticle": 5.15,
+   "checksPerArticle": 32.51
+  },
+  {
+   "label": "cosine at least 0.7",
+   "precision": 0.7654,
+   "recall": 0.4841,
+   "f1": 0.5931,
+   "falseMergePairs": 42,
+   "falseSplitPairs": 146,
+   "eventsJoined": [
+    "crimea-missile-system+kyiv-sep04",
+    "crimea-missile-system+sterlitamak-plants",
+    "dammam-oct11+riyadh-oct10",
+    "dammam-oct11+riyadh-oct11",
+    "jordan-syria-strikes+karak-raid",
+    "karak-attack+trappes-shootings",
+    "kyiv-sep04+sterlitamak-plants",
+    "novorossiysk-sep09+sochi-sep10",
+    "riyadh-oct10+riyadh-oct11",
+    "saratov-sep11+volgograd-plant",
+    "yahodyn-fuel+yahodyn-train"
+   ],
+   "candidateRecall": 0.9929,
+   "pairRecall": 0.9823,
+   "pairsPerArticle": 11.78,
+   "eventPairsPerArticle": 5.6,
+   "checksPerArticle": 34.98
+  }
+ ],
+ "production": {
+  "precision": 0.8776,
+  "recall": 0.1519,
+  "f1": 0.259,
+  "falseMergePairs": 6,
+  "falseSplitPairs": 240,
+  "eventsJoined": [
+   "karak-attack+karak-raid",
+   "kyiv-sep08+kyiv-sep11",
+   "novorossiysk-sep09+saratov-sep08",
+   "riyadh-oct10+riyadh-oct11"
+  ]
+ },
+ "runtime": {
+  "articles": 144,
+  "rounds": 5,
+  "windowPairs": 3018,
+  "extractSeconds": 1.019,
+  "featureSeconds": 0.673,
+  "linkSeconds": 0.0033,
+  "arms": {
+   "NM-019": {
+    "replaySeconds": 0.162,
+    "checks": 1271
+   },
+   "lower threshold": {
+    "replaySeconds": 0.1609,
+    "checks": 1605
+   },
+   "extra routes": {
+    "replaySeconds": 0.1465,
+    "checks": 1289
+   },
+   "only place": {
+    "replaySeconds": 0.1559,
+    "checks": 1343
+   },
+   "only entity": {
+    "replaySeconds": 0.1566,
+    "checks": 1306
+   },
+   "only time": {
+    "replaySeconds": 0.1514,
+    "checks": 1238
+   },
+   "only headline": {
+    "replaySeconds": 0.1838,
+    "checks": 1305
+   },
+   "every pair": {
+    "replaySeconds": 0.1487,
+    "checks": 6957
+   }
+  }
+ }
+}

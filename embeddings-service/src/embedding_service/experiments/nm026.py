@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from embedding_service.experiments import nm017, nm018, nm019, nm020, nm021
-from embedding_service.experiments.aspects import ACTION_FAMILIES, country_words
+from embedding_service.experiments.aspects import ACTION_FAMILIES, country_words, parse
 from embedding_service.experiments.hybrid import HybridParams
 from embedding_service.experiments.methods import EVENT_TYPES, content_tokens, run_persistent
 
@@ -439,8 +439,13 @@ def runtime(args) -> None:
     pairs = table.pairs
     n = len(fixture.articles)
     generic_terms()
+
+    def extract_afresh():
+        parse.cache_clear()                             # loading the set above filled spaCy's parse cache
+        nm018.extract(load((SET,))[SET], nm018.NM018_VARIANT)
+
     out: dict = {"articles": n, "rounds": args.rounds, "windowPairs": len(pairs),
-                 "extractSeconds": round(_timed(lambda: nm018.extract(load((SET,))[SET], nm018.NM018_VARIANT)), 3),
+                 "extractSeconds": round(_timed(extract_afresh), 3),
                  "featureSeconds": round(median(lambda: nm019.feature_table(fixture, vectors(fixture), pairs, extraction)), 3),
                  "linkSeconds": round(median(lambda: route_links(fixture, extraction)), 4), "arms": {}}
     d = Data(fixture, table.general, matcher()[0].same(SET, table), route_links(fixture, extraction))
