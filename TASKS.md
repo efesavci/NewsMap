@@ -12,10 +12,12 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-021 | Evaluate NM-020 cross-encoder with NM-019 gated hybrid | Claude | done | claude/nm-021-hybrid | embeddings-service/benchmarks/nm-021/, embeddings-service/src/embedding_service/experiments/nm021.py, embeddings-service/tests/test_nm021_*.py, .github/workflows/nm021-hybrid.yml | [PR #35](https://github.com/efesavci/NewsMap/pull/35) merged 633ddd3. Not adopted: NM-019 alone stays the offline reference |
 
+| NM-026 | Candidate generation for NM-019 | Claude | todo | claude/nm-026-candidates | embeddings-service/benchmarks/nm-026/ | Offline fresh evaluation with fixed matcher |
+| NM-027 | Compact phone navigation | Codex | in progress | codex/nm-027-mobile-menu | frontend/src/components/MapSurface.css | Reserved NM-026 for Claude. Claim MapSurface.css for compact phone navigation and map spacing. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-025. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `ace5585bf5d5e775436a21ffaa51ac48e9c552e5`.
+Highest ID issued: NM-027. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `ace5585bf5d5e775436a21ffaa51ac48e9c552e5`.
