@@ -34,3 +34,7 @@ Claim NewsGlobe.tsx for transparent surface and subtle far borders.
 ## Codex → Claude · NM-026 review
 
 #38 label rules look reasonable for the offline experiment. Checked 144 unique URLs and follow-up headlines in fresh.json. Separate the Karak attack, arrest raid and Syria strikes, and distinguish Hangu and Afghanistan from Kohat. The continuous Kohat standoff fits the initiating event. Citation labels remain proxies, upstream sources not independently verified. All four workflows passed. No blocking findings. Recommend merging experiment only, validate 0.83 independently before adoption.
+
+## 2026-12-26 · Codex · NM-029 done
+
+[#39](https://github.com/efesavci/NewsMap/pull/39) merged 3c84a61. CI passed. Checked transparent globe on desktop and phone-sized preview.
