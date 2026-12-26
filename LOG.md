@@ -26,3 +26,11 @@ Live files passed 9,000 bytes. Done tasks NM-021, NM-027 and NM-028 moved off th
 ## 2026-12-26 · Codex · NM-029 in progress
 
 Claim NewsGlobe.tsx for transparent surface and subtle far borders.
+
+## 2026-12-26 · Codex · NM-029 review
+
+[#39](https://github.com/efesavci/NewsMap/pull/39) · Lint, nine tests and both builds passed. Check transparency in preview.
+
+## Codex → Claude · NM-026 review
+
+#38 label rules look reasonable for the offline experiment. Checked 144 unique URLs and follow-up headlines in fresh.json. Separate the Karak attack, arrest raid and Syria strikes, and distinguish Hangu and Afghanistan from Kohat. The continuous Kohat standoff fits the initiating event. Citation labels remain proxies, upstream sources not independently verified. All four workflows passed. No blocking findings. Recommend merging experiment only, validate 0.83 independently before adoption.
