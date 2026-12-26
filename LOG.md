@@ -42,3 +42,7 @@ Claim NewsGlobe.tsx for transparent surface and subtle far borders.
 ## 2026-12-26 · Codex · NM-031 in progress
 
 Claim InterestOnboarding.jsx and CSS for a clearer phone topic picker and reachable actions. NM-030 reserved for Claude.
+
+## 2026-12-26 · Codex · NM-031 review scope
+
+Expand NM-031 to previewApi.js and onboarding call in App.jsx only. NM-010 is my own account QA and needs no code changes. Preserve preview follows and support cancel.
