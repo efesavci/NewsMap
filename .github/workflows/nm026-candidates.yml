@@ -1,0 +1,80 @@
+name: NM-026 candidate generation
+
+# Read-only: never commits or pushes. Runs the NM-026 tests, and the report once the fresh vectors
+# are committed. Until then it embeds the fresh set with Jina v3 on the CPU runner and hands the
+# vectors back as an artifact and as a base64 block in the log. Public data only.
+
+on:
+  push:
+    branches: ['claude/nm-026-**']
+    paths:
+      - embeddings-service/benchmarks/nm-026/**
+      - embeddings-service/src/embedding_service/experiments/nm026.py
+      - .github/workflows/nm026-candidates.yml
+  pull_request:
+    paths:
+      - embeddings-service/benchmarks/nm-026/**
+      - embeddings-service/src/embedding_service/experiments/nm026.py
+      - embeddings-service/tests/test_nm026_*.py
+      - .github/workflows/nm026-candidates.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nm026-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: embeddings-service
+    env:
+      VECTORS: benchmarks/nm-026/vectors/nm026-fresh-jina-v3.npz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: embeddings-service/requirements-nm018.txt
+      - name: Install pinned experiment environment (PyTorch CPU, spaCy, WordNet)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-nm018.txt
+          pip install -e . --no-deps
+          python -m nltk.downloader -d "$HOME/nltk_data" wordnet
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_nm026_*.py" -v
+      - name: Embed the fresh set
+        if: hashFiles('embeddings-service/benchmarks/nm-026/frozen.json') != '' && hashFiles('embeddings-service/benchmarks/nm-026/vectors/nm026-fresh-jina-v3.npz') == ''
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        run: |
+          python -m embedding_service.experiments.nm026 embed
+          echo "BEGIN-VECTORS"; base64 -w 4000 "$VECTORS"; echo "END-VECTORS"
+      - name: Runtime and report
+        if: hashFiles('embeddings-service/benchmarks/nm-026/frozen.json') != ''
+        run: |
+          python -m embedding_service.experiments.nm026 runtime
+          python -m embedding_service.experiments.nm026 evaluate
+          cat benchmarks/nm-026/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload vectors and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nm026-${{ github.run_id }}
+          path: |
+            embeddings-service/benchmarks/nm-026/vectors/
+            embeddings-service/benchmarks/nm-026/runtime.json
+            embeddings-service/benchmarks/nm-026/RESULTS.md
+            embeddings-service/benchmarks/nm-026/results.json
+          if-no-files-found: warn
+          retention-days: 30
