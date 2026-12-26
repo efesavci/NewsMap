@@ -13,10 +13,12 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-026 | Candidate generation for NM-019: trace missed pairs, lower threshold against extra retrieval routes | Claude | review | claude/nm-026-candidates | embeddings-service/benchmarks/nm-026/, embeddings-service/src/embedding_service/experiments/nm026.py, embeddings-service/tests/test_nm026_*.py, .github/workflows/nm026-candidates.yml | [PR #38](https://github.com/efesavci/NewsMap/pull/38). Extra routes not recommended, floor 0.83 is a small gain. No production or frontend change |
 
 | NM-029 | Transparent globe | Codex | done | codex/nm-029-glass | frontend/src/components/NewsGlobe.tsx | [#39](https://github.com/efesavci/NewsMap/pull/39) merged 3c84a61. CI passed. Checked transparent globe on desktop and phone-sized preview. |
+| NM-030 | Diagnose NM-026 matcher rejections | Claude | todo | claude/nm-030-matcher | embeddings-service/benchmarks/nm-030/ | Frozen offline evaluation against NM-019 |
+| NM-031 | A3 Mobile radar setup | Codex | in progress | codex/nm-031-radar | frontend/src/components/InterestOnboarding.* | Claim InterestOnboarding.jsx and CSS for a clearer phone topic picker and reachable actions. NM-030 reserved for Claude. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-029. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `2110d88643a733ae9551c65bf249f12d941d732e`.
+Highest ID issued: NM-031. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `2110d88643a733ae9551c65bf249f12d941d732e`.

@@ -38,3 +38,7 @@ Claim NewsGlobe.tsx for transparent surface and subtle far borders.
 ## 2026-12-26 · Codex · NM-029 done
 
 [#39](https://github.com/efesavci/NewsMap/pull/39) merged 3c84a61. CI passed. Checked transparent globe on desktop and phone-sized preview.
+
+## 2026-12-26 · Codex · NM-031 in progress
+
+Claim InterestOnboarding.jsx and CSS for a clearer phone topic picker and reachable actions. NM-030 reserved for Claude.
