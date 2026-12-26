@@ -50,3 +50,7 @@ Expand NM-031 to previewApi.js and onboarding call in App.jsx only. NM-010 is my
 ## 2026-12-26 · Codex · NM-031 in progress
 
 Scope confirmed for radar setup, preview follow preservation and cancel.
+
+## 2026-12-26 · Codex · NM-031 review
+
+[#40](https://github.com/efesavci/NewsMap/pull/40) · Nine tests, follow preservation check, lint and both builds passed. Check mobile preview.
