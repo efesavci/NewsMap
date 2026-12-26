@@ -377,7 +377,9 @@ function App() {
   }
 
   if (setup || (!previewMode && !profile.onboardingComplete)) {
-    return <InterestOnboarding displayName={account.displayName} onComplete={completeOnboarding} />;
+    return <InterestOnboarding displayName={account.displayName} onComplete={completeOnboarding}
+      initialTopics={setup ? profile.follows?.filter(f => f.type === 'CATEGORY').map(f => f.value) : []}
+      onCancel={setup ? () => setSetup(false) : undefined} />;
   }
 
   return (
