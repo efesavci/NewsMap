@@ -101,7 +101,12 @@ if (previewMode) {
     else if (path.startsWith('/api/users/')) {
       if (path.endsWith('/onboarding')) {
         state.onboardingComplete = true;
-        state.follows = body.categories.map(value => ({ type: 'CATEGORY', value, notificationLevel: 'ALL' }));
+        const previous = state.follows;
+        state.follows = [
+          ...previous.filter(f => f.type !== 'CATEGORY'),
+          ...body.categories.map(value => previous.find(f => f.type === 'CATEGORY' && f.value === value)
+            ?? { type: 'CATEGORY', value, notificationLevel: 'ALL' }),
+        ];
       } else if (path.endsWith('/follows')) {
         if (method === 'delete') state.follows = state.follows.filter(f=>f.type!==config.params.type || f.value!==config.params.value);
         else if (!state.follows.some(f => f.type === body.type && f.value === body.value)) state.follows.push({ ...body, notificationLevel: 'ALL' });

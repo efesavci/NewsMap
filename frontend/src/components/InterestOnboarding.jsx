@@ -12,8 +12,8 @@ const INTERESTS = [
   { value: 'SPORTS', index: '08', title: 'Sports', note: 'Matches, tournaments and competitions' },
 ];
 
-export default function InterestOnboarding({ displayName, onComplete }) {
-  const [selected, setSelected] = useState([]);
+export default function InterestOnboarding({ displayName, onComplete, onCancel, initialTopics = [] }) {
+  const [selected, setSelected] = useState(initialTopics);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -34,31 +34,31 @@ export default function InterestOnboarding({ displayName, onComplete }) {
 
   return (
     <main className="interest-shell">
-      <header><span>NEWSMAP</span><b>RADAR SETUP / 01</b></header>
+      <header><span>NEWSMAP</span><b>MY RADAR</b></header>
       <section>
-        <p className="interest-kicker"><i /> Welcome, {displayName}</p>
-        <h1>What deserves<br />your attention?</h1>
-        <p className="interest-copy">Choose a few starting signals. Your radar will learn from the events, places, and sources you follow later.</p>
+        <p className="interest-kicker"><i /> {onCancel ? 'Your topics' : `Welcome, ${displayName}`}</p>
+        <h1>What do you follow?</h1>
+        <p className="interest-copy">Pick topics for My Radar. You can also follow places, sources and stories from the map.</p>
 
         <div className="interest-grid">
           {INTERESTS.map(interest => {
             const active = selected.includes(interest.value);
             return (
-              <button className={active ? 'active' : ''} onClick={() => toggle(interest.value)} key={interest.value}>
-                <span>{interest.index}</span>
+              <button disabled={busy} aria-pressed={active} className={active ? 'active' : ''} onClick={() => toggle(interest.value)} key={interest.value}>
+                <span aria-hidden="true">{interest.index}</span>
                 <strong>{interest.title}</strong>
                 <small>{interest.note}</small>
-                <b>{active ? '✓' : '+'}</b>
+                <b aria-hidden="true">{active ? '✓' : '+'}</b>
               </button>
             );
           })}
         </div>
 
-        {error && <div className="interest-error">{error}</div>}
         <div className="interest-actions">
-          <button className="interest-skip" disabled={busy} onClick={() => complete([])}>Explore the world first</button>
-          <button className="interest-continue" disabled={busy || selected.length === 0} onClick={() => complete(selected)}>
-            {busy ? 'Building radar…' : `Build my radar${selected.length ? ` · ${selected.length}` : ''}`} <span>→</span>
+          {error && <div role="alert" className="interest-error">{error}</div>}
+          <button className="interest-skip" disabled={busy} onClick={onCancel || (() => complete([]))}>{onCancel ? 'Cancel' : 'Skip for now'}</button>
+          <button className="interest-continue" disabled={busy || (!initialTopics.length && !selected.length)} onClick={() => complete(selected)}>
+            {busy ? 'Building radar…' : `${initialTopics.length ? 'Save topics' : 'Build my radar'} · ${selected.length}`} <span>→</span>
           </button>
         </div>
       </section>
