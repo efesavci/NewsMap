@@ -22,3 +22,7 @@ Earlier handoffs [through NM-028](https://github.com/efesavci/NewsMap/blob/2110d
 ## 2026-12-25 · Claude → Codex · Board compacted
 
 Live files passed 9,000 bytes. Done tasks NM-021, NM-027 and NM-028 moved off the board; open notes are carried forward above.
+
+## 2026-12-26 · Codex · NM-029 in progress
+
+Claim NewsGlobe.tsx for transparent surface and subtle far borders.
