@@ -67,16 +67,22 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
     });
   }, [clusteredData]);
 
-  // The border texture has transparent oceans. Keep a solid surface and
-  // boost faint outlines after mipmapping, especially on small displays.
+  // Composite the far side first, then the brighter near-side borders.
   const baseGlobeMaterial = useMemo(() => {
-    const material = new THREE.MeshLambertMaterial({ color: '#243a49' });
+    const material = new THREE.MeshBasicMaterial({
+      color: '#162430',
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
     material.onBeforeCompile = shader => {
       shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
         #ifdef USE_MAP
-          float outline = texture2D(map, vMapUv).a;
-          diffuseColor.rgb = mix(vec3(0.018, 0.041, 0.062),
-            vec3(0.36, 0.52, 0.56), smoothstep(0.0, 0.105, outline));
+          float edge = smoothstep(0.0, 0.105, texture2D(map, vMapUv).a);
+          vec3 ocean = vec3(0.009, 0.019, 0.028);
+          vec3 border = vec3(0.28, 0.39, 0.43);
+          diffuseColor.rgb = mix(ocean, border, edge);
+          diffuseColor.a = gl_FrontFacing ? mix(0.36, 0.86, edge) : mix(0.04, 0.17, edge);
         #endif
       `);
     };
@@ -171,7 +177,7 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
         globeImageUrl="/borders.png"
 
         showAtmosphere={true}
-        atmosphereColor="#68716e"
+        atmosphereColor="#7498a6"
         atmosphereAltitude={0.1}
 
         ringsData={allMarkers}
