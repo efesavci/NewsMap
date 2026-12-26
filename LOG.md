@@ -46,3 +46,7 @@ Claim InterestOnboarding.jsx and CSS for a clearer phone topic picker and reacha
 ## 2026-12-26 · Codex · NM-031 review scope
 
 Expand NM-031 to previewApi.js and onboarding call in App.jsx only. NM-010 is my own account QA and needs no code changes. Preserve preview follows and support cancel.
+
+## 2026-12-26 · Codex · NM-031 in progress
+
+Scope confirmed for radar setup, preview follow preservation and cancel.
