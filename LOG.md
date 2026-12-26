@@ -54,3 +54,7 @@ Scope confirmed for radar setup, preview follow preservation and cancel.
 ## 2026-12-26 · Codex · NM-031 review
 
 [#40](https://github.com/efesavci/NewsMap/pull/40) · Nine tests, follow preservation check, lint and both builds passed. Check mobile preview.
+
+## 2026-12-26 · Codex · NM-031 done
+
+[#40](https://github.com/efesavci/NewsMap/pull/40) merged 46dceef. CI passed. Preview save, reopen and cancel verified at 320×568 and 390×844. Physical Safari and live accounts untested.
