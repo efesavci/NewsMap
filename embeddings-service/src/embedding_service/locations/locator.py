@@ -1,7 +1,8 @@
 """Choose where an event happened from the places its recent reports mention.
 
 Production port of the spaCy context method measured in experiments/geo (NM-014) and
-benchmarks/nm-033. Tune it there first, then carry the frozen rules over.
+benchmarks/nm-033. Tune scoring there first, then carry the frozen rules over. The everyday
+place names in place_index.py and MISSED_NAMES are additions to the measured method.
 """
 
 from __future__ import annotations
@@ -37,6 +38,8 @@ CUE_BEFORE = re.compile(
     r" (?:the )?$", re.I)
 CUE_AFTER = re.compile(r" (?:hit by|struck by|floods|earthquake|blast|airport|residents|police|mayor)\b", re.I)
 ACTOR_AFTER = re.compile(r"(?:’s|'s)? (?:says|urges|condemns|warns|accuses|calls on|denies|vows)\b", re.I)
+# The model skips these, or tags only "Congo", which is a different country.
+MISSED_NAMES = re.compile(r"\b(?:DRC|D\.?R\.? Congo|UAE)\b")
 ORIGIN_BEFORE = ("from ", "against ", "according to ")
 
 
@@ -86,9 +89,20 @@ def find_mentions(texts: list[str]) -> dict[str, list[Mention]]:
         logger.warning("spaCy model unavailable (%s); matching capitalised names instead", error)
         return {text: _capitalised_mentions(text) for text in texts}
     return {
-        text: [Mention(entity.text, entity.start_char) for entity in doc.ents if entity.label_ in {"GPE", "LOC"}]
+        text: _with_missed_names(text, [Mention(entity.text, entity.start_char) for entity in doc.ents
+                                        if entity.label_ in {"GPE", "LOC"}])
         for text, doc in zip(texts, nlp.pipe(texts, batch_size=32), strict=True)
     }
+
+
+def _with_missed_names(text: str, found: list[Mention]) -> list[Mention]:
+    names = [Mention(match.group(), match.start()) for match in MISSED_NAMES.finditer(text)]
+
+    def covered(mention: Mention) -> bool:
+        return any(mention.start < name.start + len(name.name) and name.start < mention.start + len(mention.name)
+                   for name in names)
+
+    return sorted([mention for mention in found if not covered(mention)] + names, key=lambda item: item.start)
 
 
 def _score(text: str, mention: Mention, place: Place) -> int:
@@ -129,7 +143,7 @@ def locate(reports: list[Report], mentions: dict[str, list[Mention]], index: Pla
     evidence: dict[Place, list[dict]] = defaultdict(list)
     for report in reports:
         found = mentions[report.text]
-        countries = {index.countries[m.name].country_code for m in found if m.name in index.countries}
+        countries = {country.country_code for country in (index.country(m.name) for m in found) if country}
         best: dict[Place, tuple[int, Mention]] = {}
         for mention in found:
             place = index.resolve(mention.name, countries)
