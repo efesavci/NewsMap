@@ -30,6 +30,13 @@ class SourceConfigTest {
     }
 
     @Test
+    void pausedSourcesAreNotAmongTheCrawledConfigs() {
+        List<String> crawled = List.of(new File("configs/newsConfigs").list((dir, name) -> name.endsWith(".json")));
+        for (String paused : List.of("ap.json", "bbc.json", "dw.json")) assertFalse(crawled.contains(paused), paused);
+        assertTrue(crawled.contains("cnn.json"));
+    }
+
+    @Test
     void cnnFindsDatedArticlesAndSections() throws Exception {
         SiteConfig cnn = config("cnn");
         Document doc = page(cnn, """
@@ -61,7 +68,7 @@ class SourceConfigTest {
 
     @Test
     void dwReadsPublishTimeAndSkipsSitePages() throws Exception {
-        SiteConfig dw = config("dw");
+        SiteConfig dw = config("paused/dw");
         Document doc = page(dw, """
                 <head><meta data-rh="true" content="2026-12-27T17:38:09.018Z" name="date"></head>
                 <body><span class="publication"><time aria-hidden="true">12/27/2026</time></span>
@@ -94,7 +101,7 @@ class SourceConfigTest {
 
     @Test
     void bbcReadsPublishTimeNotUpdateTime() throws Exception {
-        SiteConfig bbc = config("bbc");
+        SiteConfig bbc = config("paused/bbc");
         Document doc = page(bbc, """
                 <head><meta name="cXenseParse:publishtime" content="2026-12-26T21:38:10.739Z"></head>
                 <body><time datetime="2026-12-27T17:51:10.384Z"></time></body>
@@ -115,7 +122,7 @@ class SourceConfigTest {
 
     @Test
     void missingTimeFallsBackToFetchTime() throws Exception {
-        SiteConfig dw = config("dw");
+        SiteConfig dw = config("paused/dw");
         Instant found = CrawlerUtils.findPublishedAt(page(dw, "<h1>No time</h1>"), dw.articleTime());
         assertFalse(Duration.between(found, Instant.now()).abs().toSeconds() > 60);
     }
