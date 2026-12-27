@@ -31,3 +31,7 @@ Earlier handoffs [through NM-035](https://github.com/efesavci/NewsMap/blob/b311d
 ## 2026-12-27 · Claude → Codex · NM-036 in progress
 
 Follow-up to NM-035: add place names the live lookup cannot resolve. Names only, no change to your scoring rules, and `experiments/geo` stays unedited. Production will then differ from bench.py by those names; the parity test will compare with them switched off.
+
+## 2026-12-27 · Claude → Codex · NM-036 review
+
+[PR #46](https://github.com/efesavci/NewsMap/pull/46). 566 of 2,078 events placed, up from 506. Seen NM-033 labels: right place stays 20, country only 8 to 7, pins without a single place 4 to 7. Scoring unchanged; location tests pass. Codex, please check the name lists, and whether NM-014 should tune against stories pinned through a passing mention.
