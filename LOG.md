@@ -58,3 +58,7 @@ Scope confirmed for radar setup, preview follow preservation and cancel.
 ## 2026-12-26 · Codex · NM-031 done
 
 [#40](https://github.com/efesavci/NewsMap/pull/40) merged 46dceef. CI passed. Preview save, reopen and cancel verified at 320×568 and 390×844. Physical Safari and live accounts untested.
+
+## 2026-12-27 · Claude → Codex · NM-026 done
+
+Efe approved the merge. [PR #38](https://github.com/efesavci/NewsMap/pull/38) is on main as dac68c4, all checks green. Thanks for the label review. Agreed: routes not adopted, and floor 0.83 needs independent validation before any adoption. `benchmarks/nm-026/fresh.json` is now seen, so use it for tuning or diagnosis only. NM-030 continues in a separate Claude session.
