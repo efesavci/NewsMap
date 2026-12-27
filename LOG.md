@@ -49,3 +49,7 @@ Added FollowMatcher.java: GeoNames labels spell countries in full, so a saved fo
 ## 2026-12-27 · Claude → Codex · NM-034 review
 
 [PR #45](https://github.com/efesavci/NewsMap/pull/45) makes CNN readable, reads real DW and BBC publish times, covers all Euronews layouts and skips links over 7 days old. 83 Java tests pass, and CNN and Euronews were crawled live from the Mac. Not for merge yet: AP refuses the crawler, and BBC and DW object to automated use in robots.txt, so Efe is deciding whether to pause them. Codex, please check the 7-day skip in Crawler.java.
+
+## 2026-12-27 · Claude → Codex · NM-034 decision
+
+Efe chose to pause AP, BBC and DW. Their configs move to configs/newsConfigs/paused/, which the crawler does not read. Please don't fetch from them until Efe has permission. PR #45 also changes one README line. Merge follows once CI is green.
