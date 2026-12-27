@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import logging
+import re
 import sqlite3
 import unicodedata
 import zipfile
@@ -16,6 +17,30 @@ from typing import NamedTuple
 logger = logging.getLogger(__name__)
 
 COUNTRY_ALIASES = {"US": "US", "U.S.": "US", "USA": "US", "UK": "GB", "U.K.": "GB", "Türkiye": "TR"}
+# Everyday names missing from the country list. Parts of a country are placed at country level.
+# Georgia and Washington are left out because they also name a country and a city.
+COMMON_COUNTRY_NAMES = {
+    "AE": ("UAE",),
+    # News reports use plain "Congo" for the larger country and spell out the Republic.
+    "CD": ("DRC", "DR Congo", "D.R. Congo", "Democratic Republic of Congo", "Congo"),
+    "CG": ("Republic of Congo", "Congo-Brazzaville"),
+    "GB": ("Britain", "Great Britain", "England", "Scotland", "Wales", "Northern Ireland"),
+    "PS": ("West Bank", "Gaza Strip"),
+    "US": ("America", "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+           "Delaware", "Florida", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky",
+           "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri",
+           "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "North Carolina",
+           "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
+           "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "West Virginia", "Wisconsin",
+           "Wyoming"),
+}
+# Everyday city names, as (GeoNames name, country code).
+COMMON_CITY_NAMES = {
+    "New York": ("New York City", "US"), "NYC": ("New York City", "US"),
+    "Washington DC": ("Washington", "US"), "Washington, DC": ("Washington", "US"),
+    "Washington D.C.": ("Washington", "US"), "Washington, D.C.": ("Washington", "US"),
+    "Gaza City": ("Gaza", "PS"),
+}
 # A name shared by several cities is accepted only when one clearly dominates.
 DOMINANT_POPULATION_RATIO = 5
 MIN_CITY_POPULATION = 25_000
@@ -48,7 +73,20 @@ def load_countries(path: Path) -> dict[str, Place]:
         match = next((place for place in countries.values() if place.country_code == code), None)
         if match:
             countries[alias] = match
+    by_code = {place.country_code: place for place in countries.values()}
+    for code, names in COMMON_COUNTRY_NAMES.items():
+        if code in by_code:
+            countries.update(dict.fromkeys(names, by_code[code]))
     return countries
+
+
+def trim_possessive(name: str) -> str:
+    return re.sub(r"['’]s$", "", name.strip())
+
+
+def trim_name(name: str) -> str:
+    """Drop the article and possessive that a recognised country name can include."""
+    return re.sub(r"^the\s+", "", trim_possessive(name), flags=re.I)
 
 
 def _city_rows(archive: Path):
@@ -92,23 +130,36 @@ class PlaceIndex:
         if self.cities is not None:
             self.cities.close()
 
+    def country(self, name: str) -> Place | None:
+        return self.countries.get(name) or self.countries.get(trim_name(name))
+
     def resolve(self, name: str, mentioned_countries: set[str]) -> Place | None:
-        if name in self.countries:
-            return self.countries[name]
+        country = self.country(name)
+        if country is not None:
+            return country
         if self.cities is None:
             return None
+        trimmed = trim_name(name)
+        if trimmed in COMMON_CITY_NAMES:
+            city, code = COMMON_CITY_NAMES[trimmed]
+            return self._city(city, {code})
+        # "the Middle East" must not become the town of Middle East, so only the possessive goes here.
+        city = trim_possessive(name)
+        return self._city(name, mentioned_countries) or (self._city(city, mentioned_countries) if city != name else None)
+
+    def _city(self, name: str, preferred_countries: set[str]) -> Place | None:
         rows = self.cities.execute(
             "SELECT name, country, lat, lon, population FROM city WHERE key = ? ORDER BY population DESC",
             (normalize_name(name),),
         ).fetchall()
-        in_mentioned_country = [row for row in rows if row[1] in mentioned_countries]
-        rows = in_mentioned_country or rows
+        preferred = [row for row in rows if row[1] in preferred_countries]
+        rows = preferred or rows
         if not rows:
             return None
         city, code, lat, lon, population = rows[0]
         if len(rows) > 1 and population < DOMINANT_POPULATION_RATIO * max(1, rows[1][4]):
             return None
-        if not in_mentioned_country and population < MIN_CITY_POPULATION:
+        if not preferred and population < MIN_CITY_POPULATION:
             return None
         # Location follows compare this label, so spell the country as model placements do.
         return Place(f"{city}, {self.country_names.get(code, code)}", code, lat, lon, "CITY")
