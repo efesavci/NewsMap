@@ -49,6 +49,16 @@ class OpenRouterEnricherTest {
         var second=event(); assertTrue(new OpenRouterEnricher(CONFIG,new EnrichmentStore(directory.resolve("enrichment.db")),transport).enrich(second));
         assertEquals(1,calls.get()); assertEquals(0.0001,store.spent(),0.000001);
     }
+    @Test void storedAnswerIsReusedWithoutCallingTheModel() throws Exception {
+        var store=new EnrichmentStore(directory.resolve("enrichment.db"));
+        OpenRouterEnricher.Transport offline=request->{ throw new java.net.ConnectException("model offline"); };
+        assertFalse(new OpenRouterEnricher(CONFIG,store,offline).applyCached(event()));
+        new OpenRouterEnricher(CONFIG,store,request->new OpenRouterEnricher.Reply(200,reply(result()))).enrich(event());
+        var older=event();
+        assertTrue(new OpenRouterEnricher(CONFIG,store,offline).applyCached(older));
+        assertEquals("CITY",older.path("locationScope").asText());
+        assertEquals("openrouter",older.path("locationMethod").asText());
+    }
     String localReply(ObjectNode answer) {
         var response=JSON.createObjectNode().put("done",true).put("done_reason","stop");
         response.putObject("message").put("content",answer.toString());

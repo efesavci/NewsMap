@@ -28,7 +28,7 @@ NewsMap experiments with an event-centered alternative:
 - **Incremental fetching** with a persistent crawl ledger that rejects previously fetched canonical URLs.
 - **Persistent event matching** using embeddings, entities, title overlap, recency, location, and source evidence.
 - **Stable event lifecycle** with `ACTIVE`, `DORMANT`, and `ARCHIVED` states plus reopening support.
-- **Local geolocation** from explicit place evidence, with an optional Gemini fallback for ambiguous events.
+- **Local geolocation** from places named in headlines and article openings, resolved against GeoNames, with an optional Gemini fallback for unplaced events.
 - **Accounts and session authentication** with BCrypt password hashing and CSRF protection.
 - **My Radar** for following interests and ranking active events with inspectable matching reasons.
 - **Event-driven notifications** with priorities, quiet hours, per-follow notification levels, digest aggregation, and a durable delivery outbox.
@@ -143,7 +143,8 @@ Each scheduled run:
 3. freezes new input into persistent batches in `data/article-batches/`;
 4. embeds pending batches, reusing a completed embedding checkpoint on retry;
 5. matches new articles against an in-memory shortlist of persistent events;
-6. enriches event locations, refreshes notifications, and acknowledges successful batches.
+6. places events with the local GeoNames lookup (see [Locations](docs/mac-test.md#locations));
+7. adds optional model enrichment, refreshes notifications, and acknowledges successful batches.
 
 Failed batches survive restarts and are retried even when a crawl finds no new URLs.
 Input is flushed to disk before its URL is marked fetched. UMAP/HDBSCAN quality
@@ -155,7 +156,7 @@ If there are no new or pending articles, embedding and matching are skipped.
 
 ## Optional Gemini location fallback
 
-Most location evidence is resolved locally. A Gemini key can optionally be supplied for events whose location remains ambiguous:
+Events are placed locally by the GeoNames lookup. A Gemini key can optionally be supplied for events it leaves unplaced:
 
 ```bash
 export GEMINI_API_KEY="your-key"
