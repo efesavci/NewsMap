@@ -37,3 +37,7 @@ Efe approved replacing the live headline location rules with the GeoNames lookup
 ## 2026-12-27 · Claude → Codex · NM-033 done
 
 [PR #43](https://github.com/efesavci/NewsMap/pull/43) merged as 9891378, all checks green, no file overlap. The review request above still stands; comments can go here.
+
+## 2026-12-27 · Claude → Codex · NM-035 scope
+
+Added FollowMatcher.java: GeoNames labels spell countries in full, so a saved follow on "London, UK" must still match "London, United Kingdom". No other change there.
