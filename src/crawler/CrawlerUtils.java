@@ -1,6 +1,7 @@
 package crawler;
 
 import org.jsoup.nodes.Attribute;
+import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import storage.SiteConfig;
 
@@ -28,6 +29,11 @@ public class CrawlerUtils {
     public static final Pattern updateDatePattern = Pattern
             .compile("(\\d{1,2} [A-Za-z]{3,} \\d{4})");
 
+    static final int MAX_LINK_AGE_DAYS = 7;
+
+    private static final Pattern urlDatePattern = Pattern
+            .compile("/(20\\d{2})/?(\\d{2})/?(\\d{2})[/-]");
+
     public static final String[] possibleTimeStamps = {
         "time", "date", "timestamp", "published", "updated", "datetime"
     };
@@ -37,10 +43,7 @@ public class CrawlerUtils {
     }
 
     static String extractTimeAttribute(Element el) {
-        if (el == null) {
-            System.out.println("date elements is null");
-            return "";
-        }
+        if (el == null) return "";
 
         // Common timestamp-related keywords in attribute names
 
@@ -72,6 +75,26 @@ public class CrawlerUtils {
         }
 
         return "";
+    }
+
+    /** True when the URL carries a date, such as /2026/12/27/ or /20261227-, more than MAX_LINK_AGE_DAYS before today. */
+    static boolean isOldLink(String url, LocalDate today) {
+        java.util.regex.Matcher m = urlDatePattern.matcher(url);
+        if (!m.find()) return false;
+        try {
+            LocalDate date = LocalDate.of(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)),
+                    Integer.parseInt(m.group(3)));
+            return date.isBefore(today.minusDays(MAX_LINK_AGE_DAYS));
+        } catch (java.time.DateTimeException notADate) {
+            return false;
+        }
+    }
+
+    /** Publish time read with the site's selector. Falls back to the fetch time, and says so. */
+    static Instant findPublishedAt(Document doc, String timeSelector) {
+        String raw = extractTimeAttribute(doc.selectFirst(timeSelector));
+        if (raw.isEmpty()) crawler_warn("No publish time found, using the fetch time: " + doc.location());
+        return parseSmartTimestamp(raw);
     }
 
     public static Instant parseSmartTimestamp(String raw) {

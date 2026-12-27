@@ -7,7 +7,7 @@
     "a[data-testid='internal-link'][href^='/news/articles/']"
   ],
   "articleTitle": "h1",
-  "articleTime": "time[datetime]",
+  "articleTime": "meta[name='cXenseParse:publishtime'], time[datetime]",
   "articleBody": "div[data-component='text-block']",
   "maxDepth": 4
 }

@@ -1,14 +1,14 @@
 {
   "baseUrl": "https://edition.cnn.com/",
   "topicSelectors": [
-    "a[href*=/world][class='subnav__section-link'] > ul[class='subnav__subsections'] > li[class='subnav__subsections'] > a[href^='https://edition.cnn.com/world/']",
-    "a[href*=/politics][class='subnav__section-link'] > ul[class='subnav__subsections'] > li[class='subnav__subsections'] > a[href^='https://edition.cnn.com/world/']"
+    "a.subnav__section-link[href$='/world']",
+    "a.subnav__section-link[href$='/politics']"
   ],
   "articleSelectors": [
-    "a[data-link-type='article'][href]"
+    "a[data-link-type][href~=^(?:https://edition\\.cnn\\.com)?/20\\d{2}/\\d{2}/\\d{2}/(?!.*/(?:video|gallery)/)]"
   ],
   "articleTitle": "h1[data-editable='headlineText']",
-  "articleTime": "time[datetime]",
+  "articleTime": "meta[property='article:published_time'], time[datetime]",
   "articleBody": "p[data-editable='text'][data-component-name='paragraph']",
-  "maxDepth": 3
+  "maxDepth": 1
 }
