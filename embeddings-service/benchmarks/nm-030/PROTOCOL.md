@@ -72,3 +72,15 @@ On each set, replayed in publication order: pair precision, recall and F1, false
 NM-019 with a 90% interval from resampling events. Slices for repeated events, follow-ups, and reports with and without a lead.
 
 Later fixes are reported as post-hoc rows, never as replacements.
+
+## Amendment, before any fresh vector existed
+
+- **The guard**, in full: a gap is forgiven only if the pair shares a place, a named entity or two distinctive headline terms, and not if exactly one
+  headline announces a repeat ("again", "third", "aftershock"). For every arm, a pair with two conflicting firm event days is never forgiven.
+- **The grid was refined once**, on tuning data. The first (limits 12, 24, 36, 48, 72 h; gate 0.35, 0.5, 0.65, 0.8) chose the plain cap at 12 h with
+  gate 0.8 (F1 0.682, 22 false merge pairs) and left the guarded cap at 0.710 with 24, just over the limit. The final one (12, 18, 24, 30, 36, 48 h;
+  gate 0.5, 0.55, 0.6, 0.65, 0.7, 0.8) finds a guarded cap within the limit. The choice rule is unchanged. More settings tried means a more
+  optimistic tuning score, so only the fresh score counts.
+- The guard's words were written by someone who had read the fresh headlines while collecting them, though not scored them. Runs of the
+  candidate without each guard are therefore reported beside it.
+
