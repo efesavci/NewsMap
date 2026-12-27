@@ -2,14 +2,27 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
-from embedding_service.experiments import nm033
+from embedding_service.events.event_matcher import parse_timestamp
+from embedding_service.experiments import nm018, nm033
+from embedding_service.experiments.aspects import Aspects
 
 
 def article(i, title, hour, excerpt=""):
     return {"id": i, "title": title, "source": f"{i}.example", "publishedAt": f"2026-12-27T{hour:02d}:00:00Z", "excerpt": excerpt}
+
+
+def fixed_aspects(a):
+    """Hand-written extraction, so the test runs without spaCy, which the main CI job does not install."""
+    ferry = "ferry" in a["title"].lower()
+    published = parse_timestamp(a["publishedAt"]).timestamp()
+    return Aspects(actions={"accident" if ferry else "economy"}, action_text="capsize" if ferry else "hold", agents=set(), targets=set(),
+                   actor_text="", countries={"Indonesia" if ferry else "Norway"}, places={"java"} if ferry else set(),
+                   day=int(published // 86400), reference_days=set(), published=published, quantities={"killed": {6.0}} if ferry else {},
+                   entities={"java"} if ferry else {"norges bank"}, words=set(a["title"].lower().split()))
 
 
 class LiveComparison(unittest.TestCase):
@@ -52,11 +65,13 @@ class LiveComparison(unittest.TestCase):
         articles = [article("a", "Ferry capsizes off Java, six killed", 9, "A ferry capsized off Java on Sunday, killing six."),
                     article("b", "Six dead after ferry capsizes off Java", 10, "Six people died when a ferry capsized off Java."),
                     article("c", "Central bank of Norway holds interest rates", 11, "Norges Bank kept rates unchanged.")]
-        fixture = nm033.as_fixture(articles)
+        with mock.patch.object(nm033.aspects, "extract", fixed_aspects):
+            fixture = nm033.as_fixture(articles)
         unit = np.eye(4, dtype=np.float32)
         close = np.array([0.97, np.sqrt(1 - 0.97 ** 2), 0, 0], dtype=np.float32)
         matrix = np.vstack([unit[0], close, unit[2]])
-        got = nm033.match_nm019(fixture, {k: matrix for k in ("general", "action", "actors")})
+        with mock.patch.object(nm018, "NM018_VARIANT", nm018.NM017_VARIANT):          # its extractors need spaCy too
+            got = nm033.match_nm019(fixture, {k: matrix for k in ("general", "action", "actors")})
         self.assertEqual(got["a"], got["b"])
         self.assertNotEqual(got["a"], got["c"])
 
