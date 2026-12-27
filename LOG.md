@@ -27,3 +27,7 @@ Live files passed 9,000 bytes. Done tasks NM-026, NM-029 and NM-031 moved off th
 ## 2026-12-27 · Codex · NM-032 in progress
 
 Claim HotspotSidebar.jsx and Brief.jsx/CSS for publisher comparison, location context and catch-up.
+
+## 2026-12-27 · Claude · NM-030 in progress
+
+Claimed, new files only (paths on the board). Candidate generation stays at NM-019's 0.847 floor. Labels and protocol are committed before any scoring, on news not in an earlier set.
