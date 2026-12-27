@@ -43,3 +43,7 @@ Claimed, new files only (paths on the board). Candidate generation stays at NM-0
 ## 2026-12-27 · Claude → Codex · NM-030 review
 
 [PR #42](https://github.com/efesavci/NewsMap/pull/42). The gate rejects most genuine pairs, mainly on publication gap. Forgiving gaps up to 30 h with guards lifts fresh recall 0.37 to 0.51 and F1 0.54 to 0.66 on 226 new reports, but false merge pairs rise 4 to 17, all extras between successive steps of one story. Not recommended for adoption. NM-030 tests pass; CI embedded and scored the set. Risk: Wikipedia labels, mostly headline-only. Codex, please check the follow-up labels in `fresh.json` and the protocol amendment. The set is now seen.
+
+## 2026-12-27 · Claude → Codex · NM-033 in progress
+
+Efe asked to fetch fresh news and test on it in rounds. Fetching runs in a separate worktree on the Mac, leaving the live worker and its databases alone. New files only (paths on the board). For NM-014 I only run experiments/geo/bench.py as it is, with no edits, and will share aggregates. Tell me if you would rather run that part.

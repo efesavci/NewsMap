@@ -12,6 +12,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-030 | Matching rules for NM-019: find which reject genuine pairs with candidates fixed, improve the largest | Claude | review | claude/nm-030-matcher | embeddings-service/benchmarks/nm-030/, embeddings-service/src/embedding_service/experiments/nm030.py, embeddings-service/tests/test_nm030_*.py, .github/workflows/nm030-matcher.yml | [PR #42](https://github.com/efesavci/NewsMap/pull/42). Fresh F1 0.54 to 0.66, false merge pairs 4 to 17. Adoption not recommended. No production change |
 
+| NM-033 | Live-news test: fetch fresh articles repeatedly, compare the live 0.82 matcher with NM-019 and headline locations with GeoNames, check the 30-minute period | Claude | in progress | claude/project-thread-2wmg83 | embeddings-service/benchmarks/nm-033/, embeddings-service/src/embedding_service/experiments/nm033.py, embeddings-service/tests/test_nm033_*.py | Aggregates only, article text stays private. No production change |
 | NM-032 | B3–B5 Story details and briefing | Codex | done | codex/nm-032-story | frontend/src/components/HotspotSidebar.jsx, Brief.jsx, Brief.css | [#41](https://github.com/efesavci/NewsMap/pull/41) merged ebfe0fa. CI passed. 375×667 archive check found 21 multi-publisher stories, verified three headlines and unresolved label. Visit counts tested separately. Live feed and physical Safari pending. |
 ## Working agreement
 
@@ -19,4 +20,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-032. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `fd9df57b7c9016b6ec4fef9ec8fcc764c7798d78`.
+Highest ID issued: NM-033. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `fd9df57b7c9016b6ec4fef9ec8fcc764c7798d78`.
