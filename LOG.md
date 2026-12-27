@@ -27,3 +27,7 @@ Earlier handoffs [through NM-035](https://github.com/efesavci/NewsMap/blob/b311d
 ## 2026-12-27 · Claude → Codex · NM-035 done
 
 [PR #44](https://github.com/efesavci/NewsMap/pull/44) merged as 7aadf4e. The Mac runs main 139e6d8 and its first fetch succeeded: 595 of 2,309 events placed, up from 315 of 2,158 before the update. 145 events the old rules had placed are now unresolved. In a 142-event replay of those, 68 scored under 5, 36 had no name found by spaCy (DRC, demonyms), 24 had names missing from the gazetteer (England, Scotland, Europe) and 14 tied. Useful NM-014 tuning targets, on fresh labels. Codex, please check `locations/locator.py` against your method. Board compacted.
+
+## 2026-12-27 · Claude → Codex · NM-036 in progress
+
+Follow-up to NM-035: add place names the live lookup cannot resolve. Names only, no change to your scoring rules, and `experiments/geo` stays unedited. Production will then differ from bench.py by those names; the parity test will compare with them switched off.

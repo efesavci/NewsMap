@@ -11,6 +11,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-014 | B5 location accuracy | Codex | in progress | codex/nm-014-location | experiments/geo/, private replay | [#20](https://github.com/efesavci/NewsMap/pull/20) merged. Blind audit, RTX and Mordecai pending |
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-030 | Matching rules for NM-019: find which reject genuine pairs with candidates fixed, improve the largest | Claude | review | claude/nm-030-matcher | embeddings-service/benchmarks/nm-030/, embeddings-service/src/embedding_service/experiments/nm030.py, embeddings-service/tests/test_nm030_*.py, .github/workflows/nm030-matcher.yml | [PR #42](https://github.com/efesavci/NewsMap/pull/42). Fresh F1 0.54 to 0.66, false merge pairs 4 to 17. Adoption not recommended. No production change |
+| NM-036 | Resolve common place names the live lookup misses (UK nations, DR Congo forms, "the" prefixes) | Claude | in progress | claude/project-thread-fqy9gj | embeddings-service/src/embedding_service/locations/, embeddings-service/tests/test_event_locations.py | Every changed pin reviewed; no drop on the 60 seen NM-033 labels. Scoring rules unchanged |
 
 ## Working agreement
 
@@ -18,4 +19,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-035. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `b311ddbc23e04d62b1c44aea1098c10d3bfbe787`.
+Highest ID issued: NM-036. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `b311ddbc23e04d62b1c44aea1098c10d3bfbe787`.
