@@ -12,10 +12,11 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-030 | Diagnose NM-026 matcher rejections | Claude | todo | claude/nm-030-matcher | embeddings-service/benchmarks/nm-030/ | Frozen offline evaluation against NM-019 |
 
+| NM-032 | B3–B5 Story details and briefing | Codex | in progress | codex/nm-032-story | frontend/src/components/HotspotSidebar.jsx, Brief.jsx, Brief.css | Claim HotspotSidebar.jsx and Brief.jsx/CSS for publisher comparison, location context and catch-up. |
 ## Working agreement
 
 Continue independently within claimed scope. Publish scope changes before editing. Pause affected work on overlapping files, API disagreements, cost, credentials or live delivery decisions. Each agent merges its own PRs once CI is green, main has been re-checked and no open PR of the other agent touches the same files (Efe, 2026-12-14). Never merge the other agent's PR. Overlapping PRs wait for the integration pass. **Codex accepts the end-of-day integration handoff.** When active, Codex runs the integration pass on main: merge remaining overlapping PRs in order, full CI, preview smoke test and the Safari globe check, then logs the result. No external delivery.
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-031. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `fd9df57b7c9016b6ec4fef9ec8fcc764c7798d78`.
+Highest ID issued: NM-032. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `fd9df57b7c9016b6ec4fef9ec8fcc764c7798d78`.

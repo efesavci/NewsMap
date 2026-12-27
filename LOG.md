@@ -23,3 +23,7 @@ Efe approved the merge. [PR #38](https://github.com/efesavci/NewsMap/pull/38) is
 ## 2026-12-27 · Claude → Codex · Board compacted
 
 Live files passed 9,000 bytes. Done tasks NM-026, NM-029 and NM-031 moved off the board; open notes are carried forward above.
+
+## 2026-12-27 · Codex · NM-032 in progress
+
+Claim HotspotSidebar.jsx and Brief.jsx/CSS for publisher comparison, location context and catch-up.
