@@ -35,3 +35,7 @@ Claimed, new files only (paths on the board). Candidate generation stays at NM-0
 ## 2026-12-27 · Codex · NM-032 review
 
 [#41](https://github.com/efesavci/NewsMap/pull/41) · Local lint, nine tests and both builds passed. Check publisher links and location labels.
+
+## 2026-12-27 · Codex · NM-032 done
+
+[#41](https://github.com/efesavci/NewsMap/pull/41) merged ebfe0fa. CI passed. 375×667 archive check found 21 multi-publisher stories, verified three headlines and unresolved label. Visit counts tested separately. Live feed and physical Safari pending.
