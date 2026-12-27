@@ -1,0 +1,1781 @@
+{
+ "candidate": "extra routes",
+ "falseMergeLimit": 7,
+ "gate": 0.5,
+ "matcher": {
+  "merge_floor": 0.847,
+  "strong_cosine": 0.887,
+  "proposer": "pairs",
+  "max_span_hours": 72,
+  "context": 0.2,
+  "guard_attach": true,
+  "attach_threshold": 0.82,
+  "window_hours": 336
+ },
+ "matcherSha256": "0132370daba268f0697a23081e118b6b7511089319c87ba352a9ee9d804ee8eb",
+ "freshSha256": "ffa51d3171954b5a4909099b12b9fca15a43ce612c09d72d4d9131c4bf847173",
+ "genericTermsSha256": "1709e747285fd5d39465d13f7cf2d8f9f8d421f72ff2d5a6295bc0b8dd3db70b",
+ "arms": {
+  "NM-019": {
+   "floor": 0.847,
+   "routes": [],
+   "route_floor": 0.0,
+   "terms": 2,
+   "label": "cosine at least 0.847",
+   "meanF1": 0.633,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.8874,
+   "pairRecall": 0.8527,
+   "eventPairsPerArticle": 0.766,
+   "pairsPerArticle": 1.354
+  },
+  "lower threshold": {
+   "floor": 0.83,
+   "routes": [],
+   "route_floor": 0.0,
+   "terms": 2,
+   "label": "cosine at least 0.83",
+   "meanF1": 0.6372,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.9317,
+   "pairRecall": 0.9081,
+   "eventPairsPerArticle": 0.91,
+   "pairsPerArticle": 1.574
+  },
+  "extra routes": {
+   "floor": 0.847,
+   "routes": [
+    "entity",
+    "time",
+    "headline"
+   ],
+   "route_floor": 0.7,
+   "terms": 2,
+   "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at cosine 0.7 or more",
+   "meanF1": 0.6583,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.9472,
+   "pairRecall": 0.9206,
+   "eventPairsPerArticle": 0.806,
+   "pairsPerArticle": 1.508
+  },
+  "only place": {
+   "floor": 0.847,
+   "routes": [
+    "place"
+   ],
+   "route_floor": 0.7,
+   "terms": 2,
+   "label": "cosine at least 0.847 or place at cosine 0.7 or more",
+   "meanF1": 0.6366,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.8966,
+   "pairRecall": 0.8743,
+   "eventPairsPerArticle": 0.796,
+   "pairsPerArticle": 1.464
+  },
+  "only entity": {
+   "floor": 0.847,
+   "routes": [
+    "entity"
+   ],
+   "route_floor": 0.7,
+   "terms": 2,
+   "label": "cosine at least 0.847 or entity at cosine 0.7 or more",
+   "meanF1": 0.6372,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.9058,
+   "pairRecall": 0.8635,
+   "eventPairsPerArticle": 0.784,
+   "pairsPerArticle": 1.388
+  },
+  "only time": {
+   "floor": 0.847,
+   "routes": [
+    "time"
+   ],
+   "route_floor": 0.7,
+   "terms": 2,
+   "label": "cosine at least 0.847 or time at cosine 0.7 or more",
+   "meanF1": 0.633,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.894,
+   "pairRecall": 0.8638,
+   "eventPairsPerArticle": 0.772,
+   "pairsPerArticle": 1.392
+  },
+  "only headline": {
+   "floor": 0.847,
+   "routes": [
+    "headline"
+   ],
+   "route_floor": 0.7,
+   "terms": 2,
+   "label": "cosine at least 0.847 or headline (2+ terms) at cosine 0.7 or more",
+   "meanF1": 0.6583,
+   "falseMergePairs": 7,
+   "candidateRecall": 0.9268,
+   "pairRecall": 0.8999,
+   "eventPairsPerArticle": 0.784,
+   "pairsPerArticle": 1.446
+  },
+  "every pair": {
+   "floor": -1.0,
+   "routes": [],
+   "route_floor": 0.0,
+   "terms": 2,
+   "label": "cosine at least -1",
+   "meanF1": 0.6581,
+   "falseMergePairs": 9,
+   "candidateRecall": 0.9993,
+   "pairRecall": 1.0,
+   "eventPairsPerArticle": 13.006,
+   "pairsPerArticle": 23.152
+  }
+ },
+ "grid": {
+  "threshold": [
+   {
+    "floor": 0.84,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.84",
+    "meanF1": 0.633,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9127,
+    "pairRecall": 0.875,
+    "eventPairsPerArticle": 0.82,
+    "pairsPerArticle": 1.432
+   },
+   {
+    "floor": 0.83,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.83",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9317,
+    "pairRecall": 0.9081,
+    "eventPairsPerArticle": 0.91,
+    "pairsPerArticle": 1.574
+   },
+   {
+    "floor": 0.82,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.82",
+    "meanF1": 0.6359,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9379,
+    "pairRecall": 0.9202,
+    "eventPairsPerArticle": 0.994,
+    "pairsPerArticle": 1.714
+   },
+   {
+    "floor": 0.81,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.81",
+    "meanF1": 0.637,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9534,
+    "pairRecall": 0.9363,
+    "eventPairsPerArticle": 1.14,
+    "pairsPerArticle": 1.878
+   },
+   {
+    "floor": 0.8,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.8",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9784,
+    "pairRecall": 0.9659,
+    "eventPairsPerArticle": 1.334,
+    "pairsPerArticle": 2.072
+   },
+   {
+    "floor": 0.79,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.79",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9862,
+    "pairRecall": 0.9738,
+    "eventPairsPerArticle": 1.546,
+    "pairsPerArticle": 2.318
+   },
+   {
+    "floor": 0.78,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.78",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9902,
+    "pairRecall": 0.981,
+    "eventPairsPerArticle": 1.838,
+    "pairsPerArticle": 2.688
+   },
+   {
+    "floor": 0.76,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.76",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9915,
+    "pairRecall": 0.9875,
+    "eventPairsPerArticle": 2.728,
+    "pairsPerArticle": 3.764
+   },
+   {
+    "floor": 0.74,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.74",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9915,
+    "pairRecall": 0.9889,
+    "eventPairsPerArticle": 4.066,
+    "pairsPerArticle": 5.538
+   },
+   {
+    "floor": 0.72,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.72",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9928,
+    "pairRecall": 0.9908,
+    "eventPairsPerArticle": 5.576,
+    "pairsPerArticle": 7.68
+   },
+   {
+    "floor": 0.7,
+    "routes": [],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.7",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9967,
+    "pairRecall": 0.9948,
+    "eventPairsPerArticle": 7.288,
+    "pairsPerArticle": 10.508
+   }
+  ],
+  "routes": [
+   {
+    "floor": 0.847,
+    "routes": [
+     "place"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place at any cosine",
+    "meanF1": 0.6366,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8966,
+    "pairRecall": 0.8756,
+    "eventPairsPerArticle": 0.796,
+    "pairsPerArticle": 1.47
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place at cosine 0.7 or more",
+    "meanF1": 0.6366,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8966,
+    "pairRecall": 0.8743,
+    "eventPairsPerArticle": 0.796,
+    "pairsPerArticle": 1.464
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place at cosine 0.74 or more",
+    "meanF1": 0.6342,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8927,
+    "pairRecall": 0.8717,
+    "eventPairsPerArticle": 0.794,
+    "pairsPerArticle": 1.452
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place at cosine 0.78 or more",
+    "meanF1": 0.6342,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8927,
+    "pairRecall": 0.8704,
+    "eventPairsPerArticle": 0.79,
+    "pairsPerArticle": 1.436
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity at any cosine",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9058,
+    "pairRecall": 0.8635,
+    "eventPairsPerArticle": 0.784,
+    "pairsPerArticle": 1.388
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity at cosine 0.7 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9058,
+    "pairRecall": 0.8635,
+    "eventPairsPerArticle": 0.784,
+    "pairsPerArticle": 1.388
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity at cosine 0.74 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9058,
+    "pairRecall": 0.8635,
+    "eventPairsPerArticle": 0.784,
+    "pairsPerArticle": 1.388
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity at cosine 0.78 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9058,
+    "pairRecall": 0.8635,
+    "eventPairsPerArticle": 0.778,
+    "pairsPerArticle": 1.382
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time at any cosine",
+    "meanF1": 0.633,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.894,
+    "pairRecall": 0.8638,
+    "eventPairsPerArticle": 0.776,
+    "pairsPerArticle": 1.394
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time at cosine 0.7 or more",
+    "meanF1": 0.633,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.894,
+    "pairRecall": 0.8638,
+    "eventPairsPerArticle": 0.772,
+    "pairsPerArticle": 1.392
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time at cosine 0.74 or more",
+    "meanF1": 0.633,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.894,
+    "pairRecall": 0.8638,
+    "eventPairsPerArticle": 0.768,
+    "pairsPerArticle": 1.39
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time at cosine 0.78 or more",
+    "meanF1": 0.633,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.894,
+    "pairRecall": 0.8612,
+    "eventPairsPerArticle": 0.768,
+    "pairsPerArticle": 1.382
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9521,
+    "eventPairsPerArticle": 0.976,
+    "pairsPerArticle": 1.748
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9268,
+    "pairRecall": 0.9006,
+    "eventPairsPerArticle": 0.79,
+    "pairsPerArticle": 1.452
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9508,
+    "eventPairsPerArticle": 0.906,
+    "pairsPerArticle": 1.678
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9268,
+    "pairRecall": 0.8999,
+    "eventPairsPerArticle": 0.784,
+    "pairsPerArticle": 1.446
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9482,
+    "eventPairsPerArticle": 0.884,
+    "pairsPerArticle": 1.644
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9229,
+    "pairRecall": 0.8986,
+    "eventPairsPerArticle": 0.782,
+    "pairsPerArticle": 1.442
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9449,
+    "eventPairsPerArticle": 0.85,
+    "pairsPerArticle": 1.604
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9209,
+    "pairRecall": 0.898,
+    "eventPairsPerArticle": 0.778,
+    "pairsPerArticle": 1.438
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity at any cosine",
+    "meanF1": 0.6407,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.915,
+    "pairRecall": 0.8864,
+    "eventPairsPerArticle": 0.816,
+    "pairsPerArticle": 1.504
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity at cosine 0.7 or more",
+    "meanF1": 0.6407,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.915,
+    "pairRecall": 0.8851,
+    "eventPairsPerArticle": 0.816,
+    "pairsPerArticle": 1.496
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity at cosine 0.74 or more",
+    "meanF1": 0.6384,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.911,
+    "pairRecall": 0.8825,
+    "eventPairsPerArticle": 0.814,
+    "pairsPerArticle": 1.484
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity at cosine 0.78 or more",
+    "meanF1": 0.6384,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.911,
+    "pairRecall": 0.8812,
+    "eventPairsPerArticle": 0.804,
+    "pairsPerArticle": 1.464
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time at any cosine",
+    "meanF1": 0.6366,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9031,
+    "pairRecall": 0.8854,
+    "eventPairsPerArticle": 0.804,
+    "pairsPerArticle": 1.506
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time at cosine 0.7 or more",
+    "meanF1": 0.6366,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9031,
+    "pairRecall": 0.8841,
+    "eventPairsPerArticle": 0.802,
+    "pairsPerArticle": 1.496
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time at cosine 0.74 or more",
+    "meanF1": 0.6342,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8992,
+    "pairRecall": 0.8815,
+    "eventPairsPerArticle": 0.796,
+    "pairsPerArticle": 1.482
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time at cosine 0.78 or more",
+    "meanF1": 0.6342,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.8992,
+    "pairRecall": 0.8776,
+    "eventPairsPerArticle": 0.792,
+    "pairsPerArticle": 1.46
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9534,
+    "eventPairsPerArticle": 0.984,
+    "pairsPerArticle": 1.76
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9268,
+    "pairRecall": 0.9078,
+    "eventPairsPerArticle": 0.812,
+    "pairsPerArticle": 1.52
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9521,
+    "eventPairsPerArticle": 0.912,
+    "pairsPerArticle": 1.69
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9268,
+    "pairRecall": 0.9065,
+    "eventPairsPerArticle": 0.806,
+    "pairsPerArticle": 1.506
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9495,
+    "eventPairsPerArticle": 0.888,
+    "pairsPerArticle": 1.656
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9229,
+    "pairRecall": 0.9039,
+    "eventPairsPerArticle": 0.804,
+    "pairsPerArticle": 1.494
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9462,
+    "eventPairsPerArticle": 0.854,
+    "pairsPerArticle": 1.618
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9229,
+    "pairRecall": 0.9026,
+    "eventPairsPerArticle": 0.798,
+    "pairsPerArticle": 1.478
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time at any cosine",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9124,
+    "pairRecall": 0.8746,
+    "eventPairsPerArticle": 0.794,
+    "pairsPerArticle": 1.426
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time at cosine 0.7 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9124,
+    "pairRecall": 0.8746,
+    "eventPairsPerArticle": 0.79,
+    "pairsPerArticle": 1.424
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time at cosine 0.74 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9124,
+    "pairRecall": 0.8746,
+    "eventPairsPerArticle": 0.786,
+    "pairsPerArticle": 1.422
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time at cosine 0.78 or more",
+    "meanF1": 0.6372,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9124,
+    "pairRecall": 0.872,
+    "eventPairsPerArticle": 0.78,
+    "pairsPerArticle": 1.408
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9527,
+    "eventPairsPerArticle": 0.976,
+    "pairsPerArticle": 1.75
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9406,
+    "pairRecall": 0.9101,
+    "eventPairsPerArticle": 0.806,
+    "pairsPerArticle": 1.476
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9514,
+    "eventPairsPerArticle": 0.906,
+    "pairsPerArticle": 1.68
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9406,
+    "pairRecall": 0.9095,
+    "eventPairsPerArticle": 0.8,
+    "pairsPerArticle": 1.47
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9488,
+    "eventPairsPerArticle": 0.884,
+    "pairsPerArticle": 1.646
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9367,
+    "pairRecall": 0.9082,
+    "eventPairsPerArticle": 0.798,
+    "pairsPerArticle": 1.466
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9455,
+    "eventPairsPerArticle": 0.85,
+    "pairsPerArticle": 1.606
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9347,
+    "pairRecall": 0.9075,
+    "eventPairsPerArticle": 0.788,
+    "pairsPerArticle": 1.456
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or time, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9593,
+    "eventPairsPerArticle": 0.978,
+    "pairsPerArticle": 1.776
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9334,
+    "pairRecall": 0.9117,
+    "eventPairsPerArticle": 0.798,
+    "pairsPerArticle": 1.492
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or time, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.958,
+    "eventPairsPerArticle": 0.91,
+    "pairsPerArticle": 1.704
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9334,
+    "pairRecall": 0.9111,
+    "eventPairsPerArticle": 0.79,
+    "pairsPerArticle": 1.484
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or time, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9554,
+    "eventPairsPerArticle": 0.884,
+    "pairsPerArticle": 1.668
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9295,
+    "pairRecall": 0.9098,
+    "eventPairsPerArticle": 0.784,
+    "pairsPerArticle": 1.478
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or time, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9495,
+    "eventPairsPerArticle": 0.85,
+    "pairsPerArticle": 1.618
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or time, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9275,
+    "pairRecall": 0.9065,
+    "eventPairsPerArticle": 0.78,
+    "pairsPerArticle": 1.464
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time at any cosine",
+    "meanF1": 0.6407,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9215,
+    "pairRecall": 0.8963,
+    "eventPairsPerArticle": 0.824,
+    "pairsPerArticle": 1.54
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time at cosine 0.7 or more",
+    "meanF1": 0.6407,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9215,
+    "pairRecall": 0.895,
+    "eventPairsPerArticle": 0.822,
+    "pairsPerArticle": 1.53
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time at cosine 0.74 or more",
+    "meanF1": 0.6384,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9176,
+    "pairRecall": 0.8923,
+    "eventPairsPerArticle": 0.816,
+    "pairsPerArticle": 1.516
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time at cosine 0.78 or more",
+    "meanF1": 0.6384,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9176,
+    "pairRecall": 0.8884,
+    "eventPairsPerArticle": 0.806,
+    "pairsPerArticle": 1.486
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9541,
+    "eventPairsPerArticle": 0.984,
+    "pairsPerArticle": 1.762
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9406,
+    "pairRecall": 0.9173,
+    "eventPairsPerArticle": 0.828,
+    "pairsPerArticle": 1.544
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9527,
+    "eventPairsPerArticle": 0.912,
+    "pairsPerArticle": 1.692
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9406,
+    "pairRecall": 0.916,
+    "eventPairsPerArticle": 0.822,
+    "pairsPerArticle": 1.532
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9501,
+    "eventPairsPerArticle": 0.888,
+    "pairsPerArticle": 1.658
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9367,
+    "pairRecall": 0.9134,
+    "eventPairsPerArticle": 0.82,
+    "pairsPerArticle": 1.518
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9468,
+    "eventPairsPerArticle": 0.854,
+    "pairsPerArticle": 1.62
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9367,
+    "pairRecall": 0.9121,
+    "eventPairsPerArticle": 0.808,
+    "pairsPerArticle": 1.496
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, time, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9593,
+    "eventPairsPerArticle": 0.986,
+    "pairsPerArticle": 1.784
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9334,
+    "pairRecall": 0.9177,
+    "eventPairsPerArticle": 0.82,
+    "pairsPerArticle": 1.554
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, time, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.958,
+    "eventPairsPerArticle": 0.916,
+    "pairsPerArticle": 1.712
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9334,
+    "pairRecall": 0.9163,
+    "eventPairsPerArticle": 0.812,
+    "pairsPerArticle": 1.54
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, time, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.9554,
+    "eventPairsPerArticle": 0.888,
+    "pairsPerArticle": 1.676
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9295,
+    "pairRecall": 0.9137,
+    "eventPairsPerArticle": 0.806,
+    "pairsPerArticle": 1.526
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, time, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9495,
+    "eventPairsPerArticle": 0.854,
+    "pairsPerArticle": 1.628
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, time, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9295,
+    "pairRecall": 0.9098,
+    "eventPairsPerArticle": 0.8,
+    "pairsPerArticle": 1.502
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, time, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.96,
+    "eventPairsPerArticle": 0.978,
+    "pairsPerArticle": 1.778
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9472,
+    "pairRecall": 0.9213,
+    "eventPairsPerArticle": 0.814,
+    "pairsPerArticle": 1.516
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, time, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9586,
+    "eventPairsPerArticle": 0.91,
+    "pairsPerArticle": 1.706
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9472,
+    "pairRecall": 0.9206,
+    "eventPairsPerArticle": 0.806,
+    "pairsPerArticle": 1.508
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, time, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.956,
+    "eventPairsPerArticle": 0.884,
+    "pairsPerArticle": 1.67
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9433,
+    "pairRecall": 0.9193,
+    "eventPairsPerArticle": 0.8,
+    "pairsPerArticle": 1.502
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or entity, time, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9501,
+    "eventPairsPerArticle": 0.85,
+    "pairsPerArticle": 1.62
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or entity, time, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9413,
+    "pairRecall": 0.916,
+    "eventPairsPerArticle": 0.79,
+    "pairsPerArticle": 1.484
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, time, headline (1+ terms) at any cosine",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.96,
+    "eventPairsPerArticle": 0.986,
+    "pairsPerArticle": 1.786
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.0,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time, headline (2+ terms) at any cosine",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9472,
+    "pairRecall": 0.9272,
+    "eventPairsPerArticle": 0.836,
+    "pairsPerArticle": 1.578
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, time, headline (1+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6581,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9626,
+    "pairRecall": 0.9586,
+    "eventPairsPerArticle": 0.916,
+    "pairsPerArticle": 1.714
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.7,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time, headline (2+ terms) at cosine 0.7 or more",
+    "meanF1": 0.6583,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9472,
+    "pairRecall": 0.9259,
+    "eventPairsPerArticle": 0.828,
+    "pairsPerArticle": 1.564
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, time, headline (1+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6558,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9586,
+    "pairRecall": 0.956,
+    "eventPairsPerArticle": 0.888,
+    "pairsPerArticle": 1.678
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.74,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time, headline (2+ terms) at cosine 0.74 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9433,
+    "pairRecall": 0.9232,
+    "eventPairsPerArticle": 0.822,
+    "pairsPerArticle": 1.55
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 1,
+    "label": "cosine at least 0.847 or place, entity, time, headline (1+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6546,
+    "falseMergePairs": 9,
+    "candidateRecall": 0.9573,
+    "pairRecall": 0.9501,
+    "eventPairsPerArticle": 0.854,
+    "pairsPerArticle": 1.63
+   },
+   {
+    "floor": 0.847,
+    "routes": [
+     "place",
+     "entity",
+     "time",
+     "headline"
+    ],
+    "route_floor": 0.78,
+    "terms": 2,
+    "label": "cosine at least 0.847 or place, entity, time, headline (2+ terms) at cosine 0.78 or more",
+    "meanF1": 0.6559,
+    "falseMergePairs": 7,
+    "candidateRecall": 0.9433,
+    "pairRecall": 0.9193,
+    "eventPairsPerArticle": 0.81,
+    "pairsPerArticle": 1.52
+   }
+  ]
+ }
+}

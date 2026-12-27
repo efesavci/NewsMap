@@ -1,0 +1,2409 @@
+{
+ "description": "NM-026 fresh held-out set. Public reports of 28 July to 15 December 2026, no story shared with an earlier set. The event label of each report is the Wikipedia event article, or the dated entry within it, whose editors cited it. See PROTOCOL.md.",
+ "events": [
+  {
+   "key": "kyiv-aug05",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 5 August",
+   "startDate": "2026-08-05",
+   "articles": [
+    {
+     "id": "n26-kyiv-aug05-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-08-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia strike kills 21 as Ukraine says it needs more missile interceptors",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c330pxyvzzyo"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-aug07",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 7 August",
+   "startDate": "2026-08-07",
+   "articles": [
+    {
+     "id": "n26-kyiv-aug07-1",
+     "source": "cbc.ca",
+     "publishedAt": "2026-08-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian strikes in Kyiv region kill 4 people, including a 3-year-old",
+     "excerpt": "",
+     "url": "https://www.cbc.ca/news/world/russian-strike-kyiv-child-9.7300564"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-aug20",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 20 August",
+   "startDate": "2026-08-20",
+   "articles": [
+    {
+     "id": "n26-kyiv-aug20-1",
+     "source": "cnn.com",
+     "publishedAt": "2026-08-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Huge Russian strikes on Kyiv leave 17 dead as attacks spill over to Romanian and Moldovan territory",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/08/20/europe/russia-ukraine-kyiv-attack-intl-hnk"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-aug29",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 29 August (Myla)",
+   "startDate": "2026-08-29",
+   "articles": [
+    {
+     "id": "n26-kyiv-aug29-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-08-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 37 dead and hundreds evacuated after strike on Kyiv weapons depot",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c86xwqez4npo"
+    },
+    {
+     "id": "n26-kyiv-aug29-2",
+     "source": "theguardian.com",
+     "publishedAt": "2026-08-31T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'Everything's smashed to bits': Ukrainians turn anger on those storing weapons near their villages",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/aug/31/ukraine-anger-weapons-storage-russian-bombing-myla"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-sep04",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 4 September",
+   "startDate": "2026-09-04",
+   "articles": [
+    {
+     "id": "n26-kyiv-sep04-1",
+     "source": "cnn.com",
+     "publishedAt": "2026-09-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia strikes Ukraine Security Service headquarters in central Kyiv",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/09/04/europe/russia-strikes-ukraine-security-service-kyiv-intl"
+    },
+    {
+     "id": "n26-kyiv-sep04-2",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-04T17:34:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine war latest: Russia strikes SBU headquarters in daytime attack on Kyiv, injures at least 12",
+     "excerpt": "A Russian drone hit the SBU's headquarters, across from St. Sophia's Cathedral in central Kyiv, on September 4, and local officials reported at least 12 people hurt. Air raid warnings sounded in Kyiv around 3 p.m. local time, and roughly half an hour later explosions were heard in the city center.",
+     "url": "https://kyivindependent.com/ukraine-war-latest-russia-strikes-sbu-headquarters-in-daytime-attack-injuring-at-least-12/"
+    },
+    {
+     "id": "n26-kyiv-sep04-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia hits Ukrainian security headquarters in drone attack, Zelensky says",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c5yep7y48x2o"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-sep08",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 8 September",
+   "startDate": "2026-09-08",
+   "articles": [
+    {
+     "id": "n26-kyiv-sep08-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least two people dead after Russian strikes on Kyiv",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cn8m1k7p3v7o"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-sep11",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 11 September",
+   "startDate": "2026-09-11",
+   "articles": [
+    {
+     "id": "n26-kyiv-sep11-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-09-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/russian-air-strikes-injure-two-cause-fire-9-storey-apartment-building-kyiv-2026-09-11/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-sep28",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 28 September",
+   "startDate": "2026-09-28",
+   "articles": [
+    {
+     "id": "n26-kyiv-sep28-1",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-09-28T23:34:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russian strikes on Ukraine kill at least 7, including woman at Kyiv's National Academy of Sciences",
+     "excerpt": "Around-the-clock Russian shelling of Ukrainian targets killed at least seven people and injured over 50, officials reported Monday. Russian forces struck housing blocks, offices, data centers, and a National Academy of Sciences of Ukraine building in central Kyiv in a bold attack during daylight.",
+     "url": "https://www.cbsnews.com/news/russia-ukraine-war-kyiv-strikes-national-academy-sciences/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "kyiv-oct18",
+   "family": "kyiv",
+   "tags": [
+    "kyiv"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Kyiv_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 18 October",
+   "startDate": "2026-10-18",
+   "articles": [
+    {
+     "id": "n26-kyiv-oct18-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-10-18T20:20:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "3 waves of Russian missiles slam Kyiv overnight, killing at least 1, injuring 8",
+     "excerpt": "At least one person died and eight were hurt after several rounds of Russian missiles hit Kyiv overnight on October 19. Kyiv Independent reporters on the ground said blasts shook the capital shortly before 11 PM, with more strikes around 3 AM and 7 AM.",
+     "url": "https://kyivindependent.com/russian-ballistic-missiles-slam-kyiv-right-as-air-raid-alarms-sound/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "ustluga-port",
+   "family": "ustluga-port",
+   "tags": [
+    "ustluga-port"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 1 September",
+   "startDate": "2026-09-01",
+   "articles": [
+    {
+     "id": "n26-ustluga-port-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukrainian drones damage Russia's Ust-Luga port, governor says",
+     "excerpt": "",
+     "url": "https://kyivindependent.com/ukrainian-drones-damage-russias-ust-luga-port-governor-says/"
+    }
+   ]
+  },
+  {
+   "key": "perm-proton",
+   "family": "perm-proton",
+   "tags": [
+    "perm-proton"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 2 September",
+   "startDate": "2026-09-02",
+   "articles": [
+    {
+     "id": "n26-perm-proton-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Fire Breaks Out at Proton-PM Rocket Engine Plant Near Perm",
+     "excerpt": "",
+     "url": "https://militarnyi.com/en/news/fire-breaks-out-at-proton-pm-rocket-engine-plant-near-perm/"
+    }
+   ]
+  },
+  {
+   "key": "noginsk-plant",
+   "family": "noginsk-plant",
+   "tags": [
+    "noginsk-plant"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 3 September",
+   "startDate": "2026-09-03",
+   "articles": [
+    {
+     "id": "n26-noginsk-plant-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-03T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "PETRUS Plant Catches Fire After Drone Attack on Moscow Region",
+     "excerpt": "",
+     "url": "https://militarnyi.com/en/news/petrus-plant-catches-fire-after-drone-attack-on-moscow-region/"
+    }
+   ]
+  },
+  {
+   "key": "sterlitamak-plants",
+   "family": "sterlitamak-plants",
+   "tags": [
+    "sterlitamak-plants"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 4 September",
+   "startDate": "2026-09-04",
+   "articles": [
+    {
+     "id": "n26-sterlitamak-plants-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Drones Strike Avangard and SPP Plants in Russia's Sterlitamak",
+     "excerpt": "",
+     "url": "https://militarnyi.com/en/news/drones-strike-avangard-and-spp-plants-in-russia-s-sterlitamak/"
+    }
+   ]
+  },
+  {
+   "key": "crimea-missile-system",
+   "family": "crimea-missile-system",
+   "tags": [
+    "crimea-missile-system"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 4 September",
+   "startDate": "2026-09-04",
+   "articles": [
+    {
+     "id": "n26-crimea-missile-system-1",
+     "source": "united24media.com",
+     "publishedAt": "2026-09-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukraine Strikes One of Russia's Most Dangerous Missile Systems in Occupied Crimea",
+     "excerpt": "",
+     "url": "https://united24media.com/war-in-ukraine/ukraine-strikes-one-of-russias-most-dangerous-missile-systems-in-occupied-crimea-22231"
+    }
+   ]
+  },
+  {
+   "key": "kamianske-attack",
+   "family": "kamianske-attack",
+   "tags": [
+    "kamianske-attack"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 5 September",
+   "startDate": "2026-09-05",
+   "articles": [
+    {
+     "id": "n26-kamianske-attack-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-05T04:24:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russia rejects truce, kills 4 in attack on Dnipropetrovsk Oblast",
+     "excerpt": "Early on September 5, Russian forces hit Kamianske in Ukraine's Dnipropetrovsk region. Regional governor Oleksandr Hanzha said five people were killed and five more injured.",
+     "url": "https://kyivindependent.com/russia-rejects-truce-kills-4-in-attack-on-dnipropetrovsk-oblast/"
+    }
+   ]
+  },
+  {
+   "key": "simferopol-killing",
+   "family": "simferopol-killing",
+   "tags": [
+    "simferopol-killing"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 6 September",
+   "startDate": "2026-09-06",
+   "articles": [
+    {
+     "id": "n26-simferopol-killing-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian pro-Kremlin fund executive killed in occupied Crimea",
+     "excerpt": "",
+     "url": "https://kyivindependent.com/russian-pro-kremlin-fund-executive-killed-in-occupied-crimea/"
+    }
+   ]
+  },
+  {
+   "key": "sochi-sep06",
+   "family": "sochi",
+   "tags": [
+    "sochi"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 6 September",
+   "startDate": "2026-09-06",
+   "articles": [
+    {
+     "id": "n26-sochi-sep06-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-06T08:12:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian Drones Strike Nine Storage Tanks and S-300 Position in Sochi",
+     "excerpt": "Drones from Ukraine attacked oil infrastructure in Sochi on September 4, 2026, destroying nine oil storage tanks and also hitting Russian air defense positions. The satellite images of the strike were posted by the Absolutely Reliable Source Telegram channel.",
+     "url": "https://militarnyi.com/en/news/ukrainian-drones-strike-nine-storage-tanks-and-s-300-position-in-sochi/"
+    },
+    {
+     "id": "n26-sochi-sep06-2",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-06T14:36:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine's Defense Forces Destroy Ka-52 and Mi-28 and Hit Mi-8 in Sochi",
+     "excerpt": "Ukrainian forces reportedly destroyed Russian Ka-52 and Mi-28 attack helicopters and damaged a Mi-8-family multirole helicopter at Sochi's international airport. Satellite imagery of the damage was published by the Absolutely Reliable Source Telegram channel.",
+     "url": "https://militarnyi.com/en/news/ukraine-s-defense-forces-destroy-ka-52-and-mi-28-and-hit-mi-8-in-sochi/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "sochi-sep10",
+   "family": "sochi",
+   "tags": [
+    "sochi"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 10 September",
+   "startDate": "2026-09-10",
+   "articles": [
+    {
+     "id": "n26-sochi-sep10-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-09T22:47:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russia's Sochi port hit in fiery strike by Ukrainian sea drone, officials claim",
+     "excerpt": "On September 9, Russian local officials said a Ukrainian sea drone struck a harbor in Sochi, a Black Sea resort city. Sochi, which Russians call their \"Second Capital,\" is where Vladimir Putin has his official summer residence.",
+     "url": "https://kyivindependent.com/russias-sochi-port-hit-in-fiery-strike-by-ukrainian-sea-drone-officials-claim/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "sochi-sep12",
+   "family": "sochi",
+   "tags": [
+    "sochi"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 12 September",
+   "startDate": "2026-09-12",
+   "articles": [
+    {
+     "id": "n26-sochi-sep12-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-12T13:25:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian Drone Maneuvers Under Fire From Russian Helicopter and Strikes Tanker",
+     "excerpt": "Ukraine's Unmanned Systems Forces hit ships from Russia's shadow fleet near Sochi, even though a Russian helicopter tried to intercept their drone. Robert Magyar Brovdi, the USF commander, published the footage.",
+     "url": "https://militarnyi.com/en/news/ukraine-drone-avoid-helicopter-hit-tanker/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "taganrog-airbase",
+   "family": "taganrog-airbase",
+   "tags": [
+    "taganrog-airbase"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 8 September",
+   "startDate": "2026-09-08",
+   "articles": [
+    {
+     "id": "n26-taganrog-airbase-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-08T06:35:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Drones Strike Mi-35 and Mi-8 Helicopters at Taganrog Airbase",
+     "excerpt": "Ukrainian drones hit Russian Mi-35 and Mi-8 helicopters at the Taganrog-Central military airbase. Satellite imagery posted by analysts on the Absolutely Reliable Telegram channel seems to show the damage.",
+     "url": "https://militarnyi.com/en/news/drones-strike-mi-35-and-mi-8-helicopters-at-taganrog-airbase/"
+    }
+   ]
+  },
+  {
+   "key": "saratov-sep08",
+   "family": "saratov",
+   "tags": [
+    "saratov"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 8 September",
+   "startDate": "2026-09-08",
+   "articles": [
+    {
+     "id": "n26-saratov-sep08-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-08T04:05:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian drones ignite blaze at Russia's Saratov Oil Refinery, locals report",
+     "excerpt": "Ukrainian drones reportedly hit Russia's Saratov Oil Refinery overnight on September 8, based on residents' social media footage that monitoring groups reviewed. Saratov lies roughly 460 km (285 miles) east of the Ukraine-Russia border, near Luhansk Oblast in eastern Ukraine.",
+     "url": "https://kyivindependent.com/ukrainian-drones-reportedly-strike-saratov-oil-refinery-fire-reported/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "saratov-sep11",
+   "family": "saratov",
+   "tags": [
+    "saratov"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 11 September",
+   "startDate": "2026-09-11",
+   "articles": [
+    {
+     "id": "n26-saratov-sep11-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-11T08:01:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian Drones Attack Oil Refinery and Ozon Depot in Saratov",
+     "excerpt": "Early on September 11, Ukrainian drones struck the Russian city of Saratov, starting fires at a local oil refinery and an Ozon logistics center. The OSINT project Exilenova+ first reported the incidents.",
+     "url": "https://militarnyi.com/en/news/ukrainian-drones-attack-oil-refinery-and-ozon-depot-in-saratov/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "novorossiysk-sep09",
+   "family": "novorossiysk-sep09",
+   "tags": [
+    "novorossiysk-sep09"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 9 September",
+   "startDate": "2026-09-09",
+   "articles": [
+    {
+     "id": "n26-novorossiysk-sep09-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-09T01:51:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukrainian drones strike naval base, oil terminal in Russia's Novorossiysk, General Staff says",
+     "excerpt": "Ukraine's General Staff said Ukrainian drones hit the naval base and fuel terminal at Novorossiysk overnight on September 9. According to the General Staff, fires were reported at both the naval base and the seaport's fuel oil terminal in that southern Russian city.",
+     "url": "https://kyivindependent.com/ukrainian-drones-reportedly-strike-oil-terminal-in-russias-novorossiysk/"
+    },
+    {
+     "id": "n26-novorossiysk-sep09-2",
+     "source": "newsukraine.rbc.ua",
+     "publishedAt": "2026-09-09T13:15:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine strikes Admiral Essen frigate used by Russia to launch Kalibr missiles",
+     "excerpt": "Ukrainian forces hit the Admiral Essen frigate at Novorossiysk during the night of September 9. The ship carries Kalibr cruise missiles, which Russia fires at Ukraine.",
+     "url": "https://newsukraine.rbc.ua/news/ukraine-strikes-admiral-essen-frigate-used-1788959479.html"
+    },
+    {
+     "id": "n26-novorossiysk-sep09-3",
+     "source": "themoscowtimes.com",
+     "publishedAt": "2026-09-09T07:34:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "4 Killed in Ukrainian Attack on Novorossiysk",
+     "excerpt": "Four people, one of them a child, died in a Ukrainian drone strike in Krasnodar region, according to local officials on Wednesday. Governor Veniamin Kondratyev said 29 more people were hurt in the attack on Novorossiysk, a port city that is often targeted and that handles large shipments of Russian oil, fuel products, and grain.",
+     "url": "https://www.themoscowtimes.com/2026/09/09/4-killed-in-ukrainian-attack-on-novorossiysk-a93664"
+    },
+    {
+     "id": "n26-novorossiysk-sep09-4",
+     "source": "nv.ua",
+     "publishedAt": "2026-09-10T06:00:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Ukraine's military intelligence strikes Admiral Essen missile carrier at Novorossiysk naval base",
+     "excerpt": "Ukraine's military intelligence said on September 9 that Ukrainian forces hit the Russian frigate Admiral Essen, a Kalibr missile carrier, during an overnight raid on the Novorossiysk naval base. The Defense Intelligence directorate's Active Operations Department carried out the strike, working with other Defense Forces units.",
+     "url": "https://english.nv.ua/amp/ukraine-strikes-russian-missile-carrier-admiral-essen-in-novorossiysk-50640118.html"
+    }
+   ]
+  },
+  {
+   "key": "anapa-airfield",
+   "family": "anapa-airfield",
+   "tags": [
+    "anapa-airfield"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 9 September",
+   "startDate": "2026-09-09",
+   "articles": [
+    {
+     "id": "n26-anapa-airfield-1",
+     "source": "ukrinform.net",
+     "publishedAt": "2026-09-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Unmanned systems destroy Russian Su-33 fighter jet and Mi-8 helicopter in Anapa",
+     "excerpt": "",
+     "url": "https://www.ukrinform.net/amp/rubric-ato/4162356-unmanned-systems-destroy-russian-su33-fighter-jet-and-mi8-helicopter-in-anapa.html"
+    }
+   ]
+  },
+  {
+   "key": "purovsky-gas",
+   "family": "purovsky-gas",
+   "tags": [
+    "purovsky-gas"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 9 September",
+   "startDate": "2026-09-09",
+   "articles": [
+    {
+     "id": "n26-purovsky-gas-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New record set: Ukrainian drones strike Russian gas facility over 3,000 km away in Siberia",
+     "excerpt": "",
+     "url": "https://kyivindependent.com/new-record-set-ukrainian-drones-strike-russian-gas-facility-over-3-000-km-away-in-siberia/"
+    }
+   ]
+  },
+  {
+   "key": "pavlohrad-mall",
+   "family": "pavlohrad-mall",
+   "tags": [
+    "pavlohrad-mall"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 10 September",
+   "startDate": "2026-09-10",
+   "articles": [
+    {
+     "id": "n26-pavlohrad-mall-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Five killed and 67 injured in Russian strike on shopping centre, Ukraine says",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cpvelrmp1vmo"
+    }
+   ]
+  },
+  {
+   "key": "makhachkala-port",
+   "family": "makhachkala-port",
+   "tags": [
+    "makhachkala-port"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 10 September",
+   "startDate": "2026-09-10",
+   "articles": [
+    {
+     "id": "n26-makhachkala-port-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-09-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Fires reported in Russia's Dagestan amid Ukrainian drone attack",
+     "excerpt": "",
+     "url": "https://kyivindependent.com/ukraine-strike-dagestan/"
+    }
+   ]
+  },
+  {
+   "key": "volgograd-plant",
+   "family": "volgograd-plant",
+   "tags": [
+    "volgograd-plant"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 11 September",
+   "startDate": "2026-09-11",
+   "articles": [
+    {
+     "id": "n26-volgograd-plant-1",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-11T10:45:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Flamingo Missiles Strike Sanctioned Chemical Plant Volgogradpromproekt",
+     "excerpt": "Early on September 11, Ukraine launched FP-5 Flamingo missiles at the Volgogradpromproekt chemicals facility in Volgograd, Russia. Fire Point, the company that makes the Flamingo, reported the strike.",
+     "url": "https://militarnyi.com/en/news/flamingo-missiles-strike-sanctioned-chemical-plant-volgogradpromproekt/"
+    },
+    {
+     "id": "n26-volgograd-plant-2",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-09-13T13:29:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Satellite Images Reveal Aftermath of Flamingo Strike on Russian Volgogradpromproekt",
+     "excerpt": "Satellite photos show that Flamingo cruise missiles struck the Volgogradpromproekt chemical facility during the night of September 11. The Exilenova+ group released the images.",
+     "url": "https://militarnyi.com/en/news/satellite-images-reveal-aftermath-of-flamingo-strike-on-russian-volgogradpromproekt/"
+    }
+   ]
+  },
+  {
+   "key": "yahodyn-fuel",
+   "family": "yahodyn",
+   "tags": [
+    "yahodyn"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 13 September",
+   "startDate": "2026-09-13",
+   "articles": [
+    {
+     "id": "n26-yahodyn-fuel-1",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-09-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Poland says Russian drone struck Ukrainian fuel station close to Polish border",
+     "excerpt": "",
+     "url": "https://www.timesofisrael.com/liveblog_entry/poland-says-russian-drone-struck-ukrainian-fuel-station-close-to-polish-border/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "yahodyn-train",
+   "family": "yahodyn",
+   "tags": [
+    "yahodyn"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+   "labelScope": "entry on the attack of 13 September, train",
+   "startDate": "2026-09-13",
+   "articles": [
+    {
+     "id": "n26-yahodyn-train-1",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-09-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukraine says Boris Johnson, David Petraeus were at station before Russian train strike",
+     "excerpt": "",
+     "url": "https://www.timesofisrael.com/liveblog_entry/ukraine-says-boris-johnson-david-petraeus-were-at-station-before-russian-train-strike/"
+    },
+    {
+     "id": "n26-yahodyn-train-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia hits Ukrainian train shortly after Boris Johnson and top European officials leave station",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cy5zg41dkqwo"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "riyadh-oct07",
+   "family": "riyadh",
+   "tags": [
+    "riyadh"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 6-7 October",
+   "startDate": "2026-10-06",
+   "articles": [
+    {
+     "id": "n26-riyadh-oct07-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Three people killed in Houthi attacks on Saudi Arabia airports, officials say",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cwn8d5rx22rdo"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "riyadh-oct10",
+   "family": "riyadh",
+   "tags": [
+    "riyadh"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 10 October",
+   "startDate": "2026-10-10",
+   "articles": [
+    {
+     "id": "n26-riyadh-oct10-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "12 killed and over 300 hurt in latest attack on Riyadh airport, Saudi authorities say",
+     "excerpt": "",
+     "url": "https://apnews.com/article/saudi-yemen-houthi-riyadh-airport-f0e0e6105f33400e37bb20bb9a8130af"
+    },
+    {
+     "id": "n26-riyadh-oct10-2",
+     "source": "theguardian.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Riyadh airport hit again after deadly Houthi missile attack, Saudi authorities say",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/oct/11/saudi-coalition-retaliation-houthi-attack-riyadh-airport"
+    },
+    {
+     "id": "n26-riyadh-oct10-3",
+     "source": "ndtv.com",
+     "publishedAt": "2026-10-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Indian Man Killed In Missile Strike On Saudi Airport, 2 Sons In Hospital",
+     "excerpt": "",
+     "url": "https://www.ndtv.com/world-news/indian-national-injured-in-saudi-arabia-airport-attack-dies-of-injuries-12170860/amp/1"
+    },
+    {
+     "id": "n26-riyadh-oct10-4",
+     "source": "abcnews.com",
+     "publishedAt": "2026-10-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Iran-backed Houthis claim latest attacks on airport in Saudi capital, including one that killed 12",
+     "excerpt": "Houthi rebels, who receive Iranian support, claim new strikes on an airport in Saudi Arabia's capital, one of which killed 12 people.",
+     "url": "https://abcnews.com/US/wireStory/iran-backed-houthis-claim-latest-attacks-airport-saudi-137177860"
+    },
+    {
+     "id": "n26-riyadh-oct10-5",
+     "source": "thedailystar.net",
+     "publishedAt": "2026-10-11T22:01:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "2 Bangladeshis killed in Riyadh airport strike",
+     "excerpt": "Two Bangladeshis died and 24 others were seriously hurt in a Houthi missile attack on Riyadh's international airport on Saturday. According to the expatriates' welfare ministry, three of the injured are in intensive care at King Abdullah hospital.",
+     "url": "https://www.thedailystar.net/news/world/middle-east/news/2-bangladeshis-killed-riyadh-airport-strike-4296506"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "riyadh-oct11",
+   "family": "riyadh",
+   "tags": [
+    "riyadh"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 11 October, Riyadh",
+   "startDate": "2026-10-11",
+   "articles": [
+    {
+     "id": "n26-riyadh-oct11-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Saudi Arabia's Riyadh airport hit by second Houthi strike in two days",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cr93znyk44e1o"
+    },
+    {
+     "id": "n26-riyadh-oct11-2",
+     "source": "royanews.tv",
+     "publishedAt": "2026-10-11T22:33:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "One killed, 11 injured in Sunday attack on Riyadh airport",
+     "excerpt": "GACA released a follow-up statement Monday with new details about the Sunday afternoon strike on King Khalid International Airport in Riyadh. According to that official account, a Pakistani national died in the attack.",
+     "url": "https://en.royanews.tv/news/74807/One-killed%2C-11-injured-in-Sunday-attack-on-Riyadh-airport"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "riyadh-oct12",
+   "family": "riyadh",
+   "tags": [
+    "riyadh"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 12 October",
+   "startDate": "2026-10-12",
+   "articles": [
+    {
+     "id": "n26-riyadh-oct12-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Saudi capital's airport to remain shut this week as airlines cancel services",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/middle-east/skies-over-saudi-capital-riyadh-largely-empty-after-deadly-houthi-strikes-2026-10-12/"
+    },
+    {
+     "id": "n26-riyadh-oct12-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-12T23:54:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Houthi missile attack targets Saudi capital Riyadh for third day in a row",
+     "excerpt": "The Saudi-led coalition fighting in Yemen says its forces intercepted another Houthi ballistic missile aimed at Riyadh, as the city copes with attacks that have killed at least 14 people in recent days. Coalition spokesman Turki Al-Maliki posted on X that the Houthis fired one ballistic missile at Riyadh and two at Khamis Mushait, a southwestern city.",
+     "url": "https://www.aljazeera.com/news/2026/10/12/houthi-missile-attack-targets-saudi-capital-riyadh-for-third-day-in-a-row"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "dammam-oct11",
+   "family": "dammam",
+   "tags": [
+    "dammam"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 11 October, Dammam",
+   "startDate": "2026-10-11",
+   "articles": [
+    {
+     "id": "n26-dammam-oct11-1",
+     "source": "trtworld.com",
+     "publishedAt": "2026-10-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "paraphrased",
+     "title": "Houthis target Saudi Arabia's Dammam airport as wave of airport attacks continues",
+     "excerpt": "Saudi Arabia reported an attack on King Fahd International Airport in Dammam, while Yemen's Houthi militia claimed strikes on two Saudi airports and major oil facilities. Saudi Arabia's General Authority of Civil Aviation (GACA) was assessing damage and running safety inspections at the Dammam airport with relevant authorities.",
+     "url": "https://www.trtworld.com/article/b6fa56cffa51"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "dammam-oct21",
+   "family": "dammam",
+   "tags": [
+    "dammam"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+   "labelScope": "entry on the attack of 21 October",
+   "startDate": "2026-10-21",
+   "articles": [
+    {
+     "id": "n26-dammam-oct21-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Saudi civil aviation says one killed, eight injured in attack on King Fahd airport",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/saudi-civil-aviation-says-one-killed-eight-injured-attack-king-fahd-airport-2026-10-21/"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "zaporizhzhia-oct10",
+   "family": "zaporizhzhia",
+   "tags": [
+    "zaporizhzhia"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Zaporizhzhia_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 10 October",
+   "startDate": "2026-10-10",
+   "articles": [
+    {
+     "id": "n26-zaporizhzhia-oct10-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Ukraine war: Russian glide bomb attack on Zaporizhzhia kills at least 20 people",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cwvgdpv642g5o"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "zaporizhzhia-dec05",
+   "family": "zaporizhzhia",
+   "tags": [
+    "zaporizhzhia"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Zaporizhzhia_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 5 December",
+   "startDate": "2026-12-05",
+   "articles": [
+    {
+     "id": "n26-zaporizhzhia-dec05-1",
+     "source": "theguardian.com",
+     "publishedAt": "2026-12-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian drones target people gathering round Christmas tree in Zaporizhzhia",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia"
+    },
+    {
+     "id": "n26-zaporizhzhia-dec05-2",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-12-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Video captures drone blast hitting Christmas tree gathering in Ukraine's Zaporizhzhia",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/world/ukraine/video-captures-drone-blast-hitting-christmas-tree-gathering-ukraines-z-rcna612966"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "zaporizhzhia-dec11",
+   "family": "zaporizhzhia",
+   "tags": [
+    "zaporizhzhia"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Zaporizhzhia_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 11 December",
+   "startDate": "2026-12-11",
+   "articles": [
+    {
+     "id": "n26-zaporizhzhia-dec11-1",
+     "source": "clashreport.com",
+     "publishedAt": "2026-12-11T17:16:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Zaporizhzhia Bus Strikes: Russian Drones Kill 25 in Two Attacks",
+     "excerpt": "Russian drones hit two passenger buses in Zaporizhzhia on a Friday, killing 25 people according to Ukrainian officials. A strike on a municipal bus on a Dnipro bridge killed 20, hours after a minibus attack killed five.",
+     "url": "https://clashreport.com/world/articles/zaporizhzhia-bus-strikes-25-killed-6hmwdtatwcn"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "zaporizhzhia-dec13",
+   "family": "zaporizhzhia",
+   "tags": [
+    "zaporizhzhia"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Zaporizhzhia_strikes_(2022%E2%80%93present)",
+   "labelScope": "entry on the attack of 13 December",
+   "startDate": "2026-12-13",
+   "articles": [
+    {
+     "id": "n26-zaporizhzhia-dec13-1",
+     "source": "theartnewspaper.com",
+     "publishedAt": "2026-12-15T13:28:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russian strikes destroy Ukrainian maritime museum, home to rare 18th-century Cossack boats",
+     "excerpt": "Russian drone attacks on 13 December destroyed a well-known Ukrainian maritime museum that housed rare 18th-century wooden Cossack vessels. The museum, called the Shipping Museum, is in the Khortytsia National Reserve in Zaporizhzhia.",
+     "url": "https://www.theartnewspaper.com/2026/12/15/russian-strikes-destroy-ukrainian-maritime-museum-home-to-rare-18th-century-cossack-boats"
+    }
+   ],
+   "repeatedPlace": true
+  },
+  {
+   "key": "komyshuvakha",
+   "family": "komyshuvakha",
+   "tags": [
+    "komyshuvakha"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Komyshuvakha_strike",
+   "labelScope": "page",
+   "startDate": "2026-11-02",
+   "articles": [
+    {
+     "id": "n26-komyshuvakha-1",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-11-05T10:18:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Death toll of Russian strike on Komyshuvakha rises to 43 as search continues",
+     "excerpt": "Authorities report that 43 bodies have been pulled from the debris in Komyshuvakha, Zaporizhzhia Oblast, with 33 people still unaccounted for as of November 5, three days after Russian forces struck the village with heavy aerial bombs. Although the final toll has not been officially confirmed, the attack on this frontline village already ranks among the deadliest single Russian strikes since the full-scale invasion began about four and a half years ago.",
+     "url": "https://kyivindependent.com/42-bodies-recovered-from-rubble-after-russian-strike-on-komyshuvakha-as-search-continues-police-say/"
+    },
+    {
+     "id": "n26-komyshuvakha-2",
+     "source": "news.sky.com",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia attacks Ukrainian aid hub in one of the deadliest strikes since war began",
+     "excerpt": "",
+     "url": "https://news.sky.com/story/russia-attacks-ukrainian-aid-hub-in-one-of-the-deadliest-strikes-since-war-began-13608095"
+    },
+    {
+     "id": "n26-komyshuvakha-3",
+     "source": "ukrinform.net",
+     "publishedAt": "2026-11-04T07:10:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Russians strike an underground school in Komyshuvakha with the same type of bomb used to destroy Azovstal",
+     "excerpt": "Zaporizhzhia region has ordered three days of mourning for the victims of a large Russian air raid on Komyshuvakha. Russian forces dropped at least nine aerial bombs on the village centre, including a FAB-3000 that hit an underground school.",
+     "url": "https://www.ukrinform.net/rubric-ato/4181151-russians-strike-an-underground-school-in-komyshuvakha-with-the-same-type-of-bomb-used-to-destroy-azovstal.html"
+    },
+    {
+     "id": "n26-komyshuvakha-4",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian attacks disrupt power in Kyiv, while the death toll in a stricken village rises to 40",
+     "excerpt": "",
+     "url": "https://apnews.com/article/ukraine-russia-war-kyiv-airstrike-water-37dc5e85a5c8c135996bc2720e0674d9"
+    },
+    {
+     "id": "n26-komyshuvakha-5",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russia bombs aid center and shelter in southern Ukraine, killing 26, officials say",
+     "excerpt": "",
+     "url": "https://apnews.com/article/russia-ukraine-cyberattacks-emergency-apps-717372f7bbf4e8a805bc918f06f9730f"
+    },
+    {
+     "id": "n26-komyshuvakha-6",
+     "source": "ukranews.com",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Search-and-rescue operation is underway in Komyshuvakha, 38 people may be trapped under rubble",
+     "excerpt": "",
+     "url": "https://ukranews.com/en/news/1185414-a-search-and-rescue-operation-is-underway-in-komyshuvas-38-people-may-be-trapped-under-the-rubble"
+    },
+    {
+     "id": "n26-komyshuvakha-7",
+     "source": "kyivpost.com",
+     "publishedAt": "2026-11-04T16:18:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Death Toll Rises to 40 After Russian Bombing of Komyshuvakha School",
+     "excerpt": "The death toll from a Russian guided aerial bomb strike on a school in Komyshuvakha, Zaporizhzhia region, reached 40 on Wednesday evening, as rescue work entered its third day. Russian forces dropped nine such bombs on Monday, Nov. 2, first on residents collecting aid at the school, then on the rescuers and police who arrived, with a further attack on the shelter where residents were hiding.",
+     "url": "https://www.kyivpost.com/post/89107"
+    }
+   ]
+  },
+  {
+   "key": "karak-attack",
+   "family": "karak",
+   "tags": [
+    "karak"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Karak_church_shooting",
+   "labelScope": "the attack of 23 October",
+   "startDate": "2026-10-23",
+   "articles": [
+    {
+     "id": "n26-karak-attack-1",
+     "source": "cnn.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 9 people killed in unprecedented shooting at church in Jordan",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/10/23/middleeast/church-shooting-jordan-intl"
+    },
+    {
+     "id": "n26-karak-attack-2",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Gunmen open fire at a church during a funeral in Jordan, killing 7 and wounding 40",
+     "excerpt": "",
+     "url": "https://apnews.com/article/jordan-gunmen-greek-orthodox-church-deaths-karak-19599ce75b9ab6749a1e1bf2ff66f2ab"
+    },
+    {
+     "id": "n26-karak-attack-3",
+     "source": "nytimes.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Gunmen Open Fire at Church in Jordan, Killing at Least Seven",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/10/23/world/middleeast/jordan-church-shooting.html"
+    },
+    {
+     "id": "n26-karak-attack-4",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-10-23T15:36:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "At least 7 killed in attack on Jordan church during funeral, authorities say",
+     "excerpt": "Armed men attacked a church in southern Jordan during a Friday funeral, according to authorities. The interior minister said at least seven people died in the shooting.",
+     "url": "https://www.cbsnews.com/news/jordan-shooting-greek-orthodox-church-karak/"
+    },
+    {
+     "id": "n26-karak-attack-5",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Seven killed as gunmen open fire at church in Jordan in 'terrorist' attack, authorities say",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/middle-east/unidentified-gunmen-open-fire-church-jordan-causing-deaths-injuries-state-tv-2026-10-23/"
+    },
+    {
+     "id": "n26-karak-attack-6",
+     "source": "vaticannews.va",
+     "publishedAt": "2026-10-23T14:13:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Jordan: Shooting at Greek Orthodox church in Karak",
+     "excerpt": "On Friday, 23 October, gunfire inside a Greek Orthodox church in Karak governorate, south of Amman, reportedly killed at least seven people and wounded ten. State broadcaster Al-Mamlaka gave that toll, citing security sources.",
+     "url": "https://www.vaticannews.va/en/world/news/2026-10/jordan-shooting-at-greek-orthodox-church-in-karak.html"
+    },
+    {
+     "id": "n26-karak-attack-7",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Seven shot dead by gunmen at church funeral in Jordan, government says",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/ck87zlpzny15o"
+    },
+    {
+     "id": "n26-karak-attack-8",
+     "source": "dw.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordan: Karak church shooting leaves 7 dead, dozens injured",
+     "excerpt": "",
+     "url": "https://amp.dw.com/en/jordan-karak-church-shooting-leaves-7-dead-dozens-injured/a-79743535"
+    }
+   ]
+  },
+  {
+   "key": "karak-raid",
+   "family": "karak",
+   "tags": [
+    "karak"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Karak_church_shooting",
+   "labelScope": "the arrest raid of 26 October",
+   "startDate": "2026-10-26",
+   "articles": [
+    {
+     "id": "n26-karak-raid-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordan arrests three men suspected of deadly church attack after shootout",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cm4g17qq8wz4o"
+    },
+    {
+     "id": "n26-karak-raid-2",
+     "source": "usnews.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordan arrests three suspects in deadly church attack, state media says",
+     "excerpt": "",
+     "url": "https://www.usnews.com/news/world/articles/2026-10-25/jordan-arrests-three-suspects-in-deadly-church-attack-state-media-says"
+    },
+    {
+     "id": "n26-karak-raid-3",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-26T11:08:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Jordan arrests three suspects over church attack in dawn raid: What to know",
+     "excerpt": "Jordan's security forces have detained and identified three people tied to Friday's attack on a Greek Orthodox church. At a Monday press conference, the public security chief said the attackers acted only on their own behalf and were all from one family.",
+     "url": "https://www.aljazeera.com/news/2026/10/26/jordan-arrests-three-suspects-over-church-attack-in-dawn-raid-what-to-know"
+    },
+    {
+     "id": "n26-karak-raid-4",
+     "source": "abcnews.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordan arrests 3 church shooting suspects after 'fierce' firefight",
+     "excerpt": "",
+     "url": "https://abcnews.com/International/jordan-arrests-3-church-shooting-suspects-after-fierce/story?id=137565277"
+    }
+   ]
+  },
+  {
+   "key": "jordan-syria-strikes",
+   "family": "karak",
+   "tags": [
+    "karak"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Karak_church_shooting",
+   "labelScope": "the air strikes in Syria of 26 October",
+   "startDate": "2026-10-26",
+   "articles": [
+    {
+     "id": "n26-jordan-syria-strikes-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-26T23:50:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Jordan strikes Syria after church attack, killing at least seven people",
+     "excerpt": "Jordan carried out airstrikes in Syria as \"retaliation\" for the previous week's fatal church attack, which killed at least seven people, including three children, according to Syrian authorities. Following Monday's strikes, Syria shut its main border crossing with Jordan.",
+     "url": "https://www.aljazeera.com/news/2026/10/26/jordan-launches-air-strikes-in-syria-in-response-to-a-fatal-church-shooting"
+    },
+    {
+     "id": "n26-jordan-syria-strikes-2",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordan says it attacked militants in Syria tied to church assault. Syria says civilians killed",
+     "excerpt": "",
+     "url": "https://apnews.com/article/jordan-church-shooting-karak-arrests-c3f87a077a08b4fcf7a15b169a83a6b5"
+    }
+   ]
+  },
+  {
+   "key": "kohat-attack",
+   "family": "kohat",
+   "tags": [
+    "kohat"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kohat_attack",
+   "labelScope": "the attack and siege of 18-19 September",
+   "startDate": "2026-09-18",
+   "articles": [
+    {
+     "id": "n26-kohat-attack-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-09-18T10:18:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Bomb attack at Pakistan mosque kills at least 31 people",
+     "excerpt": "A suicide bombing at a mosque, followed by a gunfight, in Pakistan's northwest has killed at least 31 people, including 16 police officers, with dozens more injured, according to AFP. During Friday prayers, a car packed with explosives was driven into the entrance of a mosque at a police headquarters in Kohat, a city in Khyber Pakhtunkhwa province near the Afghan border.",
+     "url": "https://www.aljazeera.com/news/2026/9/18/bomb-attack-at-pakistan-mosque-kills-at-least-15-injures-50"
+    },
+    {
+     "id": "n26-kohat-attack-2",
+     "source": "dawn.com",
+     "publishedAt": "2026-09-19T23:49:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Kohat operation ends; all eight terrorists dead",
+     "excerpt": "Security forces ended a roughly 21-hour overnight operation on Saturday at Kohat's old police lines, where an earlier two-pronged assault near a mosque had set off the fighting. All eight attackers were killed.",
+     "url": "https://www.dawn.com/news/2031248"
+    },
+    {
+     "id": "n26-kohat-attack-3",
+     "source": "apnews.com",
+     "publishedAt": "2026-09-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bombing at mosque near police offices in Pakistan kills at least 21",
+     "excerpt": "",
+     "url": "https://apnews.com/article/pakistan-mosque-bombing-northwest-pakistan-ebfc29859f724630e25f8549116859c8"
+    },
+    {
+     "id": "n26-kohat-attack-4",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Kohat: At least 21 killed in attack on mosque in Pakistan's Khyber Pakhtunkhwa",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/ckn9wenz8wjwo"
+    },
+    {
+     "id": "n26-kohat-attack-5",
+     "source": "tribune.com.pk",
+     "publishedAt": "2026-09-20T18:15:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Initial probe reveals terrorists planned prolonged siege in Kohat Police Lines attack",
+     "excerpt": "Early findings from the investigation into the attack on Kohat Police Lines, reported on Sunday, were described as \"Significant revelations.\" Investigators say the attackers planned more than a suicide bombing: they intended to enter the compound and hold it under siege for several hours.",
+     "url": "https://tribune.com.pk/story/2630401/initial-probe-reveals-terrorists-planned-prolonged-siege-in-kohat-police-lines-attack"
+    },
+    {
+     "id": "n26-kohat-attack-6",
+     "source": "afp.com",
+     "publishedAt": "2026-09-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Death toll from attack at police HQ in Pakistan rises to 31",
+     "excerpt": "",
+     "url": "https://www.afp.com/en/death-toll-attack-police-hq-pakistan-rises-31"
+    },
+    {
+     "id": "n26-kohat-attack-7",
+     "source": "apnews.com",
+     "publishedAt": "2026-09-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistani forces end 20-hour standoff with militants in the northwest",
+     "excerpt": "",
+     "url": "https://apnews.com/article/pakistan-police-mosque-bombing-militant-attack-northwest-b63e9cf30e8b871616b7d0f94cbaff6d"
+    },
+    {
+     "id": "n26-kohat-attack-8",
+     "source": "nation.com.pk",
+     "publishedAt": "2026-09-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 21 martyred in Kohat suicide attack, seven militants killed in operation",
+     "excerpt": "",
+     "url": "https://www.nation.com.pk/18-Sep-2026/least-21-martyred-kohat-suicide-attack-seven-militants-killed-operation"
+    }
+   ]
+  },
+  {
+   "key": "hangu-clash",
+   "family": "kohat",
+   "tags": [
+    "kohat"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kohat_attack",
+   "labelScope": "the convoy clash of 20 September",
+   "startDate": "2026-09-20",
+   "articles": [
+    {
+     "id": "n26-hangu-clash-1",
+     "source": "dawn.com",
+     "publishedAt": "2026-09-20T16:20:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Two officers among 6 martyred, 8 terrorists killed in Hangu fire exchange: ISPR",
+     "excerpt": "On Sunday, Pakistan's military media wing (ISPR) reported that a firefight in Hangu district, Khyber Pakhtunkhwa, killed two officers and four others, and eight militants died. In the exchange between a security convoy and militants, Captain Abuzar Farooq, 23, of Gujranwala, and Lieutenant Sheraz Babar, 22, of Chakwal, were killed along with four of their men.",
+     "url": "https://www.dawn.com/news/2031378"
+    }
+   ]
+  },
+  {
+   "key": "afghanistan-strikes",
+   "family": "kohat",
+   "tags": [
+    "kohat"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kohat_attack",
+   "labelScope": "the air strikes in Afghanistan of 21 September",
+   "startDate": "2026-09-21",
+   "articles": [
+    {
+     "id": "n26-afghanistan-strikes-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistan says airstrikes target militant hideouts in Afghanistan, killing 28. Kabul says 3 killed",
+     "excerpt": "",
+     "url": "https://apnews.com/article/pakistan-carried-out-strikes-inside-afghanistan-95178c5833c7a6a621c9bb0f06a78915"
+    },
+    {
+     "id": "n26-afghanistan-strikes-2",
+     "source": "dawn.com",
+     "publishedAt": "2026-09-21T09:34:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Pakistan carries out 'calibrated' airstrikes against terrorist camps, hideouts in border region with Afghanistan",
+     "excerpt": "Pakistan struck militant sites \"in the border region with Afghanistan,\" killing more than 28 militants, according to a Monday statement from the information ministry. The ministry said the \"calibrated\" strikes targeted the hideouts and safe havens of groups it blamed for recent attacks in Khyber Pakhtunkhwa.",
+     "url": "https://www.dawn.com/news/2031589"
+    },
+    {
+     "id": "n26-afghanistan-strikes-3",
+     "source": "kabulnow.com",
+     "publishedAt": "2026-09-21T11:09:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Pakistan Carries Out Airstrikes in Eastern Afghanistan, Killing Three",
+     "excerpt": "Local Taliban officials confirmed that Pakistan struck the eastern Afghan provinces of Kunar and Paktika early Monday, killing at least three people and injuring others. Najibullah Hanif, the Taliban's information and culture director in Kunar, told TOLOnews that a Pakistani airstrike hit Nurgal district at about 3:00 a.m.",
+     "url": "https://kabulnow.com/2026/09/pakistan-carries-out-airstrikes-in-eastern-afghanistan-killing-three/"
+    },
+    {
+     "id": "n26-afghanistan-strikes-4",
+     "source": "kabulnow.com",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Three Civilians Killed, Four Wounded in 'Apparent' Airstrikes in Afghanistan, UN Says",
+     "excerpt": "",
+     "url": "https://kabulnow.com/2026/09/three-civilians-killed-four-wounded-in-apparent-airstrikes-in-afghanistan-un-says/"
+    },
+    {
+     "id": "n26-afghanistan-strikes-5",
+     "source": "afintl.com",
+     "publishedAt": "2026-09-21T14:51:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Three Civilians Killed In Pakistani Airstrikes In Afghanistan, Says UN",
+     "excerpt": "UNAMA confirmed that at least three civilians, a man, a woman, and a girl, died in Monday's airstrikes in Kunar province, and four others were injured.",
+     "url": "https://www.afintl.com/en/202609215559"
+    },
+    {
+     "id": "n26-afghanistan-strikes-6",
+     "source": "thekabultribune.com",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Taliban Spokesman Condemns Pakistani Airstrikes, Says Afghanistan Will Respond",
+     "excerpt": "",
+     "url": "https://thekabultribune.com/en/0011255",
+     "sideStory": "diplomatic reaction"
+    },
+    {
+     "id": "n26-afghanistan-strikes-7",
+     "source": "afintl.com",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Taliban Summons Pakistan's Chargé D'Affaires Over Strikes On Kunar & Paktika",
+     "excerpt": "",
+     "url": "https://www.afintl.com/en/202609215889",
+     "sideStory": "diplomatic reaction"
+    }
+   ]
+  },
+  {
+   "key": "moscow-restaurant",
+   "family": "moscow-restaurant",
+   "tags": [
+    "moscow-restaurant"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Moscow_restaurant_bombing",
+   "labelScope": "page",
+   "startDate": "2026-08-01",
+   "articles": [
+    {
+     "id": "n26-moscow-restaurant-1",
+     "source": "cnn.com",
+     "publishedAt": "2026-08-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bomb explodes at Moscow restaurant, killing two victims and woman suspected of delivering device",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/08/01/europe/moscow-explosion-restaurant-latam-intl"
+    },
+    {
+     "id": "n26-moscow-restaurant-2",
+     "source": "reuters.com",
+     "publishedAt": "2026-08-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Female bomber kills at least three, injures 21 near Moscow restaurant, authorities say",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/three-killed-15-injured-moscow-explosion-tass-says-2026-08-01"
+    },
+    {
+     "id": "n26-moscow-restaurant-3",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-08-01T18:22:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Moscow restaurant bombing kills three",
+     "excerpt": "Officials say an explosion at a restaurant in Russia's capital has killed at least three people and injured 21 others. Police say a homemade bomb carried by a woman caused the blast on Saturday near the Balzi Rossi restaurant, on the ground floor of a Stalin-era skyscraper in Kudrinskaya Square.",
+     "url": "https://www.aljazeera.com/news/2026/8/1/russia-says-explosion-near-cafe-in-moscow-kills-three"
+    },
+    {
+     "id": "n26-moscow-restaurant-4",
+     "source": "nytimes.com",
+     "publishedAt": "2026-08-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Improvised Bomb Kills 3 at an Upscale Moscow Restaurant",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/08/01/world/europe/deadly-bombing-moscow-restaurant.html"
+    },
+    {
+     "id": "n26-moscow-restaurant-5",
+     "source": "france24.com",
+     "publishedAt": "2026-08-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Three people killed in Moscow bombing",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/three-people-killed-in-moscow-bombing"
+    },
+    {
+     "id": "n26-moscow-restaurant-6",
+     "source": "rferl.org",
+     "publishedAt": "2026-08-02T08:47:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "3 Killed, 21 Wounded In Moscow Restaurant Bombing, Russian Authorities Say",
+     "excerpt": "Russian officials said on August 2 that a homemade bomb exploded at a restaurant in central Moscow, killing at least three people and injuring 21 others, while investigators worked to identify who was responsible. The National Anti-Terrorism Committee said the blast happened at a restaurant on Kudrinskaya Square around 8 p.m. local time on August 1.",
+     "url": "https://www.rferl.org/a/moscow-russia-restaurant-bombing--kudrinkskaya-square/33820153.html"
+    },
+    {
+     "id": "n26-moscow-restaurant-7",
+     "source": "bbc.com",
+     "publishedAt": "2026-08-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Three killed after bomb detonated at Moscow restaurant, state media say",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c86n4ljxp63o"
+    },
+    {
+     "id": "n26-moscow-restaurant-8",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Moscow mayor calls a deadly bomb attack on a restaurant a 'terrorist act'",
+     "excerpt": "",
+     "url": "https://apnews.com/article/russia-moscow-restaurant-explosion-27c6ca232a189daa718a4d1596326a87"
+    }
+   ]
+  },
+  {
+   "key": "kumamoto-quake",
+   "family": "kumamoto-quake",
+   "tags": [
+    "kumamoto-quake"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kumamoto_earthquake",
+   "labelScope": "page",
+   "startDate": "2026-07-28",
+   "articles": [
+    {
+     "id": "n26-kumamoto-quake-1",
+     "source": "asia.nikkei.com",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "7.1 magnitude quake rocks Japan's Kumamoto prefecture",
+     "excerpt": "",
+     "url": "https://asia.nikkei.com/economy/natural-disasters/7.1-magnitude-quake-rocks-japan-s-kumamoto-prefecture"
+    },
+    {
+     "id": "n26-kumamoto-quake-2",
+     "source": "nhk.or.jp",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "M7.1 earthquake strikes Southern Japan",
+     "excerpt": "",
+     "url": "https://www3.nhk.or.jp/nhkworld/en/news/20260728_15/"
+    },
+    {
+     "id": "n26-kumamoto-quake-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-07-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "More than 100 aftershocks hit Japan after powerful quake that killed 13",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cgk43y21j0do"
+    },
+    {
+     "id": "n26-kumamoto-quake-4",
+     "source": "kyodonews.net",
+     "publishedAt": "2026-07-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Death toll from M7.1 Kumamoto earthquake rises to 30, search efforts continue",
+     "excerpt": "",
+     "url": "https://english.kyodonews.net/articles/-/81055"
+    },
+    {
+     "id": "n26-kumamoto-quake-5",
+     "source": "channelnewsasia.com",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'Considerable number' of people dead, many trapped in shopping mall after magnitude 7.1 quake hits Japan's Kyushu",
+     "excerpt": "",
+     "url": "https://www.channelnewsasia.com/east-asia/japan-kyushu-earthquake-71-tsunami-6282661"
+    },
+    {
+     "id": "n26-kumamoto-quake-6",
+     "source": "mynbc5.com",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Several feared trapped in collapsed shopping mall after 7.1-magnitude earthquake in Japan",
+     "excerpt": "",
+     "url": "https://www.mynbc5.com/article/earthquake-japan-july-28/73282028"
+    },
+    {
+     "id": "n26-kumamoto-quake-7",
+     "source": "theguardian.com",
+     "publishedAt": "2026-07-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Death toll in Japan earthquake rises to 30 as aftershock and heat hamper rescue efforts",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/jul/30/japan-earthquake-death-toll-rises"
+    },
+    {
+     "id": "n26-kumamoto-quake-8",
+     "source": "japantimes.co.jp",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Tsunami alert issued after powerful magnitude 7.1 quake strikes Kumamoto",
+     "excerpt": "",
+     "url": "https://www.japantimes.co.jp/news/2026/07/28/japan/strong-earthquake-kyushu/"
+    }
+   ]
+  },
+  {
+   "key": "panama-quake",
+   "family": "panama-quake",
+   "tags": [
+    "panama-quake"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Panama_earthquake",
+   "labelScope": "page",
+   "startDate": "2026-10-09",
+   "articles": [
+    {
+     "id": "n26-panama-quake-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Strong Panama quake shakes nation, but avoids major destruction",
+     "excerpt": "",
+     "url": "https://www.reuters.com/business/environment/strong-80-magnitude-earthquake-felt-panama-usgs-2026-10-09/"
+    },
+    {
+     "id": "n26-panama-quake-2",
+     "source": "themalaysianreserve.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Major earthquake hits Panama, injures at least 27",
+     "excerpt": "",
+     "url": "https://themalaysianreserve.com/2026/10/10/major-earthquake-hits-panama-injures-at-least-27/"
+    },
+    {
+     "id": "n26-panama-quake-3",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Panama rocked by 2 powerful earthquakes and multiple aftershocks, prompting evacuations",
+     "excerpt": "",
+     "url": "https://apnews.com/article/panama-earthquake-e4e5dc85829714db88a74de3b7019d55"
+    },
+    {
+     "id": "n26-panama-quake-4",
+     "source": "malaymail.com",
+     "publishedAt": "2026-10-10T01:28:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Powerful 7.7-magnitude earthquake destroys buildings, roads in Panama; over 80 aftershocks recorded",
+     "excerpt": "A powerful 7.7-magnitude quake struck Panama the previous day, toppling buildings and roads in the country's central area, though no injuries had been immediately confirmed. The shallow tremor was felt throughout the Central American country, home to roughly 4.5 million people, according to the National Civil Protection System.",
+     "url": "https://www.malaymail.com/article/2983807"
+    },
+    {
+     "id": "n26-panama-quake-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Powerful 7.7-magnitude earthquake strikes Panama and triggers panic in capital",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/oct/09/panama-earthquake"
+    }
+   ]
+  },
+  {
+   "key": "flydubai-attack",
+   "family": "flydubai-attack",
+   "tags": [
+    "flydubai-attack"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Flydubai_Flight_1073",
+   "labelScope": "page",
+   "startDate": "2026-09-30",
+   "articles": [
+    {
+     "id": "n26-flydubai-attack-1",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-09-30T11:44:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Copilot subdued after stabbing pilot in alleged attempt to crash plane full of Israelis",
+     "excerpt": "A commercial flight from Dubai to Tel Aviv made an emergency landing in Saudi Arabia after a violent cockpit fight on Wednesday morning, which Israeli officials suspect was an attempt to crash the plane as a terror act. No one among the roughly 180 passengers, nearly all Israeli, was reported hurt.",
+     "url": "https://www.timesofisrael.com/copilot-subdued-after-stabbing-pilot-in-alleged-attempt-to-crash-plane-full-of-israelis/"
+    },
+    {
+     "id": "n26-flydubai-attack-2",
+     "source": "jpost.com",
+     "publishedAt": "2026-09-30T16:04:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Why were there two extra pilots aboard during the attempted flydubai hijacking?",
+     "excerpt": "Four flydubai pilots were on flight FZ1073 from Dubai to Tel Aviv on Wednesday when an alleged terror attack in the cockpit sent the plane into a steep dive and forced an emergency landing in Saudi Arabia. Israeli officials said the co-pilot wounded the captain with a knife and tried to bring the aircraft down until passengers and crew intervened.",
+     "url": "https://www.jpost.com/israel-news/article-910217"
+    },
+    {
+     "id": "n26-flydubai-attack-3",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-09-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Flydubai attack becomes election flashpoint as opponents draw Oct. 7 parallels",
+     "excerpt": "",
+     "url": "https://www.timesofisrael.com/flydubai-attack-becomes-election-flashpoint-as-opponents-draw-oct-7-parallels/",
+     "sideStory": "effect on an election campaign"
+    },
+    {
+     "id": "n26-flydubai-attack-4",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-09-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What happened on the diverted Flydubai flight from Dubai to Tel Aviv?",
+     "excerpt": "",
+     "url": "https://www.aljazeera.com/news/2026/9/30/what-happened-on-the-diverted-flydubai-flight-from-dubai-to-tel-aviv"
+    },
+    {
+     "id": "n26-flydubai-attack-5",
+     "source": "bbc.com",
+     "publishedAt": "2026-09-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about stabbing on Flydubai flight to Israel",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cqjdv7pmj9dno"
+    },
+    {
+     "id": "n26-flydubai-attack-6",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-03T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Flydubai co-pilot attacked captain with axe, UAE official says",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/c61wv7lgex13o"
+    },
+    {
+     "id": "n26-flydubai-attack-7",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Minutes from disaster: inside flydubai 1073's plunge",
+     "excerpt": "",
+     "url": "https://www.reuters.com/graphics/ISRAEL-GULF/FLIGHT-DATA/klvyrnrmbpg/"
+    },
+    {
+     "id": "n26-flydubai-attack-8",
+     "source": "ynetnews.com",
+     "publishedAt": "2026-10-03T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'He prayed, then hit me': Flydubai captain recounts cockpit attack",
+     "excerpt": "",
+     "url": "https://www.ynetnews.com/article/skfh360cge"
+    }
+   ]
+  },
+  {
+   "key": "belleville-shooting",
+   "family": "belleville-shooting",
+   "tags": [
+    "belleville-shooting"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Belleville_synagogue_shooting",
+   "labelScope": "page",
+   "startDate": "2026-09-20",
+   "articles": [
+    {
+     "id": "n26-belleville-shooting-1",
+     "source": "theglobeandmail.com",
+     "publishedAt": "2026-09-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Suspect opened fire on officer as worshippers gathered at Belleville synagogue for Yom Kippur, SIU says",
+     "excerpt": "",
+     "url": "https://www.theglobeandmail.com/canada/article-belleville-synagogue-shooting-yom-kippur/"
+    },
+    {
+     "id": "n26-belleville-shooting-2",
+     "source": "theglobeandmail.com",
+     "publishedAt": "2026-09-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Suspect in shooting outside Belleville synagogue has died, police watchdog says",
+     "excerpt": "",
+     "url": "https://www.theglobeandmail.com/canada/article-suspect-in-shooting-outside-belleville-synagogue-dies/"
+    },
+    {
+     "id": "n26-belleville-shooting-3",
+     "source": "globalnews.ca",
+     "publishedAt": "2026-09-22T22:08:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Belleville gunman spouted COVID-19 conspiracies while in army, say sources",
+     "excerpt": "Military sources say the man accused of firing on police outside an Ontario synagogue left the armed forces after promoting COVID-19 conspiracy theories. Sean Ward, who was serving in the Princess Patricia's Canadian Light Infantry when the pandemic began, was discharged for refusing vaccination, according to the same sources.",
+     "url": "https://globalnews.ca/news/12068908/belleville-gunman-covid-conspiracies-military/"
+    },
+    {
+     "id": "n26-belleville-shooting-4",
+     "source": "cbc.ca",
+     "publishedAt": "2026-09-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Questions swirl as members of Belleville, Ont., synagogue return after shooting",
+     "excerpt": "",
+     "url": "https://www.cbc.ca/news/canada/ottawa/belleville-shooting-synagogue-reopen-return-updates-9.7354763"
+    },
+    {
+     "id": "n26-belleville-shooting-5",
+     "source": "cbc.ca",
+     "publishedAt": "2026-09-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'This is not going to stop us,' Belleville, Ont., synagogue president vows after shooting incident",
+     "excerpt": "",
+     "url": "https://www.cbc.ca/news/canada/ottawa/belleville-shooting-synagogue-response-9.7352765"
+    },
+    {
+     "id": "n26-belleville-shooting-6",
+     "source": "ctvnews.ca",
+     "publishedAt": "2026-09-21T03:11:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "SIU investigating after 2 injured, including a police officer, in shooting near Belleville synagogue",
+     "excerpt": "Ontario's Special Investigations Unit says it is investigating a shooting near a synagogue in Belleville on Sunday night.",
+     "url": "https://www.ctvnews.ca/toronto/article/2-injured-including-a-police-officer-in-shooting-outside-belleville-synagogue-multiple-sources/"
+    },
+    {
+     "id": "n26-belleville-shooting-7",
+     "source": "aa.com.tr",
+     "publishedAt": "2026-09-21T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Police officer, another person injured in shooting outside Ontario synagogue",
+     "excerpt": "",
+     "url": "https://www.aa.com.tr/en/americas/police-officer-another-person-injured-in-shooting-outside-ontario-synagogue/4062871"
+    },
+    {
+     "id": "n26-belleville-shooting-8",
+     "source": "intelligencer.ca",
+     "publishedAt": "2026-09-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Carney, Poilievre wish injured Belleville constable well after shootout",
+     "excerpt": "",
+     "url": "https://www.intelligencer.ca/news/carney-poilievre-wish-injured-belleville-constable-well-after-shootout/",
+     "sideStory": "politicians' good wishes"
+    }
+   ]
+  },
+  {
+   "key": "aubagne-shooting",
+   "family": "aubagne-shooting",
+   "tags": [
+    "aubagne-shooting"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Aubagne_school_shooting",
+   "labelScope": "page",
+   "startDate": "2026-10-12",
+   "articles": [
+    {
+     "id": "n26-aubagne-shooting-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "French police detain teen pupil suspected in school shooting in France in which two were wounded",
+     "excerpt": "",
+     "url": "https://apnews.com/article/france-school-shooting-613f6ac2f6f9fc7025a96ca719f2c753"
+    },
+    {
+     "id": "n26-aubagne-shooting-2",
+     "source": "abcnews.com",
+     "publishedAt": "2026-10-12T10:34:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Police detain pupil suspected in school shooting in France in which two were wounded",
+     "excerpt": "Police in France arrested a 14-year-old student suspected of carrying out a rare school shooting on Monday that injured the principal and another staff member. Officials in the Bouches-du-Rhône region said they don't yet know the suspect's motive.",
+     "url": "https://abcnews.com/International/wireStory/french-police-detain-pupil-suspected-school-shooting-france-137187441"
+    },
+    {
+     "id": "n26-aubagne-shooting-3",
+     "source": "independent.co.uk",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "France school shooting: Pupil, 14, arrested as two teachers injured by shotgun fire",
+     "excerpt": "",
+     "url": "https://www.independent.co.uk/news/world/europe/france-school-shooting-protests-b3065122.html"
+    },
+    {
+     "id": "n26-aubagne-shooting-4",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Teenager arrested after two teachers shot in French school",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cm2keg7910gvo"
+    },
+    {
+     "id": "n26-aubagne-shooting-5",
+     "source": "rivieraradio.mc",
+     "publishedAt": "2026-10-14T06:06:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Aubagne school shooting suspect reportedly transferred to Paris as terrorism investigation continues",
+     "excerpt": "A 14-year-old accused of shooting two school employees at a school in Aubagne, near Marseille, has reportedly been moved to Paris to be questioned by counter-terrorism specialists. This came after France's national anti-terrorism prosecutor's office took over the case on Tuesday, 13 October.",
+     "url": "https://www.rivieraradio.mc/article/aubagne-school-shooting-suspect-reportedly-transferred-to-paris-5Hjdjs5_2/"
+    },
+    {
+     "id": "n26-aubagne-shooting-6",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-10-15T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "School shooting near Marseille becomes first terror case officially linked to True Crime Community in France",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/france/article/2026/10/15/school-shooting-near-marseille-becomes-first-terror-case-officially-linked-to-true-crime-community-in-france_6758631_7.html"
+    },
+    {
+     "id": "n26-aubagne-shooting-7",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "French anti-terror prosecutors investigate 14-year-old arrested over school shooting",
+     "excerpt": "",
+     "url": "https://apnews.com/article/france-school-shooting-aubagne-investigation-c0f254c7e693073cdfecd8aca719299b"
+    }
+   ]
+  },
+  {
+   "key": "trappes-shootings",
+   "family": "trappes-shootings",
+   "tags": [
+    "trappes-shootings"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Trappes_and_La_Verri%C3%A8re_shootings",
+   "labelScope": "page",
+   "startDate": "2026-10-23",
+   "articles": [
+    {
+     "id": "n26-trappes-shootings-1",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-10-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Suspect in racist Trappes shooting said wanted to avenge robbed shopkeepers, targeted people based on skin color",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/france/article/2026/10/24/suspect-in-racist-trappes-shooting-said-wanted-to-avenge-robbed-shopkeepers-targeted-people-based-on-skin-color_6763066_7.html"
+    },
+    {
+     "id": "n26-trappes-shootings-2",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Macron says Paris suburb shooting that killed one person was terrorist and racist act",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/least-two-injured-shooting-street-near-paris-bfm-reports-2026-10-23/"
+    },
+    {
+     "id": "n26-trappes-shootings-3",
+     "source": "theguardian.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Macron condemns racism after one killed in 'terrorist' shooting near Paris",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/oct/23/macron-condemns-racism-after-one-killed-in-terrorist-shooting-near-paris"
+    },
+    {
+     "id": "n26-trappes-shootings-4",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Man killed in suspected racist attack near Paris identified as martial arts fighter",
+     "excerpt": "",
+     "url": "https://apnews.com/article/shooting-paris-terror-041f5377a97bc4297cf2315ef9ef46e2"
+    }
+   ]
+  },
+  {
+   "key": "amman-stabbing",
+   "family": "amman-stabbing",
+   "tags": [
+    "amman-stabbing"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Amman_stabbing",
+   "labelScope": "page",
+   "startDate": "2026-11-05",
+   "articles": [
+    {
+     "id": "n26-amman-stabbing-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Jordanian officer killed in Amman stabbing, suspect arrested, security agency says",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/middle-east/jordanian-officer-killed-amman-stabbing-suspect-arrested-state-media-says-2026-11-05/"
+    },
+    {
+     "id": "n26-amman-stabbing-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-11-05T12:04:00Z",
+     "timeKnown": true,
+     "leadKind": "paraphrased",
+     "title": "Security officer killed in stabbing attack in Jordan's capital",
+     "excerpt": "A Jordanian security guard was fatally stabbed, and another officer was hurt, in an attack outside the Sri Lankan embassy in Amman. Jordan's Public Security Directorate identified the dead officer as Corporal Jawad Ali Khalaf al-Salaita, a member of the diplomatic security unit that guards the embassy.",
+     "url": "https://www.aljazeera.com/news/2026/11/5/security-%e2%81%a0officer-killed-in-stabbing-attack-in-jordans-capital"
+    },
+    {
+     "id": "n26-amman-stabbing-3",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Security officer attacked and killed near Sri Lankan Embassy in Jordan's capital",
+     "excerpt": "",
+     "url": "https://apnews.com/article/jordan-attack-near-sri-lanka-embassy-amman-8360ef2eecabf89f9b90b9648d78fcf3"
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-aug07"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-aug20"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-aug29"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-sep04"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-sep08"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-aug05",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-aug20"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-aug29"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-sep04"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-sep08"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-aug07",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-aug29"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-sep04"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-sep08"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-aug20",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-aug29",
+   "b": "kyiv-sep04"
+  },
+  {
+   "a": "kyiv-aug29",
+   "b": "kyiv-sep08"
+  },
+  {
+   "a": "kyiv-aug29",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-aug29",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-aug29",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-sep04",
+   "b": "kyiv-sep08"
+  },
+  {
+   "a": "kyiv-sep04",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-sep04",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-sep04",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-sep08",
+   "b": "kyiv-sep11"
+  },
+  {
+   "a": "kyiv-sep08",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-sep08",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-sep11",
+   "b": "kyiv-sep28"
+  },
+  {
+   "a": "kyiv-sep11",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "kyiv-sep28",
+   "b": "kyiv-oct18"
+  },
+  {
+   "a": "sochi-sep06",
+   "b": "sochi-sep10"
+  },
+  {
+   "a": "sochi-sep06",
+   "b": "sochi-sep12"
+  },
+  {
+   "a": "sochi-sep10",
+   "b": "sochi-sep12"
+  },
+  {
+   "a": "saratov-sep08",
+   "b": "saratov-sep11"
+  },
+  {
+   "a": "yahodyn-fuel",
+   "b": "yahodyn-train"
+  },
+  {
+   "a": "riyadh-oct07",
+   "b": "riyadh-oct10"
+  },
+  {
+   "a": "riyadh-oct07",
+   "b": "riyadh-oct11"
+  },
+  {
+   "a": "riyadh-oct07",
+   "b": "riyadh-oct12"
+  },
+  {
+   "a": "riyadh-oct10",
+   "b": "riyadh-oct11"
+  },
+  {
+   "a": "riyadh-oct10",
+   "b": "riyadh-oct12"
+  },
+  {
+   "a": "riyadh-oct11",
+   "b": "riyadh-oct12"
+  },
+  {
+   "a": "dammam-oct11",
+   "b": "dammam-oct21"
+  },
+  {
+   "a": "zaporizhzhia-oct10",
+   "b": "zaporizhzhia-dec05"
+  },
+  {
+   "a": "zaporizhzhia-oct10",
+   "b": "zaporizhzhia-dec11"
+  },
+  {
+   "a": "zaporizhzhia-oct10",
+   "b": "zaporizhzhia-dec13"
+  },
+  {
+   "a": "zaporizhzhia-dec05",
+   "b": "zaporizhzhia-dec11"
+  },
+  {
+   "a": "zaporizhzhia-dec05",
+   "b": "zaporizhzhia-dec13"
+  },
+  {
+   "a": "zaporizhzhia-dec11",
+   "b": "zaporizhzhia-dec13"
+  },
+  {
+   "a": "karak-attack",
+   "b": "karak-raid"
+  },
+  {
+   "a": "karak-attack",
+   "b": "jordan-syria-strikes"
+  },
+  {
+   "a": "karak-raid",
+   "b": "jordan-syria-strikes"
+  },
+  {
+   "a": "kohat-attack",
+   "b": "hangu-clash"
+  },
+  {
+   "a": "kohat-attack",
+   "b": "afghanistan-strikes"
+  },
+  {
+   "a": "hangu-clash",
+   "b": "afghanistan-strikes"
+  },
+  {
+   "a": "riyadh-oct07",
+   "b": "dammam-oct11"
+  },
+  {
+   "a": "riyadh-oct07",
+   "b": "dammam-oct21"
+  },
+  {
+   "a": "riyadh-oct10",
+   "b": "dammam-oct11"
+  },
+  {
+   "a": "riyadh-oct10",
+   "b": "dammam-oct21"
+  },
+  {
+   "a": "riyadh-oct11",
+   "b": "dammam-oct11"
+  },
+  {
+   "a": "riyadh-oct11",
+   "b": "dammam-oct21"
+  },
+  {
+   "a": "riyadh-oct12",
+   "b": "dammam-oct11"
+  },
+  {
+   "a": "riyadh-oct12",
+   "b": "dammam-oct21"
+  }
+ ]
+}

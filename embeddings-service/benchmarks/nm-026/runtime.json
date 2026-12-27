@@ -1,0 +1,42 @@
+{
+ "articles": 144,
+ "rounds": 5,
+ "windowPairs": 3018,
+ "extractSeconds": 1.019,
+ "featureSeconds": 0.673,
+ "linkSeconds": 0.0033,
+ "arms": {
+  "NM-019": {
+   "replaySeconds": 0.162,
+   "checks": 1271
+  },
+  "lower threshold": {
+   "replaySeconds": 0.1609,
+   "checks": 1605
+  },
+  "extra routes": {
+   "replaySeconds": 0.1465,
+   "checks": 1289
+  },
+  "only place": {
+   "replaySeconds": 0.1559,
+   "checks": 1343
+  },
+  "only entity": {
+   "replaySeconds": 0.1566,
+   "checks": 1306
+  },
+  "only time": {
+   "replaySeconds": 0.1514,
+   "checks": 1238
+  },
+  "only headline": {
+   "replaySeconds": 0.1838,
+   "checks": 1305
+  },
+  "every pair": {
+   "replaySeconds": 0.1487,
+   "checks": 6957
+  }
+ }
+}

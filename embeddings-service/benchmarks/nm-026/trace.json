@@ -1,0 +1,1544 @@
+{
+ "samePairs": 305,
+ "missed": 161,
+ "belowFloor": 90,
+ "fates": {
+  "below": {
+   "proposed, rejected: aspect": 21,
+   "never proposed: shortlisted at attach, below the matcher's score": 37,
+   "never proposed: not shortlisted at attach either": 24,
+   "proposed, rejected: event-type": 4,
+   "proposed, rejected: place": 4
+  },
+  "above": {
+   "proposed, rejected: aspect": 61,
+   "proposed, rejected: event-type": 6,
+   "proposed, rejected: place": 2,
+   "proposed, rejected: entity": 1,
+   "never proposed: shortlisted at attach, below the matcher's score": 1
+  }
+ },
+ "neverProposedChecks": {
+  "aspect": 31,
+  "entity": 15,
+  "would pass": 14,
+  "place": 1
+ },
+ "cosineBands": {
+  "0.78 to 0.847": 64,
+  "below 0.78": 26
+ },
+ "gateIfCosineWereStrong": 4,
+ "pairs": [
+  {
+   "a": "w-krakow-shooting-2",
+   "b": "w-krakow-shooting-3",
+   "event": "krakow-shooting",
+   "cosine": 0.811,
+   "pSame": 0.103,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-2",
+   "b": "w-krakow-shooting-1",
+   "event": "krakow-shooting",
+   "cosine": 0.868,
+   "pSame": 0.133,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-2",
+   "b": "w-krakow-shooting-6",
+   "event": "krakow-shooting",
+   "cosine": 0.907,
+   "pSame": 0.166,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-4",
+   "b": "w-krakow-shooting-3",
+   "event": "krakow-shooting",
+   "cosine": 0.834,
+   "pSame": 0.268,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-4",
+   "b": "w-krakow-shooting-1",
+   "event": "krakow-shooting",
+   "cosine": 0.831,
+   "pSame": 0.12,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-4",
+   "b": "w-krakow-shooting-6",
+   "event": "krakow-shooting",
+   "cosine": 0.897,
+   "pSame": 0.212,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-5",
+   "b": "w-krakow-shooting-3",
+   "event": "krakow-shooting",
+   "cosine": 0.856,
+   "pSame": 0.188,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-5",
+   "b": "w-krakow-shooting-1",
+   "event": "krakow-shooting",
+   "cosine": 0.863,
+   "pSame": 0.107,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-5",
+   "b": "w-krakow-shooting-6",
+   "event": "krakow-shooting",
+   "cosine": 0.953,
+   "pSame": 0.201,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-7",
+   "b": "w-krakow-shooting-3",
+   "event": "krakow-shooting",
+   "cosine": 0.838,
+   "pSame": 0.025,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-7",
+   "b": "w-krakow-shooting-1",
+   "event": "krakow-shooting",
+   "cosine": 0.937,
+   "pSame": 0.088,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-krakow-shooting-7",
+   "b": "w-krakow-shooting-6",
+   "event": "krakow-shooting",
+   "cosine": 0.916,
+   "pSame": 0.085,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-2",
+   "event": "brooklyn-collapse",
+   "cosine": 0.789,
+   "pSame": 0.032,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-5",
+   "event": "brooklyn-collapse",
+   "cosine": 0.77,
+   "pSame": 0.005,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-6",
+   "event": "brooklyn-collapse",
+   "cosine": 0.792,
+   "pSame": 0.006,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-8",
+   "event": "brooklyn-collapse",
+   "cosine": 0.84,
+   "pSame": 0.01,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-1",
+   "event": "brooklyn-collapse",
+   "cosine": 0.838,
+   "pSame": 0.006,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.8,
+   "pSame": 0.002,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-3",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.913,
+   "pSame": 0.005,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-5",
+   "event": "brooklyn-collapse",
+   "cosine": 0.83,
+   "pSame": 0.007,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-6",
+   "event": "brooklyn-collapse",
+   "cosine": 0.85,
+   "pSame": 0.009,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-8",
+   "event": "brooklyn-collapse",
+   "cosine": 0.826,
+   "pSame": 0.003,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-1",
+   "event": "brooklyn-collapse",
+   "cosine": 0.926,
+   "pSame": 0.019,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.816,
+   "pSame": 0.004,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-2",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.739,
+   "pSame": 0.0,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-brooklyn-collapse-5",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.859,
+   "pSame": 0.023,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-5",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.701,
+   "pSame": 0.0,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-brooklyn-collapse-6",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.889,
+   "pSame": 0.033,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-6",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.706,
+   "pSame": 0.0,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-brooklyn-collapse-8",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.817,
+   "pSame": 0.017,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-8",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.751,
+   "pSame": 0.0,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-microsoft-outage-2",
+   "b": "w-microsoft-outage-1",
+   "event": "microsoft-outage",
+   "cosine": 0.885,
+   "pSame": 0.096,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-2",
+   "b": "w-microsoft-outage-5",
+   "event": "microsoft-outage",
+   "cosine": 0.879,
+   "pSame": 0.028,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-2",
+   "b": "w-microsoft-outage-6",
+   "event": "microsoft-outage",
+   "cosine": 0.87,
+   "pSame": 0.103,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-2",
+   "b": "w-microsoft-outage-7",
+   "event": "microsoft-outage",
+   "cosine": 0.921,
+   "pSame": 0.116,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-2",
+   "b": "w-microsoft-outage-4",
+   "event": "microsoft-outage",
+   "cosine": 0.835,
+   "pSame": 0.093,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-8",
+   "b": "w-microsoft-outage-1",
+   "event": "microsoft-outage",
+   "cosine": 0.903,
+   "pSame": 0.124,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-8",
+   "b": "w-microsoft-outage-5",
+   "event": "microsoft-outage",
+   "cosine": 0.903,
+   "pSame": 0.031,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-8",
+   "b": "w-microsoft-outage-6",
+   "event": "microsoft-outage",
+   "cosine": 0.905,
+   "pSame": 0.644,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-8",
+   "b": "w-microsoft-outage-7",
+   "event": "microsoft-outage",
+   "cosine": 0.943,
+   "pSame": 0.087,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-8",
+   "b": "w-microsoft-outage-4",
+   "event": "microsoft-outage",
+   "cosine": 0.9,
+   "pSame": 0.48,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-3",
+   "b": "w-microsoft-outage-1",
+   "event": "microsoft-outage",
+   "cosine": 0.86,
+   "pSame": 0.091,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-3",
+   "b": "w-microsoft-outage-5",
+   "event": "microsoft-outage",
+   "cosine": 0.892,
+   "pSame": 0.136,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-3",
+   "b": "w-microsoft-outage-6",
+   "event": "microsoft-outage",
+   "cosine": 0.811,
+   "pSame": 0.067,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-3",
+   "b": "w-microsoft-outage-7",
+   "event": "microsoft-outage",
+   "cosine": 0.862,
+   "pSame": 0.031,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-microsoft-outage-3",
+   "b": "w-microsoft-outage-4",
+   "event": "microsoft-outage",
+   "cosine": 0.975,
+   "pSame": 0.244,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-1",
+   "b": "w-brooklyn-collapse-4",
+   "event": "brooklyn-collapse",
+   "cosine": 0.836,
+   "pSame": 0.123,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-brooklyn-collapse-1",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.792,
+   "pSame": 0.003,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-brooklyn-collapse-4",
+   "b": "w-brooklyn-collapse-7",
+   "event": "brooklyn-collapse",
+   "cosine": 0.691,
+   "pSame": 0.002,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-neworleans-ship-1",
+   "b": "w-neworleans-ship-6",
+   "event": "neworleans-ship",
+   "cosine": 0.712,
+   "pSame": 0.765,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-neworleans-ship-1",
+   "b": "w-neworleans-ship-3",
+   "event": "neworleans-ship",
+   "cosine": 0.875,
+   "pSame": 0.117,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-1",
+   "b": "w-neworleans-ship-7",
+   "event": "neworleans-ship",
+   "cosine": 0.853,
+   "pSame": 0.103,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-2",
+   "b": "w-neworleans-ship-6",
+   "event": "neworleans-ship",
+   "cosine": 0.707,
+   "pSame": 0.737,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-neworleans-ship-2",
+   "b": "w-neworleans-ship-3",
+   "event": "neworleans-ship",
+   "cosine": 0.847,
+   "pSame": 0.092,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-2",
+   "b": "w-neworleans-ship-7",
+   "event": "neworleans-ship",
+   "cosine": 0.83,
+   "pSame": 0.013,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-4",
+   "b": "w-neworleans-ship-6",
+   "event": "neworleans-ship",
+   "cosine": 0.712,
+   "pSame": 0.621,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-neworleans-ship-4",
+   "b": "w-neworleans-ship-3",
+   "event": "neworleans-ship",
+   "cosine": 0.852,
+   "pSame": 0.051,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-4",
+   "b": "w-neworleans-ship-7",
+   "event": "neworleans-ship",
+   "cosine": 0.861,
+   "pSame": 0.1,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-5",
+   "b": "w-neworleans-ship-6",
+   "event": "neworleans-ship",
+   "cosine": 0.713,
+   "pSame": 0.744,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-neworleans-ship-5",
+   "b": "w-neworleans-ship-3",
+   "event": "neworleans-ship",
+   "cosine": 0.912,
+   "pSame": 0.139,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-5",
+   "b": "w-neworleans-ship-7",
+   "event": "neworleans-ship",
+   "cosine": 0.883,
+   "pSame": 0.062,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-5",
+   "event": "us-ground-stop",
+   "cosine": 0.924,
+   "pSame": 0.461,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-1",
+   "event": "us-ground-stop",
+   "cosine": 0.897,
+   "pSame": 0.227,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-7",
+   "event": "us-ground-stop",
+   "cosine": 0.863,
+   "pSame": 0.096,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-6",
+   "event": "us-ground-stop",
+   "cosine": 0.897,
+   "pSame": 0.209,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-2",
+   "event": "us-ground-stop",
+   "cosine": 0.85,
+   "pSame": 0.024,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.837,
+   "pSame": 0.001,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-3",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.682,
+   "pSame": 0.001,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-neworleans-ship-6",
+   "b": "w-neworleans-ship-3",
+   "event": "neworleans-ship",
+   "cosine": 0.674,
+   "pSame": 0.029,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-neworleans-ship-6",
+   "b": "w-neworleans-ship-7",
+   "event": "neworleans-ship",
+   "cosine": 0.687,
+   "pSame": 0.015,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-5",
+   "b": "w-us-ground-stop-2",
+   "event": "us-ground-stop",
+   "cosine": 0.876,
+   "pSame": 0.414,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-5",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.801,
+   "pSame": 0.031,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-us-ground-stop-5",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.657,
+   "pSame": 0.007,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-us-ground-stop-1",
+   "b": "w-us-ground-stop-2",
+   "event": "us-ground-stop",
+   "cosine": 0.87,
+   "pSame": 0.075,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-1",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.873,
+   "pSame": 0.041,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-us-ground-stop-1",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.726,
+   "pSame": 0.022,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-us-ground-stop-7",
+   "b": "w-us-ground-stop-2",
+   "event": "us-ground-stop",
+   "cosine": 0.821,
+   "pSame": 0.064,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-7",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.784,
+   "pSame": 0.016,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-us-ground-stop-7",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.797,
+   "pSame": 0.056,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-6",
+   "b": "w-us-ground-stop-2",
+   "event": "us-ground-stop",
+   "cosine": 0.868,
+   "pSame": 0.694,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-6",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.815,
+   "pSame": 0.03,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-us-ground-stop-6",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.673,
+   "pSame": 0.012,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-us-ground-stop-2",
+   "b": "w-us-ground-stop-4",
+   "event": "us-ground-stop",
+   "cosine": 0.735,
+   "pSame": 0.521,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-us-ground-stop-2",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.615,
+   "pSame": 0.261,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-us-ground-stop-4",
+   "b": "w-us-ground-stop-8",
+   "event": "us-ground-stop",
+   "cosine": 0.683,
+   "pSame": 0.337,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-2",
+   "event": "kerch-attack-2",
+   "cosine": 0.927,
+   "pSame": 0.689,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-5",
+   "event": "kerch-attack-2",
+   "cosine": 0.916,
+   "pSame": 0.09,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-4",
+   "event": "kerch-attack-2",
+   "cosine": 0.939,
+   "pSame": 0.398,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-6",
+   "event": "kerch-attack-2",
+   "cosine": 0.829,
+   "pSame": 0.015,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-1",
+   "event": "kerch-attack-2",
+   "cosine": 0.85,
+   "pSame": 0.078,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-7",
+   "event": "kerch-attack-2",
+   "cosine": 0.849,
+   "pSame": 0.025,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-3",
+   "b": "w-kerch-attack-2-8",
+   "event": "kerch-attack-2",
+   "cosine": 0.831,
+   "pSame": 0.06,
+   "stage": "proposed, rejected",
+   "rejectedBy": "event-type"
+  },
+  {
+   "a": "w-kerch-attack-2-2",
+   "b": "w-kerch-attack-2-6",
+   "event": "kerch-attack-2",
+   "cosine": 0.865,
+   "pSame": 0.334,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-5",
+   "b": "w-kerch-attack-2-6",
+   "event": "kerch-attack-2",
+   "cosine": 0.861,
+   "pSame": 0.65,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-4",
+   "b": "w-kerch-attack-2-6",
+   "event": "kerch-attack-2",
+   "cosine": 0.846,
+   "pSame": 0.824,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-6",
+   "b": "w-kerch-attack-2-1",
+   "event": "kerch-attack-2",
+   "cosine": 0.791,
+   "pSame": 0.05,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-6",
+   "b": "w-kerch-attack-2-7",
+   "event": "kerch-attack-2",
+   "cosine": 0.784,
+   "pSame": 0.046,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-2-6",
+   "b": "w-kerch-attack-2-8",
+   "event": "kerch-attack-2",
+   "cosine": 0.828,
+   "pSame": 0.134,
+   "stage": "proposed, rejected",
+   "rejectedBy": "place"
+  },
+  {
+   "a": "w-kerch-attack-3-2",
+   "b": "w-kerch-attack-3-1",
+   "event": "kerch-attack-3",
+   "cosine": 0.85,
+   "pSame": 0.006,
+   "stage": "proposed, rejected",
+   "rejectedBy": "entity"
+  },
+  {
+   "a": "w-giza-tanker-1",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.816,
+   "pSame": 0.097,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-4",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.848,
+   "pSame": 0.457,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-5",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.849,
+   "pSame": 0.331,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-6",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.941,
+   "pSame": 0.421,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-8",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.943,
+   "pSame": 0.684,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-7",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.946,
+   "pSame": 0.116,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-giza-tanker-3",
+   "b": "w-giza-tanker-2",
+   "event": "giza-tanker",
+   "cosine": 0.946,
+   "pSame": 0.875,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-ocean-county-shootings-2",
+   "b": "w-ocean-county-shootings-4",
+   "event": "ocean-county-shootings",
+   "cosine": 0.791,
+   "pSame": 0.413,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-ocean-county-shootings-1",
+   "b": "w-ocean-county-shootings-4",
+   "event": "ocean-county-shootings",
+   "cosine": 0.811,
+   "pSame": 0.983,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-ocean-county-shootings-3",
+   "b": "w-ocean-county-shootings-4",
+   "event": "ocean-county-shootings",
+   "cosine": 0.827,
+   "pSame": 0.933,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-ocean-county-shootings-4",
+   "b": "w-ocean-county-shootings-5",
+   "event": "ocean-county-shootings",
+   "cosine": 0.803,
+   "pSame": 0.978,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-ocean-county-shootings-4",
+   "b": "w-ocean-county-shootings-7",
+   "event": "ocean-county-shootings",
+   "cosine": 0.832,
+   "pSame": 0.991,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-ocean-county-shootings-4",
+   "b": "w-ocean-county-shootings-8",
+   "event": "ocean-county-shootings",
+   "cosine": 0.786,
+   "pSame": 0.942,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-ocean-county-shootings-4",
+   "b": "w-ocean-county-shootings-6",
+   "event": "ocean-county-shootings",
+   "cosine": 0.833,
+   "pSame": 0.448,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-4",
+   "event": "milwaukee-mosque",
+   "cosine": 0.802,
+   "pSame": 0.977,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-7",
+   "event": "milwaukee-mosque",
+   "cosine": 0.819,
+   "pSame": 0.918,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-1",
+   "event": "milwaukee-mosque",
+   "cosine": 0.907,
+   "pSame": 0.174,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-2",
+   "event": "milwaukee-mosque",
+   "cosine": 0.9,
+   "pSame": 0.056,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-5",
+   "event": "milwaukee-mosque",
+   "cosine": 0.876,
+   "pSame": 0.108,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-8",
+   "event": "milwaukee-mosque",
+   "cosine": 0.884,
+   "pSame": 0.073,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-3",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.767,
+   "pSame": 0.015,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-4",
+   "b": "w-milwaukee-mosque-1",
+   "event": "milwaukee-mosque",
+   "cosine": 0.862,
+   "pSame": 0.113,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-4",
+   "b": "w-milwaukee-mosque-2",
+   "event": "milwaukee-mosque",
+   "cosine": 0.839,
+   "pSame": 0.02,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-4",
+   "b": "w-milwaukee-mosque-5",
+   "event": "milwaukee-mosque",
+   "cosine": 0.822,
+   "pSame": 0.08,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-4",
+   "b": "w-milwaukee-mosque-8",
+   "event": "milwaukee-mosque",
+   "cosine": 0.79,
+   "pSame": 0.03,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-4",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.783,
+   "pSame": 0.242,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-7",
+   "b": "w-milwaukee-mosque-1",
+   "event": "milwaukee-mosque",
+   "cosine": 0.874,
+   "pSame": 0.158,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-7",
+   "b": "w-milwaukee-mosque-2",
+   "event": "milwaukee-mosque",
+   "cosine": 0.853,
+   "pSame": 0.057,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-7",
+   "b": "w-milwaukee-mosque-5",
+   "event": "milwaukee-mosque",
+   "cosine": 0.835,
+   "pSame": 0.118,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-7",
+   "b": "w-milwaukee-mosque-8",
+   "event": "milwaukee-mosque",
+   "cosine": 0.807,
+   "pSame": 0.08,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-7",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.779,
+   "pSame": 0.239,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-1",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.815,
+   "pSame": 0.087,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-2",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.822,
+   "pSame": 0.076,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-5",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.846,
+   "pSame": 0.148,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-milwaukee-mosque-8",
+   "b": "w-milwaukee-mosque-6",
+   "event": "milwaukee-mosque",
+   "cosine": 0.895,
+   "pSame": 0.218,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-1",
+   "b": "w-chinakuri-mine-2",
+   "event": "chinakuri-mine",
+   "cosine": 0.842,
+   "pSame": 0.043,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-1",
+   "b": "w-chinakuri-mine-3",
+   "event": "chinakuri-mine",
+   "cosine": 0.875,
+   "pSame": 0.021,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-1",
+   "b": "w-chinakuri-mine-6",
+   "event": "chinakuri-mine",
+   "cosine": 0.792,
+   "pSame": 0.014,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-1",
+   "b": "w-chinakuri-mine-7",
+   "event": "chinakuri-mine",
+   "cosine": 0.879,
+   "pSame": 0.02,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-4",
+   "b": "w-chinakuri-mine-2",
+   "event": "chinakuri-mine",
+   "cosine": 0.817,
+   "pSame": 0.051,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-4",
+   "b": "w-chinakuri-mine-3",
+   "event": "chinakuri-mine",
+   "cosine": 0.906,
+   "pSame": 0.018,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-4",
+   "b": "w-chinakuri-mine-6",
+   "event": "chinakuri-mine",
+   "cosine": 0.783,
+   "pSame": 0.01,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  },
+  {
+   "a": "w-chinakuri-mine-4",
+   "b": "w-chinakuri-mine-7",
+   "event": "chinakuri-mine",
+   "cosine": 0.868,
+   "pSame": 0.018,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-5",
+   "b": "w-chinakuri-mine-2",
+   "event": "chinakuri-mine",
+   "cosine": 0.83,
+   "pSame": 0.097,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-5",
+   "b": "w-chinakuri-mine-3",
+   "event": "chinakuri-mine",
+   "cosine": 0.876,
+   "pSame": 0.013,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-5",
+   "b": "w-chinakuri-mine-6",
+   "event": "chinakuri-mine",
+   "cosine": 0.782,
+   "pSame": 0.011,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-5",
+   "b": "w-chinakuri-mine-7",
+   "event": "chinakuri-mine",
+   "cosine": 0.858,
+   "pSame": 0.017,
+   "stage": "proposed, rejected",
+   "rejectedBy": "aspect"
+  },
+  {
+   "a": "w-huining-quake-2",
+   "b": "w-huining-quake-1",
+   "event": "huining-quake",
+   "cosine": 0.78,
+   "pSame": 0.138,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-2",
+   "b": "w-huining-quake-5",
+   "event": "huining-quake",
+   "cosine": 0.779,
+   "pSame": 0.144,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-2",
+   "b": "w-chinakuri-mine-3",
+   "event": "chinakuri-mine",
+   "cosine": 0.784,
+   "pSame": 0.042,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-2",
+   "b": "w-chinakuri-mine-6",
+   "event": "chinakuri-mine",
+   "cosine": 0.761,
+   "pSame": 0.067,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-chinakuri-mine-2",
+   "b": "w-chinakuri-mine-7",
+   "event": "chinakuri-mine",
+   "cosine": 0.815,
+   "pSame": 0.102,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-4",
+   "b": "w-huining-quake-1",
+   "event": "huining-quake",
+   "cosine": 0.769,
+   "pSame": 0.219,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-4",
+   "b": "w-huining-quake-5",
+   "event": "huining-quake",
+   "cosine": 0.779,
+   "pSame": 0.247,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-6",
+   "b": "w-huining-quake-1",
+   "event": "huining-quake",
+   "cosine": 0.79,
+   "pSame": 0.273,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-6",
+   "b": "w-huining-quake-5",
+   "event": "huining-quake",
+   "cosine": 0.797,
+   "pSame": 0.338,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "aspect"
+  },
+  {
+   "a": "w-huining-quake-7",
+   "b": "w-huining-quake-1",
+   "event": "huining-quake",
+   "cosine": 0.813,
+   "pSame": 0.767,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-huining-quake-7",
+   "b": "w-huining-quake-5",
+   "event": "huining-quake",
+   "cosine": 0.802,
+   "pSame": 0.775,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-chinakuri-mine-3",
+   "b": "w-chinakuri-mine-6",
+   "event": "chinakuri-mine",
+   "cosine": 0.779,
+   "pSame": 0.859,
+   "stage": "never proposed: not shortlisted at attach either",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-chinakuri-mine-6",
+   "b": "w-chinakuri-mine-7",
+   "event": "chinakuri-mine",
+   "cosine": 0.792,
+   "pSame": 0.889,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "would pass"
+  },
+  {
+   "a": "w-huining-quake-1",
+   "b": "w-huining-quake-3",
+   "event": "huining-quake",
+   "cosine": 0.849,
+   "pSame": 0.977,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": ""
+  },
+  {
+   "a": "w-huining-quake-3",
+   "b": "w-huining-quake-5",
+   "event": "huining-quake",
+   "cosine": 0.847,
+   "pSame": 0.978,
+   "stage": "never proposed: shortlisted at attach, below the matcher's score",
+   "rejectedBy": "",
+   "checkAlone": "entity"
+  }
+ ]
+}
