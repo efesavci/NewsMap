@@ -22,6 +22,7 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
   const [limit, setLimit] = useState(PAGE);
   const panel = useRef(null);
   const [query, setQuery] = useState('');
+  const [multiple, setMultiple] = useState(false);
   const [unmapped, setUnmapped] = useState(false);
   useEffect(() => {
     const dialog = panel.current;
@@ -31,13 +32,15 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
   const [away, setAway] = useState(false);
   const changes = updated(stories, since);
   const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const publishers = story => new Set(story.articles.map(a => (a.source || '').toLowerCase().replace(/^www\./, '')).filter(Boolean));
   const visible = (away ? changes : stories).filter(story =>
-    (!unmapped || !isMapped(story)) && matches(story, terms));
+    (!unmapped || !isMapped(story)) && (!multiple || publishers(story).size > 1) && matches(story, terms));
 
   function resetFilters() {
     setQuery('');
     setUnmapped(false);
     setAway(false);
+    setMultiple(false);
     setLimit(PAGE);
   }
 
@@ -54,18 +57,21 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
       <label><Search size={16}/><input type="search" aria-label="Search stories" placeholder="Search stories, places or sources"
         value={query} onChange={e => {setQuery(e.target.value); setLimit(PAGE);}}/></label>
       <div className="brief-tools"><span aria-live="polite">{visible.length > limit ? `Showing ${limit} of ${visible.length}` : `${visible.length} ${visible.length === 1 ? "story" : "stories"}`}</span>
+        <button aria-pressed={multiple} onClick={() => {setMultiple(!multiple); setLimit(PAGE);}}>2+ publishers</button>
         <button aria-pressed={unmapped} onClick={() => {setUnmapped(!unmapped); setLimit(PAGE);}}>Off the map only</button></div>
-      <div className="brief-list" key={JSON.stringify([query, unmapped, away])}>
-        {(query || unmapped || away) && (
+      <div className="brief-list" key={JSON.stringify([query, unmapped, away, multiple])}>
+        {(query || unmapped || away || multiple) && (
           <button type="button" onClick={resetFilters}>Clear search and filters</button>
         )}
         {visible.slice(0, limit).map(s => {
           const latest = new Date(Math.max(...s.articles.map(a => a.timestamp)));
-          const sources = new Set(s.articles.map(a => a.source));
+          const sources = publishers(s);
+          const fresh = since ? s.articles.filter(a => a.timestamp > since).length : 0;
           return <button key={s.eventId} onClick={() => onPick(s)}>
             <small>{isMapped(s) ? s.location : 'Off the map'} · {latest.toLocaleString([], {day:'numeric', month:'short',hour:'2-digit',minute:'2-digit'})}</small>
+            {fresh > 0 && <em className="brief-new">{fresh} new {fresh === 1 ? 'report' : 'reports'} since your visit</em>}
             <strong>{s.eventTitle}</strong>
-            <span>{s.articles[0].source.replace(/^www\./,'')}{sources.size > 1 && ' + ' + (sources.size - 1)} <ArrowUpRight size={15}/></span>
+            <span>{[...sources][0] || 'Unknown publisher'}{sources.size > 1 && ` · ${sources.size} publishers`} <ArrowUpRight size={15}/></span>
           </button>;
         })}
         {visible.length > limit && <button className="more-stories" onClick={() => setLimit(n => n + PAGE)}>

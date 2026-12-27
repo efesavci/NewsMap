@@ -28,3 +28,15 @@
 .brief .brief-list { flex:1 0 120px }
 
 .brief .brief-list .more-stories { text-align:center; color:#ffb49a; background:#1b2226; margin-bottom:16px; border-radius:8px }
+
+.brief .brief-tools { flex-wrap: wrap; gap: 4px 8px; padding: 6px 0; }
+.brief .brief-tools button { min-height: 42px; padding: 6px; border-radius: 8px; }
+.brief .brief-tools button[aria-pressed=true] { background: #f395791a; }
+.brief-new { display: block; margin-top: 8px; color: #b9d98b; font: 12px system-ui; }
+.publisher-review { margin: 14px 0; border-block: 1px solid var(--desk-line); }
+.publisher-review summary { cursor: pointer; color: #f3a08a; padding: 14px 0; font-size: 14px; }
+.publisher-review p { color: #b7bfba; font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+.publisher-review a { display: block; border-top: 1px solid var(--desk-line); padding: 13px 0; color: #eee9df; font: 17px/1.35 Georgia, serif; text-decoration: none; }
+.publisher-review a:hover { text-decoration: underline; }
+.publisher-review small { display: block; margin-bottom: 5px; font: 12px system-ui; color: #b9d98b; }
+.app-container .sidebar .event-location { color: #b2b9b6; font-size: 12px; line-height: 1.5; }
