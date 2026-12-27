@@ -1,6 +1,7 @@
 package crawler;
 
 import org.jsoup.nodes.Attribute;
+import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import storage.SiteConfig;
 
@@ -37,10 +38,7 @@ public class CrawlerUtils {
     }
 
     static String extractTimeAttribute(Element el) {
-        if (el == null) {
-            System.out.println("date elements is null");
-            return "";
-        }
+        if (el == null) return "";
 
         // Common timestamp-related keywords in attribute names
 
@@ -72,6 +70,13 @@ public class CrawlerUtils {
         }
 
         return "";
+    }
+
+    /** Publish time read with the site's selector. Falls back to the fetch time, and says so. */
+    static Instant findPublishedAt(Document doc, String timeSelector) {
+        String raw = extractTimeAttribute(doc.selectFirst(timeSelector));
+        if (raw.isEmpty()) crawler_warn("No publish time found, using the fetch time: " + doc.location());
+        return parseSmartTimestamp(raw);
     }
 
     public static Instant parseSmartTimestamp(String raw) {

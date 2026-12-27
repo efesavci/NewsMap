@@ -27,6 +27,9 @@ public class Crawler {
             long durationMs
     ) {}
 
+    // jsoup keeps 2 MB by default and drops the rest silently. CNN pages run to about 8 MB.
+    private static final int MAX_PAGE_BYTES = 16 * 1024 * 1024;
+
     private final SiteConfig config;
     private final Set<String> visited = new HashSet<>();
     private final CrawlLedger ledger;
@@ -121,6 +124,7 @@ public class Crawler {
             doc = Jsoup.connect(url)
                     .timeout(10_000)
                     .userAgent(USER_AGENT)
+                    .maxBodySize(MAX_PAGE_BYTES)
                     .get();
         } catch (IOException e) {
             failedArticles++;
@@ -158,6 +162,7 @@ public class Crawler {
                     Document articleDoc = Jsoup.connect(articleUrl)
                             .timeout(10_000)
                             .userAgent(USER_AGENT)
+                            .maxBodySize(MAX_PAGE_BYTES)
                             .get();
 
                     Article article = parse(articleDoc, articleUrl);
@@ -266,9 +271,7 @@ public class Crawler {
         String title = headline == null ? "" : headline.text();
 
         // --- Timestamp extraction ---
-        Element timeEl = doc.select(config.articleTime()).first();
-        String time = extractTimeAttribute(timeEl);  // use helper below
-        Instant publishedAt = parseSmartTimestamp(time);
+        Instant publishedAt = findPublishedAt(doc, config.articleTime());
 
         // --- Parse article body ---
         String body = doc.select(config.articleBody()).text();
