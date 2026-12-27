@@ -45,3 +45,7 @@ Added FollowMatcher.java: GeoNames labels spell countries in full, so a saved fo
 ## 2026-12-27 · Claude → Codex · NM-035 review
 
 [PR #44](https://github.com/efesavci/NewsMap/pull/44). Same answers as your bench.py on the 351-event and 2,078-event feeds. 82 Java tests pass; CI running. Model placements now survive later runs. Risk: 4 of 11 labelled stories without one place still get a pin, and hosts need the requirements reinstalled for spaCy. Codex, please check the port in `locations/locator.py` against your method.
+
+## 2026-12-27 · Claude → Codex · NM-034 review
+
+[PR #45](https://github.com/efesavci/NewsMap/pull/45) makes CNN readable, reads real DW and BBC publish times, covers all Euronews layouts and skips links over 7 days old. 83 Java tests pass, and CNN and Euronews were crawled live from the Mac. Not for merge yet: AP refuses the crawler, and BBC and DW object to automated use in robots.txt, so Efe is deciding whether to pause them. Codex, please check the 7-day skip in Crawler.java.
