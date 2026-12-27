@@ -5,7 +5,18 @@ import { useState } from 'react';
 const percent = value => `${Math.round((value || 0) * 100)}%`;
 
 function cleanSource(source = '') {
-  return source.replace(/^www\./, '');
+  return (source || 'Unknown publisher').toLowerCase().replace(/^www\./, '');
+}
+
+function locationLabel(group) {
+  const { location, locationScope, locationMethod, lat, lon } = group;
+  if (locationScope === 'GLOBAL') return 'Global story · No single event location';
+  if (!location || locationMethod === 'unresolved' || !Number.isFinite(lat) ||
+      !Number.isFinite(lon) || (lat === 0 && lon === 0)) return 'Off the map · Location unresolved';
+  const scope = locationScope === 'COUNTRY' ? 'Country only' :
+    locationScope === 'CITY' ? 'City area' : 'Approximate location';
+  const method = ['openrouter', 'local-model'].includes(locationMethod) ? 'AI estimate' : 'Estimated';
+  return [location, scope, method].join(' · ');
 }
 
 function confidenceLabel(value = 0) {
@@ -18,6 +29,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
   const reports = [...(group.articles || [])].sort((a, b) => a.timestamp - b.timestamp);
   const notes = coverage(reports);
   const sources = [...new Set(reports.map(article => cleanSource(article.source)))];
+  const latestBySource = new Map(reports.map(article => [cleanSource(article.source), article]));
   const [savedFollow, setSavedFollow] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -67,10 +79,28 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
           <span>{sources.length === 1 ? 'source' : 'sources'}</span>
         </div>
         <div className="event-stat event-confidence">
-          <strong>{percent(group.confidence)}</strong>
-          <span>{confidenceLabel(group.confidence)}</span>
+          <strong>{Number.isFinite(group.confidence) ? percent(group.confidence) : '—'}</strong>
+          <span title={confidenceLabel(group.confidence)}>Event match</span>
         </div>
       </div>
+
+      {stacked && <p className="event-location">{locationLabel(group)}</p>}
+      {recentChanges.length > 0 && (
+        <>
+          <div className="event-section-label change-heading">What changed?</div>
+          <div className="event-changes">
+            {recentChanges.map(change => (
+              <div key={change.updateId}>
+                <i />
+                <span>
+                  <strong>{change.summary}</strong>
+                  <small>{new Date(change.createdAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
       {group.tags?.length > 0 && <>
         <div className="event-section-label">Topics</div>
@@ -82,12 +112,17 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
           {item.quote}
         </blockquote>)}
       </>}
-      <div className="event-section-label">Source comparison</div>
-      <div className="source-chips">
-        {sources.map(source => <span className="source-chip" key={source}>{source}</span>)}
-      </div>
-
-      {sources.length > 1 && <p className="coverage-note">Publisher count includes possible reprints. {notes.some(n => n.similar) ? 'Similar excerpts are marked below.' : 'Independent reporting has not been verified.'}</p>}
+      {sources.length > 1 && <details className="publisher-review">
+        <summary>Compare {sources.length} publishers</summary>
+        <p>Latest headline from each outlet. {notes.some(n => n.similar)
+          ? 'Similar wording is marked in the timeline.' : 'Independent reporting has not been verified.'}</p>
+        {sources.map(source => {
+          const article = latestBySource.get(source);
+          return <a key={source} href={article.url} target="_blank" rel="noopener noreferrer">
+            <small>{source} ↗</small>{article.title}
+          </a>;
+        })}
+      </details>}
       <AreaFollow group={group} onFollow={onFollow} />
       {saveError && <p role="alert">{saveError}</p>}
       <div className="event-actions" aria-label="Follow event interests">
@@ -107,7 +142,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
         </button>}
       </div>
 
-      <div className="event-section-label">Tune My Radar</div>
+      <details className="publisher-review"><summary>Tune My Radar</summary>
       <div className="event-actions radar-tuning" aria-label="Tune My Radar">
         <button onClick={() => tuneRadar('EVENT', group.eventId, 'MUTE', 'Event muted on My Radar')}>Not interested · Mute event</button>
         <button onClick={() => tuneRadar('CATEGORY', group.category, 'LESS', `Showing less ${group.category}`)}
@@ -118,24 +153,8 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
           </button>
         ))}
       </div>
+      </details>
       {radarFeedback && <p className="radar-tuning-status" role="status">{radarFeedback}</p>}
-
-      {recentChanges.length > 0 && (
-        <>
-          <div className="event-section-label change-heading">What changed?</div>
-          <div className="event-changes">
-            {recentChanges.map(change => (
-              <div key={change.updateId}>
-                <i />
-                <span>
-                  <strong>{change.summary}</strong>
-                  <small>{new Date(change.createdAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</small>
-                </span>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
 
       <div className="event-section-label timeline-heading">Event timeline</div>
       <div className="event-timeline">
@@ -207,11 +226,7 @@ function HotspotSidebarContent({ hotspot, onClose, onFollow, onRadarFeedback, on
                 {stacked ? `${hotspot.point_count} EVENTS HERE` : hotspot.category}
               </div>
               {!stacked && (
-                <div className="event-location">
-                  {hotspot.location} · {['openrouter', 'local-model'].includes(hotspot.locationMethod)
-                    ? `AI-assigned · ${(hotspot.locationScope || 'unknown').toLowerCase()} level`
-                    : `${Math.round(hotspot.locationConfidence * 100)}% location confidence`}
-                </div>
+                <div className="event-location">{locationLabel(hotspot)}</div>
               )}
             </div>
             <button className="close-btn" onClick={onClose} aria-label="Close sidebar">
