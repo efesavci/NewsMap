@@ -87,6 +87,21 @@ public final class OpenRouterEnricher {
         } catch (RuntimeException ignored) { }
         return false;
     }
+    private String cacheKey(JsonNode event,ArrayNode input) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(
+                ((local ? "local-v6:" : "enrichment-v6:")+model+":"+event.path("id").asText()+":"+input).getBytes(StandardCharsets.UTF_8)));
+    }
+    /** Reuses a stored answer for an event too old for new calls. Never contacts the model. */
+    public boolean applyCached(ObjectNode event) {
+        try {
+            ArrayNode input=inputs(event);
+            if (input.isEmpty()) return false;
+            var cached=store.cached(cacheKey(event,input));
+            if (cached.isEmpty()) return false;
+            apply(event,validate(JSON.readTree(cached.get()),input)); hits++; applied++;
+            return true;
+        } catch (Exception error) { return false; }
+    }
     public boolean enrich(ObjectNode event) {
         String reservation=null,cacheKey=null;
         Double actualCost=null;
@@ -95,8 +110,7 @@ public final class OpenRouterEnricher {
         try {
             ArrayNode input=inputs(event);
             if (input.isEmpty()) return false;
-            cacheKey=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(
-                    ((local ? "local-v6:" : "enrichment-v6:")+model+":"+event.path("id").asText()+":"+input).getBytes(StandardCharsets.UTF_8)));
+            cacheKey=cacheKey(event,input);
             var cached=store.cached(cacheKey);
             if (cached.isPresent()) { apply(event,validate(JSON.readTree(cached.get()),input)); hits++; applied++; trace(event,"cached",null,null); return true; }
             if ((!local && key.isBlank()) || !available || calls>=maximumCalls) return false;

@@ -85,6 +85,21 @@ public class GeoTagger {
         return loc;
     }
 
+    /** Optional Gemini answer for an event the local lookup left unresolved, or null. */
+    static Location geminiFallback(List<ArticleDTO> articles) {
+        String apiKey = System.getenv("GEMINI_API_KEY");
+        if (apiKey == null) apiKey = System.getenv("GOOGLE_API_KEY");
+        if (!hasText(apiKey) || articles.isEmpty()
+                || analysis.enrichment.OpenRouterEnricher.configured()) return null;
+
+        String cacheKey = "gemini:" + generateCacheKey(articles);
+        Location cached = getFromCache(cacheKey);
+        if (cached != null) return cached;
+        Location location = askGemini(articles, apiKey);
+        if (location != null) saveToCache(cacheKey, location);
+        return location;
+    }
+
     private static boolean hasText(String value) {
         return value != null && !value.trim().isEmpty();
     }

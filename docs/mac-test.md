@@ -48,9 +48,21 @@ and restart the worker. This setting takes precedence over OpenRouter. The same
 event limit and evidence checks apply to both providers. Local responses are
 cached and incur no API charges.
 
-Local location rules run automatically. [The OpenRouter pilot](openrouter-enrichment.md)
-adds evidence-based city and country proposals when a private key is configured.
-Coordinates come from local records. The optional city database is sourced
+Every fetch places events from the headline and opening text of up to four recent
+reports. spaCy finds the place names and GeoNames supplies the coordinates. Unclear
+events stay off the map. Install the Python requirements again after updating, because
+the lookup needs spaCy and its English model:
+
+```sh
+embeddings-service/venv/bin/pip install -r embeddings-service/requirements.txt
+```
+
+If spaCy is missing, a less accurate name match is used and the log says so.
+[The OpenRouter pilot](openrouter-enrichment.md) adds evidence-based city and
+country proposals when a private key is configured. Model placements replace the
+lookup's answer and are kept when the model is offline.
+Coordinates come from local records. Without the city database, only countries can
+be placed. It is sourced
 from [GeoNames](https://www.geonames.org/export/) under CC BY 4.0. To install it
 on a native worker, copy the archive to `data/geonames-cities500.zip` and restart.
 For a Docker installation, place it at the same relative path in the persisted

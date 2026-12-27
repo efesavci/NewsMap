@@ -131,6 +131,7 @@ public class PipelineScheduler {
                 "--input-h5", batch.embeddings().toAbsolutePath().toString(),
                 "--state-db", "outputs/events.db", "--output-json", "outputs/events-pending.json",
                 "--threshold", "0.82", "--active-window-hours", "336");
+        runPythonScript("embedding_service.cli.locate_events", "--events-json", "outputs/events-pending.json");
         analysis.EventLocationEnricher.enrichAndSave(Path.of("embeddings-service/outputs/events-pending.json"));
         notifications.refreshAllUsers();
         // UMAP/HDBSCAN remains available through its CLI for offline quality analysis.
