@@ -1,0 +1,4075 @@
+{
+ "description": "NM-030 fresh held-out set. Public reports of 18 January to 17 November 2026, no story shared with an earlier set. The event label of each report is the Wikipedia event article, or the dated entry within it, whose editors cited it. See PROTOCOL.md.",
+ "events": [
+  {
+   "key": "ostroleka-attack",
+   "family": "poland-schools",
+   "tags": [
+    "poland-schools"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Poland_school_attacks",
+   "labelScope": "attack of 7 October in Ostrołęka",
+   "startDate": "2026-10-07",
+   "articles": [
+    {
+     "id": "n30-ostroleka-attack-1",
+     "source": "tvpworld.com",
+     "publishedAt": "2026-10-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Machete rampage at Polish school leaves 10 injured",
+     "excerpt": "",
+     "url": "https://tvpworld.com/95800987/ostroleka-school-knife-attack-19-year-old-arrested-after-at-least-10-injured"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "wyszkow-attack",
+   "family": "poland-schools",
+   "tags": [
+    "poland-schools"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Poland_school_attacks",
+   "labelScope": "attack of 8 October in Leszczydół-Nowiny",
+   "startDate": "2026-10-08",
+   "articles": [
+    {
+     "id": "n30-wyszkow-attack-1",
+     "source": "tvpworld.com",
+     "publishedAt": "2026-10-08T10:17:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Primary school worker killed in second attack on Polish schools in two days",
+     "excerpt": "Pupils alerted police that a classmate intended to harm someone at school that day, so officers stepped in.",
+     "url": "https://tvpworld.com/95819592/polish-police-thwarted-second-school-knife-attack-on-the-day-of-bloody-ostroleka-stabbing"
+    },
+    {
+     "id": "n30-wyszkow-attack-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Caretaker killed and two teachers injured in knife attack at Poland school",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cq2e9xjv0jm2o"
+    },
+    {
+     "id": "n30-wyszkow-attack-3",
+     "source": "jpost.com",
+     "publishedAt": "2026-10-08T16:25:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Second mass stabbing hits Polish school, filmed in 'grim copycat' phenomenon",
+     "excerpt": "On Thursday, a 15-year-old former student fatally stabbed a caretaker at a Polish primary school and wounded two others, wearing a helmet camera. It was the second knife attack at a Polish school in two days, and officials suspect an online challenge may be behind them.",
+     "url": "https://www.jpost.com/international/article-911074"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "warsaw-school-attack",
+   "family": "poland-schools",
+   "tags": [
+    "poland-schools"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Poland_school_attacks",
+   "labelScope": "attack of 10 October in Warsaw",
+   "startDate": "2026-10-10",
+   "articles": [
+    {
+     "id": "n30-warsaw-school-attack-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-10T15:13:55Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Three injured in third school attack in Poland in less than a week",
+     "excerpt": "A stabbing at a Warsaw further-education college injured three people, the third school attack in Poland in under a week. Fears of copycat violence led police to check many schools and detain dozens nationwide.",
+     "url": "https://www.aljazeera.com/news/2026/10/10/three-injured-in-third-school-attack-in-poland-in-less-than-a-week"
+    },
+    {
+     "id": "n30-warsaw-school-attack-2",
+     "source": "straitstimes.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Poland's third youth stabbing attack in four days leaves three injured",
+     "excerpt": "",
+     "url": "https://www.straitstimes.com/world/europe/three-injured-in-polands-third-youth-stabbing-attack-in-four-days"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "tusk-plot-arrest",
+   "family": "poland-schools",
+   "tags": [
+    "poland-schools"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Poland_school_attacks",
+   "labelScope": "arrest over a plot against the prime minister",
+   "startDate": "2026-10-11",
+   "articles": [
+    {
+     "id": "n30-tusk-plot-arrest-1",
+     "source": "scmp.com",
+     "publishedAt": "2026-10-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Poland detains suspect in alleged plot to attack PM and defence minister",
+     "excerpt": "",
+     "url": "https://www.scmp.com/news/world/europe/article/3370502/poland-probes-suspected-assassination-attempts-pm-defence-minister"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "delhi-collapse",
+   "family": "delhi-collapse",
+   "tags": [
+    "delhi-collapse"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Satya_Niketan_building_collapse",
+   "labelScope": "whole article",
+   "startDate": "2026-09-06",
+   "articles": [
+    {
+     "id": "n30-delhi-collapse-1",
+     "source": "indiatodayne.in",
+     "publishedAt": "2026-09-06T17:17:13Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Delhi building collapse: 5 dead, 3 undergoing treatment at AIIMS",
+     "excerpt": "Per AIIMS, a structure collapsed in Satya Niketan, southwest Delhi, killing five and wounding five others. The JPN Apex Trauma Centre admitted ten patients from the incident.",
+     "url": "https://www.indiatodayne.in/national/story/delhi-building-collapse-5-dead-3-undergoing-treatment-at-aiims-1447427-2026-09-06"
+    },
+    {
+     "id": "n30-delhi-collapse-2",
+     "source": "thehindu.com",
+     "publishedAt": "2026-09-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Satya Niketan building collapse: House collapses in Delhi; people feared trapped",
+     "excerpt": "",
+     "url": "https://www.thehindu.com/news/cities/Delhi/delhi-satya-niketan-building-collapse-september-6-2026-several-trapped-injured/article71434876.ece"
+    },
+    {
+     "id": "n30-delhi-collapse-3",
+     "source": "etvbharat.com",
+     "publishedAt": "2026-09-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Death Toll Rises To 7 In Delhi's Satya Niketan Building Collapse",
+     "excerpt": "",
+     "url": "https://www.etvbharat.com/en/state/building-collapses-in-delhi-satya-niketan-enn26090602665"
+    },
+    {
+     "id": "n30-delhi-collapse-4",
+     "source": "telegraphindia.com",
+     "publishedAt": "2026-09-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Satya Niketan building collapse: Basement repairs, waterlogging raise questions over civic apathy",
+     "excerpt": "",
+     "url": "https://www.telegraphindia.com/india/satya-niketan-building-collapse-basement-repairs-waterlogging-raise-questions-over-civic-apathy/cid/2178636"
+    },
+    {
+     "id": "n30-delhi-collapse-5",
+     "source": "thehindu.com",
+     "publishedAt": "2026-09-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Satya Niketan: building collapse exposes a student hub grappling with housing crisis",
+     "excerpt": "",
+     "url": "https://www.thehindu.com/news/cities/Delhi/satya-niketan-building-collapse-exposes-a-student-hub-grappling-with-housing-crisis/article71436407.ece"
+    },
+    {
+     "id": "n30-delhi-collapse-6",
+     "source": "timesofindia.indiatimes.com",
+     "publishedAt": "2026-09-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At South Campus, Satya Niketan Is Home for Students — But at What Cost?",
+     "excerpt": "",
+     "url": "https://timesofindia.indiatimes.com/city/delhi/at-south-campus-satya-niketan-is-home-for-students-but-at-what-cost/articleshow/133848859.cms"
+    },
+    {
+     "id": "n30-delhi-collapse-7",
+     "source": "businesstoday.in",
+     "publishedAt": "2026-09-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Delhi building collapse: 11 rescued, owner Hariram Bansal being traced, adjoining women's PG evacuated",
+     "excerpt": "",
+     "url": "https://www.businesstoday.in/india/story/delhi-building-collapse-11-rescued-owner-hariram-bansal-being-traced-adjoining-womens-pg-evacuated-553526-2026-09-07"
+    },
+    {
+     "id": "n30-delhi-collapse-8",
+     "source": "firstpost.com",
+     "publishedAt": "2026-09-07T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Old building, unauthorised construction: What caused the Satya Niketan hostel collapse in Delhi?",
+     "excerpt": "",
+     "url": "https://www.firstpost.com/explainers/delhi-satya-niketan-hostel-collapse-basement-construction-pg-building-14043692.html"
+    }
+   ]
+  },
+  {
+   "key": "aliaga-explosion",
+   "family": "aliaga-explosion",
+   "tags": [
+    "aliaga-explosion"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Alia%C4%9Fa_factory_explosion",
+   "labelScope": "whole article",
+   "startDate": "2026-11-09",
+   "articles": [
+    {
+     "id": "n30-aliaga-explosion-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Turkey steel factory blast kills at least 17 people",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cq2d6d5z9y5jo"
+    },
+    {
+     "id": "n30-aliaga-explosion-2",
+     "source": "bianet.org",
+     "publishedAt": "2026-11-09T13:18:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Explosion at İzmir steel factory kills 17",
+     "excerpt": "An explosion at HABAŞ's steel works in Aliağa, İzmir, killed seventeen people and hurt at least a dozen more.",
+     "url": "https://bianet.org/haber/explosion-at-izmir-steel-factory-kills-17-325239"
+    },
+    {
+     "id": "n30-aliaga-explosion-3",
+     "source": "al-monitor.com",
+     "publishedAt": "2026-11-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Steel factory explosion in western Turkey kills at least 16",
+     "excerpt": "",
+     "url": "https://www.al-monitor.com/originals/2026/11/steel-factory-explosion-western-turkey-kills-least-16"
+    },
+    {
+     "id": "n30-aliaga-explosion-4",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Explosion at steel plant in western Turkey leaves 16 dead and 13 injured",
+     "excerpt": "",
+     "url": "https://apnews.com/article/turkey-aliaga-explosion-steel-plant-habas-7892a839350d41aa530dfb01323cf7dc"
+    },
+    {
+     "id": "n30-aliaga-explosion-5",
+     "source": "straitstimes.com",
+     "publishedAt": "2026-11-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Anger as 17 killed in Turkey steel factory blast",
+     "excerpt": "",
+     "url": "https://www.straitstimes.com/world/middle-east/anger-as-17-killed-in-turkey-steel-factory-blast"
+    },
+    {
+     "id": "n30-aliaga-explosion-6",
+     "source": "cnn.com",
+     "publishedAt": "2026-11-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Steel plant blast kills 16 in western Turkey",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/11/09/world/deadly-steel-plant-blast-turkey-latam-intl"
+    },
+    {
+     "id": "n30-aliaga-explosion-7",
+     "source": "dw.com",
+     "publishedAt": "2026-11-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Turkey: Workers killed in Izmir steel plant blast",
+     "excerpt": "",
+     "url": "https://www.dw.com/en/turkey-workers-killed-in-izmir-steel-plant-blast/a-79900748"
+    },
+    {
+     "id": "n30-aliaga-explosion-8",
+     "source": "turkishminute.com",
+     "publishedAt": "2026-11-09T13:35:45Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "At least 10 workers killed in explosion at steel plant in western Turkey",
+     "excerpt": "On Monday, an explosion at the HABAŞ steel plant in Aliağa, near İzmir, killed at least 17 workers and hospitalized 12, according to the governor. The blast started a fire and trapped workers under debris.",
+     "url": "https://turkishminute.com/2026/11/09/at-least-10-workers-killed-in-explosion-at-steel-plant-in-western-turkey/"
+    }
+   ]
+  },
+  {
+   "key": "times-square-stabbing",
+   "family": "times-square-stabbing",
+   "tags": [
+    "times-square-stabbing"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Times_Square_stabbing_attack",
+   "labelScope": "whole article",
+   "startDate": "2026-08-31",
+   "articles": [
+    {
+     "id": "n30-times-square-stabbing-1",
+     "source": "foxbusiness.com",
+     "publishedAt": "2026-09-01T15:55:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Bank of America VP killed in Times Square stabbing attack",
+     "excerpt": "A Bank of America vice president was fatally stabbed in Times Square on Monday. Police named the 32-year-old victim as Erin Piacenti of Chester, New Jersey.",
+     "url": "https://www.foxbusiness.com/fox-news-us/bank-america-vp-killed-times-square-stabbing-attack"
+    },
+    {
+     "id": "n30-times-square-stabbing-2",
+     "source": "theguardian.com",
+     "publishedAt": "2026-09-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Police fatally shoot woman who stabbed two people in Times Square",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/us-news/2026/aug/31/new-york-city-stabbing-times-square"
+    },
+    {
+     "id": "n30-times-square-stabbing-3",
+     "source": "abc7ny.com",
+     "publishedAt": "2026-09-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Times Square stabbing: Victims, suspect identified in deadly stabbings, police-involved shooting",
+     "excerpt": "",
+     "url": "https://abc7ny.com/post/times-square-stabbing-victims-suspect-identified-deadly-stabbings-police-involved-shooting/19774787/"
+    }
+   ]
+  },
+  {
+   "key": "erie-shooting",
+   "family": "erie-shooting",
+   "tags": [
+    "erie-shooting"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Erie_shooting",
+   "labelScope": "whole article",
+   "startDate": "2026-10-09",
+   "articles": [
+    {
+     "id": "n30-erie-shooting-1",
+     "source": "centredaily.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Coroner rules Erie mass shooting deaths as homicides, suicide",
+     "excerpt": "",
+     "url": "https://www.centredaily.com/news/state/article317573782.html"
+    },
+    {
+     "id": "n30-erie-shooting-2",
+     "source": "cnn.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "8 dead after shooting in Erie, Pennsylvania, governor says. Shooter also dead",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/10/10/us/erie-pennsylvania-shooting"
+    },
+    {
+     "id": "n30-erie-shooting-3",
+     "source": "erienewsnow.com",
+     "publishedAt": "2026-10-09T22:06:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ten Dead, Including Two Children, in East Erie Shooting",
+     "excerpt": "Ten people, including two children and an unborn baby, died in a Friday evening shooting in Erie, Pennsylvania. Police count nine victims plus the gunman.",
+     "url": "https://www.erienewsnow.com/news/ten-dead-including-two-children-in-east-erie-shooting/article_d29b5cb7-d769-49c6-8474-2d94776101ad.html"
+    },
+    {
+     "id": "n30-erie-shooting-4",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Victims of Pennsylvania mass shooting included pregnant daughter of gunman",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/news/us-news/victims-pennsylvania-mass-shooting-included-pregnant-daughter-gunman-rcna603037"
+    },
+    {
+     "id": "n30-erie-shooting-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nine people, including children, dead after mass shooting in Pennsylvania",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/us-news/2026/oct/10/nine-people-mass-shooting-pennsylvania"
+    },
+    {
+     "id": "n30-erie-shooting-6",
+     "source": "nytimes.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "8 People Are Killed in Shooting in Erie, Pa., City Officials Say",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/10/10/us/erie-shooting-pennsylvania-multiple-dead.html"
+    },
+    {
+     "id": "n30-erie-shooting-7",
+     "source": "abcnews.com",
+     "publishedAt": "2026-10-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "9 people killed in mass shooting at Erie, Pennsylvania, home: Police",
+     "excerpt": "",
+     "url": "https://abcnews.com/US/9-people-killed-mass-shooting-erie-pennsylvania-home/story?id=137158724"
+    },
+    {
+     "id": "n30-erie-shooting-8",
+     "source": "erienewsnow.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Coroner Identifies Victims in East Erie Mass Shooting That Left 10 Dead",
+     "excerpt": "",
+     "url": "https://www.erienewsnow.com/news/local/coroner-identifies-victims-in-east-erie-mass-shooting-that-left-10-dead/article_dfd9333a-52e3-4776-989f-148943f505eb.html"
+    }
+   ]
+  },
+  {
+   "key": "bulgaria-round1",
+   "family": "bulgaria-election",
+   "tags": [
+    "bulgaria-election"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Bulgarian_presidential_election",
+   "labelScope": "first round",
+   "startDate": "2026-10-25",
+   "articles": [
+    {
+     "id": "n30-bulgaria-round1-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bulgarian incumbent president faces pro-Western reformist in runoff on Sunday",
+     "excerpt": "",
+     "url": "https://apnews.com/article/bulgaria-president-election-results-yotova-gyrov-radev-63efac589f5842ad552fc340085e1bb0"
+    },
+    {
+     "id": "n30-bulgaria-round1-2",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bulgaria heads to presidential runoff after low turnout",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/international/article/2026/10/26/bulgaria-heads-to-presidential-runoff-after-low-turnout_6764452_4.html"
+    },
+    {
+     "id": "n30-bulgaria-round1-3",
+     "source": "cnn.com",
+     "publishedAt": "2026-10-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Presidential race in Bulgaria heads to runoff due to record low turnout",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/10/25/europe/bulgaria-presidential-race-heads-to-runoff-latam-intl"
+    },
+    {
+     "id": "n30-bulgaria-round1-4",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bulgaria votes for president in wake of deadly Black Sea drone strikes",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/bulgaria-votes-president-wake-deadly-black-sea-drone-strikes-2026-10-25/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "bulgaria-round2",
+   "family": "bulgaria-election",
+   "tags": [
+    "bulgaria-election"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Bulgarian_presidential_election",
+   "labelScope": "second round",
+   "startDate": "2026-11-01",
+   "articles": [
+    {
+     "id": "n30-bulgaria-round2-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Initial results suggest Yotova wins runoff to become Bulgaria's first elected female president",
+     "excerpt": "",
+     "url": "https://apnews.com/article/bulgaria-president-runoff-yotova-gyrov-radev-russia-cc540e5540a7a268da15aa72c5ec033e"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "brazil-round1",
+   "family": "brazil-election",
+   "tags": [
+    "brazil-election"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Brazilian_presidential_election",
+   "labelScope": "first round",
+   "startDate": "2026-10-04",
+   "articles": [
+    {
+     "id": "n30-brazil-round1-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Brazil election goes to run-off as right-wing Flávio Bolsonaro wins first round",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/ck1l34ed592no"
+    },
+    {
+     "id": "n30-brazil-round1-2",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bolsonaro beats expectations in Brazil presidential vote, will face Lula in runoff",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/americas/brazilians-head-polls-high-stakes-polarized-election-2026-10-04/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "brazil-round2",
+   "family": "brazil-election",
+   "tags": [
+    "brazil-election"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Brazilian_presidential_election",
+   "labelScope": "second round",
+   "startDate": "2026-10-25",
+   "articles": [
+    {
+     "id": "n30-brazil-round2-1",
+     "source": "bloomberg.com",
+     "publishedAt": "2026-10-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Lula Wins a Record Fourth Term in Brazil in a Surprise Comeback",
+     "excerpt": "",
+     "url": "https://www.bloomberg.com/news/articles/2026-10-25/lula-wins-a-record-fourth-term-in-brazil-in-a-surprise-comeback"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "harald-hospital",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "admission to hospital, 17 August",
+   "startDate": "2026-08-17",
+   "articles": [
+    {
+     "id": "n30-harald-hospital-1",
+     "source": "thetimes.com",
+     "publishedAt": "2026-08-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "King Harald of Norway, Europe's oldest reigning monarch, in hospital",
+     "excerpt": "",
+     "url": "https://www.thetimes.com/world/europe/article/king-harald-norway-hospital-prince-haakon-gc7dgfv9f"
+    },
+    {
+     "id": "n30-harald-hospital-2",
+     "source": "independent.co.uk",
+     "publishedAt": "2026-08-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "King Harald of Norway taken to hospital due to blood disease",
+     "excerpt": "",
+     "url": "https://www.independent.co.uk/news/world/europe/king-harald-norway-blood-disease-b3034708.html"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-infection",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "bloodstream infection, 24 August",
+   "startDate": "2026-08-24",
+   "articles": [
+    {
+     "id": "n30-harald-infection-1",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-08-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "King of Norway's health has worsened, palace says",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/c36lnekj659o"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-serious",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "condition extremely serious, 27 August",
+   "startDate": "2026-08-27",
+   "articles": [
+    {
+     "id": "n30-harald-serious-1",
+     "source": "euronews.com",
+     "publishedAt": "2026-08-27T08:15:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Norway's King Harald in 'extremely serious' condition, palace confirms",
+     "excerpt": "The palace says Norway's 89-year-old King Harald has deteriorated in hospital, where he is being treated for a blood disorder, and describes his condition as critical.",
+     "url": "https://www.euronews.com/my-europe/2026/08/27/norways-king-harald-in-extremely-serious-condition-palace-confirms"
+    },
+    {
+     "id": "n30-harald-serious-2",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-08-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norway's royal family gathers at King Harald's bedside as his condition worsens",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/cqxvrnvrr5do"
+    },
+    {
+     "id": "n30-harald-serious-3",
+     "source": "france24.com",
+     "publishedAt": "2026-08-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norway holds its breath as King Harald's health deteriorates",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/live-news/20260827-norway-s-king-harald-89-in-extremely-serious-condition"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-death",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "death and accession, 28 August",
+   "startDate": "2026-08-28",
+   "articles": [
+    {
+     "id": "n30-harald-death-1",
+     "source": "abc.net.au",
+     "publishedAt": "2026-08-28T21:22:43Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Norway's crown prince becomes King Haakon after father's death",
+     "excerpt": "Crown Prince Haakon has succeeded his late father, Harald V, as Norway's king. Harald died at Oslo University Hospital on Friday aged 89.",
+     "url": "https://www.abc.net.au/news/2026-08-29/harald-death-sees-norway-crown-prince-becomes-king-haakon-viii/107093150"
+    },
+    {
+     "id": "n30-harald-death-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-08-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norway's King Harald dies aged 89",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/clykn5p5172o"
+    },
+    {
+     "id": "n30-harald-death-3",
+     "source": "bloomberg.com",
+     "publishedAt": "2026-08-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Harald V, Norway King Who Raced Yachts at Olympics, Dead at 89",
+     "excerpt": "",
+     "url": "https://www.bloomberg.com/news/articles/2026-08-28/harald-v-norway-king-who-raced-yachts-at-olympics-dead-at-89"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-memorials",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "memorial services, 30 August",
+   "startDate": "2026-08-30",
+   "articles": [
+    {
+     "id": "n30-harald-memorials-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norwegians line up at churches for emotional memorials remembering the late King Harald V",
+     "excerpt": "",
+     "url": "https://apnews.com/article/norway-royals-king-harald-death-memorial-service-d116f36cfcc496a1680ef03d5389399d"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-procession",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "coffin moved to the chapel, 31 August",
+   "startDate": "2026-08-31",
+   "articles": [
+    {
+     "id": "n30-harald-procession-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-31T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norway's Queen Mette-Marit joins procession to bring late King Harald V's coffin to royal chapel",
+     "excerpt": "",
+     "url": "https://apnews.com/article/norway-royals-king-harald-death-mette-marit-fb8cefb3bc49eec6d06335e1f1fc72bf"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "haakon-oath",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "oath of Haakon VIII, 1 September",
+   "startDate": "2026-09-01",
+   "articles": [
+    {
+     "id": "n30-haakon-oath-1",
+     "source": "dw.com",
+     "publishedAt": "2026-09-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Norway's new King Haakon VIII takes oath in parliament",
+     "excerpt": "",
+     "url": "https://www.dw.com/en/norways-new-king-haakon-viii-takes-oath-in-parliament/a-78606923"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "harald-funeral",
+   "family": "king-harald",
+   "tags": [
+    "king-harald"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Harald_V",
+   "labelScope": "state funeral, 9 September",
+   "startDate": "2026-09-09",
+   "articles": [
+    {
+     "id": "n30-harald-funeral-1",
+     "source": "theguardian.com",
+     "publishedAt": "2026-09-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Tens of thousands line the streets as Norway bids farewell to King Harald V",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/sep/09/norway-king-harald-v-funeral"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "an12-crash",
+   "family": "an12-crash",
+   "tags": [
+    "an12-crash"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Russian_Air_Force_Antonov_An-12_crash",
+   "labelScope": "whole article",
+   "startDate": "2026-11-17",
+   "articles": [
+    {
+     "id": "n30-an12-crash-1",
+     "source": "independent.co.uk",
+     "publishedAt": "2026-11-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "17 dead as Russian military aircraft crashes in Siberia",
+     "excerpt": "",
+     "url": "https://www.independent.co.uk/news/world/europe/russia-plane-crash-siberia-kemerovo-b3086529.html"
+    },
+    {
+     "id": "n30-an12-crash-2",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-11-17T16:06:17Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "17 killed in crash of Russian An-12 military plane in Siberia",
+     "excerpt": "A Russian An-12 military transport plane crashed on Nov. 17, killing all 17 people aboard, according to local authorities and Ren TV. The crash happened near Yagunovo in Kemerovo Oblast, southwestern Siberia.",
+     "url": "https://kyivindependent.com/17-killed-in-crash-of-russian-an-12-military-plane-in-siberia/"
+    },
+    {
+     "id": "n30-an12-crash-3",
+     "source": "jpost.com",
+     "publishedAt": "2026-11-17T17:27:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian military transport aircraft crashes, killing all 17 on board",
+     "excerpt": "Russia's Defense Ministry reported that a military An-12 transport plane crashed in Kemerovo, in southwestern Siberia, killing all 19 people aboard. It said a technical fault was the likely cause.",
+     "url": "https://www.jpost.com/international/article-915211"
+    }
+   ]
+  },
+  {
+   "key": "ondo-crash",
+   "family": "ondo-crash",
+   "tags": [
+    "ondo-crash"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Nigerian_Air_Force_ATR_42_crash",
+   "labelScope": "whole article",
+   "startDate": "2026-10-05",
+   "articles": [
+    {
+     "id": "n30-ondo-crash-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nigerian military aircraft crashes, killing 32",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/africa/nigerian-military-helicopter-carrying-32-passengers-crew-members-crashes-2026-10-05/"
+    },
+    {
+     "id": "n30-ondo-crash-2",
+     "source": "premiumtimesng.com",
+     "publishedAt": "2026-10-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about Nigerian military aircraft that fatally crashed Monday",
+     "excerpt": "",
+     "url": "https://www.premiumtimesng.com/news/headlines/914659-what-we-know-about-nigerian-military-aircraft-that-fatally-crashed-monday.html"
+    },
+    {
+     "id": "n30-ondo-crash-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nigeria mourns 25 killed as military plane crashes into swamp",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/ck1wvjer20qqo"
+    },
+    {
+     "id": "n30-ondo-crash-4",
+     "source": "aerotime.aero",
+     "publishedAt": "2026-10-05T14:35:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Nigerian Air Force ATR 42 crashes in Ondo State with 32 aboard",
+     "excerpt": "A Nigerian military ATR 42 went down near Igbokoda in southwestern Nigeria's Ondo State while travelling from Benin City to Lagos. The aviation minister said preliminary reports put 32 people on board.",
+     "url": "https://www.aerotime.aero/articles/nigerian-air-force-atr-42-crash-ondo-32-aboard"
+    },
+    {
+     "id": "n30-ondo-crash-5",
+     "source": "punchng.com",
+     "publishedAt": "2026-10-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Many feared dead as helicopter crashes in Ondo",
+     "excerpt": "",
+     "url": "https://punchng.com/many-feared-dead-as-helicopter-crashes-in-ondo/"
+    },
+    {
+     "id": "n30-ondo-crash-6",
+     "source": "dw.com",
+     "publishedAt": "2026-10-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nigerian military plane crash kills all 25 on board",
+     "excerpt": "",
+     "url": "https://www.dw.com/en/nigerian-military-plane-crash-kills-all-25-on-board/a-79552403"
+    },
+    {
+     "id": "n30-ondo-crash-7",
+     "source": "withinnigeria.com",
+     "publishedAt": "2026-10-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nigerian Air Force Plane Crash in Ondo: Unanswered Questions and What We Know About the NGR 931 Tragedy",
+     "excerpt": "",
+     "url": "https://www.withinnigeria.com/2026/10/06/nigerian-air-force-plane-crash-in-ondo-unanswered-questions-and-what-we-know-about-the-ngr-931-tragedy/"
+    },
+    {
+     "id": "n30-ondo-crash-8",
+     "source": "premiumtimesng.com",
+     "publishedAt": "2026-10-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "32 people on board crashed Nigerian military aircraft – Aviation Minister",
+     "excerpt": "",
+     "url": "https://www.premiumtimesng.com/news/headlines/914622-breaking-32-people-on-board-crashed-nigerian-military-aircraft-aviation-minister.html"
+    }
+   ]
+  },
+  {
+   "key": "joshimath-crash",
+   "family": "joshimath-crash",
+   "tags": [
+    "joshimath-crash"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Uttarakhand_helicopter_crash",
+   "labelScope": "whole article",
+   "startDate": "2026-10-30",
+   "articles": [
+    {
+     "id": "n30-joshimath-crash-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Uttarakhand's Joshimath: Six dead after helicopter crashes in northern Indian state",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cr93zxyn9eqeo"
+    },
+    {
+     "id": "n30-joshimath-crash-2",
+     "source": "newindianexpress.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Uttarakhand helicopter crash kills all six on board near Joshimath, bodies recovered",
+     "excerpt": "",
+     "url": "https://www.newindianexpress.com/india/2026/Oct/30/chopper-carrying-six-from-badrinath-to-dehradun-crashes-in-uttarakhand-rescue-operation-launched"
+    },
+    {
+     "id": "n30-joshimath-crash-3",
+     "source": "timesofindia.indiatimes.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Uttarakhand chopper crash: All six people on board chopper that crashed in Joshimath have died - what we know so far",
+     "excerpt": "",
+     "url": "https://timesofindia.indiatimes.com/india/uttarakhand-helicopter-crash-chopper-went-missing-near-joshimath-passengers-were-from-bengaluru-what-we-know-so-far/amp_articleshow/135356082.cms"
+    },
+    {
+     "id": "n30-joshimath-crash-4",
+     "source": "thehindu.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Uttarakhand chopper crash: All six on board killed, says Chamoli District Magistrate",
+     "excerpt": "",
+     "url": "https://www.thehindu.com/news/national/uttarakhand/uttarakhand-chopper-crash-casualties-badrinath-to-dehradun-updates-october-30-2026/article71644516.ece"
+    },
+    {
+     "id": "n30-joshimath-crash-5",
+     "source": "thestatesman.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'No rebel attack, no Army general's family on board': Army tears into fake claims on Joshimath Chopper crash",
+     "excerpt": "",
+     "url": "https://www.thestatesman.com/cities/delhi/no-rebel-attack-no-army-generals-family-on-board-army-tears-into-fake-claims-on-joshimath-chopper-crash-1503657138.html"
+    },
+    {
+     "id": "n30-joshimath-crash-6",
+     "source": "rediff.com",
+     "publishedAt": "2026-10-30T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "AAIB to probe what caused Uttarakhand helicopter crash",
+     "excerpt": "",
+     "url": "https://www.rediff.com/news/report/aaib-to-probe-what-caused-uttarakhand-helicopter-crash/20261030.htm"
+    }
+   ]
+  },
+  {
+   "key": "hurricane-nolo",
+   "family": "hurricane-nolo",
+   "tags": [
+    "hurricane-nolo"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/Hurricane_Nolo",
+   "labelScope": "passage south of Hawaii, from 25 September",
+   "startDate": "2026-09-25",
+   "articles": [
+    {
+     "id": "n30-hurricane-nolo-1",
+     "source": "cnn.com",
+     "publishedAt": "2026-09-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hurricane Nolo rapidly intensifies as it approaches Hawaii",
+     "excerpt": "",
+     "url": "https://www.cnn.com/2026/09/25/weather/hurricane-nolo-hawaii-el-nino-impacts-climate"
+    },
+    {
+     "id": "n30-hurricane-nolo-2",
+     "source": "khon2.com",
+     "publishedAt": "2026-09-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Presidential Emergency Declaration approved for Hawaiian Islands ahead of Nolo impact",
+     "excerpt": "",
+     "url": "https://www.khon2.com/tracking-nolo/federal-assistance-approved-hawaii-nolo/"
+    },
+    {
+     "id": "n30-hurricane-nolo-3",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-09-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'Storm fatigue': Hawaiians reeling from back-to-back hurricanes as Nolo's threats diminish",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/weather/hurricanes/storm-fatigue-hawaiians-reeling-back-back-hurricanes-nolos-threats-dim-rcna600149"
+    },
+    {
+     "id": "n30-hurricane-nolo-4",
+     "source": "nytimes.com",
+     "publishedAt": "2026-09-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hurricane Nolo Takes Aim at Hawaii",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/09/24/weather/hurricane-nolo-hawaii.html"
+    },
+    {
+     "id": "n30-hurricane-nolo-5",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-09-28T11:18:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Hurricane Nolo strengthens as it passes Hawaii, bringing heavy rain. See its path.",
+     "excerpt": "Early Monday, Hurricane Nolo was nearly a Category 5 storm as it moved away from Hawaii, according to the National Hurricane Center. Forecasters expected it to peak that day and then gradually weaken.",
+     "url": "https://www.cbsnews.com/news/storm-nolo-hurricane-hawaii/"
+    },
+    {
+     "id": "n30-hurricane-nolo-6",
+     "source": "hawaiinewsnow.com",
+     "publishedAt": "2026-09-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "HECO crews standing by as Hurricane Nolo marches toward islands",
+     "excerpt": "",
+     "url": "https://www.hawaiinewsnow.com/2026/09/26/heco-crews-standing-by-hurricane-nolo-marches-toward-islands/"
+    },
+    {
+     "id": "n30-hurricane-nolo-7",
+     "source": "kitv.com",
+     "publishedAt": "2026-09-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "FEMA Authorizes Emergency Aid for Hawaii following Tropical Storm Nolo",
+     "excerpt": "",
+     "url": "https://www.kitv.com/news/local/fema-authorizes-emergency-aid-for-hawaii-following-tropical-storm-nolo/article_941cf7b8-e045-4365-9f26-2d87f4b46b8e.html"
+    },
+    {
+     "id": "n30-hurricane-nolo-8",
+     "source": "nytimes.com",
+     "publishedAt": "2026-09-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "FEMA Deploys Teams to Hawaii Ahead of Storm",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/09/25/weather/fema-hawaii-nolo.html"
+    }
+   ]
+  },
+  {
+   "key": "france-protests-sep29",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "protests of 29 September",
+   "startDate": "2026-09-29",
+   "articles": [
+    {
+     "id": "n30-france-protests-sep29-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-09-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Students protest and public sector workers strike ahead of French budget",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/europe/student-protests-french-public-sector-strike-heap-pressure-macron-2026-09-29/"
+    },
+    {
+     "id": "n30-france-protests-sep29-2",
+     "source": "theguardian.com",
+     "publishedAt": "2026-09-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hundreds detained as student protests across France turn violent",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/sep/29/french-students-police-clash-school-blockades-violent"
+    },
+    {
+     "id": "n30-france-protests-sep29-3",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-09-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "High school protests spread across France, pitting radical left against government",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/france/article/2026/09/29/high-school-protests-spread-across-france-pitting-radical-left-against-government_6758067_7.html"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "france-protests-oct01",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "nationwide day of 1 October",
+   "startDate": "2026-10-01",
+   "articles": [
+    {
+     "id": "n30-france-protests-oct01-1",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-10-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Fires break out at French schools as students protest nationwide",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/c6d080d1e3l4o"
+    },
+    {
+     "id": "n30-france-protests-oct01-2",
+     "source": "cnn.com",
+     "publishedAt": "2026-10-01T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "French high school students set fires, clash with police in anger over school conditions",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/10/01/europe/france-protests-high-schools-violence-intl"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "france-protests-oct06",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "nationwide day of 6 October",
+   "startDate": "2026-10-06",
+   "articles": [
+    {
+     "id": "n30-france-protests-oct06-1",
+     "source": "ny1.com",
+     "publishedAt": "2026-10-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Protesting pupils blockade French high schools again, testing a weekslong movement",
+     "excerpt": "",
+     "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/06/protesting-pupils-blockade-french-high-schools-again-testing-a-weekslong-movement"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "france-protests-oct13",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "nationwide day of 13 October",
+   "startDate": "2026-10-13",
+   "articles": [
+    {
+     "id": "n30-france-protests-oct13-1",
+     "source": "telesurenglish.net",
+     "publishedAt": "2026-10-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "French Student and Teacher Protests More Than Double in Participation",
+     "excerpt": "",
+     "url": "https://www.telesurenglish.net/french-student-and-teacher-protests-more-than-double-in-participation/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "italy-protests-oct16",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "protests in Italy, 16 October",
+   "startDate": "2026-10-16",
+   "articles": [
+    {
+     "id": "n30-italy-protests-oct16-1",
+     "source": "france24.com",
+     "publishedAt": "2026-10-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Italy braces for 'autumn of discontent' as students protest",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/live-news/20261016-italy-braces-for-autumn-of-discontent-as-students-protest"
+    },
+    {
+     "id": "n30-italy-protests-oct16-2",
+     "source": "yahoo.com",
+     "publishedAt": "2026-10-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Italian pupils rally nationwide for better school conditions",
+     "excerpt": "",
+     "url": "https://www.yahoo.com/news/world/articles/italian-pupils-rally-nationwide-better-150346255.html"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "france-riots-oct17",
+   "family": "france-protests",
+   "tags": [
+    "france-protests"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+   "labelScope": "riots of 17 October",
+   "startDate": "2026-10-17",
+   "articles": [
+    {
+     "id": "n30-france-riots-oct17-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "France faces aftermath of worst unrest in years",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/europe/france-faces-aftermath-worst-unrest-years-2026-10-18/"
+    },
+    {
+     "id": "n30-france-riots-oct17-2",
+     "source": "apnews.com",
+     "publishedAt": "2026-10-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Macron to address nation after riots and looting lead to 1,800 arrests across France",
+     "excerpt": "",
+     "url": "https://apnews.com/article/f5ce07c2ef46ad0c02c6ff7018532a59"
+    },
+    {
+     "id": "n30-france-riots-oct17-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Macron calls for calm and order after riots across France",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cw240zl08dm5o"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "adamuz-collision",
+   "family": "spain-rail",
+   "tags": [
+    "spain-rail"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Adamuz_rail_disaster",
+   "labelScope": "whole article",
+   "startDate": "2026-01-18",
+   "articles": [
+    {
+     "id": "n30-adamuz-collision-1",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-01-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 21 killed in Spain after crash involving high-speed trains",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/cedw6ylpynyo"
+    },
+    {
+     "id": "n30-adamuz-collision-2",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-01-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What we know about Spain's worst train disaster in over a decade",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/clye22ljxw4o"
+    },
+    {
+     "id": "n30-adamuz-collision-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-01-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Spanish PM vows to find cause of deadly high-speed train crash",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c2d7rk0865go"
+    },
+    {
+     "id": "n30-adamuz-collision-4",
+     "source": "reuters.com",
+     "publishedAt": "2026-01-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "At least 39 dead in Spain after two high-speed trains collide",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/europe/death-toll-high-speed-train-collision-spain-rises-39-rtve-reports-2026-01-19/"
+    },
+    {
+     "id": "n30-adamuz-collision-5",
+     "source": "apnews.com",
+     "publishedAt": "2026-01-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Death toll in Spanish train collision rises to 39 as authorities fear more bodies could be found",
+     "excerpt": "",
+     "url": "https://apnews.com/article/spain-train-crash-adamuz-2705807909c7bfb3ed80bcf27a52ad7d"
+    },
+    {
+     "id": "n30-adamuz-collision-6",
+     "source": "apnews.com",
+     "publishedAt": "2026-01-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "High-speed trains collide after one derails in southern Spain, killing at least 21",
+     "excerpt": "",
+     "url": "https://apnews.com/article/spain-highspeed-train-crash-1cc76cbe8320f46e82f87062b4b8d0e4"
+    },
+    {
+     "id": "n30-adamuz-collision-7",
+     "source": "apnews.com",
+     "publishedAt": "2026-01-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What to know about the train crash in Spain",
+     "excerpt": "",
+     "url": "https://apnews.com/article/spain-train-crash-adamuz-06d996533125414a2dc5948ef666ce15"
+    },
+    {
+     "id": "n30-adamuz-collision-8",
+     "source": "france24.com",
+     "publishedAt": "2026-01-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "High-speed train collision in Spain kills 39, injures dozens",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/live-news/20260118-train-collision-in-spain-kills-21-injures-dozens"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "gelida-derailment",
+   "family": "spain-rail",
+   "tags": [
+    "spain-rail"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Gelida_train_derailment",
+   "labelScope": "whole article",
+   "startDate": "2026-01-20",
+   "articles": [
+    {
+     "id": "n30-gelida-derailment-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Spain train crash: Driver killed in derailment near Barcelona",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c1m78xl0gmpo"
+    },
+    {
+     "id": "n30-gelida-derailment-2",
+     "source": "itv.com",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Barcelona commuter train crashes, killing one, two days after deadly train collision in Spain",
+     "excerpt": "",
+     "url": "https://www.itv.com/news/2026-01-20/barcelona-commuter-train-crashes-two-days-after-deadly-train-collision-in-spain"
+    },
+    {
+     "id": "n30-gelida-derailment-3",
+     "source": "theguardian.com",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Commuter train near Barcelona hits collapsed wall killing driver and injuring nearly 40",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/jan/20/commuter-train-near-barcelona-hits-collapsed-wall-injuring-several-people"
+    },
+    {
+     "id": "n30-gelida-derailment-4",
+     "source": "irishtimes.com",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Commuter train derails near Barcelona, killing driver and injuring 20",
+     "excerpt": "",
+     "url": "https://www.irishtimes.com/world/europe/2026/01/20/commuter-train-derails-near-barcelona-killing-driver-and-injuring-20/"
+    },
+    {
+     "id": "n30-gelida-derailment-5",
+     "source": "rte.ie",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "One dead, four injured in train accident near Barcelona",
+     "excerpt": "One person died and four were seriously hurt after a train near Barcelona hit debris from a collapsed retaining wall, the second deadly rail accident in Spain within days.",
+     "url": "https://www.rte.ie/news/world/2026/0120/1554196-barcelona-train/"
+    },
+    {
+     "id": "n30-gelida-derailment-6",
+     "source": "majorcadailybulletin.com",
+     "publishedAt": "2026-01-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Barcelona train driver dies in second train derailment in Spain in 48 hours",
+     "excerpt": "",
+     "url": "https://www.majorcadailybulletin.com/news/local/2026/01/20/139703/barcelona-train-driver-dies-spain-second-train-derailment-three-days.html"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "spain-rail-strike",
+   "family": "spain-rail",
+   "tags": [
+    "spain-rail"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Adamuz_rail_disaster",
+   "labelScope": "strike call by the drivers' union",
+   "startDate": "2026-01-21",
+   "articles": [
+    {
+     "id": "n30-spain-rail-strike-1",
+     "source": "theguardian.com",
+     "publishedAt": "2026-01-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Spanish train drivers call three-day strike after deadly railway crashes",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/jan/22/spain-train-drivers-three-day-strike-railway-crashes"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "venezuela-quakes",
+   "family": "venezuela-quakes",
+   "tags": [
+    "venezuela-quakes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes",
+   "labelScope": "whole article",
+   "startDate": "2026-06-24",
+   "articles": [
+    {
+     "id": "n30-venezuela-quakes-1",
+     "source": "euronews.com",
+     "publishedAt": "2026-06-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Seismic doublet: the phenomenon that turned Venezuela's tragedy into catastrophe",
+     "excerpt": "",
+     "url": "https://www.euronews.com/2026/06/26/seismic-doublet-the-phenomenon-that-turned-venezuelas-tragedy-into-catastrophe"
+    },
+    {
+     "id": "n30-venezuela-quakes-2",
+     "source": "cnn.com",
+     "publishedAt": "2026-06-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Venezuela's deadly 'doublet' earthquakes may have been a single big one. Here's why it matters",
+     "excerpt": "",
+     "url": "https://edition.cnn.com/2026/06/25/weather/venezuelas-doublet-earthquakes-explained"
+    },
+    {
+     "id": "n30-venezuela-quakes-3",
+     "source": "reuters.com",
+     "publishedAt": "2026-06-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Strong earthquake rocks Venezuela capital",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/americas/earthquakes-shake-venezuela-capital-2026-06-24/"
+    },
+    {
+     "id": "n30-venezuela-quakes-4",
+     "source": "apnews.com",
+     "publishedAt": "2026-06-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Back-to-back powerful earthquakes slam Venezuela, collapsing buildings in the capital of Caracas",
+     "excerpt": "",
+     "url": "https://apnews.com/article/venezuela-earthquake-caracas-7179acaee70a9c543f953852f15d4814"
+    },
+    {
+     "id": "n30-venezuela-quakes-5",
+     "source": "france24.com",
+     "publishedAt": "2026-06-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Venezuela twin quakes kill at least 164 with many trapped under rubble",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/live-news/20260625-twin-earthquakes-in-venezuela-destroy-buildings-sow-panic"
+    },
+    {
+     "id": "n30-venezuela-quakes-6",
+     "source": "eanews.com",
+     "publishedAt": "2026-06-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Magnitude 7.0 Earthquake in the Caribbean Region, Effects Strongly Felt in Aruba Too",
+     "excerpt": "",
+     "url": "https://www.eanews.com/magnitude-7-0-earthquake-in-the-caribbean-region-effects-strongly-felt-in-aruba-too/"
+    },
+    {
+     "id": "n30-venezuela-quakes-7",
+     "source": "guardian.co.tt",
+     "publishedAt": "2026-06-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Geologist: Venezuela quakes aftershocks caused Galfa uplift impact. T&T should be concerned",
+     "excerpt": "",
+     "url": "https://www.guardian.co.tt/news/geologist-venezuela-quakes-aftershocks-caused-galfa-uplift-impact-6.2.2616009.59884acec0"
+    },
+    {
+     "id": "n30-venezuela-quakes-8",
+     "source": "straitstimes.com",
+     "publishedAt": "2026-06-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Over 50,000 people missing after Venezuela quakes, UN aid chief tells AFP",
+     "excerpt": "",
+     "url": "https://www.straitstimes.com/world/over-50000-people-missing-after-venezuela-quakes-un-aid-chief-tells-afp"
+    }
+   ]
+  },
+  {
+   "key": "romania-ban-bill",
+   "family": "romania-crisis",
+   "tags": [
+    "romania-crisis"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
+   "labelScope": "bill announced, 20 April",
+   "startDate": "2026-04-20",
+   "articles": [
+    {
+     "id": "n30-romania-ban-bill-1",
+     "source": "romania-insider.com",
+     "publishedAt": "2026-04-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Social Democrats to submit bill banning sale of shares in profitable state-owned companies",
+     "excerpt": "",
+     "url": "https://www.romania-insider.com/social-democrats-sale-shares-state-owned-companies-2026"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "romania-no-confidence",
+   "family": "romania-crisis",
+   "tags": [
+    "romania-crisis"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
+   "labelScope": "no-confidence vote, 5 May",
+   "startDate": "2026-05-05",
+   "articles": [
+    {
+     "id": "n30-romania-no-confidence-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-05-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romanian PM Ilie Bolojan ousted in no-confidence vote",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cgkpjz2638ro"
+    },
+    {
+     "id": "n30-romania-no-confidence-2",
+     "source": "agerpres.ro",
+     "publishedAt": "2026-05-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Parliament adopts no-confidence motion",
+     "excerpt": "",
+     "url": "https://agerpres.ro/english/2026/05/05/parliament-adopts-no-confidence-motion--1552971"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "romania-senate-ban",
+   "family": "romania-crisis",
+   "tags": [
+    "romania-crisis"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
+   "labelScope": "Senate passes the listing ban, 5 May",
+   "startDate": "2026-05-05",
+   "articles": [
+    {
+     "id": "n30-romania-senate-ban-1",
+     "source": "romania-insider.com",
+     "publishedAt": "2026-05-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romanian Senate approves law banning listing of profitable state-owned companies for 2 years",
+     "excerpt": "",
+     "url": "https://www.romania-insider.com/romanian-senate-listing-profitable-state-owned-companies-ban-2026"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "romania-nomination",
+   "family": "romania-crisis",
+   "tags": [
+    "romania-crisis"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
+   "labelScope": "nomination of Adrian Vestea, 14 June",
+   "startDate": "2026-06-14",
+   "articles": [
+    {
+     "id": "n30-romania-nomination-1",
+     "source": "thecanadianpressnews.ca",
+     "publishedAt": "2026-06-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romania's president nominates Adrian Vestea as prime minister after his previous pick withdraws",
+     "excerpt": "",
+     "url": "https://www.thecanadianpressnews.ca/world/romanias-president-nominates-adrian-vestea-as-prime-minister-after-his-previous-pick-withdraws/article_03accedf-ab36-5622-817a-107790c91565.html"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "romania-drone-apr17",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incursion of 17 April",
+   "startDate": "2026-04-17",
+   "articles": [
+    {
+     "id": "n30-romania-drone-apr17-1",
+     "source": "pravda.com.ua",
+     "publishedAt": "2026-04-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Russian drone enters Romanian airspace",
+     "excerpt": "",
+     "url": "https://www.pravda.com.ua/eng/news/2026/04/17/8030519/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "romania-drone-apr25",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 25 April",
+   "startDate": "2026-04-25",
+   "articles": [
+    {
+     "id": "n30-romania-drone-apr25-1",
+     "source": "theaviationist.com",
+     "publishedAt": "2026-04-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "British Eurofighter Typhoons Scrambled to Engage Russian Drones Near the Romania–Ukraine Border",
+     "excerpt": "",
+     "url": "https://theaviationist.com/2026/04/25/raf-eurofighters-engage-russian-drones-ukraine/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "galati-strike",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 29 May",
+   "startDate": "2026-05-29",
+   "articles": [
+    {
+     "id": "n30-galati-strike-1",
+     "source": "bbc.com",
+     "publishedAt": "2026-05-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "NATO condemns Russia after drone hits Romanian residential block, injuring two",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c93x4nxlkjeo"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "bulk-carrier-jul24",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "bulk carrier hit on 24 July",
+   "startDate": "2026-07-24",
+   "articles": [
+    {
+     "id": "n30-bulk-carrier-jul24-1",
+     "source": "bankingnews.gr",
+     "publishedAt": "2026-07-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Unidentified drone detonates US bulk carrier transporting coal near Romania",
+     "excerpt": "",
+     "url": "https://www.bankingnews.gr/en/index.php?id=890252&diethni/articles/890252/unidentified-drone-detonates-us-bulk-carrier-transporting-coal-near-romania"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "romania-expulsion",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "diplomat expelled, 27 July",
+   "startDate": "2026-07-27",
+   "articles": [
+    {
+     "id": "n30-romania-expulsion-1",
+     "source": "romania-insider.com",
+     "publishedAt": "2026-07-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Romania expels Russian diplomat and recalls ambassador after repeated drone incidents",
+     "excerpt": "Romania summoned Russia's ambassador over repeated drone violations of its airspace, expelled a Russian diplomat, and recalled its own ambassador from Moscow, while Russia denied the charges and promised a response.",
+     "url": "https://www.romania-insider.com/romania-expels-russian-diplomat-drone-incursions-july-2026"
+    },
+    {
+     "id": "n30-romania-expulsion-2",
+     "source": "informat.ro",
+     "publishedAt": "2026-07-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Maria Zaharova: Russia will provide an adequate response to Romania's decision to declare a diplomat persona non grata",
+     "excerpt": "",
+     "url": "https://informat.ro/en/international/moscow-promises-an-appropriate-response-after-the-expulsion-of-a-russian-diplomat-from-romania-132127"
+    },
+    {
+     "id": "n30-romania-expulsion-3",
+     "source": "ukrinform.net",
+     "publishedAt": "2026-07-27T17:25:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Romania recalls ambassador from Moscow for consultations, expels Russian diplomat",
+     "excerpt": "Romania is calling its ambassador home from Moscow for consultations and expelling a Russian diplomat from Bucharest, citing repeated drone violations of its airspace, including Shahed drones.",
+     "url": "https://www.ukrinform.net/rubric-polytics/4148433-romania-recalls-ambassador-from-moscow-for-consultations-expels-russian-diplomat.html"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "kardam-drone",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 8 August",
+   "startDate": "2026-08-08",
+   "articles": [
+    {
+     "id": "n30-kardam-drone-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bulgaria's PM says drone explodes near gas pipeline close to Romanian border",
+     "excerpt": "",
+     "url": "https://apnews.com/article/bulgaria-romania-drone-explosion-gas-pipeline-427dcc0875f5e416dadfee0c022f1cb4"
+    },
+    {
+     "id": "n30-kardam-drone-2",
+     "source": "pravda.com.ua",
+     "publishedAt": "2026-08-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bulgaria's Defence Ministry on explosion near gas pipeline: likely caused by Ukrainian drone",
+     "excerpt": "",
+     "url": "https://www.pravda.com.ua/eng/news/2026/08/08/8047910/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "neptun-drones",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 11 August",
+   "startDate": "2026-08-11",
+   "articles": [
+    {
+     "id": "n30-neptun-drones-1",
+     "source": "agerpres.ro",
+     "publishedAt": "2026-08-11T21:24:47Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Romanian Naval Forces divers destroy two drones found drifting in the Black Sea",
+     "excerpt": "Romanian naval divers blew up two unmanned aircraft that were drifting near the Neptun Deep gas project. The defence ministry said a civilian ship's crew spotted them around 8 a.m., about 90 nautical miles off Constanța.",
+     "url": "https://agerpres.ro/english/2026/08/11/romanian-naval-forces-divers-destroy-two-drones-found-drifting-in-the-black-sea--1584137"
+    },
+    {
+     "id": "n30-neptun-drones-2",
+     "source": "romaniajournal.ro",
+     "publishedAt": "2026-08-11T18:21:43Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Two Russian Gerbera Drones Destroyed Near Neptun Deep",
+     "excerpt": "Romanian military divers blew up two Russian-made Gerbera drones that came down in the Black Sea near the Neptun Deep gas project on Tuesday afternoon, according to the Defence Ministry. The drones were found about 90 nautical miles off Constanța, inside Romania's economic zone.",
+     "url": "https://www.romaniajournal.ro/society-people/two-russian-gerbera-drones-destroyed-near-neptun-deep/"
+    },
+    {
+     "id": "n30-neptun-drones-3",
+     "source": "reuters.com",
+     "publishedAt": "2026-08-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romania destroys drones drifting near major offshore gas project in the Black Sea",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/romania-destroys-drones-drifting-near-major-offshore-gas-project-black-sea-2026-08-11/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "naval-drone-aug20",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "naval drone of 20 August",
+   "startDate": "2026-08-20",
+   "articles": [
+    {
+     "id": "n30-naval-drone-aug20-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-08-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romania destroys marine drone near Neptun Deep gas project, minister says",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/europe/romania-destroys-marine-drone-near-neptun-deep-gas-project-minister-says-2026-08-20/"
+    },
+    {
+     "id": "n30-naval-drone-aug20-2",
+     "source": "hisutton.com",
+     "publishedAt": "2026-08-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Previously Unknown Russian Surface Drone (USV) Found In Black Sea",
+     "excerpt": "",
+     "url": "https://www.hisutton.com/Russian-USV-off-Romania.html"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "ciuslea-drone",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 24 August",
+   "startDate": "2026-08-24",
+   "articles": [
+    {
+     "id": "n30-ciuslea-drone-1",
+     "source": "kyivpost.com",
+     "publishedAt": "2026-08-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Drone Crosses Into Moldovan, Romanian Airspace Amid Russian Attack on Ukraine",
+     "excerpt": "",
+     "url": "https://www.kyivpost.com/post/82985"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "progress-sinking",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "sinking of 28 August",
+   "startDate": "2026-08-28",
+   "articles": [
+    {
+     "id": "n30-progress-sinking-1",
+     "source": "marinetraffic.com",
+     "publishedAt": "2026-08-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Cargo Vessel Sinks in Black Sea Off Romania After Onboard Fire",
+     "excerpt": "",
+     "url": "https://www.marinetraffic.com/en/maritime-news/undefined/maritime-security/2026/13202/cargo-vessel-sinks-in-black-sea-off-romania-after-onboard-fi"
+    },
+    {
+     "id": "n30-progress-sinking-2",
+     "source": "prm.ua",
+     "publishedAt": "2026-08-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Merchant ship catches fire near Romania",
+     "excerpt": "",
+     "url": "https://prm.ua/en/a-ship-caught-fire-in-the-black-sea-near-romania-the-country-s-president-launched-a-strike/"
+    },
+    {
+     "id": "n30-progress-sinking-3",
+     "source": "ua.news",
+     "publishedAt": "2026-08-28T15:10:22Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "A merchant ship caught fire and sank near Romania; a drone attack is suspected",
+     "excerpt": "On the evening of August 27, a cargo vessel burned and then sank off Romania's Black Sea coast. Romania's president said it may have been hit in an attack.",
+     "url": "https://ua.news/en/world/bilia-rumuniyi-zagorilosia-ta-zatonulo-torgovelne-sudno-pidozriuiut-ataku-droniv"
+    },
+    {
+     "id": "n30-progress-sinking-4",
+     "source": "marineinsight.com",
+     "publishedAt": "2026-08-29T12:33:01Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Cargo Ship With 12 Crew Sinks In Black Sea Off Romania Following Suspected Drone Attack",
+     "excerpt": "The cargo ship Progress IV burned and sank off Romania on Thursday evening, probably after a drone strike, though Romania's president says the cause is still under investigation. It was flying the Dominican Republic flag in Romania's exclusive economic zone, carrying sugar to Turkey.",
+     "url": "https://www.marineinsight.com/cargo-ship-with-12-crew-sinks-in-black-sea-off-romania-following-suspected-drone-attack/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "moldova-drone-sep08",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 8 September",
+   "startDate": "2026-09-08",
+   "articles": [
+    {
+     "id": "n30-moldova-drone-sep08-1",
+     "source": "agerpres.ro",
+     "publishedAt": "2026-09-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Flights at Iasi International Airport suspended after RO-ALERT incoming drone warning",
+     "excerpt": "",
+     "url": "https://agerpres.ro/english/2026/09/08/flights-at-iasi-international-airport-suspended-after-ro-alert-incoming-drone-warning--1591767"
+    },
+    {
+     "id": "n30-moldova-drone-sep08-2",
+     "source": "informat.ro",
+     "publishedAt": "2026-09-08T17:35:42Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "The Shahed drone that flew over Romania crashed in the Republic of Moldova. Four fires broke out after the impact",
+     "excerpt": "A Shahed-type attack drone that crossed Moldova on Tuesday and briefly entered Romanian airspace flew back into Moldova and crashed in a sunflower field near Mihăilenii Vechi, Rîșcani District, where four fires then broke out.",
+     "url": "https://informat.ro/en/current-affairs/the-shahed-drone-that-entered-romania-crashed-in-moldova-137980"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "solca-drone",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "incident of 24 September",
+   "startDate": "2026-09-24",
+   "articles": [
+    {
+     "id": "n30-solca-drone-1",
+     "source": "en.apa.az",
+     "publishedAt": "2026-09-24T07:18:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Drone entering Romania from Ukrainian territory crashes",
+     "excerpt": "A drone that had entered Romanian airspace from Ukraine came down on the morning of September 24 near Solca in Suceava County. Digi24 reported no injuries or property damage.",
+     "url": "https://en.apa.az/europe/drone-entering-romania-from-ukrainian-territory-crashes-525948"
+    },
+    {
+     "id": "n30-solca-drone-2",
+     "source": "news.liga.net",
+     "publishedAt": "2026-09-24T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Explosions were heard in Moldova. The Ministry of Defense reported four drones over the country",
+     "excerpt": "",
+     "url": "https://news.liga.net/en/war/news/explosions-were-heard-in-moldova-the-ministry-of-defense-reported-four-drones-over-the-country"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "sulina-ships-oct15",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "ships hit on 15 October",
+   "startDate": "2026-10-15",
+   "articles": [
+    {
+     "id": "n30-sulina-ships-oct15-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-15T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Seven sailors missing after drones hit two ships near Romania",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/two-ships-ablaze-romanian-black-sea-waters-8-sailors-missing-2026-10-15/"
+    },
+    {
+     "id": "n30-sulina-ships-oct15-2",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romania resumes search for seven missing sailors from drone-hit ship",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/romania-resumes-search-seven-missing-sailors-drone-hit-ship-2026-10-16/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "nato-meeting-oct15",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "NATO meeting called, 15 October",
+   "startDate": "2026-10-15",
+   "articles": [
+    {
+     "id": "n30-nato-meeting-oct15-1",
+     "source": "politico.eu",
+     "publishedAt": "2026-10-15T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "NATO allies to meet over Black Sea drone attacks on shipping",
+     "excerpt": "",
+     "url": "https://www.politico.eu/article/nato-black-sea-drone-attack-ship-meet/"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "khoryv-sinking",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "sinking of 23 October",
+   "startDate": "2026-10-23",
+   "articles": [
+    {
+     "id": "n30-khoryv-sinking-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-10-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Romania blames Russia for drone that sinks cargo ship; 1 killed, 3 missing",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/romania-blames-russia-drone-that-sinks-cargo-ship-1-killed-3-missing-2026-10-23/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "sulina-ships-nov13",
+   "family": "romania-drones",
+   "tags": [
+    "romania-drones"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_drone_incidents_in_Romania",
+   "labelScope": "ships hit on 13 and 14 November",
+   "startDate": "2026-11-13",
+   "articles": [
+    {
+     "id": "n30-sulina-ships-nov13-1",
+     "source": "seatrade-maritime.com",
+     "publishedAt": "2026-11-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Black Sea drone strikes hit four ships near Romanian coast",
+     "excerpt": "",
+     "url": "https://www.seatrade-maritime.com/security/black-sea-drone-strikes-hit-four-ships-near-romanian-coast"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "fridges-france",
+   "family": "fridge-attacks",
+   "tags": [
+    "fridge-attacks"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_infrastructure_disruption",
+   "labelScope": "attack of 11 October",
+   "startDate": "2026-10-11",
+   "articles": [
+    {
+     "id": "n30-fridges-france-1",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-10-13T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "A disastrous day for French supermarkets after massive cyberattack targets refrigeration systems",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/economy/article/2026/10/13/a-disastrous-day-for-french-supermarkets-after-massive-cyberattack-targets-refrigeration-systems_6758535_19.html"
+    },
+    {
+     "id": "n30-fridges-france-2",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-10-13T13:08:46Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "French fridge fright: Why supermarkets have become target for hackers",
+     "excerpt": "Hundreds of French grocery stores suffered unprecedented cyberattacks that spoiled large amounts of food and raised concerns about how vulnerable food systems are to advanced technology. The attacks hit internet-connected fridges and freezers made by a Danish company, pushing temperatures as high as 50°C at more than 500 shops nationwide.",
+     "url": "https://www.aljazeera.com/economy/2026/10/13/french-fridge-fright-why-supermarkets-have-become-target-for-hackers"
+    },
+    {
+     "id": "n30-fridges-france-3",
+     "source": "france24.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'Unprecedented' cyberattack targets refrigeration units at hundreds of French supermarkets",
+     "excerpt": "",
+     "url": "https://www.france24.com/en/france/20261012-french-supermarket-chains-say-cyberattack-shut-down-refrigerators"
+    },
+    {
+     "id": "n30-fridges-france-4",
+     "source": "bbc.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Fridges in French supermarkets hit by cyber attack",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/crq5nzxv9q4y"
+    },
+    {
+     "id": "n30-fridges-france-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hackers force French supermarket fridges to heat up to 50C in 'unprecedented' cyber-attack",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/oct/12/cyber-attack-defrosts-refrigerators-france-supermarket-chains-intermarche-cooperative-u"
+    },
+    {
+     "id": "n30-fridges-france-6",
+     "source": "afp.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "French supermarkets suffer refrigerator shutdown after 'unprecedented' cyberattack",
+     "excerpt": "",
+     "url": "https://www.afp.com/en/french-supermarkets-suffer-refrigerator-shutdown-after-unprecedented-cyberattack"
+    },
+    {
+     "id": "n30-fridges-france-7",
+     "source": "gadgetreview.com",
+     "publishedAt": "2026-10-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Cyberattack Hits French Supermarket Fridges, Spoiling Stock",
+     "excerpt": "",
+     "url": "https://www.gadgetreview.com/cyberattack-hits-french-supermarket-fridges-spoiling-stock"
+    },
+    {
+     "id": "n30-fridges-france-8",
+     "source": "martincid.com",
+     "publishedAt": "2026-10-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "After France's 50°C fridge hack, 4,500 Danfoss controllers are still online",
+     "excerpt": "",
+     "url": "https://www.martincid.com/technology-sv/french-supermarket-fridge-hack-danfoss-controllers-online/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "fridges-europe",
+   "family": "fridge-attacks",
+   "tags": [
+    "fridge-attacks"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_infrastructure_disruption",
+   "labelScope": "attack of 2 November",
+   "startDate": "2026-11-02",
+   "articles": [
+    {
+     "id": "n30-fridges-europe-1",
+     "source": "euronews.com",
+     "publishedAt": "2026-11-03T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Which countries in Europe have been hit by fridge cyber incidents?",
+     "excerpt": "",
+     "url": "https://www.euronews.com/2026/11/03/which-countries-in-europe-have-been-hit-by-supermarket-fridge-cyber-incidents"
+    },
+    {
+     "id": "n30-fridges-europe-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Supermarket freezers in Belgium, Sweden and Luxembourg hit by suspected cyber-attack",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cq1kd1nee80eo"
+    },
+    {
+     "id": "n30-fridges-europe-3",
+     "source": "irishtimes.com",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "SuperValu says issues after cyberattack on its fridge systems 'fully resolved'",
+     "excerpt": "",
+     "url": "https://www.irishtimes.com/technology/data-security/2026/11/02/supervalu-removes-frozen-and-chilled-food-from-13-stores-after-cyber-attack-on-fridges/"
+    },
+    {
+     "id": "n30-fridges-europe-4",
+     "source": "irishexaminer.com",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "SuperValu cyberattack: Gardaí investigate supermarket hacking across nine EU countries",
+     "excerpt": "",
+     "url": "https://www.irishexaminer.com/news/arid-41932833.html"
+    },
+    {
+     "id": "n30-fridges-europe-5",
+     "source": "luxtimes.lu",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Refrigeration systems at Delhaize stores hit by cyberattack",
+     "excerpt": "",
+     "url": "https://www.luxtimes.lu/luxembourg/refrigeration-systems-at-delhaize-stores-hit-by-cyberattack/163958903.html"
+    },
+    {
+     "id": "n30-fridges-europe-6",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Who is hacking Europe's supermarket fridges and freezers, and why?",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/technology/2026/nov/02/europe-supermarket-fridges-freezers-who-hacking-why"
+    },
+    {
+     "id": "n30-fridges-europe-7",
+     "source": "swedenherald.com",
+     "publishedAt": "2026-11-02T08:13:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Cyberattack disrupts refrigerators at ICA and Coop stores across Europe",
+     "excerpt": "Several Swedish ICA and Coop stores have suffered refrigerator and freezer failures. Similar problems are being reported in other European countries.",
+     "url": "https://swedenherald.com/article/several-ica-stores-affected-by-overnight-refrigeration-and-freezer-problems"
+    },
+    {
+     "id": "n30-fridges-europe-8",
+     "source": "nbcnews.com",
+     "publishedAt": "2026-11-02T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Supermarkets across Europe hit by new fridge cyberattacks",
+     "excerpt": "",
+     "url": "https://www.nbcnews.com/world/europe/european-supermarkets-hit-new-fridge-cyberattack-rcna606972"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "fridges-blood-banks",
+   "family": "fridge-attacks",
+   "tags": [
+    "fridge-attacks"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_infrastructure_disruption",
+   "labelScope": "blood bank attack reported 4 November",
+   "startDate": "2026-11-04",
+   "articles": [
+    {
+     "id": "n30-fridges-blood-banks-1",
+     "source": "lemonde.fr",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New cyberattack targets French blood banks",
+     "excerpt": "",
+     "url": "https://www.lemonde.fr/en/france/article/2026/11/04/new-cyberattack-targets-french-blood-banks_6771517_7.html"
+    },
+    {
+     "id": "n30-fridges-blood-banks-2",
+     "source": "politico.eu",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Fridge hacks also hit French blood banks",
+     "excerpt": "",
+     "url": "https://www.politico.eu/article/fridge-hacks-hit-french-blood-banks/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "kettering-arrest",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "arrest of 14 October",
+   "startDate": "2026-10-14",
+   "articles": [
+    {
+     "id": "n30-kettering-arrest-1",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-10-14T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Arrest after bomb hoax puts school into lockdown",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/cwr5y8nqjelpo"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "hoax-uk-schools",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "emails to schools reported 19 October",
+   "startDate": "2026-10-19",
+   "articles": [
+    {
+     "id": "n30-hoax-uk-schools-1",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-10-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "School attendance drops across Scotland after bomb hoax",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/c6z7xrgvzr0jo"
+    },
+    {
+     "id": "n30-hoax-uk-schools-2",
+     "source": "bbc.co.uk",
+     "publishedAt": "2026-10-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "More than 300 calls to police after hoax bomb threats at schools",
+     "excerpt": "",
+     "url": "https://www.bbc.co.uk/news/articles/ckwy4549y0eqo"
+    },
+    {
+     "id": "n30-hoax-uk-schools-3",
+     "source": "itv.com",
+     "publishedAt": "2026-10-20T09:36:05Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Schools across Scotland targeted with 'bomb threats' as Scottish Borders pupils set to return",
+     "excerpt": "Several Scottish schools were evacuated over bomb threats, prompting a police investigation that Police Scotland is treating as a hoax.",
+     "url": "https://www.itv.com/news/border/2026-10-20/schools-across-scotland-targeted-with-bomb-threats-as-pupils-set-to-return"
+    },
+    {
+     "id": "n30-hoax-uk-schools-4",
+     "source": "telegraph.co.uk",
+     "publishedAt": "2026-10-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Islamist bomb threat 'from outside UK' closes schools",
+     "excerpt": "",
+     "url": "https://www.telegraph.co.uk/news/2026/10/19/islamist-bomb-threats-schools-northern-ireland-scotland/"
+    },
+    {
+     "id": "n30-hoax-uk-schools-5",
+     "source": "news.sky.com",
+     "publishedAt": "2026-10-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Police investigating threatening 'hoax' emails sent to schools from outside the UK",
+     "excerpt": "",
+     "url": "https://news.sky.com/story/police-investigate-non-viable-bomb-threats-sent-to-schools-in-northern-ireland-13600902"
+    },
+    {
+     "id": "n30-hoax-uk-schools-6",
+     "source": "thetimes.com",
+     "publishedAt": "2026-10-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Police investigate bomb hoax email sent to hundreds of schools",
+     "excerpt": "",
+     "url": "https://www.thetimes.com/uk/scotland/article/police-investigate-bomb-hoax-sent-to-hundreds-of-schools-mzkxh263l"
+    },
+    {
+     "id": "n30-hoax-uk-schools-7",
+     "source": "independent.co.uk",
+     "publishedAt": "2026-10-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bomb threat email sent to 300 schools 'originated outside the UK', say police",
+     "excerpt": "",
+     "url": "https://www.independent.co.uk/news/uk/home-news/schools-northern-ireland-bomb-threat-police-news-b3069173.html"
+    },
+    {
+     "id": "n30-hoax-uk-schools-8",
+     "source": "scottishnews.com",
+     "publishedAt": "2026-10-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Police hunt source of mass school bomb hoax after hundreds of threats across Scotland",
+     "excerpt": "Police cyber crime specialists are working to find who sent a mass bomb hoax that hit schools across Scotland, prompting over 300 calls to police. Threatening emails reached schools and nurseries on Monday, and some buildings were evacuated as a precaution.",
+     "url": "https://www.scottishnews.com/articles/police-hunt-source-of-mass-school-bomb-hoax-after-hundreds-of-threats-across-scotland"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-flights-nov03",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "flights threatened on 3 November",
+   "startDate": "2026-11-03",
+   "articles": [
+    {
+     "id": "n30-hoax-flights-nov03-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-03T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bomb threats cause flight disruptions across Europe",
+     "excerpt": "",
+     "url": "https://www.reuters.com/business/aerospace-defense/europe-wide-bomb-threats-disrupt-air-travel-2026-11-03/"
+    },
+    {
+     "id": "n30-hoax-flights-nov03-2",
+     "source": "rte.ie",
+     "publishedAt": "2026-11-04T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Two Ryanair flights from Dublin searched after bomb hoax",
+     "excerpt": "",
+     "url": "https://www.rte.ie/news/europe/2026/1103/1597826-bomb-threats-flights/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-flights-nov05",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "flights threatened on 5 and 6 November",
+   "startDate": "2026-11-05",
+   "articles": [
+    {
+     "id": "n30-hoax-flights-nov05-1",
+     "source": "internazionale.it",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "New wave of bomb hoaxes hits dozens of flights across Europe",
+     "excerpt": "",
+     "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/06/bomb-alert-diverts-airbus-a320-plane-flying-from-dublin-to-rome-french-pm-says"
+    },
+    {
+     "id": "n30-hoax-flights-nov05-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-05T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hoax bomb threats target European airlines and airports for second time in a week",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cmpqg08nz3pqo"
+    },
+    {
+     "id": "n30-hoax-flights-nov05-3",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Further bomb threats disrupt at least another 18 flights across Europe",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/world/2026/nov/06/further-bomb-threats-disrupt-flights-across-europe"
+    },
+    {
+     "id": "n30-hoax-flights-nov05-4",
+     "source": "rte.ie",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Aer Lingus plane among 27 flights hit by bomb hoaxes",
+     "excerpt": "",
+     "url": "https://www.rte.ie/news/europe/2026/1105/1598073-europe-flight-threats/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-newsrooms",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "newsrooms threatened on 6 November",
+   "startDate": "2026-11-06",
+   "articles": [
+    {
+     "id": "n30-hoax-newsrooms-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Newsroom bomb threats follow escalating European flight hoaxes",
+     "excerpt": "",
+     "url": "https://www.reuters.com/business/aerospace-defense/danish-police-investigate-renewed-threats-copenhagen-airport-2026-11-06/"
+    },
+    {
+     "id": "n30-hoax-newsrooms-2",
+     "source": "irishtimes.com",
+     "publishedAt": "2026-11-06T10:41:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Bomb threats at RTÉ, Irish Independent and Newstalk linked to pattern of 'hybrid attacks'",
+     "excerpt": "Several Irish media outlets emptied their Dublin offices on Friday after receiving bomb threats, amid a wave of hoax bomb warnings aimed at European airlines and about a week before Dublin hosts a European Political Community meeting.",
+     "url": "https://www.irishtimes.com/ireland/2026/11/06/staff-at-irish-media-outlets-evacuated-due-to-security-alert/"
+    },
+    {
+     "id": "n30-hoax-newsrooms-3",
+     "source": "euronews.com",
+     "publishedAt": "2026-11-06T10:41:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Irish media outlets evacuate staff in Dublin following bomb threats",
+     "excerpt": "Several Irish media outlets emptied their Dublin offices on Friday after receiving bomb threats, amid a wave of hoax bomb warnings aimed at European airlines and about a week before Dublin hosts a European Political Community meeting.",
+     "url": "https://www.euronews.com/2026/11/06/irish-media-outlets-evacuate-staff-in-dublin-following-bomb-threats"
+    },
+    {
+     "id": "n30-hoax-newsrooms-4",
+     "source": "abc.net.au",
+     "publishedAt": "2026-11-06T14:58:42Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Bomb threats spread to European newsrooms after wave of passenger jet scares",
+     "excerpt": "Several European media outlets have reported bomb threats, following a string of threats that forced airlines to ground or escort passenger planes across the continent.",
+     "url": "https://www.abc.net.au/news/2026-11-07/brk-bomb-threats-planes-europe/107358382"
+    },
+    {
+     "id": "n30-hoax-newsrooms-5",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bomb threats warning 'the clock is ticking' disrupt TV channels across Europe",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/bomb-threats-warning-the-clock-is-ticking-disrupt-tv-channels-across-europe-2026-11-06/"
+    },
+    {
+     "id": "n30-hoax-newsrooms-6",
+     "source": "rte.ie",
+     "publishedAt": "2026-11-06T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Govt 'will go after' those behind media outlet threats",
+     "excerpt": "",
+     "url": "https://www.rte.ie/news/ireland/2026/1106/1598266-rte-threat-politics/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-eu-meeting",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "EU aviation security meeting",
+   "startDate": "2026-11-10",
+   "articles": [
+    {
+     "id": "n30-hoax-eu-meeting-1",
+     "source": "2eu.brussels",
+     "publishedAt": "2026-11-10T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Commission to convene European aviation security experts on 11 November after wave of bomb threats",
+     "excerpt": "",
+     "url": "https://2eu.brussels/en/news/commission-to-convene-european-aviation-security-experts-on-11-november-after-wave-of-bomb-threats"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "hoax-schools-nov11",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "emails to schools on 11 November",
+   "startDate": "2026-11-11",
+   "articles": [
+    {
+     "id": "n30-hoax-schools-nov11-1",
+     "source": "reuters.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hoax bomb alerts sent to schools in Italy, UK and Ireland in latest disruption",
+     "excerpt": "",
+     "url": "https://www.reuters.com/world/least-300-italian-schools-evacuated-after-email-bomb-alerts-2026-11-11/"
+    },
+    {
+     "id": "n30-hoax-schools-nov11-2",
+     "source": "irishtimes.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Gardaí say widespread bomb threats to schools 'not credible'",
+     "excerpt": "",
+     "url": "https://www.irishtimes.com/crime-law/2026/11/11/gardai-investigating-series-of-bomb-threats-to-schools/"
+    },
+    {
+     "id": "n30-hoax-schools-nov11-3",
+     "source": "rte.ie",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "'No need to evacuate', says Minister after threats sent to schools",
+     "excerpt": "",
+     "url": "https://www.rte.ie/news/2026/1111/1598829-email-investigation/"
+    },
+    {
+     "id": "n30-hoax-schools-nov11-4",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Schools in Italy, U.K. and Ireland get hoax bomb threats amid concern over hybrid warfare targeting Europe",
+     "excerpt": "Thousands of European schools received apparently fake bomb threats on Wednesday, triggering mass evacuations in Italy. At least 6,300 Italian schools were targeted, along with hundreds in Ireland and the U.K.",
+     "url": "https://www.cbsnews.com/news/bomb-threat-schools-europe-italy-uk-ireland-hoaxes-hybrid-warfare-iran-russia/"
+    },
+    {
+     "id": "n30-hoax-schools-nov11-5",
+     "source": "theguardian.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hoax bomb threats made to schools in Scotland, Northern Ireland and Italy",
+     "excerpt": "",
+     "url": "https://www.theguardian.com/education/2026/nov/11/bomb-threats-hoax-schools-scotland-northern-ireland"
+    },
+    {
+     "id": "n30-hoax-schools-nov11-6",
+     "source": "apnews.com",
+     "publishedAt": "2026-11-11T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Italy's Meloni says cyberthreats are intended to spread fear after schools hit by bomb threat",
+     "excerpt": "",
+     "url": "https://apnews.com/article/italy-bomb-threats-schools-meloni-evacuation-0f312fda4ee2e9cdcebd0d6e1a40d9e8"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-schools-nov12",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "emails to Italian schools on 12 November",
+   "startDate": "2026-11-12",
+   "articles": [
+    {
+     "id": "n30-hoax-schools-nov12-1",
+     "source": "ansa.it",
+     "publishedAt": "2026-11-12T12:57:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Some 1,800 schools get new bomb threats, govt says don't evacuate",
+     "excerpt": "About 1,800 Italian schools got a fresh batch of bomb-threat emails on Thursday, and Meloni's government told them not to evacuate right away. Some schools evacuated anyway, while others carried out checks with pupils kept in class.",
+     "url": "https://www.ansa.it/english/news/general_news/2026/11/12/some-1800-schools-get-new-bomb-threats-govt-says-dont_c74591d3-ad9d-4d54-939d-a39428bb3b34.html"
+    },
+    {
+     "id": "n30-hoax-schools-nov12-2",
+     "source": "bbc.com",
+     "publishedAt": "2026-11-12T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Suspected bomb hoax threats force fresh evacuations of Italian schools",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cr894w453e90o"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "hoax-schools-nov16",
+   "family": "bomb-hoaxes",
+   "tags": [
+    "bomb-hoaxes"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_European_bomb_threat_wave",
+   "labelScope": "threats to Italian schools on 16 November",
+   "startDate": "2026-11-16",
+   "articles": [
+    {
+     "id": "n30-hoax-schools-nov16-1",
+     "source": "euronews.com",
+     "publishedAt": "2026-11-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Italian schools hit by new wave of bomb and poison threats",
+     "excerpt": "",
+     "url": "https://www.euronews.com/2026/11/16/italian-schools-hit-by-new-wave-of-bomb-and-poison-threats"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "kabul-strike",
+   "family": "kabul-strike",
+   "tags": [
+    "kabul-strike"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kabul_hospital_airstrike",
+   "labelScope": "whole article",
+   "startDate": "2026-03-16",
+   "articles": [
+    {
+     "id": "n30-kabul-strike-1",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-03-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Families search for loved ones after deadly Pakistan strike on Kabul rehab",
+     "excerpt": "Relatives are gathering outside a Kabul addiction treatment centre to search for missing family after a Pakistani air raid Monday night, which Taliban authorities say killed 408 people.",
+     "url": "https://www.aljazeera.com/news/2026/3/17/families-search-for-loved-ones-after-deadly-pakistan-strikes-on-kabul-rehab"
+    },
+    {
+     "id": "n30-kabul-strike-2",
+     "source": "yahoo.com",
+     "publishedAt": "2026-03-16T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Hundreds feared dead after Pakistani airstrike hits Kabul hospital",
+     "excerpt": "",
+     "url": "https://www.yahoo.com/news/articles/hundreds-feared-dead-pakistani-airstrike-235929326.html"
+    },
+    {
+     "id": "n30-kabul-strike-3",
+     "source": "bbc.com",
+     "publishedAt": "2026-03-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistan air strike kills at least 100 at Kabul drug rehab centre",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/c4g8n7e0l40o"
+    },
+    {
+     "id": "n30-kabul-strike-4",
+     "source": "tolonews.com",
+     "publishedAt": "2026-03-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Dozens of Bodies Still Trapped Under Debris at Kabul Hospital",
+     "excerpt": "Officials at a Kabul drug rehabilitation hospital told TOLOnews that over 50 bodies may still be under debris after a Pakistani airstrike the previous night, as rescue work continues. Preliminary figures put civilian deaths near 400 and injuries above 250, all among patients being treated there.",
+     "url": "https://tolonews.com/afghanistan-198396"
+    },
+    {
+     "id": "n30-kabul-strike-5",
+     "source": "eeditionnytimes.pressreader.com",
+     "publishedAt": "2026-03-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistani Airstrike in Heart of Kabul Leaves Dozens Dead",
+     "excerpt": "",
+     "url": "https://eeditionnytimes.pressreader.com/the-new-york-times/20260318"
+    },
+    {
+     "id": "n30-kabul-strike-6",
+     "source": "aljazeera.com",
+     "publishedAt": "2026-03-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "UN revises Kabul rehab strike toll as Pakistan denies targeting civilians",
+     "excerpt": "",
+     "url": "https://www.aljazeera.com/news/2026/3/18/un-revises-kabul-rehab-strike-toll-as-pakistan-denies-targeting-civilians"
+    },
+    {
+     "id": "n30-kabul-strike-7",
+     "source": "financialexpress.com",
+     "publishedAt": "2026-03-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistan airstrike on Afghanistan: 400 killed in Kabul hospital, Islamabad denies",
+     "excerpt": "",
+     "url": "https://www.financialexpress.com/world-news/pakistan-airstrike-on-afghanistan-400-killed-in-kabul-hospital-islamabad-denies-heres-everything-we-know/4174939/"
+    },
+    {
+     "id": "n30-kabul-strike-8",
+     "source": "apnews.com",
+     "publishedAt": "2026-03-17T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Afghanistan says 400 people killed in Pakistan strike on Kabul hospital",
+     "excerpt": "",
+     "url": "https://apnews.com/article/afghanistan-pakistan-border-clashes-children-killed-taliban-44c7bb28cdf68615b413a81eb4e4fe36"
+    }
+   ]
+  },
+  {
+   "key": "eid-pause",
+   "family": "kabul-strike",
+   "tags": [
+    "kabul-strike"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Kabul_hospital_airstrike",
+   "labelScope": "pause in strikes announced, 18 March",
+   "startDate": "2026-03-18",
+   "articles": [
+    {
+     "id": "n30-eid-pause-1",
+     "source": "nytimes.com",
+     "publishedAt": "2026-03-18T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Pakistan Pauses Afghanistan Airstrikes for Eid",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/03/18/world/asia/pakistan-afghanistan-war-drug-rehabilitation-strikes.html"
+    },
+    {
+     "id": "n30-eid-pause-2",
+     "source": "dawn.com",
+     "publishedAt": "2026-03-18T14:17:14Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Pakistan announces 'temporary pause' in Operation Ghazab lil-Haq against Afghan Taliban",
+     "excerpt": "On Wednesday, Information Minister Ataullah Tarar announced a temporary halt to Operation Ghazab lil-Haq against the Afghan Taliban, citing Eid and requests from friendly Islamic countries, in a post on X.",
+     "url": "https://www.dawn.com/news/1983439"
+    },
+    {
+     "id": "n30-eid-pause-3",
+     "source": "npr.org",
+     "publishedAt": "2026-03-19T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "As Pakistan and Afghanistan declare truce, civilians in Kabul count the cost of war",
+     "excerpt": "",
+     "url": "https://www.npr.org/2026/03/19/g-s1-114417/as-pakistan-and-afghanistan-declare-truce-civilians-in-kabul-count-the-cost-of-war"
+    }
+   ],
+   "followUp": true
+  },
+  {
+   "key": "mindanao-quake",
+   "family": "mindanao-quake",
+   "tags": [
+    "mindanao-quake"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Mindanao_earthquake",
+   "labelScope": "whole article",
+   "startDate": "2026-06-08",
+   "articles": [
+    {
+     "id": "n30-mindanao-quake-1",
+     "source": "newsinfo.inquirer.net",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Phivolcs: Tsunami warning out after offshore M7 earthquake in Sarangani",
+     "excerpt": "",
+     "url": "https://newsinfo.inquirer.net/2242163/phivolcs-tsunami-warning-out-after-offshore-m7-earthquake-in-sarangani"
+    },
+    {
+     "id": "n30-mindanao-quake-2",
+     "source": "newsinfo.inquirer.net",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Magnitude 7.8 quake rocks Mindanao, topples buildings, disrupts classes",
+     "excerpt": "",
+     "url": "https://newsinfo.inquirer.net/2242307/magnitude-7-8-quake-rocks-mindanao-topples-buildings-disrupts-classes"
+    },
+    {
+     "id": "n30-mindanao-quake-3",
+     "source": "rappler.com",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What triggered the powerful magnitude 7.8 earthquake in Mindanao?",
+     "excerpt": "",
+     "url": "https://www.rappler.com/science/earth-space/what-triggered-mindanao-earthquake-june-8-2026/"
+    },
+    {
+     "id": "n30-mindanao-quake-4",
+     "source": "en.tempo.co",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "How Did the M7.7 Philippines Earthquake Affect Indonesia?",
+     "excerpt": "",
+     "url": "https://en.tempo.co/read/2107459/how-did-the-m7-7-philippines-earthquake-affect-indonesia"
+    },
+    {
+     "id": "n30-mindanao-quake-5",
+     "source": "malaymail.com",
+     "publishedAt": "2026-06-08T00:18:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Powerful 8.2-magnitude quake off Mindanao rattles southern Philippines, tremors felt in Sabah",
+     "excerpt": "A strong earthquake hit near Mindanao in the southern Philippines on the morning of June 8, with tremors felt in parts of Sabah. MetMalaysia reported it at 7.37am with a magnitude of 7.9 and a depth of 50km.",
+     "url": "https://www.malaymail.com/news/malaysia/2026/06/08/powerful-82-magnitude-quake-off-mindanao-rattles-southern-philippines-tremors-felt-in-sabah/222885"
+    },
+    {
+     "id": "n30-mindanao-quake-6",
+     "source": "nst.com.my",
+     "publishedAt": "2026-06-09T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Mindanao quake felt in Sabah, MetMalaysia monitoring situation",
+     "excerpt": "",
+     "url": "https://www.nst.com.my/amp/news/nation/2026/06/1457820/mindanao-quake-felt-sabah-metmalaysia-monitoring-situation-watch"
+    },
+    {
+     "id": "n30-mindanao-quake-7",
+     "source": "gmanetwork.com",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Tsunami waves hit some Mindanao areas after magnitude 7.8 earthquake",
+     "excerpt": "",
+     "url": "https://www.gmanetwork.com/news/topstories/regions/990608/tsunami-waves-hit-some-mindanao-areas-after-magnitude-7-8-earthquake/story/"
+    },
+    {
+     "id": "n30-mindanao-quake-8",
+     "source": "apnews.com",
+     "publishedAt": "2026-06-08T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "A 7.8 magnitude quake in the Philippines kills at least 32, collapses buildings and sparks tsunami",
+     "excerpt": "",
+     "url": "https://apnews.com/article/philippines-earthquake-mindanao-6e489739402863eaf40cbfd30a1b1cc7"
+    }
+   ]
+  },
+  {
+   "key": "nepal-floods",
+   "family": "nepal-floods",
+   "tags": [
+    "nepal-floods"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/2026_Nepal%E2%80%93Tibet_floods",
+   "labelScope": "whole article",
+   "startDate": "2026-08-26",
+   "articles": [
+    {
+     "id": "n30-nepal-floods-1",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-29T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Nepal-China flood survivors reach safe areas as families await news of nearly 3,000 missing",
+     "excerpt": "",
+     "url": "https://apnews.com/article/nepal-china-flood-rescue-fde34c839b648f93f6aa011f044deb00"
+    },
+    {
+     "id": "n30-nepal-floods-2",
+     "source": "kathmandupost.com",
+     "publishedAt": "2026-08-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Bhotekoshi flood: What happened in Himalayas and what comes next?",
+     "excerpt": "",
+     "url": "https://kathmandupost.com/national/2026/08/27/bhotekoshi-flood-what-happened-in-nepal-s-himalayas-and-what-comes-next"
+    },
+    {
+     "id": "n30-nepal-floods-3",
+     "source": "english.onlinekhabar.com",
+     "publishedAt": "2026-08-29T13:50:10Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Why is the govt temporarily burying unidentified bodies recovered from Rasuwa floods?",
+     "excerpt": "Floods on Rasuwa's Bhotekoshi River have killed over 600 people, most recovered bodies are still unidentified, and authorities now lack space to store them as recovery continues across several districts.",
+     "url": "https://english.onlinekhabar.com/govt-temporary-burying-bodies.html"
+    },
+    {
+     "id": "n30-nepal-floods-4",
+     "source": "kathmandupost.com",
+     "publishedAt": "2026-08-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Government orders free treatment, emergency aid for Rasuwa flood victims",
+     "excerpt": "Free medical care for people injured in the Rasuwa flood has been ordered, to be provided through the health ministry, the army, and government hospitals.",
+     "url": "https://kathmandupost.com/national/2026/08/26/government-orders-free-treatment-emergency-aid-for-rasuwa-flood-victims"
+    },
+    {
+     "id": "n30-nepal-floods-5",
+     "source": "bbc.com",
+     "publishedAt": "2026-08-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Two teenagers, 13 and 14, among 33 UK nationals missing in Nepal floods",
+     "excerpt": "",
+     "url": "https://www.bbc.com/news/articles/cnvlde5075no"
+    },
+    {
+     "id": "n30-nepal-floods-6",
+     "source": "apnews.com",
+     "publishedAt": "2026-08-28T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "What to know about the Mount Kailash pilgrimage site after floods in Nepal and Tibet",
+     "excerpt": "",
+     "url": "https://apnews.com/article/mount-kailash-sacred-pilgrims-nepal-tibet-floods-259253eafa9dd331ec71033296da7c36"
+    },
+    {
+     "id": "n30-nepal-floods-7",
+     "source": "nytimes.com",
+     "publishedAt": "2026-08-27T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "Climate Change Raises Risk of Disasters Like Nepal Floods",
+     "excerpt": "",
+     "url": "https://www.nytimes.com/2026/08/27/climate/nepal-flooding-climate-change.html"
+    }
+   ]
+  },
+  {
+   "key": "starship-12",
+   "family": "starship",
+   "tags": [
+    "starship"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+   "labelScope": "Flight 12",
+   "startDate": "2026-05-22",
+   "articles": [
+    {
+     "id": "n30-starship-12-1",
+     "source": "space.com",
+     "publishedAt": "2026-05-23T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "SpaceX Starship Flight 12: Don't miss these stunning photos from the launch of the most powerful Starship yet",
+     "excerpt": "",
+     "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-12-dont-miss-these-stunning-photos-from-the-launch-of-the-most-powerful-starship-yet"
+    },
+    {
+     "id": "n30-starship-12-2",
+     "source": "spacenews.com",
+     "publishedAt": "2026-05-22T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "SpaceX launches first Starship V3",
+     "excerpt": "",
+     "url": "https://spacenews.com/spacex-launches-first-starship-v3/"
+    }
+   ],
+   "repeated": true
+  },
+  {
+   "key": "starship-13",
+   "family": "starship",
+   "tags": [
+    "starship"
+   ],
+   "labelSource": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+   "labelScope": "Flight 13",
+   "startDate": "2026-07-24",
+   "articles": [
+    {
+     "id": "n30-starship-13-1",
+     "source": "arstechnica.com",
+     "publishedAt": "2026-07-25T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "none",
+     "title": "SpaceX eyes tower catch for next Starship after auspicious end to 13th flight",
+     "excerpt": "",
+     "url": "https://arstechnica.com/space/2026/07/spacex-eyes-tower-catch-for-next-starship-after-auspicious-end-to-13th-flight/"
+    }
+   ],
+   "repeated": true
+  }
+ ],
+ "related": [
+  {
+   "a": "ostroleka-attack",
+   "b": "wyszkow-attack"
+  },
+  {
+   "a": "ostroleka-attack",
+   "b": "warsaw-school-attack"
+  },
+  {
+   "a": "ostroleka-attack",
+   "b": "tusk-plot-arrest"
+  },
+  {
+   "a": "wyszkow-attack",
+   "b": "warsaw-school-attack"
+  },
+  {
+   "a": "wyszkow-attack",
+   "b": "tusk-plot-arrest"
+  },
+  {
+   "a": "warsaw-school-attack",
+   "b": "tusk-plot-arrest"
+  },
+  {
+   "a": "bulgaria-round1",
+   "b": "bulgaria-round2"
+  },
+  {
+   "a": "brazil-round1",
+   "b": "brazil-round2"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-infection"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-serious"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-death"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-memorials"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-procession"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-hospital",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "harald-infection",
+   "b": "harald-serious"
+  },
+  {
+   "a": "harald-infection",
+   "b": "harald-death"
+  },
+  {
+   "a": "harald-infection",
+   "b": "harald-memorials"
+  },
+  {
+   "a": "harald-infection",
+   "b": "harald-procession"
+  },
+  {
+   "a": "harald-infection",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-infection",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "harald-serious",
+   "b": "harald-death"
+  },
+  {
+   "a": "harald-serious",
+   "b": "harald-memorials"
+  },
+  {
+   "a": "harald-serious",
+   "b": "harald-procession"
+  },
+  {
+   "a": "harald-serious",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-serious",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "harald-death",
+   "b": "harald-memorials"
+  },
+  {
+   "a": "harald-death",
+   "b": "harald-procession"
+  },
+  {
+   "a": "harald-death",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-death",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "harald-memorials",
+   "b": "harald-procession"
+  },
+  {
+   "a": "harald-memorials",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-memorials",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "harald-procession",
+   "b": "haakon-oath"
+  },
+  {
+   "a": "harald-procession",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "haakon-oath",
+   "b": "harald-funeral"
+  },
+  {
+   "a": "france-protests-sep29",
+   "b": "france-protests-oct01"
+  },
+  {
+   "a": "france-protests-sep29",
+   "b": "france-protests-oct06"
+  },
+  {
+   "a": "france-protests-sep29",
+   "b": "france-protests-oct13"
+  },
+  {
+   "a": "france-protests-sep29",
+   "b": "italy-protests-oct16"
+  },
+  {
+   "a": "france-protests-sep29",
+   "b": "france-riots-oct17"
+  },
+  {
+   "a": "france-protests-oct01",
+   "b": "france-protests-oct06"
+  },
+  {
+   "a": "france-protests-oct01",
+   "b": "france-protests-oct13"
+  },
+  {
+   "a": "france-protests-oct01",
+   "b": "italy-protests-oct16"
+  },
+  {
+   "a": "france-protests-oct01",
+   "b": "france-riots-oct17"
+  },
+  {
+   "a": "france-protests-oct06",
+   "b": "france-protests-oct13"
+  },
+  {
+   "a": "france-protests-oct06",
+   "b": "italy-protests-oct16"
+  },
+  {
+   "a": "france-protests-oct06",
+   "b": "france-riots-oct17"
+  },
+  {
+   "a": "france-protests-oct13",
+   "b": "italy-protests-oct16"
+  },
+  {
+   "a": "france-protests-oct13",
+   "b": "france-riots-oct17"
+  },
+  {
+   "a": "italy-protests-oct16",
+   "b": "france-riots-oct17"
+  },
+  {
+   "a": "adamuz-collision",
+   "b": "gelida-derailment"
+  },
+  {
+   "a": "adamuz-collision",
+   "b": "spain-rail-strike"
+  },
+  {
+   "a": "gelida-derailment",
+   "b": "spain-rail-strike"
+  },
+  {
+   "a": "romania-ban-bill",
+   "b": "romania-no-confidence"
+  },
+  {
+   "a": "romania-ban-bill",
+   "b": "romania-senate-ban"
+  },
+  {
+   "a": "romania-ban-bill",
+   "b": "romania-nomination"
+  },
+  {
+   "a": "romania-no-confidence",
+   "b": "romania-senate-ban"
+  },
+  {
+   "a": "romania-no-confidence",
+   "b": "romania-nomination"
+  },
+  {
+   "a": "romania-senate-ban",
+   "b": "romania-nomination"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "romania-drone-apr25"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "galati-strike"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "bulk-carrier-jul24"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "romania-expulsion"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "kardam-drone"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "solca-drone"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "romania-drone-apr17",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "galati-strike"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "bulk-carrier-jul24"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "romania-expulsion"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "kardam-drone"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "solca-drone"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "romania-drone-apr25",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "galati-strike",
+   "b": "bulk-carrier-jul24"
+  },
+  {
+   "a": "galati-strike",
+   "b": "romania-expulsion"
+  },
+  {
+   "a": "galati-strike",
+   "b": "kardam-drone"
+  },
+  {
+   "a": "galati-strike",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "galati-strike",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "galati-strike",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "galati-strike",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "galati-strike",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "galati-strike",
+   "b": "solca-drone"
+  },
+  {
+   "a": "galati-strike",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "galati-strike",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "galati-strike",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "galati-strike",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "romania-expulsion"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "kardam-drone"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "solca-drone"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "bulk-carrier-jul24",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "kardam-drone"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "solca-drone"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "romania-expulsion",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "neptun-drones"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "solca-drone"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "kardam-drone",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "naval-drone-aug20"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "solca-drone"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "neptun-drones",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "ciuslea-drone"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "solca-drone"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "naval-drone-aug20",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "progress-sinking"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "solca-drone"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "ciuslea-drone",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "moldova-drone-sep08"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "solca-drone"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "progress-sinking",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "moldova-drone-sep08",
+   "b": "solca-drone"
+  },
+  {
+   "a": "moldova-drone-sep08",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "moldova-drone-sep08",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "moldova-drone-sep08",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "moldova-drone-sep08",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "solca-drone",
+   "b": "sulina-ships-oct15"
+  },
+  {
+   "a": "solca-drone",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "solca-drone",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "solca-drone",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "sulina-ships-oct15",
+   "b": "nato-meeting-oct15"
+  },
+  {
+   "a": "sulina-ships-oct15",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "sulina-ships-oct15",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "nato-meeting-oct15",
+   "b": "khoryv-sinking"
+  },
+  {
+   "a": "nato-meeting-oct15",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "khoryv-sinking",
+   "b": "sulina-ships-nov13"
+  },
+  {
+   "a": "fridges-france",
+   "b": "fridges-europe"
+  },
+  {
+   "a": "fridges-france",
+   "b": "fridges-blood-banks"
+  },
+  {
+   "a": "fridges-europe",
+   "b": "fridges-blood-banks"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-uk-schools"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-flights-nov03"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-flights-nov05"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-newsrooms"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-eu-meeting"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "kettering-arrest",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-flights-nov03"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-flights-nov05"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-newsrooms"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-eu-meeting"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-uk-schools",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-flights-nov05"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-newsrooms"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-eu-meeting"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-flights-nov03",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-flights-nov05",
+   "b": "hoax-newsrooms"
+  },
+  {
+   "a": "hoax-flights-nov05",
+   "b": "hoax-eu-meeting"
+  },
+  {
+   "a": "hoax-flights-nov05",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "hoax-flights-nov05",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-flights-nov05",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-newsrooms",
+   "b": "hoax-eu-meeting"
+  },
+  {
+   "a": "hoax-newsrooms",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "hoax-newsrooms",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-newsrooms",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-eu-meeting",
+   "b": "hoax-schools-nov11"
+  },
+  {
+   "a": "hoax-eu-meeting",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-eu-meeting",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-schools-nov11",
+   "b": "hoax-schools-nov12"
+  },
+  {
+   "a": "hoax-schools-nov11",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "hoax-schools-nov12",
+   "b": "hoax-schools-nov16"
+  },
+  {
+   "a": "kabul-strike",
+   "b": "eid-pause"
+  },
+  {
+   "a": "starship-12",
+   "b": "starship-13"
+  }
+ ]
+}
