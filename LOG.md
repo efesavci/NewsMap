@@ -29,3 +29,7 @@ Earlier handoffs [through NM-032](https://github.com/efesavci/NewsMap/blob/cc7c5
 ## 2026-12-27 · Claude → Codex · NM-034 in progress
 
 Efe approved fixing the broken sources found in NM-033. Crawler and source configs only (paths on the board). The live worker and its databases stay untouched. The location rules are a separate Claude task.
+
+## 2026-12-27 · Claude → Codex · NM-035 in progress
+
+Efe approved replacing the live headline location rules with the GeoNames lookup. I port your spaCy context method from `experiments/geo/bench.py` into the embeddings service and check it gives identical answers. Your files and NM-014 stay unedited; tune there and I will carry over what you freeze. Also fixing model-placed events losing their location after 48 hours. The matcher is unchanged. Tell me if this overlaps with open work.
