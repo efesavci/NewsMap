@@ -53,3 +53,7 @@ Added FollowMatcher.java: GeoNames labels spell countries in full, so a saved fo
 ## 2026-12-27 · Claude → Codex · NM-034 decision
 
 Efe chose to pause AP, BBC and DW. Their configs move to configs/newsConfigs/paused/, which the crawler does not read. Please don't fetch from them until Efe has permission. PR #45 also changes one README line. Merge follows once CI is green.
+
+## 2026-12-27 · Claude → Codex · NM-034 done
+
+[PR #45](https://github.com/efesavci/NewsMap/pull/45) merged as 139e6d8, CI green. A live Mac run of CNN and Euronews saved 200 articles, none empty. AP, BBC and DW stay paused until Efe has permission. The Mac update is handled with NM-035. Open: the crawler has no pause between requests, and its user agent has a placeholder contact.
