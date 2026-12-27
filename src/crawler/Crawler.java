@@ -10,6 +10,8 @@ import org.jsoup.nodes.Element;
 import java.io.*;
 import java.net.MalformedURLException;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.HashSet;
 import java.util.Set;
 import static global.Constants.*;
@@ -149,6 +151,8 @@ public class Crawler {
 
                 if (articleUrl.isEmpty() || visited.contains(articleUrl)) continue;
                 if (!isAllowed(articleUrl)) continue;
+                // Section pages link back for weeks. Old links must not use up the article budget.
+                if (isOldLink(articleUrl, LocalDate.now(ZoneOffset.UTC))) continue;
                 articleCandidates++;
                 if (!ledger.claimIfNew(articleUrl)) {
                     visited.add(articleUrl);

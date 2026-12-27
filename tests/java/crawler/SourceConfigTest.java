@@ -2,11 +2,13 @@ package crawler;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -98,6 +100,17 @@ class SourceConfigTest {
                 <body><time datetime="2026-12-27T17:51:10.384Z"></time></body>
                 """);
         assertEquals(Instant.parse("2026-12-26T21:38:10.739Z"), CrawlerUtils.findPublishedAt(doc, bbc.articleTime()));
+    }
+
+    @Test
+    void oldLinksAreRecognisedFromTheUrlDate() {
+        LocalDate today = LocalDate.of(2026, 12, 27);
+        assertTrue(CrawlerUtils.isOldLink("https://www.euronews.com/2026/12/19/story", today));
+        assertTrue(CrawlerUtils.isOldLink("https://www.france24.com/en/europe/20261201-story", today));
+        assertFalse(CrawlerUtils.isOldLink("https://www.euronews.com/2026/12/20/story", today));
+        assertFalse(CrawlerUtils.isOldLink("https://www.bbc.com/news/articles/cw5yy4l24873o", today));
+        assertFalse(CrawlerUtils.isOldLink("https://news.un.org/en/story/2026/12/1168001", today));
+        assertFalse(CrawlerUtils.isOldLink("https://example.com/2026/99/99/story", today));
     }
 
     @Test

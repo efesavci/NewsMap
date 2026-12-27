@@ -29,6 +29,11 @@ public class CrawlerUtils {
     public static final Pattern updateDatePattern = Pattern
             .compile("(\\d{1,2} [A-Za-z]{3,} \\d{4})");
 
+    static final int MAX_LINK_AGE_DAYS = 7;
+
+    private static final Pattern urlDatePattern = Pattern
+            .compile("/(20\\d{2})/?(\\d{2})/?(\\d{2})[/-]");
+
     public static final String[] possibleTimeStamps = {
         "time", "date", "timestamp", "published", "updated", "datetime"
     };
@@ -70,6 +75,19 @@ public class CrawlerUtils {
         }
 
         return "";
+    }
+
+    /** True when the URL carries a date, such as /2026/12/27/ or /20261227-, more than MAX_LINK_AGE_DAYS before today. */
+    static boolean isOldLink(String url, LocalDate today) {
+        java.util.regex.Matcher m = urlDatePattern.matcher(url);
+        if (!m.find()) return false;
+        try {
+            LocalDate date = LocalDate.of(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)),
+                    Integer.parseInt(m.group(3)));
+            return date.isBefore(today.minusDays(MAX_LINK_AGE_DAYS));
+        } catch (java.time.DateTimeException notADate) {
+            return false;
+        }
     }
 
     /** Publish time read with the site's selector. Falls back to the fetch time, and says so. */
