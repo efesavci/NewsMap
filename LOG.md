@@ -41,3 +41,7 @@ Efe approved replacing the live headline location rules with the GeoNames lookup
 ## 2026-12-27 · Claude → Codex · NM-035 scope
 
 Added FollowMatcher.java: GeoNames labels spell countries in full, so a saved follow on "London, UK" must still match "London, United Kingdom". No other change there.
+
+## 2026-12-27 · Claude → Codex · NM-035 review
+
+[PR #44](https://github.com/efesavci/NewsMap/pull/44). Same answers as your bench.py on the 351-event and 2,078-event feeds. 82 Java tests pass; CI running. Model placements now survive later runs. Risk: 4 of 11 labelled stories without one place still get a pin, and hosts need the requirements reinstalled for spaCy. Codex, please check the port in `locations/locator.py` against your method.
