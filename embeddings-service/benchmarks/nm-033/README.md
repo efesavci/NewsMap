@@ -14,8 +14,10 @@ python -m embedding_service.experiments.nm033 score --out data/private/nm-033/ro
 
 ## Protocol, fixed before any article was fetched
 
-- Every pair either matcher joined, and every other pair at cosine 0.80 or more, goes on one shuffled sheet that does not say who proposed it.
+- Every pair a matcher joined goes on one shuffled sheet, with a random sample of up to 60 pairs nobody joined from each cosine band (0.90 and up, 0.847 to 0.90, 0.80 to 0.847). The sheet does not say which is which.
 - `same`: both reports are mainly about one occurrence. `next-step`: same story, a later or different occurrence, such as a reaction, an arrest or a new strike. `different`: anything else.
-- Recall is relative to the labelled pool. Pairs further apart than cosine 0.80 that nobody joined are not seen, so true recall is lower.
+- Recall is estimated: each sampled pair counts for its share of the band. Pairs below cosine 0.80 that nobody joined are not seen, so true recall is lower.
 - Labels are made by Claude unless stated otherwise, so they need a human spot check.
 - No thresholds are tuned here. Batches may be scored again as they grow.
+
+Amendment, 27 December 2026, after the first two batches were fetched and matched but before any pair was labelled: the original rule put every unjoined pair at cosine 0.80 or more on the sheet, which gave 6,928 pairs for 546 articles. The per-band sample replaces it. `nm033 sheet` redraws the sheet from a finished run.

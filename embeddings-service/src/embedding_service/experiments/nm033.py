@@ -2,13 +2,15 @@
 
   run    Reads one or more crawler batches, embeds them, runs both matchers and writes a private
          folder: vectors, each matcher's events, and a blind labelling sheet of article pairs.
+  sheet  Redraws the labelling sheet from a finished run without embedding again.
   score  Reads the labelled sheet and prints aggregates that are safe to share.
 
 NM-019 is used exactly as frozen in benchmarks/nm-021/frozen.json; nothing is fitted here. The live
 matcher runs twice: on the production vectors (title and full body, passed as --live-h5) and on the
 same title-and-lead vectors NM-019 reads, so a difference can be traced to the matcher or the text.
-The sheet pools every pair either matcher joined plus the closest pairs neither joined, in random
-order without saying which matcher proposed it. Recall is therefore relative to that pool.
+The sheet holds every pair a matcher joined plus a random sample, per cosine band, of the close pairs
+nobody joined, shuffled without saying which is which. Sampled pairs are weighted up when recall is
+estimated, and same-event pairs below the lowest band are not seen at all.
 
 Article text never leaves the output folder. Nothing here is used by the production worker.
 """
@@ -31,7 +33,7 @@ from embedding_service.experiments import aspects, nm013, nm017, nm018, nm019, n
 from embedding_service.experiments.methods import run_persistent
 
 LEAD_CHARS = 300                        # the NM-019 tuning excerpts are one or two sentences
-NEAR_MISS_COSINE = 0.80                 # pairs this close that nobody joined are labelled as well
+BANDS = ((0.90, 60), (0.847, 60), (0.80, 60))   # lowest cosine, sampled pairs nobody joined; 0.847 is NM-019's merge floor
 LABELS = ("same", "next-step", "different")
 NM019, LIVE, LIVE_LEAD = "NM-019", "live", "live matcher, lead text"
 
@@ -112,14 +114,22 @@ def joined(assignment: dict[str, str]) -> set[tuple[str, str]]:
     return {tuple(sorted(p)) for members in groups.values() for p in combinations(members, 2)}
 
 
-def pool(articles: list[dict], cosine: np.ndarray, assignments: dict[str, dict[str, str]]) -> set[tuple[str, str]]:
+def pool(articles: list[dict], cosine: np.ndarray, assignments: dict[str, dict[str, str]],
+         seed: int = 33) -> dict[tuple[str, str], float]:
+    """Pair -> how many pairs it stands for: 1 for joined pairs, band size over sample size otherwise."""
     ids = [a["id"] for a in articles]
-    pairs = set().union(*(joined(a) for a in assignments.values()))
-    close = np.argwhere(np.triu(cosine >= NEAR_MISS_COSINE, 1))
-    return pairs | {tuple(sorted((ids[i], ids[j]))) for i, j in close}
+    weights = {p: 1.0 for p in set().union(*(joined(a) for a in assignments.values()))}
+    rng, high, linked = random.Random(seed), np.inf, set(weights)
+    for low, size in BANDS:
+        found = np.argwhere(np.triu((cosine >= low) & (cosine < high), 1))
+        band = sorted({tuple(sorted((ids[i], ids[j]))) for i, j in found} - linked)
+        chosen = rng.sample(band, min(size, len(band)))
+        weights |= {p: len(band) / len(chosen) for p in chosen}
+        high = low
+    return weights
 
 
-def write_sheet(path: Path, articles: list[dict], pairs: set[tuple[str, str]], seed: int = 33) -> None:
+def write_sheet(path: Path, articles: list[dict], pairs: dict[tuple[str, str], float], seed: int = 33) -> None:
     by_id = {a["id"]: a for a in articles}
     order = sorted(pairs)
     random.Random(seed).shuffle(order)
@@ -131,19 +141,19 @@ def write_sheet(path: Path, articles: list[dict], pairs: set[tuple[str, str]], s
             out.writerow([a, b, "", *cells])
 
 
-def pair_scores(labels: dict[tuple[str, str], str], assignment: dict[str, str]) -> dict:
-    """Precision over the pairs a matcher joined and recall over the labelled pool."""
+def pair_scores(labels: dict[tuple[str, str], str], weights: dict[tuple[str, str], float], assignment: dict[str, str]) -> dict:
+    """Precision over the pairs a matcher joined; recall estimated over all pairs in the cosine bands."""
     kept = joined(assignment)
     unlabelled = kept - labels.keys()
     if unlabelled:
         raise ValueError(f"{len(unlabelled)} joined pairs have no label")
     counts = Counter(labels[p] for p in kept)
-    same = sum(v == "same" for v in labels.values())
+    same = sum(weights[p] for p, v in labels.items() if v == "same")
     tp = counts["same"]
     precision, recall = tp / len(kept) if kept else 1.0, tp / same if same else 1.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    return {"precision": round(precision, 3), "poolRecall": round(recall, 3), "poolF1": round(f1, 3), "joinedPairs": len(kept),
-            "falseNextStep": counts["next-step"], "falseDifferent": counts["different"]}
+    return {"precision": round(precision, 3), "estimatedRecall": round(recall, 3), "estimatedF1": round(f1, 3),
+            "joinedPairs": len(kept), "samePairs": tp, "falseNextStep": counts["next-step"], "falseDifferent": counts["different"]}
 
 
 # --- commands -------------------------------------------------------------------------------------------
@@ -152,6 +162,24 @@ def shape(assignment: dict[str, str]) -> dict:
     sizes = Counter(assignment.values())
     return {"events": len(sizes), "multiArticle": sum(n > 1 for n in sizes.values()), "largest": max(sizes.values()),
             "articlesInMulti": sum(n for n in sizes.values() if n > 1)}
+
+
+def save_sheet(out: Path, articles: list[dict], general: np.ndarray, assignments: dict[str, dict[str, str]]) -> dict:
+    pairs = pool(articles, general @ general.T, assignments)
+    write_sheet(out / "sheet.csv", articles, pairs)
+    (out / "weights.json").write_text(json.dumps([[a, b, w] for (a, b), w in sorted(pairs.items())]), encoding="utf-8")
+    return pairs
+
+
+def sheet(args) -> None:
+    articles, saved = load_batches(args.batches), np.load(args.out / "vectors.npz")
+    if [a["id"] for a in articles] != saved["ids"].tolist():
+        raise ValueError("The batches do not match the saved run")
+    if (args.out / "sheet.csv").exists() and any(read_labels(args.out / "sheet.csv", complete=False).values()):
+        raise ValueError("sheet.csv already has labels; move it away first")
+    assignments = json.loads((args.out / "assignments.json").read_text(encoding="utf-8"))
+    pairs = save_sheet(args.out, articles, saved["general"], assignments)
+    print(json.dumps({"pairsToLabel": len(pairs), "joinedByAMatcher": len(set().union(*map(joined, assignments.values())))}))
 
 
 def run(args) -> None:
@@ -169,8 +197,7 @@ def run(args) -> None:
         assignments[LIVE] = run_persistent(articles, live_vectors(args.live_h5, articles))
         seconds["liveMatch"] = round(time.perf_counter() - started, 1)
     assignments[LIVE_LEAD] = run_persistent(articles, vectors["general"])
-    pairs = pool(articles, vectors["general"] @ vectors["general"].T, assignments)
-    write_sheet(args.out / "sheet.csv", articles, pairs)
+    pairs = save_sheet(args.out, articles, vectors["general"], assignments)
     np.savez_compressed(args.out / "vectors.npz", ids=np.array([a["id"] for a in articles]), **vectors)
     (args.out / "assignments.json").write_text(json.dumps(assignments, indent=1), encoding="utf-8")
     report = {"articles": len(articles), "byBatch": dict(Counter(a["batch"] for a in articles)),
@@ -180,11 +207,11 @@ def run(args) -> None:
     print(json.dumps(report, indent=2))
 
 
-def read_labels(path: Path) -> dict[tuple[str, str], str]:
+def read_labels(path: Path, complete: bool = True) -> dict[tuple[str, str], str]:
     with path.open(newline="", encoding="utf-8") as handle:
         labels = {tuple(sorted((r["a"], r["b"]))): r["label"].strip() for r in csv.DictReader(handle)}
     bad = Counter(v for v in labels.values() if v not in LABELS)
-    if bad:
+    if bad and complete:
         raise ValueError(f"Label every pair as one of {', '.join(LABELS)}; found {dict(bad)}")
     return labels
 
@@ -192,8 +219,12 @@ def read_labels(path: Path) -> dict[tuple[str, str], str]:
 def score(args) -> None:
     labels = read_labels(args.out / "sheet.csv")
     assignments = json.loads((args.out / "assignments.json").read_text(encoding="utf-8"))
+    weights = {(a, b): w for a, b, w in json.loads((args.out / "weights.json").read_text(encoding="utf-8"))}
+    sampled = {p: v for p, v in labels.items() if p not in set().union(*map(joined, assignments.values()))}
     print(json.dumps({"labels": dict(Counter(labels.values())),
-                      "matchers": {name: pair_scores(labels, a) for name, a in assignments.items()}}, indent=2))
+                      "sampledPairsNobodyJoined": {"labelled": len(sampled), "same": sum(v == "same" for v in sampled.values()),
+                                                   "estimatedSame": round(sum(weights[p] for p, v in sampled.items() if v == "same"), 1)},
+                      "matchers": {name: pair_scores(labels, weights, a) for name, a in assignments.items()}}, indent=2))
 
 
 def main() -> None:
@@ -205,10 +236,12 @@ def main() -> None:
     r.add_argument("--device", default="auto")
     r.add_argument("--batch-size", type=int, default=4)
     s = commands.add_parser("score")
-    for p in (r, s):
+    d = commands.add_parser("sheet")
+    d.add_argument("--batches", type=Path, nargs="+", required=True, help="the folders the run used, in the same order")
+    for p in (r, d, s):
         p.add_argument("--out", type=Path, required=True, help="private output folder")
     args = parser.parse_args()
-    {"run": run, "score": score}[args.command](args)
+    {"run": run, "sheet": sheet, "score": score}[args.command](args)
 
 
 if __name__ == "__main__":

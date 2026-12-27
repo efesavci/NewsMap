@@ -33,13 +33,20 @@ class LiveComparison(unittest.TestCase):
         cosine = np.eye(4)
         cosine[2, 3] = 0.9
         pairs = nm033.pool(articles, cosine, {"m": assignment})
-        self.assertEqual(pairs, {("a", "b"), ("a", "c"), ("b", "c"), ("c", "d")})
+        self.assertEqual(set(pairs), {("a", "b"), ("a", "c"), ("b", "c"), ("c", "d")})
         labels = {("a", "b"): "same", ("a", "c"): "next-step", ("b", "c"): "different", ("c", "d"): "same"}
-        result = nm033.pair_scores(labels, assignment)
-        self.assertEqual((result["precision"], result["poolRecall"]), (0.333, 0.5))
+        result = nm033.pair_scores(labels, pairs | {("c", "d"): 3.0}, assignment)
+        self.assertEqual((result["precision"], result["estimatedRecall"]), (0.333, 0.25))
         self.assertEqual((result["falseNextStep"], result["falseDifferent"]), (1, 1))
         with self.assertRaises(ValueError):
-            nm033.pair_scores({("a", "b"): "same"}, assignment)
+            nm033.pair_scores({("a", "b"): "same"}, pairs, assignment)
+
+    def test_sampled_pairs_stand_for_their_band(self):
+        articles = [article(f"{k:02d}", "t", 1) for k in range(20)]
+        cosine = np.full((20, 20), 0.82)
+        pairs = nm033.pool(articles, cosine, {"m": {a["id"]: a["id"] for a in articles}})
+        self.assertEqual(len(pairs), 60)
+        self.assertAlmostEqual(sum(pairs.values()), 190)
 
     def test_frozen_matcher_joins_only_the_same_event(self):
         articles = [article("a", "Ferry capsizes off Java, six killed", 9, "A ferry capsized off Java on Sunday, killing six."),
