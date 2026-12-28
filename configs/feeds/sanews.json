@@ -1,0 +1,4 @@
+{
+  "host": "www.sanews.gov.za",
+  "feeds": ["https://www.sanews.gov.za/south-africa-news-stories.xml"]
+}
