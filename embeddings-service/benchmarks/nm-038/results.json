@@ -1,0 +1,603 @@
+{
+ "targeted": {
+  "reports": 107,
+  "labels": {
+   "same": 60,
+   "next-step": 160,
+   "different": 5451
+  },
+  "refusedBecause": {
+   "phase": 3,
+   "wave": 3,
+   "day": 5,
+   "repeat": 1
+  },
+  "arms": {
+   "live matcher": {
+    "tp": 38,
+    "nextStep": 30,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.559,
+    "recall": 0.633,
+    "f1": 0.594,
+    "falseMerges": 30,
+    "mixedEvents": 10
+   },
+   "live matcher with step check": {
+    "tp": 34,
+    "nextStep": 6,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.85,
+    "recall": 0.567,
+    "f1": 0.68,
+    "falseMerges": 6,
+    "mixedEvents": 2
+   }
+  },
+  "unclearAsSame": {
+   "live matcher": {
+    "tp": 38,
+    "nextStep": 30,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.559,
+    "recall": 0.633,
+    "f1": 0.594,
+    "falseMerges": 30,
+    "mixedEvents": 10
+   },
+   "live matcher with step check": {
+    "tp": 34,
+    "nextStep": 6,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.85,
+    "recall": 0.567,
+    "f1": 0.68,
+    "falseMerges": 6,
+    "mixedEvents": 2
+   }
+  },
+  "unclearAsNextStep": {
+   "live matcher": {
+    "tp": 38,
+    "nextStep": 30,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.559,
+    "recall": 0.633,
+    "f1": 0.594,
+    "falseMerges": 30,
+    "mixedEvents": 10
+   },
+   "live matcher with step check": {
+    "tp": 34,
+    "nextStep": 6,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.85,
+    "recall": 0.567,
+    "f1": 0.68,
+    "falseMerges": 6,
+    "mixedEvents": 2
+   }
+  },
+  "difference90": {
+   "precision": [
+    0.169,
+    0.415
+   ],
+   "recall": [
+    -0.16,
+    0.0
+   ],
+   "f1": [
+    0.013,
+    0.158
+   ],
+   "falseMerges": [
+    -37.0,
+    -12.0
+   ]
+  },
+  "signals": {
+   "only phase": {
+    "tp": 36,
+    "nextStep": 24,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "falseMerges": 24,
+    "mixedEvents": 7
+   },
+   "only repeat": {
+    "tp": 38,
+    "nextStep": 30,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.559,
+    "recall": 0.633,
+    "f1": 0.594,
+    "falseMerges": 30,
+    "mixedEvents": 10
+   },
+   "only day": {
+    "tp": 35,
+    "nextStep": 23,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.603,
+    "recall": 0.583,
+    "f1": 0.593,
+    "falseMerges": 23,
+    "mixedEvents": 7
+   },
+   "only wave": {
+    "tp": 37,
+    "nextStep": 17,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.685,
+    "recall": 0.617,
+    "f1": 0.649,
+    "falseMerges": 17,
+    "mixedEvents": 7
+   },
+   "without phase": {
+    "tp": 36,
+    "nextStep": 12,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1": 0.667,
+    "falseMerges": 12,
+    "mixedEvents": 5
+   },
+   "without repeat": {
+    "tp": 34,
+    "nextStep": 9,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.791,
+    "recall": 0.567,
+    "f1": 0.66,
+    "falseMerges": 9,
+    "mixedEvents": 3
+   },
+   "without day": {
+    "tp": 35,
+    "nextStep": 8,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.814,
+    "recall": 0.583,
+    "f1": 0.68,
+    "falseMerges": 8,
+    "mixedEvents": 3
+   },
+   "without wave": {
+    "tp": 33,
+    "nextStep": 17,
+    "different": 0,
+    "unclear": 0,
+    "same": 60.0,
+    "unlabelled": 0,
+    "precision": 0.66,
+    "recall": 0.55,
+    "f1": 0.6,
+    "falseMerges": 17,
+    "mixedEvents": 4
+   }
+  },
+  "millisecondsPerReport": {
+   "live matcher": 0.12,
+   "live matcher with step check": 0.34
+  }
+ },
+ "cases": {
+  "conflict": {
+   "stories": 6,
+   "occurrences": 16,
+   "live matcher": {
+    "tp": 10,
+    "nextStep": 15,
+    "different": 0,
+    "unclear": 0,
+    "same": 19.0,
+    "unlabelled": 43,
+    "precision": 0.4,
+    "recall": 0.526,
+    "f1": 0.455,
+    "falseMerges": 15
+   },
+   "live matcher with step check": {
+    "tp": 8,
+    "nextStep": 2,
+    "different": 0,
+    "unclear": 0,
+    "same": 19.0,
+    "unlabelled": 30,
+    "precision": 0.8,
+    "recall": 0.421,
+    "f1": 0.552,
+    "falseMerges": 2
+   }
+  },
+  "decision": {
+   "stories": 6,
+   "occurrences": 13,
+   "live matcher": {
+    "tp": 5,
+    "nextStep": 4,
+    "different": 0,
+    "unclear": 0,
+    "same": 9.0,
+    "unlabelled": 59,
+    "precision": 0.556,
+    "recall": 0.556,
+    "f1": 0.556,
+    "falseMerges": 4
+   },
+   "live matcher with step check": {
+    "tp": 4,
+    "nextStep": 0,
+    "different": 0,
+    "unclear": 0,
+    "same": 9.0,
+    "unlabelled": 36,
+    "precision": 1.0,
+    "recall": 0.444,
+    "f1": 0.615,
+    "falseMerges": 0
+   }
+  },
+  "illness-death": {
+   "stories": 6,
+   "occurrences": 14,
+   "live matcher": {
+    "tp": 8,
+    "nextStep": 8,
+    "different": 0,
+    "unclear": 0,
+    "same": 9.0,
+    "unlabelled": 52,
+    "precision": 0.5,
+    "recall": 0.889,
+    "f1": 0.64,
+    "falseMerges": 8
+   },
+   "live matcher with step check": {
+    "tp": 7,
+    "nextStep": 4,
+    "different": 0,
+    "unclear": 0,
+    "same": 9.0,
+    "unlabelled": 29,
+    "precision": 0.636,
+    "recall": 0.778,
+    "f1": 0.7,
+    "falseMerges": 4
+   }
+  },
+  "same-place": {
+   "stories": 6,
+   "occurrences": 15,
+   "live matcher": {
+    "tp": 15,
+    "nextStep": 3,
+    "different": 0,
+    "unclear": 0,
+    "same": 23.0,
+    "unlabelled": 50,
+    "precision": 0.833,
+    "recall": 0.652,
+    "f1": 0.732,
+    "falseMerges": 3
+   },
+   "live matcher with step check": {
+    "tp": 15,
+    "nextStep": 0,
+    "different": 0,
+    "unclear": 0,
+    "same": 23.0,
+    "unlabelled": 25,
+    "precision": 1.0,
+    "recall": 0.652,
+    "f1": 0.789,
+    "falseMerges": 0
+   }
+  }
+ },
+ "secondReader": {
+  "pairs": 219,
+  "unclear": 1,
+  "agreement": 0.995,
+  "kappa": 0.988,
+  "disagreements": {
+   "same / next-step": 1
+  }
+ },
+ "bothReadersAgree": {
+  "live matcher": {
+   "tp": 36,
+   "nextStep": 30,
+   "different": 0,
+   "unclear": 0,
+   "same": 58.0,
+   "unlabelled": 2,
+   "precision": 0.545,
+   "recall": 0.621,
+   "f1": 0.581,
+   "falseMerges": 30
+  },
+  "live matcher with step check": {
+   "tp": 32,
+   "nextStep": 6,
+   "different": 0,
+   "unclear": 0,
+   "same": 58.0,
+   "unlabelled": 2,
+   "precision": 0.842,
+   "recall": 0.552,
+   "f1": 0.667,
+   "falseMerges": 6
+  }
+ },
+ "crawled": {
+  "reports": 199,
+  "labels": {
+   "different": 79,
+   "next-step": 58,
+   "same": 27,
+   "unclear": 1
+  },
+  "refusedBecause": {
+   "day": 3,
+   "phase": 1
+  },
+  "arms": {
+   "live matcher": {
+    "tp": 18,
+    "nextStep": 13,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.581,
+    "recall": 0.667,
+    "f1": 0.621,
+    "falseMerges": 13,
+    "mixedEvents": 5
+   },
+   "live matcher with step check": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   }
+  },
+  "unclearAsSame": {
+   "live matcher": {
+    "tp": 18,
+    "nextStep": 13,
+    "different": 0,
+    "unclear": 0,
+    "same": 28.0,
+    "unlabelled": 0,
+    "precision": 0.581,
+    "recall": 0.643,
+    "f1": 0.61,
+    "falseMerges": 13,
+    "mixedEvents": 5
+   },
+   "live matcher with step check": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 28.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.357,
+    "f1": 0.408,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   }
+  },
+  "unclearAsNextStep": {
+   "live matcher": {
+    "tp": 18,
+    "nextStep": 13,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.581,
+    "recall": 0.667,
+    "f1": 0.621,
+    "falseMerges": 13,
+    "mixedEvents": 5
+   },
+   "live matcher with step check": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   }
+  },
+  "difference90": {
+   "precision": [
+    -0.151,
+    0.063
+   ],
+   "recall": [
+    -0.453,
+    0.0
+   ],
+   "f1": [
+    -0.337,
+    0.016
+   ],
+   "falseMerges": [
+    -4.0,
+    0.0
+   ]
+  },
+  "signals": {
+   "only phase": {
+    "tp": 18,
+    "nextStep": 12,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.6,
+    "recall": 0.667,
+    "f1": 0.632,
+    "falseMerges": 12,
+    "mixedEvents": 4
+   },
+   "only repeat": {
+    "tp": 18,
+    "nextStep": 13,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.581,
+    "recall": 0.667,
+    "f1": 0.621,
+    "falseMerges": 13,
+    "mixedEvents": 5
+   },
+   "only day": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   },
+   "only wave": {
+    "tp": 18,
+    "nextStep": 13,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.581,
+    "recall": 0.667,
+    "f1": 0.621,
+    "falseMerges": 13,
+    "mixedEvents": 5
+   },
+   "without phase": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   },
+   "without repeat": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   },
+   "without day": {
+    "tp": 18,
+    "nextStep": 12,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.6,
+    "recall": 0.667,
+    "f1": 0.632,
+    "falseMerges": 12,
+    "mixedEvents": 4
+   },
+   "without wave": {
+    "tp": 10,
+    "nextStep": 11,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.476,
+    "recall": 0.37,
+    "f1": 0.417,
+    "falseMerges": 11,
+    "mixedEvents": 4
+   }
+  },
+  "millisecondsPerReport": {
+   "live matcher": 0.03,
+   "live matcher with step check": 0.17
+  },
+  "sheetSha256": "4e4ffb24da430ad19ac0137b181bc4ee83c18350151ad82017fc9627203db499"
+ }
+}

@@ -5,7 +5,7 @@ Public data
   freeze     Applies the protocol's choice rule to one or more tune outputs and writes frozen.json.
   embed      Production vectors for the targeted set. Needs huggingface.co and frozen.json.
   blind      Writes the second reader's shuffled sheet for the targeted set, without labels.
-  evaluate   Scores the targeted set once and writes results.json and RESULTS.md.
+  evaluate   Scores the targeted set once and writes results.json.
 Private data, nothing leaves the output folder except the printed totals
   sheet      Runs both arms on crawled articles and draws the labelling sheet.
   score      Scores the labelled sheet.
