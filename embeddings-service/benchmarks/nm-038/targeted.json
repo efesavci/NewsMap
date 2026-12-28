@@ -1,0 +1,1481 @@
+{
+ "note": "NM-038 targeted set. Real reports collected after frozen.json was committed. Titles as published; excerpt is the lead restated in under 45 words. timeKnown false means the page gave a date only (noon UTC or an assumed hour is used).",
+ "events": [
+  {
+   "key": "gaza-dec23",
+   "family": "gaza-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-001",
+     "source": "kfgo.com",
+     "publishedAt": "2026-12-23T12:09:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Israeli strikes kill five people in Gaza, health ministry says",
+     "excerpt": "Gaza's Health Ministry reports five people were killed in Israeli strikes on Wednesday, bringing the death toll since Gadi Eisenkot became prime minister to at least 49.",
+     "url": "https://kfgo.com/2026/12/23/israeli-strikes-kill-five-people-in-gaza-health-ministry-says/"
+    },
+    {
+     "id": "nm038-002",
+     "source": "nacionale.com",
+     "publishedAt": "2026-12-23T17:58:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Israeli strikes kill five people in Gaza, Health Ministry says",
+     "excerpt": "Gaza's Health Ministry says Israeli strikes killed five people on Wednesday, raising the death toll to at least 49 since Gadi Eisenkot became Israel's prime minister.",
+     "url": "https://www.nacionale.com/en/articles/israeli-strikes-kill-five-gaza-health-ministry"
+    }
+   ]
+  },
+  {
+   "key": "gaza-dec26",
+   "family": "gaza-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-003",
+     "source": "al-monitor.com",
+     "publishedAt": "2026-12-26T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Israeli strikes in Gaza kill nine, including child, Hamas says official killed",
+     "excerpt": "Israeli attacks on Saturday left nine Palestinians dead, one of them a child, according to Palestinian Civil Defense in Gaza. Hamas also said one of its officials was killed.",
+     "url": "https://www.al-monitor.com/originals/2026/12/israeli-strikes-gaza-kill-eight-people-palestinian-officials-say"
+    }
+   ]
+  },
+  {
+   "key": "riyadh-dec15",
+   "family": "houthi-saudi",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-004",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-15T12:38:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Saudi Arabia intercepts missile targeting Riyadh, thwarts drone attack",
+     "excerpt": "Saudi forces downed a ballistic missile aimed at Riyadh, per the coalition spokesman. Separately, Houthi officials said a strike in Yemen's Taiz province killed four, three of them children.",
+     "url": "https://newsonair.gov.in/saudi-arabia-intercepts-missile-targeting-riyadh-thwarts-drone-attack/"
+    },
+    {
+     "id": "nm038-005",
+     "source": "khaleejtimes.com",
+     "publishedAt": "2026-12-15T18:46:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Saudi Arabia intercepts Houthi missile, drone attacks on December 15",
+     "excerpt": "Yemen's Houthis claimed on Tuesday to have carried out six major strikes on Saudi Arabia. Saudi authorities had earlier reported intercepting one missile and six drones.",
+     "url": "https://www.khaleejtimes.com/gulf/saudi-arabia-houthi-missile-drone-attacks-december-15"
+    }
+   ]
+  },
+  {
+   "key": "riyadh-dec16",
+   "family": "houthi-saudi",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-006",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-16T16:04:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Saudi Arabia intercepts cruise missile fired towards capital Riyadh by Houthi rebels",
+     "excerpt": "Saudi Arabia says it shot down a cruise missile aimed at Riyadh, fired by Iran-backed Houthi rebels. Spokesman Turki al-Maliki of the Saudi-led coalition confirmed the missile was destroyed.",
+     "url": "https://newsonair.gov.in/saudi-arabia-intercepts-cruise-missile-fired-towards-capital-riyadh-by-houthi-rebels/"
+    },
+    {
+     "id": "nm038-007",
+     "source": "latintimes.com",
+     "publishedAt": "2026-12-16T16:26:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Saudi Air Defenses Down Houthi Cruise Missile Toward Riyadh Amid Pipeline Claims",
+     "excerpt": "Saudi air defenses shot down a Houthi cruise missile aimed at Riyadh on Wednesday, the second attempt on the capital in two days, as the Iran-backed group widens attacks on the kingdom's cities and energy network.",
+     "url": "https://www.latintimes.com/saudi-intercepts-houthi-missile-targeting-riyadh-602860"
+    }
+   ]
+  },
+  {
+   "key": "saudi-dec24",
+   "family": "houthi-saudi",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-008",
+     "source": "saudigazette.com.sa",
+     "publishedAt": "2026-12-24T02:02:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Coalition intercepts Houthi ballistic missile, four drones launched toward Saudi Arabia",
+     "excerpt": "The Coalition intercepted and destroyed a ballistic missile and four drones launched by the Houthi militia toward Saudi Arabia. Falling debris from the missile interception caused no injuries.",
+     "url": "https://saudigazette.com.sa/article/667187/saudi-arabia/coalition-intercepts-houthi-ballistic-missile-four-drones-launched-toward-saudi-arabia"
+    },
+    {
+     "id": "nm038-009",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-12-24T08:02:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Saudi-led coalition intercepts Houthi missile as Iran-backed group claims attacks",
+     "excerpt": "On Thursday, the Saudi-led coalition fighting the Houthis said it shot down a ballistic missile aimed at Saudi Arabia's oil-rich east, while the Iran-backed group claimed several attacks on the kingdom.",
+     "url": "https://www.timesofisrael.com/saudi-led-coalition-intercepts-houthi-missile-as-iran-backed-group-claims-attacks/"
+    }
+   ]
+  },
+  {
+   "key": "bekaa-dec14",
+   "family": "israel-lebanon",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-010",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-12-14T22:30:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "IDF says air force bombed Hezbollah sites in east Lebanon, including missile factory",
+     "excerpt": "Israeli warplanes struck underground Hezbollah weapons depots in eastern Lebanon on Monday evening, including a missile production site, according to the military.",
+     "url": "https://www.timesofisrael.com/idf-says-air-force-bombed-hezbollah-sites-in-east-lebanon-including-missile-factory/amp/"
+    }
+   ]
+  },
+  {
+   "key": "nabatieh-dec18",
+   "family": "israel-lebanon",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-011",
+     "source": "saudigazette.com.sa",
+     "publishedAt": "2026-12-19T13:30:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Bodies of two people killed in Israeli strike recovered in southern Lebanon",
+     "excerpt": "Lebanon's state news agency reported that a health authority team retrieved the remains of two people killed Friday by an Israeli drone strike on a vehicle in southern Lebanon's Nabatieh district.",
+     "url": "https://saudigazette.com.sa/article/667086/world/bodies-of-two-people-killed-in-israeli-strike-recovered-in-southern-lebanon"
+    },
+    {
+     "id": "nm038-012",
+     "source": "shafaq.com",
+     "publishedAt": "2026-12-19T14:33:10Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Israeli army: Two Hezbollah members killed in Southern Lebanon",
+     "excerpt": "The Israeli military said Saturday it killed two Hezbollah members in southern Lebanon, while Lebanese media reported airstrikes, shelling, and gunfire across several districts.",
+     "url": "https://www.shafaq.com/en/Middle-East/Israeli-army-Two-Hezbollah-members-killed-in-Southern-Lebanon"
+    }
+   ]
+  },
+  {
+   "key": "lebanon-dec22",
+   "family": "israel-lebanon",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-013",
+     "source": "en.yenisafak.com",
+     "publishedAt": "2026-12-23T06:56:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Israeli warplanes and drones strike southern Lebanon despite ceasefire",
+     "excerpt": "Lebanon's state-run news agency reports that Israeli jets hit the edge of a town in Bint Jbeil district, while four drones targeted two homes in Nabatieh district on Tuesday, with no injuries.",
+     "url": "https://en.yenisafak.com/world/israeli-strikes-hit-southern-lebanon-despite-ceasefire-3727043"
+    }
+   ]
+  },
+  {
+   "key": "kharkiv-bus-station",
+   "family": "kharkiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-014",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-02T09:50:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "'Terror for the sake of terror' — Russian missile strike on Kharkiv bus station kills 6, injures 13",
+     "excerpt": "A Russian strike hit a central Kharkiv bus station on the morning of December 2, leaving at least six dead and 13 wounded, according to Ukraine's prime minister.",
+     "url": "https://kyivindependent.com/russian-missile-strike-on-kharkiv-bus-station-kills-6-injures-13/"
+    }
+   ]
+  },
+  {
+   "key": "kharkiv-dec16",
+   "family": "kharkiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-015",
+     "source": "english.nv.ua",
+     "publishedAt": "2026-12-16T08:54:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Six injured as Russian missiles strike Kharkiv’s Kyivskyi district",
+     "excerpt": "Kharkiv Oblast Governor Oleh Syniehubov says four Russian missiles hit the Kyivskyi district on December 16, leaving six people hurt. Fires broke out in two buildings and a car.",
+     "url": "https://english.nv.ua/russian-war/missiles-attack-kharkiv-fire-breaks-out-in-kyivskyi-district-50668468.html"
+    },
+    {
+     "id": "nm038-016",
+     "source": "unn.ua",
+     "publishedAt": "2026-12-16T10:54:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "In Kharkiv, Russian attacks have killed three people and injured more than 20 since this morning — the aftermath shown",
+     "excerpt": "A child is among the wounded in Kharkiv, and several residential buildings were damaged, including a multi-story block whose upper floors were hit.",
+     "url": "https://unn.ua/en/news/in-kharkiv-russian-attacks-have-killed-three-people-and-injured-more-than-20-since-this-morning-the-aftermath-has-been-shown"
+    },
+    {
+     "id": "nm038-017",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-16T15:04:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russia launches daytime missile, drone attacks on Kharkiv, killing at least 4, injuring over 20",
+     "excerpt": "Russian daytime attacks struck five Kharkiv districts on December 16, leaving at least four dead and others buried in rubble, according to Governor Oleh Syniehubov.",
+     "url": "https://kyivindependent.com/russia-launches-daytime-missile-drone-attacks-on-kharkiv-killing-at-least-2-injuring-over-20/"
+    }
+   ]
+  },
+  {
+   "key": "kyiv-dec01",
+   "family": "kyiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-018",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-02T10:28:56Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian attacks kill 10, injure 107, across Ukraine over past day, after massive daytime attack on Kyiv",
+     "excerpt": "Over the previous day, Russian strikes across Ukraine killed ten people and wounded at least 107, local officials reported. In Kyiv, a large daytime Russian attack on December 1 killed at least five people and injured 63.",
+     "url": "https://kyivindependent.com/russian-attacks-kill-10-injure-107-across-ukraine-over-past-day-as-massive-daytime-attack-hit-kyiv/"
+    },
+    {
+     "id": "nm038-019",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-02T12:44:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "'Center of Kyiv burning' as Russian drones kill 10, including 16-year-old, injure 59 others in daytime attack",
+     "excerpt": "Continuous Russian daytime attacks on Kyiv have left 10 dead and 59 injured, with several fires in the capital, including near the Opera House and German Embassy, officials said Dec. 2.",
+     "url": "https://kyivindependent.com/fire-in-9-story-kyiv-residential-building-as-russian-daytime-attack-kills-1-injures-7/"
+    }
+   ]
+  },
+  {
+   "key": "kyiv-dec05",
+   "family": "kyiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-020",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-12-05T08:46:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russia pummels Kyiv with ballistic missiles, killing 2 people and wounding 17, officials say",
+     "excerpt": "Two people died and at least 17 others were hurt in a Russian overnight attack on Kyiv that ran from late Friday into Saturday morning, according to Ukrainian officials.",
+     "url": "https://www.timesofisrael.com/liveblog_entry/russia-pummels-kyiv-with-ballistic-missiles-killing-2-people-and-wounding-17-officials-say/"
+    },
+    {
+     "id": "nm038-021",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-05T10:47:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian overnight missile attack on Kyiv kills two, injures 17",
+     "excerpt": "Two people died and 17 were hurt when Russia launched ballistic missiles at Ukraine's capital, Kyiv, overnight, according to Ukrainian officials.",
+     "url": "https://newsonair.gov.in/russian-overnight-missile-attack-on-kyiv-kills-two-injures-17/"
+    }
+   ]
+  },
+  {
+   "key": "kyiv-dec23",
+   "family": "kyiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-022",
+     "source": "mezha.net",
+     "publishedAt": "2026-12-23T07:47:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian Missiles and Drones Hit Ukraine, Killing Two in Kyiv",
+     "excerpt": "Russia fired missiles and attack drones across Ukraine overnight using several weapon types. A rare missile variant and deadly casualties make the attack especially notable.",
+     "url": "https://mezha.net/eng/news/4258513b_russian_missiles_and_drones/"
+    },
+    {
+     "id": "nm038-023",
+     "source": "meduza.io",
+     "publishedAt": "2026-12-23T08:15:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian missile strike kills two in Kyiv a day before Christmas ceasefire, leaving parts of the city without power, heating, and water",
+     "excerpt": "Overnight on December 23, a Russian missile barrage on Kyiv left two dead and 18 hurt, according to Ukraine's emergency service.",
+     "url": "https://meduza.io/en/news/2026/12/23/russian-missile-strike-kills-two-in-kyiv-a-day-before-christmas-ceasefire-leaving-parts-of-the-city-without-power-heating-and-water"
+    },
+    {
+     "id": "nm038-024",
+     "source": "timesofisrael.com",
+     "publishedAt": "2026-12-23T17:53:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "17 killed in hourslong Russian barrage on Ukraine ahead of Christmas ceasefire",
+     "excerpt": "Hours before a US-brokered holiday truce took effect, a Russian assault with missiles and drones left 17 dead and dozens hurt nationwide. In Kyiv, officials closed a crossing damaged in a strike.",
+     "url": "https://www.timesofisrael.com/17-killed-in-hourslong-russian-barrage-on-ukraine-ahead-of-christmas-ceasefire/"
+    },
+    {
+     "id": "nm038-025",
+     "source": "spokesman.com",
+     "publishedAt": "2026-12-24T04:36:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russia mounts massive attack on Kyiv a day before truce",
+     "excerpt": "Moscow hit Kyiv and several other Ukrainian areas with a heavy wave of drones and missiles just one day ahead of a holiday ceasefire that President Trump helped broker.",
+     "url": "https://www.spokesman.com/stories/2026/dec/23/russia-mounts-massive-attack-on-kyiv-a-day-before-/"
+    }
+   ]
+  },
+  {
+   "key": "kyiv-dec26",
+   "family": "kyiv-strikes",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-026",
+     "source": "unn.ua",
+     "publishedAt": "2026-12-25T22:52:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "The ceasefire is over: Russia is striking the capital and has also launched guided aerial bombs at Sumy and Zaporizhzhia; Kyiv is experiencing problems with electricity",
+     "excerpt": "Russian forces resumed strikes overnight on December 26, roughly an hour after the Christmas ceasefire expired. Kyiv's power grid was hit, causing outages and water supply problems, while drones were aimed at Zaporizhzhia and guided bombs at Sumy Oblast.",
+     "url": "https://unn.ua/en/news/the-ceasefire-is-over-russia-is-striking-the-capital-and-has-also-launched-guided-aerial-bombs-at-sumy-and-zaporizhzhia-kyiv-is-experiencing-problems-with-electricity"
+    }
+   ]
+  },
+  {
+   "key": "paktika-dec23",
+   "family": "pakistan-afghanistan",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-027",
+     "source": "saudigazette.com.sa",
+     "publishedAt": "2026-12-23T11:50:38Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "At least 12 killed as Pakistan launches deadly air raids on Afghanistan",
+     "excerpt": "Pakistani airstrikes early Wednesday hit homes in eastern Afghanistan, according to the Taliban government, killing 12 people, mostly women and children. Pakistan counters that the strikes killed 19 militants, the second such attack this month.",
+     "url": "https://saudigazette.com.sa/article/667169/world/at-least-12-killed-as-pakistan-launches-deadly-air-raids-on-afghanistan"
+    },
+    {
+     "id": "nm038-028",
+     "source": "english.ahram.org.eg",
+     "publishedAt": "2026-12-23T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Pakistan and Afghanistan stories differ on recent airstrikes in Paktika",
+     "excerpt": "Early Wednesday, Pakistan bombed targets in eastern Afghanistan, leaving numerous dead in the latest lethal cross-border exchange between the neighbors, who have sporadically attacked each other this year.",
+     "url": "https://english.ahram.org.eg/News/586604.aspx"
+    },
+    {
+     "id": "nm038-029",
+     "source": "kuwaittimes.com",
+     "publishedAt": "2026-12-24T04:49:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Pakistani strikes kill civilians in Afghanistan's Paktika, Kabul retaliates",
+     "excerpt": "Pakistani strikes in eastern Afghanistan's Paktika province killed several people, both sides said Wednesday, amid the latest clashes between the neighbors.",
+     "url": "https://kuwaittimes.com/article/56102/world/pakistani-strikes-kill-civilians-in-afghanistans-paktika-kabul-retaliates/"
+    }
+   ]
+  },
+  {
+   "key": "afghan-retaliation-dec23",
+   "family": "pakistan-afghanistan",
+   "case": "conflict",
+   "articles": [
+    {
+     "id": "nm038-030",
+     "source": "bdnews24.com",
+     "publishedAt": "2026-12-24T02:50:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Afghan forces carry out strikes in Pakistan, ministry says",
+     "excerpt": "The Afghan defence ministry said on Wednesday that its forces struck a site in northwest Pakistan as retaliation for Pakistani attacks on Afghanistan, claiming it housed Pakistani intelligence staff and Islamic State militants.",
+     "url": "https://bdnews24.com/world/south-asia/ad93x3j8k7"
+    }
+   ]
+  },
+  {
+   "key": "truce-agreed",
+   "family": "christmas-truce",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-031",
+     "source": "news.liga.net",
+     "publishedAt": "2026-12-14T13:15:57Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Trump's holiday truce: Putin's side announces six-day ceasefire",
+     "excerpt": "Russia's Defense Ministry says the ceasefire Trump announced will cover Christmas in Ukraine as well as in Russia, not only on Russian holiday dates.",
+     "url": "https://news.liga.net/en/politics/news/trump39s-holiday-truce-putin-declares-nine-day-silence"
+    },
+    {
+     "id": "nm038-032",
+     "source": "turkiyetoday.com",
+     "publishedAt": "2026-12-15T07:01:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russia, Ukraine agree to 3 holiday ceasefires covering Christmas and New Year",
+     "excerpt": "Russia and Ukraine confirmed on Monday, Dec. 14, that their forces will pause fighting during three 48-hour truces spanning Western Christmas, New Year's and Orthodox Christmas. The arrangement follows efforts by US President Donald Trump to halt hostilities in the war.",
+     "url": "https://www.turkiyetoday.com/world/russia-ukraine-agree-to-3-holiday-ceasefires-covering-christmas-and-new-year-3234552"
+    }
+   ]
+  },
+  {
+   "key": "truce-starts",
+   "family": "christmas-truce",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-033",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-24T07:43:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Two-day Christmas ceasefire between Russia and Ukraine comes into effect",
+     "excerpt": "Russia and Ukraine have started a two-day Christmas truce. Both sides agreed to three 48-hour ceasefires over the holiday period, covering New Year and Orthodox Christmas on January 6 and 7.",
+     "url": "https://newsonair.gov.in/two-day-christmas-ceasefire-between-russia-and-ukraine-comes-into-effect/"
+    },
+    {
+     "id": "nm038-034",
+     "source": "thedefensepost.com",
+     "publishedAt": "2026-12-24T09:41:46Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "48-Hour Russia-Ukraine Christmas Truce Takes Effect",
+     "excerpt": "A 48-hour Christmas truce between Russia and Ukraine has started, the first of three holiday pauses, per a schedule released by a Ukrainian negotiator.",
+     "url": "https://thedefensepost.com/2026/12/24/russia-ukraine-christmas-truce/"
+    }
+   ]
+  },
+  {
+   "key": "nudifier-agreed",
+   "family": "eu-nudifier-ban",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-035",
+     "source": "lawsociety.ie",
+     "publishedAt": "2026-05-08T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "EU bodies agree ban on ‘nudification’ apps",
+     "excerpt": "The EU Council and Parliament have tentatively agreed to add a prohibition to the AI Act covering AI tools that produce non-consensual sexual imagery or child sexual abuse material.",
+     "url": "https://www.lawsociety.ie/gazette/top-stories/2026/may/eu-bodies-agree-ban-on-nudification-apps/"
+    }
+   ]
+  },
+  {
+   "key": "nudifier-voted",
+   "family": "eu-nudifier-ban",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-036",
+     "source": "brusselstimes.com",
+     "publishedAt": "2026-06-16T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "EU delays AI rules amid ban on controversial nudifier tools",
+     "excerpt": "The European Parliament approved amendments to the EU AI Act that push back some compliance deadlines and ban so-called \"nudifier\" apps after a Monday plenary vote.",
+     "url": "https://www.brusselstimes.com/eu-affairs/2194733/eu-delays-ai-rules-amid-ban-on-controversial-nudifier-tools"
+    }
+   ]
+  },
+  {
+   "key": "nudifier-effect",
+   "family": "eu-nudifier-ban",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-037",
+     "source": "brusselssignal.eu",
+     "publishedAt": "2026-12-02T10:35:09Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "EU ban on AI ‘nudifier’ apps takes effect with fines up to 7 per cent of turnover",
+     "excerpt": "The European Union has banned AI tools that create non-consensual nude images, often called nudifier apps, effective today, 2 December. Non-compliant tech firms face fines of up to €35 million or 7 per cent of global annual turnover, whichever is higher.",
+     "url": "https://brusselssignal.eu/2026/12/eu-ban-on-ai-nudifier-apps-takes-effect-with-fines-up-to-7-per-cent-of-turnover/"
+    },
+    {
+     "id": "nm038-038",
+     "source": "brusselstimes.com",
+     "publishedAt": "2026-12-02T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "EU bans non-consensual AI-generated nudes amid gender violence pushback",
+     "excerpt": "The EU's Artificial Intelligence Act now bans, as of December 2, 2026, AI tools that produce non-consensual explicit or intimate material, covering \"nudification\" apps and child sexual abuse imagery.",
+     "url": "https://www.brusselstimes.com/2433296/eu-bans-non-consensual-ai-generated-nudes-amid-gender-violence-pushback"
+    }
+   ]
+  },
+  {
+   "key": "ghana-bill-review",
+   "family": "ghana-lgbtq-bill",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-039",
+     "source": "africanews.com",
+     "publishedAt": "2026-06-02T14:33:19Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ghana's anti-LGBTQ+ bill faces further review?",
+     "excerpt": "Ghana's President John Mahama says a disputed bill tightening LGBTQ+ rights must pass legal examination before it can be enacted.",
+     "url": "https://www.africanews.com/2026/06/02/ghanas-anti-lgbtq-bill-faces-further-review/"
+    }
+   ]
+  },
+  {
+   "key": "ghana-bill-passed-again",
+   "family": "ghana-lgbtq-bill",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-040",
+     "source": "graphic.com.gh",
+     "publishedAt": "2026-12-14T17:15:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "'Anti-LGBTQ+ Bill' passed again, heads to President Mahama for assent",
+     "excerpt": "Ghana's Parliament has approved the revised Human Sexual Rights and Family Values Bill, 2025, widely called the anti-LGBTQ+ Bill, after a third reading on Monday, December 14, 2026.",
+     "url": "https://www.graphic.com.gh/news/politics/anti-lgbtq-bill-passed-again-heads-to-president-mahama-for-assent.html"
+    },
+    {
+     "id": "nm038-041",
+     "source": "timeslive.co.za",
+     "publishedAt": "2026-12-16T08:25:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ghana lawmakers revive bill criminalising LGBTQI ‘promotion’",
+     "excerpt": "Ghana's parliament has approved a measure making promotion of LGBTQI activity a crime, giving it another shot at becoming law after two earlier attempts failed.",
+     "url": "https://www.timeslive.co.za/news/africa/2026-12-16-ghana-lawmakers-revive-bill-criminalising-lgbtqi-promotion/"
+    }
+   ]
+  },
+  {
+   "key": "lirr-starts",
+   "family": "lirr-strike",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-042",
+     "source": "abc7ny.com",
+     "publishedAt": "2026-05-16T09:47:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Long Island Rail Road workers go on strike, halting busiest US commuter rail system",
+     "excerpt": "Unionized workers walked off the job just after midnight Saturday, shutting down service on the Long Island Rail Road, the continent's biggest commuter railway, for the first time in about thirty years.",
+     "url": "https://abc7ny.com/post/lirr-workers-go-strike-halting-busiest-us-commuter-rail-system/19111461/"
+    },
+    {
+     "id": "nm038-043",
+     "source": "pbs.org",
+     "publishedAt": "2026-05-16T15:26:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "New York strike shuts down North America's largest commuter rail system",
+     "excerpt": "A strike by unionized workers in the New York City area halted North America's biggest commuter rail network on Saturday. Five unions, covering roughly half the Long Island Rail Road's staff, walked out early that morning, stopping all service.",
+     "url": "https://www.pbs.org/newshour/nation/new-york-strike-shuts-down-north-americas-largest-commuter-rail-system"
+    }
+   ]
+  },
+  {
+   "key": "lirr-ends",
+   "family": "lirr-strike",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-044",
+     "source": "inquirer.com",
+     "publishedAt": "2026-05-19T11:20:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Long Island Rail Road strike ends after tens of thousands endure painful commutes",
+     "excerpt": "Transit officials and unions reached a deal Monday to end a strike that halted the Long Island Rail Road, the busiest U.S. passenger rail service, disrupting roughly 250,000 weekday riders.",
+     "url": "https://www.inquirer.com/news/nation-world/long-island-rail-road-strike-ends-20260519.html"
+    },
+    {
+     "id": "nm038-045",
+     "source": "fastcompany.com",
+     "publishedAt": "2026-05-19T15:19:27Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "New York's LIRR strike is over as deal is reached with labor unions",
+     "excerpt": "Long Island Rail Road trains are set to run again Tuesday, after a deal ended a strike that had halted the country's busiest commuter rail network.",
+     "url": "https://fastcompany.com/91544772/new-yorks-lirr-strike-over-deal-reached-labor-unions"
+    }
+   ]
+  },
+  {
+   "key": "poland-alcohol-sejm",
+   "family": "poland-alcohol",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-046",
+     "source": "notesfrompoland.com",
+     "publishedAt": "2026-10-09T08:46:35Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Polish parliament approves ban on nighttime alcohol sales in shops",
+     "excerpt": "Most lower-house lawmakers in Poland backed a bill imposing strict new alcohol curbs, including a ban on ads and nighttime shop sales. It still needs Senate passage and the president's signature, which seems probable.",
+     "url": "https://notesfrompoland.com/2026/10/09/polish-parliament-approves-ban-on-nighttime-alcohol-sales-in-shops/"
+    }
+   ]
+  },
+  {
+   "key": "poland-alcohol-signed",
+   "family": "poland-alcohol",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-047",
+     "source": "notesfrompoland.com",
+     "publishedAt": "2026-12-11T14:20:52Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Poland bans nighttime alcohol sales in shops and all forms of alcohol advertising",
+     "excerpt": "President Karol Nawrocki has signed tough new anti-alcohol legislation that bans all alcohol advertising and nighttime shop sales. Most of the restrictions take effect on 1 June 2027.",
+     "url": "https://notesfrompoland.com/2026/12/11/poland-bans-nighttime-alcohol-sales-in-shops-and-all-forms-of-alcohol-advertising/"
+    },
+    {
+     "id": "nm038-048",
+     "source": "vinetur.com",
+     "publishedAt": "2026-12-12T13:31:34Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Poland’s President Signs Law Barring Takeout Alcohol Sales From 10 p.m. to 6 a.m.",
+     "excerpt": "Polish President Karol Nawrocki signed legislation on Friday, December 11, limiting late-night alcohol sales and tightening advertising and promotion rules, per the presidency's announcement.",
+     "url": "https://www.vinetur.com/en/20261212113112/polands-president-signs-law-barring-takeout-alcohol-sales-from-10-pm-to-6-am.html"
+    }
+   ]
+  },
+  {
+   "key": "tariff-announced",
+   "family": "us-global-tariff",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-049",
+     "source": "dawn.com",
+     "publishedAt": "2026-02-20T15:16:25Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Trump vows 10pc global tariff after court rebuke",
+     "excerpt": "Shortly after the Supreme Court on Friday struck down Donald Trump's sweeping tariffs, which relied on an emergency-powers law, he announced an extra 10 percent global levy on US trading partners.",
+     "url": "https://www.dawn.com/news/1974599"
+    },
+    {
+     "id": "nm038-050",
+     "source": "fortune.com",
+     "publishedAt": "2026-02-21T00:26:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Trump imposes 10% global tariff in bid to salvage trade plans",
+     "excerpt": "On Friday, Donald Trump issued an executive order placing a 10% tariff on imports from all countries, acting swiftly to protect his trade policy after the Supreme Court invalidated many of the duties he had put in place last year.",
+     "url": "https://fortune.com/2026/02/20/trump-10-percent-global-tariff-supreme-court-ieepa-section-122-trade-act/"
+    }
+   ]
+  },
+  {
+   "key": "tariff-effect",
+   "family": "us-global-tariff",
+   "case": "decision",
+   "articles": [
+    {
+     "id": "nm038-051",
+     "source": "hurriyetdailynews.com",
+     "publishedAt": "2026-02-24T06:04:11Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "New US tariffs take effect after Supreme Court ruling",
+     "excerpt": "New American import tariffs began Tuesday as Trump worked to rebuild his trade policy following a Supreme Court decision that struck down many of his global duties.",
+     "url": "https://www.hurriyetdailynews.com/new-us-tariffs-take-effect-after-supreme-court-ruling-219257"
+    },
+    {
+     "id": "nm038-052",
+     "source": "newsweek.com",
+     "publishedAt": "2026-02-24T11:38:26Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Trump's new 10 percent global tariffs come into force: What to know",
+     "excerpt": "After the Supreme Court limited Trump's tariff powers, the White House switched to a backup plan: a broad 10% global levy that took effect Tuesday.",
+     "url": "https://www.newsweek.com/trump-new-10-global-tariffs-come-into-force-what-to-know-11571939"
+    }
+   ]
+  },
+  {
+   "key": "dolly-ill",
+   "family": "dolly-parton",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-053",
+     "source": "fox5ny.com",
+     "publishedAt": "2026-08-15T22:37:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Dolly Parton’s ongoing health battle forces country legend to miss major Dollywood event",
+     "excerpt": "Dolly Parton skipped a major Dollywood event on Friday because her doctor told her to stay in Nashville due to continuing \"health issues.\" She joined the celebration by video instead.",
+     "url": "https://www.fox5ny.com/news/dolly-partons-ongoing-health-battle-forces-country-legend-miss-major-dollywood-event"
+    }
+   ]
+  },
+  {
+   "key": "dolly-death",
+   "family": "dolly-parton",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-054",
+     "source": "newsweek.com",
+     "publishedAt": "2026-08-25T18:03:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "How fans can pay their respects after Dolly Parton's passing",
+     "excerpt": "Country star Dolly Parton, a trailblazing songwriter whose voice and big personality shaped American culture across six decades, has died at 80, according to a nephew's Instagram video announcement Tuesday.",
+     "url": "https://www.newsweek.com/dolly-parton-death-country-music-icon-legacy-remembered-12366011"
+    },
+    {
+     "id": "nm038-055",
+     "source": "ibtimes.co.uk",
+     "publishedAt": "2026-08-25T18:56:55Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Dolly Parton Dead at 80 After Country Music Legend Recently Revealed She Was Battling Health Problems",
+     "excerpt": "The singer-songwriter known as the \"Queen of Country,\" who rose from poverty in Appalachia to a seven-decade career, has died at 80. Her family announced it Tuesday in Nashville, Tennessee, months after she disclosed treatment for kidney stones and related immune issues.",
+     "url": "https://www.ibtimes.co.uk/dolly-parton-queen-country-dies-80-1816222"
+    }
+   ]
+  },
+  {
+   "key": "dolly-funeral",
+   "family": "dolly-parton",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-056",
+     "source": "globalnews.ca",
+     "publishedAt": "2026-08-31T15:10:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Dolly Parton laid to rest in private Nashville funeral, family says",
+     "excerpt": "Dolly Parton's family held a private burial service in Nashville on Friday, her niece said. Parton died there on Tuesday at age 80 after a brief cancer battle.",
+     "url": "https://globalnews.ca/news/12041621/dolly-parton-private-nashville-funeral/"
+    },
+    {
+     "id": "nm038-057",
+     "source": "deseret.com",
+     "publishedAt": "2026-08-31T22:14:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Dolly Parton was laid to rest in private. The world is still saying goodbye",
+     "excerpt": "Dolly Parton was buried in a private Nashville service attended only by her immediate family. The ceremony took place at Woodlawn Memorial Park and Mausoleum as worldwide tributes continued.",
+     "url": "https://www.deseret.com/entertainment/2026/08/31/dolly-parton-laid-to-rest-as-tributes-continue-to-pour-in/"
+    }
+   ]
+  },
+  {
+   "key": "inanir-death",
+   "family": "kadir-inanir",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-058",
+     "source": "turkishminute.com",
+     "publishedAt": "2026-06-27T12:03:59Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Turkish cinema star Kadir İnanır dies at 77",
+     "excerpt": "Turkish film star Kadir İnanır, a widely recognized figure of the Yeşilçam-era cinema, passed away on Friday in Istanbul at age 77.",
+     "url": "https://turkishminute.com/2026/06/27/turkish-cinema-star-kadir-inanir-dies-at-77/amp/"
+    }
+   ]
+  },
+  {
+   "key": "inanir-farewell",
+   "family": "kadir-inanir",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-059",
+     "source": "hurriyetdailynews.com",
+     "publishedAt": "2026-06-28T12:08:14Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Türkiye bids farewell to screen legend Kadir İnanır",
+     "excerpt": "Turkey is mourning actor Kadir İnanır, whose charismatic on-screen presence and long career helped define the country's classic cinema golden age.",
+     "url": "https://www.hurriyetdailynews.com/turkiye-bids-farewell-to-screen-legend-kadir-inanir-223776"
+    },
+    {
+     "id": "nm038-060",
+     "source": "bianet.org",
+     "publishedAt": "2026-06-29T08:05:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Actor Kadir İnanır laid to rest in İstanbul",
+     "excerpt": "Acclaimed actor Kadir İnanır was buried in Istanbul a day after dying at 77. He died on June 26 in hospital, where he had been treated for pneumonia-related breathing difficulty.",
+     "url": "https://bianet.org/haber/actor-kadir-inanir-laid-to-rest-in-istanbul-320990"
+    }
+   ]
+  },
+  {
+   "key": "zia-death",
+   "family": "khaleda-zia",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-061",
+     "source": "dawn.com",
+     "publishedAt": "2025-12-30T02:08:15Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Khaleda Zia, Bangladesh’s first female prime minister, dies at 80 after prolonged illness",
+     "excerpt": "Khaleda Zia, Bangladesh's first female prime minister, has died at 80 after a long illness, her opposition BNP party announced Tuesday. Doctors said she had cirrhosis, arthritis, diabetes, and heart and chest problems.",
+     "url": "https://www.dawn.com/news/1964087"
+    },
+    {
+     "id": "nm038-062",
+     "source": "pbs.org",
+     "publishedAt": "2025-12-30T17:56:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Khaleda Zia, first female prime minister of Bangladesh, dies at 80",
+     "excerpt": "Former Bangladeshi PM Khaleda Zia, whose long rivalry with another ex-premier shaped the country's politics for a generation, has died at 80, her party said Tuesday.",
+     "url": "https://www.pbs.org/newshour/world/khaleda-zia-first-female-prime-minister-of-bangladesh-dies-at-80"
+    }
+   ]
+  },
+  {
+   "key": "zia-funeral",
+   "family": "khaleda-zia",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-063",
+     "source": "nbcnews.com",
+     "publishedAt": "2025-12-31T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Huge crowds join funeral prayers for former Prime Minister Khaleda Zia in Bangladesh",
+     "excerpt": "Large crowds gathered Wednesday outside Bangladesh's parliament in Dhaka for funeral prayers for ex-Prime Minister Khaleda Zia, who died a day earlier at 80 after a long illness.",
+     "url": "https://www.nbcnews.com/world/asia/huge-crowds-join-funeral-prayers-former-prime-minister-khaleda-zia-ban-rcna251654"
+    }
+   ]
+  },
+  {
+   "key": "lee-death",
+   "family": "lee-hae-chan",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-064",
+     "source": "vietnamnews.vn",
+     "publishedAt": "2026-01-25T14:45:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Former South Korean PM passes away during Việt Nam's trip, foreign ministry confirms",
+     "excerpt": "Former South Korean Prime Minister Lee Hae Chan died in HCM City after a serious illness, Vietnam's foreign ministry said in a Sunday statement.",
+     "url": "https://vietnamnews.vn/politics-laws/1764505/former-south-korean-pm-passes-away-during-viet-nam-s-trip-foreign-ministry-confirms.html"
+    },
+    {
+     "id": "nm038-065",
+     "source": "thestar.com.my",
+     "publishedAt": "2026-01-26T01:51:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Former South Korean PM Lee Hae-chan has died in Vietnam at 73",
+     "excerpt": "Vietnam's government reports that ex-South Korean PM Lee Hae-chan died in Ho Chi Minh City at 73 after an illness, according to a statement issued late Sunday.",
+     "url": "https://www.thestar.com.my/news/world/2026/01/26/former-south-korean-pm-lee-hae-chan-has-died-in-vietnam-at-73"
+    }
+   ]
+  },
+  {
+   "key": "lee-funeral",
+   "family": "lee-hae-chan",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-066",
+     "source": "koreatimes.co.kr",
+     "publishedAt": "2026-01-31T03:09:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Korea bids farewell to ex-PM Lee Hae-chan",
+     "excerpt": "Former Prime Minister Lee Hae-chan's funeral took place Saturday, attended by senior officials, including President Lee Jae Myung.",
+     "url": "https://www.koreatimes.co.kr/southkorea/society/20260131/korea-bids-farewell-to-ex-pm-lee-hae-chan"
+    },
+    {
+     "id": "nm038-067",
+     "source": "theasiareview.com",
+     "publishedAt": "2026-01-31T10:34:51Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "South Korea Holds Funeral for Former Prime Minister Lee Hae-chan",
+     "excerpt": "South Korea held a state funeral on Saturday for ex-Prime Minister Lee Hae-chan, a towering figure in the nation's modern politics. The ceremony, which drew top leaders including President Lee Jae Myung, closed a five-day public mourning period.",
+     "url": "https://theasiareview.com/south-korea-funeral-former-pm-lee-hae-chan/"
+    }
+   ]
+  },
+  {
+   "key": "martin-death",
+   "family": "paul-martin",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-068",
+     "source": "khaleejtimes.com",
+     "publishedAt": "2026-12-14T04:11:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Former Canadian Prime Minister Paul Martin dies at 88",
+     "excerpt": "Former Canadian PM Paul Martin, whose two-year term ended in 2006 after a scandal he inherited, has died at 88, Canada's government said.",
+     "url": "https://www.khaleejtimes.com/world/former-canadian-prime-minister-paul-martin-dies-2"
+    },
+    {
+     "id": "nm038-069",
+     "source": "saudigazette.com.sa",
+     "publishedAt": "2026-12-14T13:08:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Former Canadian prime minister Paul Martin dies at 88",
+     "excerpt": "Former Canadian prime minister Paul Martin, a key figure in creating the G20, died at 88, his family said. He died of natural causes on Sunday, surrounded by family.",
+     "url": "https://saudigazette.com.sa/article/666942/world/former-canadian-prime-minister-paul-martin-dies-at-88"
+    }
+   ]
+  },
+  {
+   "key": "martin-funeral-set",
+   "family": "paul-martin",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-070",
+     "source": "globalnews.ca",
+     "publishedAt": "2026-12-21T17:46:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Paul Martin state funeral details set for next month, Carney says",
+     "excerpt": "Carney said in a statement that former prime minister Paul Martin will get a state funeral in Ottawa next month. The funeral is set for Jan. 30, 2027.",
+     "url": "https://globalnews.ca/news/12201253/paul-martin-state-funeral-mark-carney/"
+    }
+   ]
+  },
+  {
+   "key": "giuliani-critical",
+   "family": "rudy-giuliani",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-071",
+     "source": "pbs.org",
+     "publishedAt": "2026-05-04T13:35:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Rudy Giuliani hospitalized in 'critical but stable condition,' his spokesman says",
+     "excerpt": "Former New York City mayor Rudy Giuliani is in the hospital in serious but steady condition, according to his spokesperson, who gave no reason for the admission or timing.",
+     "url": "https://pbs.org/newshour/politics/rudy-giuliani-hospitalized-in-critical-but-stable-condition-his-spokesman-says"
+    },
+    {
+     "id": "nm038-072",
+     "source": "fortune.com",
+     "publishedAt": "2026-05-04T13:41:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Rudy Giuliani hospitalized, in critical condition",
+     "excerpt": "Former New York City mayor Rudy Giuliani is in the hospital in critical but stable condition, according to his spokesperson, days after he told his talk show audience he was feeling under the weather.",
+     "url": "https://fortune.com/2026/05/04/rudy-giuliani-hospitalized-in-critical-condition/"
+    }
+   ]
+  },
+  {
+   "key": "giuliani-out-of-icu",
+   "family": "rudy-giuliani",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-073",
+     "source": "cbsnews.com",
+     "publishedAt": "2026-05-07T03:16:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Rudy Giuliani out of ICU after hospitalization for pneumonia",
+     "excerpt": "Ex-NYC mayor Rudy Giuliani is no longer in intensive care, according to his spokesperson, following a pneumonia hospitalization.",
+     "url": "https://www.cbsnews.com/news/rudy-giuliani-out-of-icu-hospitalized-pneumonia/"
+    },
+    {
+     "id": "nm038-074",
+     "source": "globalnews.ca",
+     "publishedAt": "2026-05-07T15:53:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Rudy Giuliani out of ICU, continuing to recover in hospital with pneumonia",
+     "excerpt": "Rudy Giuliani has left intensive care, his spokesperson said, several days after the 81-year-old was admitted with pneumonia and placed on a ventilator.",
+     "url": "https://globalnews.ca/news/11838622/rudy-giuliani-out-of-icu-recovering-in-hospital/"
+    }
+   ]
+  },
+  {
+   "key": "giuliani-returns",
+   "family": "rudy-giuliani",
+   "case": "illness-death",
+   "articles": [
+    {
+     "id": "nm038-075",
+     "source": "abc7ny.com",
+     "publishedAt": "2026-05-14T16:14:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Giuliani returns to his talk show after viral pneumonia hospitalization",
+     "excerpt": "Ex-New York City mayor Rudy Giuliani resumed hosting his regular broadcast Wednesday night, his first appearance since a viral pneumonia stay earlier this month.",
+     "url": "https://abc7ny.com/post/rudy-giuliani-returns-talk-show-viral-pneumonia-hospitalization/19099965/"
+    }
+   ]
+  },
+  {
+   "key": "khartoum-nov22",
+   "family": "khartoum-drones",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-076",
+     "source": "gulftoday.ae",
+     "publishedAt": "2026-11-22T10:45:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Drone strikes hit homes, UN premises in Sudan's capital",
+     "excerpt": "Drone attacks hit Khartoum, Sudan's capital, on Sunday, damaging residential buildings and a UN facility, according to witnesses and the world body.",
+     "url": "https://www.gulftoday.ae/news/2026/11/22/drone-strikes-hit-homes-un-premises-in-sudans-capital"
+    },
+    {
+     "id": "nm038-077",
+     "source": "thepeninsulaqatar.com",
+     "publishedAt": "2026-11-22T17:39:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "4 killed in drone attacks across Khartoum",
+     "excerpt": "Drone strikes in Sudan's capital area of Khartoum early Sunday killed four people and wounded about ten more, and damaged UN premises, per eyewitnesses and local groups.",
+     "url": "https://thepeninsulaqatar.com/article/22/11/2026/4-killed-in-drone-attacks-across-khartoum"
+    }
+   ]
+  },
+  {
+   "key": "khartoum-dec14",
+   "family": "khartoum-drones",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-078",
+     "source": "sudantribune.com",
+     "publishedAt": "2026-12-14T11:05:03Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Sudan army says it downed drones launched from Ethiopia targeting Khartoum",
+     "excerpt": "Sudan's army said on Monday it shot down several attack drones that it says the paramilitary RSF launched from Ethiopia at Khartoum, causing damage and civilian injuries.",
+     "url": "https://sudantribune.com/article/322336"
+    },
+    {
+     "id": "nm038-079",
+     "source": "thenationalnews.com",
+     "publishedAt": "2026-12-14T13:05:20Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Sudan's military says RSF drones attacked Khartoum, causing casualties and damage",
+     "excerpt": "Sudan's army said paramilitary Rapid Support Forces drones struck the capital Khartoum, causing unspecified casualties and material damage. Residents said the dawn attack forced the temporary closure of the airport.",
+     "url": "https://thenationalnews.com/news/mena/2026/12/14/sudans-military-says-rsf-drones-attacked-khartoum-causing-casualties-and-damage"
+    }
+   ]
+  },
+  {
+   "key": "kremenchuk-dec04",
+   "family": "kremenchuk-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-080",
+     "source": "en.lb.ua",
+     "publishedAt": "2026-12-04T15:37:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "People Killed in Kremenchuk After Shelling (Updated)",
+     "excerpt": "A drone struck a road in Kremenchuk, setting cars on fire and damaging nearby houses, according to the Poltava regional military administration head.",
+     "url": "https://en.lb.ua/news/2026/12/04/52858_people_killed_kremenchuk_after.html"
+    }
+   ]
+  },
+  {
+   "key": "kremenchuk-dec27",
+   "family": "kremenchuk-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-081",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-27T15:04:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russian drone attacks on residential buildings in Kremenchuk kill 1, injure 26",
+     "excerpt": "Russian drones hit Kremenchuk, in Ukraine's Poltava Oblast, killing one woman and injuring 26 people, according to the governor. One strike set fire to a five-story apartment building, badly damaging its top two floors.",
+     "url": "https://kyivindependent.com/russian-drone-attacks-on-residential-buildings-in-kremenchuk-kill-1-injure-26/"
+    }
+   ]
+  },
+  {
+   "key": "nyala-base",
+   "family": "nyala-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-082",
+     "source": "political.org",
+     "publishedAt": "2026-12-15T14:07:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Sudanese Army Drone Strikes Kill at Least 160 Fighters at Rapid Support Forces Camp Near Nyala in Darfur",
+     "excerpt": "Sudanese military drone strikes on an RSF training camp outside Nyala killed at least 160 fighters and wounded about 200 people, officials said Tuesday. The weekend attack is among the deadliest in a war now in its fourth year.",
+     "url": "https://political.org/2026/12/15/sudanese-army-drone-strikes-kill-at-least-160-fighters-at-rapid-support-forces-camp-near-nyala-in-darfur/"
+    },
+    {
+     "id": "nm038-083",
+     "source": "english.ahram.org.eg",
+     "publishedAt": "2026-12-16T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Sudanese army drone strikes kill at least 160 RSF militants at Darfur camp: Officials say",
+     "excerpt": "Army drones hit a paramilitary training base in Sudan's Darfur region, leaving at least 160 fighters dead, officials said on Tuesday. The strike on the weekend ranks among the bloodiest in the nearly four-year conflict.",
+     "url": "https://english.ahram.org.eg/News/586032.aspx"
+    },
+    {
+     "id": "nm038-084",
+     "source": "thedefensepost.com",
+     "publishedAt": "2026-12-17T10:34:20Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Sudanese Army Drone Strikes Killed at Least 160 RSF Fighters in Darfur: Report",
+     "excerpt": "According to Sudanese officials, army drones hit an RSF training site in Darfur, leaving at least 160 combatants dead.",
+     "url": "https://thedefensepost.com/2026/12/17/sudan-drone-strikes-rsf-fighters/"
+    }
+   ]
+  },
+  {
+   "key": "nyala-displaced",
+   "family": "nyala-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-085",
+     "source": "sudantribune.com",
+     "publishedAt": "2026-12-19T21:18:39Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Drone strikes on Nyala kill and wound dozens of civilians, sources say",
+     "excerpt": "Saturday's drone attacks on three locations in Nyala, South Darfur's capital, hit a night market and a displacement camp, leaving dozens of civilians dead or hurt, sources reported.",
+     "url": "https://sudantribune.com/article/322526"
+    },
+    {
+     "id": "nm038-086",
+     "source": "thenationalnews.com",
+     "publishedAt": "2026-12-20T19:21:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Sudan army drones strike refugee camp and market in deadly Darfur attack",
+     "excerpt": "Authorities said at least 120 people died when drones linked to Sudan's military hit a displacement camp and an adjoining market in Darfur. The UN confirmed dozens were killed but did not assign blame.",
+     "url": "https://thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
+    },
+    {
+     "id": "nm038-087",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-21T01:11:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Drone strikes on displacement camp near Nyala in Sudan kill dozens of people",
+     "excerpt": "Drone strikes on a displacement camp near Nyala, in Sudan's South Darfur state, have reportedly killed dozens of people, with hundreds injured, according to the UN.",
+     "url": "https://newsonair.gov.in/drone-strikes-on-displacement-camp-near-nyala-in-sudan-kill-dozens-of-people/"
+    }
+   ]
+  },
+  {
+   "key": "um-kadada",
+   "family": "nyala-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-088",
+     "source": "sudantribune.com",
+     "publishedAt": "2026-12-23T22:38:29Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Drone strike on commercial vehicles kills 16 in North Darfur, RSF-aligned ministry says",
+     "excerpt": "An army drone reportedly struck two commercial vehicles in North Darfur, leaving 16 civilians dead and over ten hurt, according to an RSF-affiliated health ministry.",
+     "url": "https://sudantribune.com/article/322681"
+    },
+    {
+     "id": "nm038-089",
+     "source": "riotimesonline.com",
+     "publishedAt": "2026-12-24T05:06:22Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Darfur Drone Kills 16, Paramilitaries Say",
+     "excerpt": "One party to Sudan's war claims a drone strike in Darfur killed civilians, and no other source has verified the claim yet.",
+     "url": "https://www.riotimesonline.com/um-kadada-drone-strike-north-darfur-16-killed-ministry-says/"
+    }
+   ]
+  },
+  {
+   "key": "plateau-barkin-ladi",
+   "family": "plateau-attacks",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-090",
+     "source": "thedefensepost.com",
+     "publishedAt": "2026-12-06T05:18:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Gunmen Kill Dozens in Attacks on Villages in Nigeria’s Plateau State",
+     "excerpt": "Armed attackers reportedly killed at least 30 people and torched over 1,000 homes in coordinated raids on villages in central Nigeria, according to a local youth organization.",
+     "url": "https://thedefensepost.com/2026/12/06/gunmen-kill-dozens-in-attacks-on-villages-in-nigerias-plateau-state/"
+    },
+    {
+     "id": "nm038-091",
+     "source": "legit.ng",
+     "publishedAt": "2026-12-06T13:44:58Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Plateau Attack Death Toll Rises to 80 as Bodies Found in Two Communities",
+     "excerpt": "Death toll from attacks on Nigeria's Plateau State communities has climbed to 80, per a local government official and a youth group speaking Sunday, December 6, 2026.",
+     "url": "https://www.legit.ng/nigeria/1745145-plateau-attack-death-toll-rises-80-bodies-communities/"
+    },
+    {
+     "id": "nm038-092",
+     "source": "newsonair.gov.in",
+     "publishedAt": "2026-12-07T06:22:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Nigeria: 80 killed in attacks on villages in central Plateau state",
+     "excerpt": "Eighty people have died in attacks on villages in central Plateau State, Nigeria. Local authorities say the assaults happened in the Barkin Ladi area on Thursday and Friday.",
+     "url": "https://newsonair.gov.in/nigeria-80-killed-in-attacks-on-villages-in-central-plateau-state/"
+    }
+   ]
+  },
+  {
+   "key": "plateau-bokkos",
+   "family": "plateau-attacks",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-093",
+     "source": "saharareporters.com",
+     "publishedAt": "2026-12-18T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Fresh Plateau Attack: Gunmen Kill Five In Two Ambushes In Bokkos, Injure Two, Burn Motorcycles",
+     "excerpt": "Suspected armed attackers reportedly killed at least five people and injured two in two ambushes in Mushere, Bokkos LGA, Plateau State, about two weeks after more than 100 were reportedly killed in Barkin Ladi.",
+     "url": "https://saharareporters.com/2026/12/18/fresh-plateau-attack-gunmen-kill-five-two-ambushes-bokkos-injure-two-burn-motorcycles"
+    },
+    {
+     "id": "nm038-094",
+     "source": "streamlinefeed.co.ke",
+     "publishedAt": "2026-12-18T16:14:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Gunmen Kill Five in Two Plateau Road Ambushes",
+     "excerpt": "Armed men killed five people and wounded two in two daytime road ambushes in Mushere District, Bokkos, Plateau State, per local witnesses.",
+     "url": "https://streamlinefeed.co.ke/news/gunmen-kill-five-in-two-plateau-road-ambushes"
+    },
+    {
+     "id": "nm038-095",
+     "source": "streamlinefeed.co.ke",
+     "publishedAt": "2026-12-19T06:37:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Deadly Ambushes in Bokkos Claim Five to Six Lives",
+     "excerpt": "Two morning attacks in Mushere District, Plateau State, on Friday left five to six people dead and two wounded, sparking fresh criticism of government security efforts just days before Christmas.",
+     "url": "https://streamlinefeed.co.ke/news/deadly-ambushes-in-bokkos-claim-five-to-six-lives"
+    }
+   ]
+  },
+  {
+   "key": "plateau-shullum",
+   "family": "plateau-attacks",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-096",
+     "source": "saharareporters.com",
+     "publishedAt": "2026-12-22T12:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Six Persons Killed As Terrorists Attack Plateau Community Hours After Residents Warned Of Imminent Assault",
+     "excerpt": "Gunmen attacked Shullum Ba'asin village in Plateau State's Barkin Ladi area on Monday night, December 21, killing six people hours after an early warning of the attack had been issued.",
+     "url": "https://saharareporters.com/2026/12/22/six-persons-killed-terrorists-attack-plateau-community-hours-after-residents-warned"
+    },
+    {
+     "id": "nm038-097",
+     "source": "guardian.ng",
+     "publishedAt": "2026-12-23T03:35:53Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Gunmen kill six in fresh Plateau attack",
+     "excerpt": "At least six people were killed in a new attack on Fann District of Barkin Ladi Local Government Area in Plateau State, adding to concerns about worsening insecurity in the state.",
+     "url": "https://guardian.ng/news/gunmen-kill-six-in-fresh-plateau-attack/"
+    }
+   ]
+  },
+  {
+   "key": "ryazan-nov15-2025",
+   "family": "ryazan-refinery",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-098",
+     "source": "pravda.com.ua",
+     "publishedAt": "2025-11-15T13:00:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ukrainian General Staff confirms strike on Russia's Ryazan oil refinery",
+     "excerpt": "Ukraine's General Staff says its forces hit an oil refinery in Ryazan, Russia, on November 15. It reported multiple blasts and a large fire at the site, and said the results were not yet known.",
+     "url": "https://www.pravda.com.ua/eng/news/2025/11/15/8007444"
+    }
+   ]
+  },
+  {
+   "key": "ryazan-nov20-2025",
+   "family": "ryazan-refinery",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-099",
+     "source": "pravda.com.ua",
+     "publishedAt": "2025-11-20T13:11:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Repeat drone strike hits Ryazan oil refinery supplying fuel to Moscow",
+     "excerpt": "Ukraine's drone forces hit the Ryazan refinery a second time during the night of 19 to 20 November. The plant, among Russia's biggest, sends fuel to the Moscow area.",
+     "url": "https://www.pravda.com.ua/eng/news/2025/11/20/8008213"
+    }
+   ]
+  },
+  {
+   "key": "ryazan-dec17",
+   "family": "ryazan-refinery",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-100",
+     "source": "kyivindependent.com",
+     "publishedAt": "2026-12-17T05:10:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ukraine strikes major oil refinery in Russia's Ryazan Oblast, damaging 2 processing units, General Staff confirms",
+     "excerpt": "Ukraine's General Staff says its forces hit one of Russia's largest oil refineries in Ryazan Oblast overnight on December 17, damaging two crude distillation units.",
+     "url": "https://kyivindependent.com/fires-burn-in-ryazan-after-ukrainian-forces-launch-drone-strikes/"
+    },
+    {
+     "id": "nm038-101",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-12-17T14:08:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Two Primary Oil Refining Units Caught Fire at the Ryazan Oil Refinery Following a Drone Strike",
+     "excerpt": "On the night of December 17, Ukrainian forces struck Russia's Ryazan Oil Refinery, according to Ukraine's General Staff. Two primary refining units, AVT-1 and AVT-4, were damaged and caught fire.",
+     "url": "https://militarnyi.com/en/news/two-oil-refining-units-caught-fire-ryazan-oil-refinery/"
+    },
+    {
+     "id": "nm038-102",
+     "source": "armyinform.com.ua",
+     "publishedAt": "2026-12-18T10:00:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "AVT-4 again, now together with AVT-1: Defence Forces damage two units at Ryazan oil refinery",
+     "excerpt": "Ukrainian forces struck two primary refining units at Rosneft's Ryazan refinery, which supplies fuel to the Moscow region and the Russian military.",
+     "url": "https://armyinform.com.ua/en/2026/12/18/avt-4-again-now-together-with-avt-1-defence-forces-damage-two-units-at-ryazan-oil-refinery/"
+    }
+   ]
+  },
+  {
+   "key": "zaporizhzhia-buses",
+   "family": "zaporizhzhia-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-103",
+     "source": "militarnyi.com",
+     "publishedAt": "2026-12-11T18:12:34Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russians Kill 25 People in Drone Attacks on Two Buses in Zaporizhzhia",
+     "excerpt": "Russian drones struck a municipal bus and a minibus carrying civilians in Zaporizhzhia, killing 25 people and injuring 18, according to regional military administration.",
+     "url": "https://militarnyi.com/en/news/russians-kill-25-people-drone-attacks-buses-zaporizhzhia/"
+    },
+    {
+     "id": "nm038-104",
+     "source": "channel4.com",
+     "publishedAt": "2026-12-11T20:11:30Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Russia strikes two buses in Ukrainian city of Zaporizhzhia",
+     "excerpt": "Twenty-five people died within hours, in daylight, after Russian drones hit two passenger buses in Zaporizhzhia, Ukraine.",
+     "url": "https://www.channel4.com/news/russia-strikes-two-buses-in-ukrainian-city-of-zaporizhzhia"
+    },
+    {
+     "id": "nm038-105",
+     "source": "thedefensepost.com",
+     "publishedAt": "2026-12-12T10:09:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Ukraine Says Russian Drone Strikes on Buses Killed 27 in Zaporizhzhia",
+     "excerpt": "Ukrainian officials report that Russian strikes hit a minibus and a municipal bus in Zaporizhzhia, killing 27 people in one day.",
+     "url": "https://thedefensepost.com/2026/12/12/ukraine-says-russian-drone-strikes-on-buses-killed-27-in-zaporizhzhia/"
+    }
+   ]
+  },
+  {
+   "key": "zaporizhzhia-dec20",
+   "family": "zaporizhzhia-strikes",
+   "case": "same-place",
+   "articles": [
+    {
+     "id": "nm038-106",
+     "source": "newsable.asianetnews.com",
+     "publishedAt": "2026-12-20T18:00:00Z",
+     "timeKnown": false,
+     "leadKind": "restated",
+     "title": "Russian Strikes Kill 5 in Zaporizhzhia, Elderly Couple Dies in Market Attack",
+     "excerpt": "Russian attacks on Zaporizhzhia, a southeastern Ukrainian city, killed five people and wounded ten on December 20, 2026, according to local officials. A drone strike on a market killed an elderly married couple.",
+     "url": "https://newsable.asianetnews.com/world/translated-title-russian-strikes-in-zaporizhzhia-kill-5-market-attack-update-videoshow-trzmrve"
+    },
+    {
+     "id": "nm038-107",
+     "source": "latintimes.com",
+     "publishedAt": "2026-12-22T15:00:00Z",
+     "timeKnown": true,
+     "leadKind": "restated",
+     "title": "Five Dead in Zaporizhzhia as Holiday Ceasefires Loom",
+     "excerpt": "Russian air raids on Zaporizhzhia, a city in southeastern Ukraine, killed at least five people and injured at least nine on December 20, 2026, municipal officials said. The attacks came days before three brief holiday truces were set to begin.",
+     "url": "https://www.latintimes.com/russian-strikes-kill-five-zaporizhzhia-603208"
+    }
+   ]
+  }
+ ]
+}
