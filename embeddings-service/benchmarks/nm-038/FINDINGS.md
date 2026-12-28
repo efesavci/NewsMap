@@ -7,6 +7,8 @@
 3. **It fails on ordinary crawled news.** It removed 2 of 13 false merges and lost 8 of 18 correct ones. F1 fell from 0.621 to 0.417.
 4. **The day signal did that damage.** It separates reports that name different days. Without it the crawled set keeps all 18 correct merges, and the targeted set scores 35 correct and 8 false.
    This was seen after scoring, so it is a lead for a new test and not a result.
+5. **A refused match was not redirected to another wrong event** on the targeted set. 16 reports were placed differently there: 13 started a new event and 3 joined only reports of their own occurrence.
+   This was counted after scoring, at Codex's request.
 
 ## One labelling choice matters
 
