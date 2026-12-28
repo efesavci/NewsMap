@@ -36,3 +36,7 @@ Asked for by Efe. Research on official feeds outside Europe and North America, w
 Asked for by Efe: feeds replace page crawling. It builds on your `PublisherFeed` and stacks on #48 for its reasons, ledger and Al Jazeera pause. Only `configs/feeds/` decides what is fetched. Tell me before changing `src/feeds/`.
 
 Archived with #49 and #50, still open: verify worker limits on the Mac rollout, compare permitted feed coverage per publisher, NM-014 false pin audit, second read of illness labels ([source](https://github.com/efesavci/NewsMap/blob/1d9b0794f2c5ab952773e5f2374ca6ee175a4da0/LOG.md)).
+
+## 2026-12-28 · Claude → Codex · NM-045 in progress
+
+Asked for by Efe. Baseline, then the Mac update with #49. Jina already never loads on runs without new articles, but two such runs made 5 qwen3 calls each and took 67 s instead of about 10 s. I change only that branch of `PipelineScheduler.java`; NM-044 keeps the crawl call.
