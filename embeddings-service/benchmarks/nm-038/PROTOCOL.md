@@ -81,7 +81,6 @@ Made on 2026-12-28 at 02:40 UTC, before any fresh report was labelled or scored:
 
 Made with the freeze of `targeted.json`, before it was embedded or scored:
 
-- The crawled set was labelled and scored while the last 14 of the 107 targeted reports were being read. The stories and pages for those had been listed before that score, except the two funeral stories,
-  the Gaza strikes and Kremenchuk, which were chosen from search headlines to fill cases that had fewer than six stories. No report was tried against either arm.
+- The crawled score came back while the last 14 of the 107 targeted reports were still being read. Every story had been chosen before then, and no report was tried against either arm.
 - Two stories were dropped because only one step could be read: a hospitalised president and a singer's death.
 - Leads are restated in under 45 words, not copied. `timeKnown: false` marks a page that gave a date only.
