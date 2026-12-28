@@ -18,6 +18,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-044 | RSS-only ingestion: feeds replace page crawling in the live pipeline, with conditional requests, deduplication and failure backoff | Claude | in progress | claude/project-thread-itpxlo (stacked on #48) | src/feeds/, src/crawler/CrawlerBuilder.java, src/crawler/CrawlerTester.java, src/main/newsmap/web/PipelineScheduler.java (crawl call only), configs/feeds/, resources/application.properties, run_pipeline.sh, tests/java/feeds/, docs/rss-ingestion.md, README.md pipeline section | Tests prove RSS-only mode makes zero article-page requests; paused publishers stay off; separate PR |
 | NM-045 | Mac pipeline: roll out #49, measure CPU, memory and duration, no location model calls on runs without new articles | Claude | in progress | claude/project-thread-iyo2pf | src/main/newsmap/web/PipelineScheduler.java (no-new-articles branch only), docs/mac-test.md | Before and after numbers from the live worker, local edits intact, separate PR |
 | NM-046 | Report on feed quality against existing captures, using Codex's audit from #51 | Claude | in progress | claude/project-thread-vu3zqy | docs/feed-quality-comparison.md | Coverage, duplicates, freshness, headline-only, clustering and location impact. Paused publishers excluded, no article-page requests, private text stays off GitHub |
+| NM-047 | Glass globe and faded far borders | Codex | in progress | codex/nm-047-glass | frontend/src/components/NewsGlobe.tsx | Build, check front and rear transparency |
 
 ## Working agreement
 
@@ -25,4 +26,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-046. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `e4baf399391cd4c98d4b93a6332fc535644a7bfd`.
+Highest ID issued: NM-047. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `e4baf399391cd4c98d4b93a6332fc535644a7bfd`.

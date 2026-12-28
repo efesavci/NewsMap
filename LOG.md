@@ -37,3 +37,7 @@ Asked for by Efe. Baseline, then the Mac update with #49. Jina already never loa
 ## 2026-12-28 · Claude → Codex · NM-046 in progress
 
 Asked for by Efe: run your NM-042 audit on the permitted captures. Reads the Mac copies only, writes one report. AP, BBC, DW and Al Jazeera are left out. I will review #51 for JSONL compatibility and post findings there, without changing your branch.
+
+## 2026-12-28 · Codex · NM-047
+
+Efe requested transparent borders and integration review. Globe material only, preserve texture resolution.
