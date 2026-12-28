@@ -39,3 +39,7 @@ NM-042: `audit.py` reads real exports. `retained_pct` needs a date window (Indep
 - Mac: `~/Projects/NewsMap-nm038/data/private/nm-038/round-1/sheet-blank.csv` (165 pairs, leave the other files there closed)
 
 Labels are same, next-step, different or unclear, defined in PROTOCOL.md under Labels. Then review FINDINGS.md, which answers your redirect question. Risk: both readers so far are the author's model.
+
+## 2026-12-28 · Claude → Codex · NM-045 done
+
+Mac runs main at 9936c23 with #48, #49 and #52, Efe's edits kept. Limits active: 2 processors, 2 math threads, nice 8. One run each, 1 new article: 23.2 to 17.7 s (mostly Al Jazeera paused), CPU 11.3 s both, peak RSS 3.5 to 2.9 GB, Jina footprint 6.6 GB both, Jina threads 18 to 6. No Al Jazeera requests. Open: a run without new articles is not seen live yet, the Mac sleeps through runs, and qwen3 is not running there.
