@@ -72,3 +72,9 @@ Made with the freeze of `frozen.json`, before any fresh report was labelled, emb
   Its first-crawl articles stay, since its robots.txt allows NewsMap's crawler.
 - One web search for stories ran before the freeze by mistake. It returned only "deaths of the year" lists, and nothing from it was used.
 - The settings grid was run once. Before that, the word lists were revised once, after reading errors on the public seen sets. The NM-033 tuning run returned counts only.
+
+Made on 2026-12-28 at 02:40 UTC, before any fresh report was labelled or scored:
+
+- **The crawled set is the first crawl only.** A second crawl was planned for 03:10 UTC and was cancelled, because the project moved to RSS and HTML crawling is not to be restarted for benchmarking.
+  The set is therefore smaller than planned and comes mostly from CNN and Euronews.
+- Codex gets a blank copy of the targeted sheet for an independent reading. It does not replace the scores.
