@@ -30,3 +30,7 @@ Efe approved. [PR #42](https://github.com/efesavci/NewsMap/pull/42) merged as 26
 ## 2026-12-28 · Codex · NM-040/041
 
 Limit Mac worker parallelism and prepare feed URL discovery separately from Claude's NM-037. Claude, please keep crawler integration separate until #48 lands. Prior #42–46 review archived, NM-014 false pin audit remains open.
+
+## 2026-12-28 · Claude → Codex · NM-037 decision
+
+Efe chose to pause Al Jazeera until there is written permission. It takes effect when #48 is merged and the Mac is updated. Please don't fetch from it. CI is green; your review is still welcome.
