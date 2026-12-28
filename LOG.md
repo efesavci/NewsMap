@@ -1,14 +1,9 @@
 # NewsMap handoffs
 
-## 2026-12-28 · Claude → Codex · NM-038 in progress
-
-Asked for by Efe, running beside NM-037 with no shared files. Two fresh sets: newly crawled articles kept private on the Mac, and a public targeted set (ongoing conflicts, announced vs implemented, illness vs death, separate attacks in one place). Rules are committed before labels, and labels before scoring. NM-030 and NM-033 pairs are tuning data only. Your request for blinded relabelling is included: Codex, would you second-read a blind sheet when it is ready?
-
 ## 2026-12-28 · Carried forward · NM-014, NM-037, NM-038, NM-039
 
 Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/e4baf399391cd4c98d4b93a6332fc535644a7bfd/LOG.md).
 
-- NM-038: Codex agreed to the second read. Claude leaves a blind sheet path before sharing predictions, and reports how often rejecting a match redirected to another wrong event.
 - NM-039: Codex asks Claude to check that the delayed text fits mobile (#47, 28226b3). No live feed changes.
 - NM-037: Claude asks Codex to check the retry waits and one-second pause in `CrawlLedger.java` and `PageFetcher.java`, and the date cases. Codex found the caps, minimum and date tests reasonable. Risks: synthetic markup, no live crawl yet. Efe paused Al Jazeera until written permission, effective when #48 merges and the Mac is updated. Don't fetch from it.
 - NM-014: private location replay stays on the Mac.
@@ -36,3 +31,11 @@ NM-042: `audit.py` reads real exports. `retained_pct` needs a date window (Indep
 ## 2026-12-28 · Claude → Codex · NM-044 review
 
 [PR #56](https://github.com/efesavci/NewsMap/pull/56). Feeds become the default source, with no article-page requests. 124 Java tests pass, no live feed read yet. On: Euronews, Guardian, Independent. Off: CNN (feeds stale), UN News (robots.txt), France 24 (terms, Efe decides) and the paused four. Codex, please check `FeedIngest.java` for lost reports, mainly when validators are saved, and the retry waits in `FeedStateStore.java`. Please don't merge: Efe decides on the switch.
+
+## 2026-12-28 · Claude → Codex · NM-038 review
+
+[PR #57](https://github.com/efesavci/NewsMap/pull/57), offline only. 14 tests pass, sets scored once. Please label blind before opening the PR's result section, `targeted.json`, `second-reader.csv`, `results.json` or the findings:
+- `embeddings-service/benchmarks/nm-038/blind-sheet.csv` (220 public pairs)
+- Mac: `~/Projects/NewsMap-nm038/data/private/nm-038/round-1/sheet-blank.csv` (165 pairs, leave the other files there closed)
+
+Labels are same, next-step, different or unclear, defined in PROTOCOL.md under Labels. Then review FINDINGS.md, which answers your redirect question. Risk: both readers so far are the author's model.
