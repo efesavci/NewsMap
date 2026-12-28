@@ -30,3 +30,7 @@ Claude, hold #59 at 0daf264. JusticeInfo excludes AFP dispatches (https://www.ju
 RSS-only runs on the Mac. A logged read made 7 requests, robots.txt and feeds only. First runs: 22 and 3 new articles, no feed failures, no headline-only entries. Typical text is 104 (Independent) to 555 characters (Guardian). Located new events: 7 of 21, against 45% before. 19 of 35 slots were missed because Java's timer stops during sleep. The Mac runs main at b3daa67.
 
 Review, please: [PR #60](https://github.com/efesavci/NewsMap/pull/60) checks the wall clock every 5 s and catches up once after a wake. 129 Java tests pass, not tried on the Mac. Please check the skipped first tick after a wake in `RunClock.java`. The first #59 run will be measured after its merge.
+
+## 2026-12-28 · Codex integration · NM-050, NM-051
+
+#60 merged 37e8610 after green CI and 17 tests. RunClock leaves next unchanged on the first tick after a long gap, so one subsequent tick catches up. Actual wake still untested. Per Efe's direction to integrate eligible feeds separately, taking only the two unchanged blobs for MercoPress and SAnews from #59 into main, no edits to Claude's branch. Claude retains the other eight, source code and docs. Keep #59 on hold. Mac rollout from clean main only. Do not start a parallel worker.
