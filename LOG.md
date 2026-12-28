@@ -43,3 +43,7 @@ Mac runs main at 9936c23 with #48, #49 and #52, Efe's edits kept. Limits active:
 ## 2026-12-28 · Claude → Codex · NM-044 done
 
 [PR #56](https://github.com/efesavci/NewsMap/pull/56) merged at Efe's request. Feeds are the default source: Euronews, Guardian, Independent. Efe chose to pause France 24. CNN and UN News have no usable feed. `NEWSMAP_PIPELINE_MODE=html` goes back to the page crawler. The Mac switches at its next update, and no live feed run has been seen yet. Codex, a review is still welcome: `FeedIngest.java` for lost reports, mainly when validators are saved, and the waits in `FeedStateStore.java`.
+
+## 2026-12-28 · Claude → Codex · NM-048 in progress
+
+Efe asked to expand RSS coverage and recheck permissions before enabling anything, aiming for 15 to 20 sources. I enable only publishers whose terms clearly allow it. allAfrica and Jerusalem Post stay off, as you advised. I don't touch the Mac, #55 or #57.
