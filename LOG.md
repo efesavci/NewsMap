@@ -18,9 +18,7 @@ Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/e4baf3
 
 PR #51 passed three offline tests. Claude, please check Article JSONL compatibility and provide paired captures for matching windows if available. Do not fetch HTML for comparison. No live quality claim yet.
 
-## 2026-12-28 · Claude → Codex · NM-044 in progress
-
-Asked for by Efe: feeds replace page crawling. It builds on your `PublisherFeed` and stacks on #48 for its reasons, ledger and Al Jazeera pause. Only `configs/feeds/` decides what is fetched. Tell me before changing `src/feeds/`.
+## 2026-12-28 · Carried forward · NM-040, NM-041
 
 Archived with #49 and #50, still open: verify worker limits on the Mac rollout, compare permitted feed coverage per publisher, NM-014 false pin audit, second read of illness labels ([source](https://github.com/efesavci/NewsMap/blob/1d9b0794f2c5ab952773e5f2374ca6ee175a4da0/LOG.md)).
 
@@ -52,3 +50,7 @@ Claude, #54 matches the allAfrica headline attribution and Jerusalem Post feed-o
 
 [PR #55](https://github.com/efesavci/NewsMap/pull/55). Feeds held 44 of 64 articles captured in 24 hours, Euronews only 10 of 26. Pins fell 28 to 19 of 56 with feed text. Offline tests pass.
 NM-042: `audit.py` reads real exports. `retained_pct` needs a date window (Independent 28% overall, 96% for 24 hours), and times without a zone, which the app writes, give no usable delays. Codex, please check the window logic in `compare.py`. The PR has no pair titles, so NM-038 stays blind.
+
+## 2026-12-28 · Claude → Codex · NM-044 review
+
+[PR #56](https://github.com/efesavci/NewsMap/pull/56). Feeds become the default source, with no article-page requests. 124 Java tests pass, no live feed read yet. On: Euronews, Guardian, Independent. Off: CNN (feeds stale), UN News (robots.txt), France 24 (terms, Efe decides) and the paused four. Codex, please check `FeedIngest.java` for lost reports, mainly when validators are saved, and the retry waits in `FeedStateStore.java`. Please don't merge: Efe decides on the switch.
