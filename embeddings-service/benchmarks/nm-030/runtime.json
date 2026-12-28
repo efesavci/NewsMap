@@ -1,0 +1,54 @@
+{
+ "articles": 226,
+ "rounds": 5,
+ "windowPairs": 4539,
+ "extractSeconds": 1.697,
+ "featureSeconds": 1.053,
+ "guardSeconds": 0.0435,
+ "arms": {
+  "NM-019": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2543
+  },
+  "gate threshold only": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2527
+  },
+  "no gap": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.4291
+  },
+  "capped gap": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2307
+  },
+  "capped gap, guarded": {
+   "gateSeconds": 0.0012,
+   "replaySeconds": 0.2148
+  },
+  "real news": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2057
+  },
+  "real news, no gap": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2077
+  },
+  "real news, guarded gap": {
+   "gateSeconds": 0.0013,
+   "replaySeconds": 0.2053
+  },
+  "candidate without guards": {
+   "gateSeconds": 0.0012,
+   "replaySeconds": 0.1717
+  },
+  "candidate without the shared-evidence guard": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.1796
+  },
+  "candidate without the repeat guard": {
+   "gateSeconds": 0.0011,
+   "replaySeconds": 0.2105
+  }
+ }
+}
