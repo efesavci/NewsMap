@@ -24,7 +24,7 @@ NewsMap experiments with an event-centered alternative:
 ## Current capabilities
 
 - **Interactive 3D globe** with zoom-aware hotspot aggregation and event exploration.
-- **Multi-source Java crawler** configured for CNN, Euronews, Al Jazeera, The Guardian World, France 24 English, UN News, and The Independent World.
+- **Multi-source Java crawler** configured for CNN, Euronews, The Guardian World, France 24 English, UN News, and The Independent World.
 - **Incremental fetching** with a persistent crawl ledger that rejects previously fetched canonical URLs.
 - **Persistent event matching** using embeddings, entities, title overlap, recency, location, and source evidence.
 - **Stable event lifecycle** with `ACTIVE`, `DORMANT`, and `ARCHIVED` states plus reopening support.

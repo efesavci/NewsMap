@@ -32,7 +32,7 @@ class SourceConfigTest {
     @Test
     void pausedSourcesAreNotAmongTheCrawledConfigs() {
         List<String> crawled = List.of(new File("configs/newsConfigs").list((dir, name) -> name.endsWith(".json")));
-        for (String paused : List.of("ap.json", "bbc.json", "dw.json")) assertFalse(crawled.contains(paused), paused);
+        for (String paused : List.of("aljazeera.json", "ap.json", "bbc.json", "dw.json")) assertFalse(crawled.contains(paused), paused);
         assertTrue(crawled.contains("cnn.json"));
     }
 

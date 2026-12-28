@@ -10,5 +10,9 @@
   "articleTitle": "h1",
   "articleTime": "div[class='date-simple'] > span[aria-hidden='true']",
   "articleBody": "div[class='wysiwyg wysiwyg--all-content'] > p",
-  "maxDepth" : 4
+  "maxDepth" : 4,
+  "excludedPaths": [
+    "^/news/liveblog/",
+    "^/(?:investigations|sitemap|terms-and-conditions|schedule|sponsored)(?:/|$)"
+  ]
 }

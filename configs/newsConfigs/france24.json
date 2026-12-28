@@ -7,5 +7,14 @@
   "articleTitle": "h1",
   "articleTime": "meta[property=article:published_time], time[datetime]",
   "articleBody": ".t-content__body p",
-  "maxDepth": 0
+  "maxDepth": 0,
+  "excludedPaths": [
+    "^/en/(?:video|sponsored-content)/",
+    "/\\d{8}-in-pictures-"
+  ],
+  "ignoredParagraphs": [
+    "^Read more\\b",
+    "^\\(FRANCE 24 with [^)]*\\)$",
+    "^©"
+  ]
 }

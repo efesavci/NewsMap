@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,6 +52,16 @@ public final class CrawlLedger {
                         CREATE INDEX IF NOT EXISTS idx_fetched_articles_source_time
                         ON fetched_articles (source, published_at)
                         """);
+                connection.createStatement().executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS failed_urls (
+                            canonical_url TEXT PRIMARY KEY,
+                            source TEXT NOT NULL,
+                            reason TEXT NOT NULL,
+                            attempts INTEGER NOT NULL,
+                            last_attempt_at TEXT NOT NULL,
+                            retry_at TEXT NOT NULL
+                        )
+                        """);
             }
         } catch (Exception e) {
             throw new IllegalStateException("Could not initialize crawl ledger at " + database, e);
@@ -70,6 +81,70 @@ public final class CrawlLedger {
 
     public synchronized void releaseClaim(String rawUrl) {
         claimedThisRun.remove(canonicalize(rawUrl));
+    }
+
+    /** True while a URL that failed earlier is waiting for its next attempt. */
+    synchronized boolean isWaiting(String rawUrl, Instant now) {
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(
+                     "SELECT retry_at FROM failed_urls WHERE canonical_url = ?")) {
+            statement.setString(1, canonicalize(rawUrl));
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() && Instant.parse(result.getString(1)).isAfter(now);
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not query failed URLs", e);
+        }
+    }
+
+    /** Remembers a failure so that later runs wait longer after each attempt instead of asking again every run. */
+    synchronized void recordFailure(String rawUrl, String source, String reason, Instant now) {
+        String canonicalUrl = canonicalize(rawUrl);
+        try (Connection connection = open()) {
+            int attempts = 1;
+            try (PreparedStatement select = connection.prepareStatement(
+                    "SELECT attempts FROM failed_urls WHERE canonical_url = ?")) {
+                select.setString(1, canonicalUrl);
+                try (ResultSet result = select.executeQuery()) {
+                    if (result.next()) attempts = result.getInt(1) + 1;
+                }
+            }
+            try (PreparedStatement insert = connection.prepareStatement("""
+                    INSERT OR REPLACE INTO failed_urls (
+                        canonical_url, source, reason, attempts, last_attempt_at, retry_at
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                    """)) {
+                insert.setString(1, canonicalUrl);
+                insert.setString(2, source);
+                insert.setString(3, reason);
+                insert.setInt(4, attempts);
+                insert.setString(5, now.toString());
+                insert.setString(6, now.plus(retryDelay(reason, attempts)).toString());
+                insert.executeUpdate();
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not record failed URL", e);
+        }
+    }
+
+    /** Passing problems are retried within hours. A refusal, a loop or a page without text rarely changes. */
+    static Duration retryDelay(String reason, int attempts) {
+        int step = Math.min(attempts, 6) - 1;
+        boolean passing = reason.equals("timeout") || reason.equals("network_error")
+                || reason.equals("http_429") || reason.startsWith("http_5");
+        return passing ? Duration.ofHours(Math.min(1L << step, 24)) : Duration.ofHours(Math.min(6L << (2 * step), 168));
+    }
+
+    /** Called when a page works again, so an old failure does not lengthen the next wait. */
+    synchronized void clearFailure(String rawUrl) {
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(
+                     "DELETE FROM failed_urls WHERE canonical_url = ?")) {
+            statement.setString(1, canonicalize(rawUrl));
+            statement.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not clear failed URL", e);
+        }
     }
 
     public synchronized void record(Article article) {
@@ -118,8 +193,9 @@ public final class CrawlLedger {
     private boolean contains(String canonicalUrl) {
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement(
-                     "SELECT 1 FROM fetched_articles WHERE canonical_url = ?")) {
+                     "SELECT 1 FROM fetched_articles WHERE canonical_url IN (?, ?)")) {
             statement.setString(1, canonicalUrl);
+            statement.setString(2, canonicalUrl.replace("%", "%25")); // how older versions stored it
             try (ResultSet result = statement.executeQuery()) {
                 return result.next();
             }
@@ -144,7 +220,11 @@ public final class CrawlLedger {
             if (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
 
             String query = canonicalQuery(uri.getRawQuery());
-            return new URI(scheme, uri.getRawUserInfo(), host, port, path, query, null).toASCIIString();
+            // Joined by hand: URI's multi-part constructors would escape the percent signs again, so that
+            // %C3%B1 became %25C3%25B1 and the crawler asked for a page that does not exist.
+            String userInfo = uri.getRawUserInfo() == null ? "" : uri.getRawUserInfo() + "@";
+            return URI.create(scheme + "://" + userInfo + host + (port == -1 ? "" : ":" + port) + path
+                    + (query == null ? "" : "?" + query)).toASCIIString();
         } catch (Exception ignored) {
             int fragment = rawUrl.indexOf('#');
             return (fragment >= 0 ? rawUrl.substring(0, fragment) : rawUrl).trim();

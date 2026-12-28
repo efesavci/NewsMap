@@ -1,5 +1,7 @@
 package main.newsmap.web;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import crawler.Crawler.CrawlStats;
 import crawler.CrawlerBuilder.CrawlResult;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,8 @@ import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.UUID;
 
 @Component
@@ -21,7 +25,7 @@ public class PipelineRunStore {
     public record EventSnapshot(int events, int articles) {}
     public record SourceRunDTO(
             String source, int candidates, int newArticles, int knownSkipped,
-            int emptyArticles, int failedArticles, long durationMs
+            int emptyArticles, int failedArticles, long durationMs, Map<String, Integer> reasons
     ) {}
     public record PipelineRunDTO(
             String runId, String trigger, String status, String startedAt, String completedAt,
@@ -31,6 +35,7 @@ public class PipelineRunStore {
             String error, List<SourceRunDTO> sources
     ) {}
 
+    private static final ObjectMapper JSON = new ObjectMapper();
     private static final Path DATABASE = Path.of("data/pipeline-runs.db");
 
     public PipelineRunStore() {
@@ -68,9 +73,11 @@ public class PipelineRunStore {
                             empty_articles INTEGER NOT NULL,
                             failed_articles INTEGER NOT NULL,
                             duration_ms INTEGER NOT NULL,
+                            reasons TEXT NOT NULL DEFAULT '{}',
                             PRIMARY KEY (run_id, source)
                         )
                         """);
+                addReasonsColumn(connection);
                 connection.createStatement().executeUpdate("""
                         CREATE INDEX IF NOT EXISTS idx_pipeline_runs_started
                         ON pipeline_runs (started_at DESC)
@@ -78,6 +85,17 @@ public class PipelineRunStore {
             }
         } catch (Exception e) {
             throw new IllegalStateException("Could not initialize pipeline run storage", e);
+        }
+    }
+
+    /** Databases made before NM-037 have no reasons column. */
+    static void addReasonsColumn(Connection connection) throws Exception {
+        try (Statement statement = connection.createStatement();
+             ResultSet columns = statement.executeQuery("PRAGMA table_info(pipeline_source_runs)")) {
+            while (columns.next()) if (columns.getString("name").equals("reasons")) return;
+        }
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("ALTER TABLE pipeline_source_runs ADD COLUMN reasons TEXT NOT NULL DEFAULT '{}'");
         }
     }
 
@@ -152,8 +170,8 @@ public class PipelineRunStore {
                 try (PreparedStatement insert = connection.prepareStatement("""
                         INSERT INTO pipeline_source_runs (
                             run_id, source, candidates, new_articles, known_skipped,
-                            empty_articles, failed_articles, duration_ms
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                            empty_articles, failed_articles, duration_ms, reasons
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """)) {
                     for (CrawlStats source : crawl.sources()) {
                         insert.setString(1, runId);
@@ -164,6 +182,7 @@ public class PipelineRunStore {
                         insert.setInt(6, source.empty());
                         insert.setInt(7, source.failed());
                         insert.setLong(8, source.durationMs());
+                        insert.setString(9, JSON.writeValueAsString(source.reasons()));
                         insert.addBatch();
                     }
                     insert.executeBatch();
@@ -204,7 +223,8 @@ public class PipelineRunStore {
                             source.getString("source"), source.getInt("candidates"),
                             source.getInt("new_articles"), source.getInt("known_skipped"),
                             source.getInt("empty_articles"), source.getInt("failed_articles"),
-                            source.getLong("duration_ms")
+                            source.getLong("duration_ms"),
+                            JSON.readValue(source.getString("reasons"), new TypeReference<TreeMap<String, Integer>>() {})
                     ));
                 }
             }
