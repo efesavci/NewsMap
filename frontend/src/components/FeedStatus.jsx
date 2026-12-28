@@ -1,35 +1,24 @@
 import { useEffect, useState } from 'react';
+import { feedLabel, watchFeed } from '../feedStatus.mjs';
 import axios from 'axios';
 
 export default function FeedStatus({ failed }) {
   const [health, setHealth] = useState(null);
   useEffect(() => {
-    const controller = new AbortController();
-    const check = async () => {
+    const check = async (signal) => {
       try {
         const { data } = await axios.get('/api/health/feed', {
-          signal: controller.signal, timeout: 10000,
+          signal, timeout: 10000,
         });
-        if (!controller.signal.aborted) setHealth(data);
+        if (!signal.aborted) setHealth(data);
       } catch {
-        if (!controller.signal.aborted) setHealth({});
+        if (!signal.aborted) setHealth({});
       }
     };
-    check();
-    const interval = window.setInterval(check, 60000);
-    return () => {
-      controller.abort();
-      window.clearInterval(interval);
-    };
+    return watchFeed(document, window, check);
   }, []);
 
-  let label = 'Checking feed…';
-  if (failed) label = 'Feed unavailable';
-  else if (health?.state === 'WAITING') label = 'Awaiting first check';
-  else if (health?.state === 'OK') label = health.ageMinutes ? `Checked ${health.ageMinutes}m ago` : 'Just checked';
-  else if (health?.state === 'STALE') label = 'Refresh delayed';
-  else if (health?.state === 'OVERDUE') label = 'Feed overdue';
-  else if (health) label = 'Status unavailable';
+  const label = feedLabel(health, failed);
 
   return <span className="brand-kicker" role="status"
     title={health?.lastCheck ? `Last successful check · ${new Date(health.lastCheck).toLocaleString()}` : undefined}>
