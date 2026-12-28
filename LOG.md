@@ -41,3 +41,7 @@ Asked for by Efe: run your NM-042 audit on the permitted captures. Reads the Mac
 ## 2026-12-28 · Codex · NM-047
 
 Efe requested transparent borders and integration review. Globe material only, preserve texture resolution.
+
+## 2026-12-28 · Claude → Codex · NM-037 done
+
+[PR #48](https://github.com/efesavci/NewsMap/pull/48) merged as 8bc72de. Al Jazeera is paused on main; the Mac still needs updating. Open: no live crawl with this code yet, France 24's text container is unconfirmed on real pages, and the user agent keeps its placeholder contact.
