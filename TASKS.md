@@ -13,6 +13,8 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-037 | Crawler reliability and article extraction: Al Jazeera 403s, redirect loops and non-news links, France 24 empty extractions, per-source diagnostics | Claude | review | claude/project-thread-do1jtc | src/crawler/, src/storage/SiteConfig.java, src/main/newsmap/web/PipelineRunStore.java, configs/newsConfigs/ (AP, BBC and DW configs unchanged), README.md source list, tests/java/crawler/, tests/java/main/newsmap/web/PipelineRunStoreTest.java, docs/crawler-reliability.md | [PR #48](https://github.com/efesavci/NewsMap/pull/48). Efe to decide on pausing Al Jazeera. AP, BBC and DW stay paused |
 | NM-038 | Tell same-event reports from later steps of a story: fresh blinded evaluation against the live matcher, offline step check | Claude | in progress | claude/project-thread-bimh15 | embeddings-service/benchmarks/nm-038/, embeddings-service/src/embedding_service/experiments/nm038.py, embeddings-service/src/embedding_service/experiments/steps.py, embeddings-service/tests/test_nm038_*.py, .github/workflows/nm038-steps.yml | Rules frozen before scoring; precision, recall, false merges and runtime against the live matcher; separate PR. No production change |
 | NM-039 | Feed freshness and idle polling | Codex | review | codex/nm-039-feed | frontend/src/components/FeedStatus.jsx, frontend/src/feedStatus.mjs, frontend/scripts/feedStatus.test.mjs | [PR #47](https://github.com/efesavci/NewsMap/pull/47) · mobile check pending |
+| NM-040 | Mac worker resource limits | Codex | in progress | codex/nm-040-worker | deploy/local_worker.py, deploy/test_local_worker.py | Verify launch and limits |
+| NM-041 | Publisher RSS/Atom discovery | Codex | in progress | codex/nm-041-feeds | src/feeds/, tests/java/feeds/ | Offline parser, integrate after NM-037 |
 
 ## Working agreement
 
@@ -20,4 +22,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-039. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `07590f46d529f75c5f7475e333662c6af9b43e72`.
+Highest ID issued: NM-041. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `e652914b7724e7dbac0c46d6381294d94eea1745`.
