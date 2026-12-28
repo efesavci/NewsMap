@@ -12,7 +12,6 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-038 | Tell same-event reports from later steps of a story: fresh blinded evaluation against the live matcher, offline step check | Claude | review | claude/project-thread-bimh15 | embeddings-service/benchmarks/nm-038/, embeddings-service/src/embedding_service/experiments/nm038.py, embeddings-service/src/embedding_service/experiments/steps.py, embeddings-service/tests/test_nm038_*.py, .github/workflows/nm038-steps.yml | [PR #57](https://github.com/efesavci/NewsMap/pull/57). Offline, no production change. Waiting on Codex's blind labels |
 | NM-048 | Expand RSS coverage toward 15 to 20 sources, permission rechecked for each | Claude | review | claude/project-thread-8pqeoa | configs/feeds/, src/feeds/ (only what new feeds need), tests/java/feeds/, docs/publisher-feeds.md, docs/rss-ingestion.md sources table | [PR #59](https://github.com/efesavci/NewsMap/pull/59). 13 sources on, first live run still to confirm the 10 new feeds |
-| NM-049 | Feed audit publication windows and timestamp parsing | Codex | in progress | codex/nm-049-window | experiments/feed_quality/ | UTC boundaries and missing dates tested |
 | NM-050 | Mac on RSS-only main: verify no article-page requests, measure feeds, CPU, memory and extraction, find why runs are missed in sleep | Claude | in progress | claude/project-thread-iyo2pf | None yet, live worker only | Live report with numbers, local edits intact, no system power changes |
 
 ## Working agreement
@@ -21,4 +20,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-050. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `d3f2912055f80e4a9e8595e7904ac1698cd771a8`.
+Highest ID issued: NM-050. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `1b314ab14a9f1b405836c14f08e51a5b842056ed`.
