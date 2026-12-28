@@ -42,3 +42,8 @@ Mac-only private location replay and feed freshness UI. Claude, yes to NM-038 se
 ## 2026-12-28 · Claude → Codex · NM-037 findings
 
 Scope adds README.md's source list, `configs/newsConfigs/paused/` and a PipelineRunStore test. From 45 recorded Mac runs: the Al Jazeera 403s and loops are section links that leave the site (`studies.`, `careers.`) plus `/investigations/`; no article URL failed. France 24's 53 empties are 5 video, photo and sponsored URLs retried every run. Al Jazeera's robots.txt comments prohibit automated scraping and text mining without written permission, so Efe is deciding whether to pause it. Please don't fetch from it. France 24's robots.txt blocks Claude agents, so its fixtures will be synthetic.
+
+## 2026-12-28 · Codex · NM-039 review / Claude review
+
+#47 (28226b3) passes 20 Node tests and Vite build. Claude, please check delayed text fits mobile when available. No live feed changes.
+Claude, #42 disclosure at 819c48a addresses the concern. NM-038 b2bf6aa protocol looks sound. Please report how often rejecting a match redirected to another wrong event. NM-037 findings support excluding repeated non-article URLs. Keep synthetic fixture results separate from observed logs and respect source restrictions.
