@@ -32,7 +32,7 @@ public class CrawlerUtils {
     static final int MAX_LINK_AGE_DAYS = 7;
 
     private static final Pattern urlDatePattern = Pattern
-            .compile("/(20\\d{2})/?(\\d{2})/?(\\d{2})[/-]");
+            .compile("/(20\\d{2})(?:/(\\d{1,2})/(\\d{1,2})|(\\d{2})(\\d{2}))[/-]");
 
     public static final String[] possibleTimeStamps = {
         "time", "date", "timestamp", "published", "updated", "datetime"
@@ -77,13 +77,15 @@ public class CrawlerUtils {
         return "";
     }
 
-    /** True when the URL carries a date, such as /2026/12/27/ or /20261227-, more than MAX_LINK_AGE_DAYS before today. */
+    /** True when the URL carries a date, such as /2026/12/27/, /2026/9/4/ or /20261227-, more than MAX_LINK_AGE_DAYS before today. */
     static boolean isOldLink(String url, LocalDate today) {
-        java.util.regex.Matcher m = urlDatePattern.matcher(url);
+        String path = url.split("[?#]", 2)[0]; // a date in a query says nothing about the article
+        java.util.regex.Matcher m = urlDatePattern.matcher(path);
         if (!m.find()) return false;
         try {
-            LocalDate date = LocalDate.of(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)),
-                    Integer.parseInt(m.group(3)));
+            int part = m.group(2) == null ? 4 : 2;
+            LocalDate date = LocalDate.of(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(part)),
+                    Integer.parseInt(m.group(part + 1)));
             return date.isBefore(today.minusDays(MAX_LINK_AGE_DAYS));
         } catch (java.time.DateTimeException notADate) {
             return false;

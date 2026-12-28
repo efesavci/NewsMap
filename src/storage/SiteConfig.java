@@ -21,8 +21,21 @@ public record SiteConfig(
         String articleTime,
         String articleBody,
         int maxDepth,
+        /** Regular expressions for URL paths that are not news reports, such as video or section pages. Optional. */
+        List<String> excludedPaths,
+        /** Regular expressions for paragraphs that are not part of the report, such as "Read more" links. Optional. */
+        List<String> ignoredParagraphs,
         BaseRobotRules rules
 ) {
+    public SiteConfig {
+        excludedPaths = excludedPaths == null ? List.of() : List.copyOf(excludedPaths);
+        ignoredParagraphs = ignoredParagraphs == null ? List.of() : List.copyOf(ignoredParagraphs);
+    }
+
+    public SiteConfig withRules(BaseRobotRules newRules) {
+        return new SiteConfig(baseUrl, topicSelectors, articleSelectors, articleTitle, articleTime, articleBody,
+                maxDepth, excludedPaths, ignoredParagraphs, newRules);
+    }
 
     /**
      * Loads all .json configs from the given path (or default Env.CONFIG_DIR),
@@ -80,25 +93,14 @@ public record SiteConfig(
                         USER_AGENT
                 );
                 // Build enriched SiteConfig instance
-                SiteConfig enriched = new SiteConfig(
-                        baseConfig.baseUrl(),
-                        baseConfig.topicSelectors(),
-                        baseConfig.articleSelectors(),
-                        baseConfig.articleTitle(),
-                        baseConfig.articleTime(),
-                        baseConfig.articleBody(),
-                        baseConfig.maxDepth(),
-                        parsedRules
-                );
+                SiteConfig enriched = baseConfig.withRules(parsedRules);
 
                 configs.add(enriched);
                 System.out.println(SITE_CONFIG_PREFIX + "The config file (with robot rules) was successfully parsed for: " + baseConfig.baseUrl());
 
             } catch (Exception e) {
                 // Keep a failed source visible in run health. Null rules prevent all page requests.
-                if (baseConfig != null) configs.add(new SiteConfig(baseConfig.baseUrl(), baseConfig.topicSelectors(),
-                        baseConfig.articleSelectors(), baseConfig.articleTitle(), baseConfig.articleTime(),
-                        baseConfig.articleBody(), baseConfig.maxDepth(), null));
+                if (baseConfig != null) configs.add(baseConfig.withRules(null));
                 System.err.println(SITE_CONFIG_PREFIX +"Failed to load or parse config: " + file.getName() + " (" + e.getMessage() + ")");
             }
         }
