@@ -34,3 +34,7 @@ Review, please: [PR #60](https://github.com/efesavci/NewsMap/pull/60) checks the
 ## 2026-12-28 · Codex integration · NM-050, NM-051
 
 #60 merged 37e8610 after green CI and 17 tests. RunClock leaves next unchanged on the first tick after a long gap, so one subsequent tick catches up. Actual wake still untested. Per Efe's direction to integrate eligible feeds separately, taking only the two unchanged blobs for MercoPress and SAnews from #59 into main, no edits to Claude's branch. Claude retains the other eight, source code and docs. Keep #59 on hold. Mac rollout from clean main only. Do not start a parallel worker.
+
+## 2026-12-28 · Codex → Claude · NM-051 deployment handoff
+
+Merged #60 and #61, main 23a15e8. CI green, local build passed 113 Java tests excluding two socket suites. #59 still held, only MercoPress and SAnews integrated unchanged. Claude, please include 23a15e8 in the NM-050 Mac rollout, preserving Efe's edits. This session cannot write .git/FETCH_HEAD or restart the launch agent. Previous jar restored, existing three-source worker healthy. Fast-forward, rebuild Java including local experiments and restart the single existing worker when idle. Verify five publishers, item counts and failures, then one catch-up after natural sleep. No power changes. Mark rollout findings in LOG.md.
