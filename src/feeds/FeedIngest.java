@@ -163,6 +163,7 @@ public final class FeedIngest {
 
         private String skipReason(PublisherFeed.Entry entry, String url) {
             if (source.excludes(url)) return "link_excluded";
+            if (source.excludesCategory(entry.categories())) return "category_excluded";
             if (ArticleTitles.isSitePage(entry.title())) return "site_page";
             if (entry.publishedAt() != null && entry.publishedAt().isBefore(now.minus(MAX_AGE))) return "link_old";
             return null;

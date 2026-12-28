@@ -38,11 +38,12 @@ A longer `Retry-After` wins, up to a week. Other feeds carry on. `/api/pipeline/
 | Euronews | `/rss` and `/rss?level=theme&name=news` | On. The second held only 10 of 26 articles captured from the last day, so the general feed is read too. The gain is not measured. Its [terms](https://euronews.com/terms-and-conditions) allow personal, non-commercial use and do not mention feeds |
 | The Guardian | `/world/rss` | On. Held 12 of 15. Terms not checked, because the site blocks the tool used here |
 | The Independent | `/news/world/rss` | On. Held 22 of 23, but reaches back only 19 hours, so a longer outage loses reports. Terms not checked. Only `/news/world/` reports are kept |
+| MercoPress, SAnews, Global Voices, Prachatai English, OC Media, JusticeInfo, SciDev.Net, Mongabay, Eurasianet, The New Humanitarian | One each | On since NM-048. Terms and limits are in `docs/publisher-feeds.md`. Not yet seen in a live run |
 | CNN | None | Left out. Its feeds have [had no new stories since 2024](https://feeder.co/knowledge-base/rss-content/cnn-rss-feeds/) |
 | France 24, UN News | | Paused, see `configs/feeds/paused/README.md` |
 | AP, BBC, DW, Al Jazeera | None | Paused in `configs/newsConfigs/paused/` |
 
-The counts come from one snapshot in the feed comparison ([PR #55](https://github.com/efesavci/NewsMap/pull/55)). `docs/publisher-feeds.md` lists candidates to add.
+The counts come from one snapshot in the feed comparison ([PR #55](https://github.com/efesavci/NewsMap/pull/55)). `docs/publisher-feeds.md` lists candidates to add and why others are off.
 
 To add a publisher, add a file such as:
 
@@ -54,7 +55,7 @@ To add a publisher, add a file such as:
 }
 ```
 
-`host` is the only host whose reports are kept. `linkPath` with `from` and `to` is for feeds that link through another path.
+`host` is the only host whose reports are kept. `excludedCategories` leaves out entries by feed category, such as paid content. `linkPath` with `from` and `to` is for feeds that link through another path.
 
 ## Not verified
 

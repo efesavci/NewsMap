@@ -17,9 +17,11 @@ import java.util.regex.Pattern;
  *
  * @param host          the only host whose reports are kept, also stored as the article's source
  * @param excludedPaths regular expressions for report addresses that are not news, optional
+ * @param excludedCategories feed categories that are not news, such as paid content, in any letter case, optional
  * @param linkPath      replaces the start of a report's path when the feed links through another address, optional
  */
-public record FeedSource(String host, List<String> feeds, List<String> excludedPaths, LinkPath linkPath) {
+public record FeedSource(String host, List<String> feeds, List<String> excludedPaths,
+                         List<String> excludedCategories, LinkPath linkPath) {
     public record LinkPath(String from, String to) {}
 
     public static final Path FOLDER = Path.of("configs/feeds");
@@ -28,6 +30,11 @@ public record FeedSource(String host, List<String> feeds, List<String> excludedP
     public FeedSource {
         feeds = feeds == null ? List.of() : List.copyOf(feeds);
         excludedPaths = excludedPaths == null ? List.of() : List.copyOf(excludedPaths);
+        excludedCategories = excludedCategories == null ? List.of() : List.copyOf(excludedCategories);
+    }
+
+    boolean excludesCategory(List<String> categories) {
+        return categories.stream().anyMatch(category -> excludedCategories.stream().anyMatch(category::equalsIgnoreCase));
     }
 
     boolean excludes(String url) {

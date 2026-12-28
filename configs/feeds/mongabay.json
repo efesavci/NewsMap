@@ -1,0 +1,4 @@
+{
+  "host": "news.mongabay.com",
+  "feeds": ["https://news.mongabay.com/feed/"]
+}

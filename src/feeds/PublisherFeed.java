@@ -19,7 +19,11 @@ import org.jsoup.parser.Parser;
 /** Reads RSS and Atom. Caller still applies exclusions and the crawl ledger. */
 public final class PublisherFeed {
     /** One report as the feed gives it. Text is plain and may be empty. The time is null when missing or unreadable. */
-    public record Entry(String url, String title, String text, Instant publishedAt) {}
+    public record Entry(String url, String title, String text, Instant publishedAt, List<String> categories) {
+        public Entry(String url, String title, String text, Instant publishedAt) {
+            this(url, title, text, publishedAt, List.of());
+        }
+    }
 
     /** The caller reads up to 2 MB, and no character takes less than one byte. */
     static final int MAX_LENGTH = 2_000_000;
@@ -29,6 +33,8 @@ public final class PublisherFeed {
     private static final List<String> TIME_FIELDS = List.of("pubdate", "published", "dc:date", "updated");
     private static final DateTimeFormatter RSS_TIME =
             DateTimeFormatter.ofPattern("d MMM [uuuu][uu] H:mm[:ss] Z", Locale.ENGLISH);
+    /** Eurasianet gives a day without a time, such as "Dec 22, 2026". */
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.ENGLISH);
     private static final Map<String, String> ZONES = Map.of("GMT", "+0000", "UTC", "+0000", "UT", "+0000", "Z", "+0000",
             "EST", "-0500", "EDT", "-0400", "PST", "-0800", "PDT", "-0700");
 
@@ -47,7 +53,7 @@ public final class PublisherFeed {
         for (var entry : doc.select("rss > channel > item, rdf|RDF > item, feed > entry")) {
             String url = link(entry, feed, publisherHost);
             if (url == null || entries.containsKey(url)) continue;
-            entries.put(url, new Entry(url, title(entry), text(entry), publishedAt(entry)));
+            entries.put(url, new Entry(url, title(entry), text(entry), publishedAt(entry), categories(entry)));
             if (entries.size() >= limit) break;
         }
         return List.copyOf(entries.values());
@@ -77,6 +83,13 @@ public final class PublisherFeed {
             }
         }
         return null;
+    }
+
+    /** RSS names a category in its text, Atom in an attribute. */
+    private static List<String> categories(Element entry) {
+        return entry.children().stream().filter(child -> child.normalName().equals("category"))
+                .map(child -> child.hasAttr("term") ? child.attr("term").strip() : child.text().strip())
+                .filter(name -> !name.isEmpty()).toList();
     }
 
     private static String title(Element entry) {
@@ -140,8 +153,14 @@ public final class PublisherFeed {
         } catch (DateTimeParseException notIso) {
             // Try the next form.
         }
-        // The weekday adds nothing, and feeds sometimes get it wrong.
-        String rss = value.replaceFirst("^\\p{L}+\\.?,\\s*", "").replaceAll("\\s+", " ");
+        try {
+            return LocalDate.parse(value, DAY).atStartOfDay().toInstant(ZoneOffset.UTC);
+        } catch (DateTimeParseException notADay) {
+            // Try the next form.
+        }
+        // The weekday adds nothing, and feeds sometimes get it wrong. SciDev.Net writes the zone as "GMT+0000".
+        String rss = value.replaceFirst("^\\p{L}+\\.?,\\s*", "").replaceAll("\\s+", " ")
+                .replaceFirst(" (?:GMT|UTC)(?=[+-]\\d)", " ");
         int space = rss.lastIndexOf(' ');
         if (space < 0) return null;
         String zone = rss.substring(space + 1);

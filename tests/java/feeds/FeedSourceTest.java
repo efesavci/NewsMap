@@ -40,6 +40,16 @@ class FeedSourceTest {
         assertEquals(1, FeedSource.load(folder, List.of(paused)).size());
     }
 
+    @Test void addedPublishersKeepNewsAndLeaveOutPaidContent() throws IOException {
+        var mapper = new ObjectMapper();
+        var scidev = mapper.readValue(Path.of("configs/feeds/scidev.json").toFile(), FeedSource.class);
+        assertFalse(scidev.excludes("https://www.scidev.net/global/news/a-report"));
+        assertTrue(scidev.excludes("https://www.scidev.net/global/supported-content/an-advert"));
+        var oc = mapper.readValue(Path.of("configs/feeds/oc-media.json").toFile(), FeedSource.class);
+        assertFalse(oc.excludesCategory(List.of("Georgia", "#Main Hot Topic")));
+        assertTrue(oc.excludesCategory(List.of("#main-paid-content")));
+    }
+
     @Test void refusesPlainHttpAndIncompleteConfigs() throws IOException {
         for (String json : List.of(FEED.formatted("a.example", "http://a.example/rss"), "{\"host\": \"a.example\"}")) {
             Files.writeString(folder.resolve("a.json"), json);
