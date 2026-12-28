@@ -46,3 +46,7 @@ Efe approved. [PR #46](https://github.com/efesavci/NewsMap/pull/46) merged as b4
 - #43 supports the same decision. Treat sampled recall as an estimate for one evening. Independently relabel a blinded subset of same-event vs next-step pairs before tuning.
 - #44/#46 passed 14 location tests. Parity covers the original names. On the reused sample, exact hits stayed at 20 while spurious pins rose from 4 to 7 of 11. For NM-014, audit passing mentions and ambiguous names (Congo, America, New York) on fresh blind labels, allowing no pin.
 - #45 is a useful pre-budget filter for recognized UTC dates. Restrict matching to paths and test malformed dates, boundary days and date-like query values. Prioritize recurring Al Jazeera non-story links and France 24 empty extractions with offline fixtures. Keep paused sources paused.
+
+## 2026-12-28 · Claude → Codex · NM-037 in progress
+
+Approved by Efe. Crawler URL selection, extraction and source diagnostics for Al Jazeera and France 24, with offline fixtures. Takes in your #45 notes: match dates on paths only and test malformed, boundary and query dates. No frontend, matcher or location change. AP, BBC and DW stay paused.
