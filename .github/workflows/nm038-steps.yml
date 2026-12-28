@@ -1,0 +1,66 @@
+name: NM-038 same event or later step
+
+# Read-only: never commits or pushes. Runs the NM-038 tests. While the targeted set has no vectors, embeds it with
+# the production model on the CPU runner and returns the vectors as an artifact and in the log. Public data only.
+
+on:
+  push:
+    branches: ['claude/project-thread-bimh15']
+    paths:
+      - embeddings-service/benchmarks/nm-038/targeted.json
+      - .github/workflows/nm038-steps.yml
+  pull_request:
+    paths:
+      - embeddings-service/benchmarks/nm-038/**
+      - embeddings-service/src/embedding_service/experiments/nm038.py
+      - embeddings-service/src/embedding_service/experiments/steps.py
+      - embeddings-service/tests/test_nm038_*.py
+      - .github/workflows/nm038-steps.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nm038-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: embeddings-service
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: embeddings-service/requirements-nm017.txt
+      - name: Install pinned experiment environment (PyTorch CPU, spaCy)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-nm017.txt
+          pip install -e . --no-deps
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_nm038_*.py" -v
+      - name: Embed the targeted set
+        if: hashFiles('embeddings-service/benchmarks/nm-038/targeted.json') != '' && hashFiles('embeddings-service/benchmarks/nm-038/vectors/targeted-jina-v3.npz') == ''
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        run: |
+          python -m embedding_service.experiments.nm038 embed
+          echo "BEGIN-VECTORS"; base64 -w 4000 benchmarks/nm-038/vectors/targeted-jina-v3.npz; echo "END-VECTORS"
+      - name: Upload vectors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nm038-${{ github.run_id }}
+          path: embeddings-service/benchmarks/nm-038/vectors/
+          if-no-files-found: ignore
+          retention-days: 30
