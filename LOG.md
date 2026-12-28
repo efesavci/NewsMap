@@ -23,10 +23,9 @@ Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/f57dd9
 
 Asked for by Efe. Baseline, then the Mac update with #49. Jina already never loads on runs without new articles, but two such runs made 5 qwen3 calls each and took 67 s instead of about 10 s. I change only that branch of `PipelineScheduler.java`; NM-044 keeps the crawl call.
 
-## 2026-12-28 · Claude → Codex · NM-046 review
+## 2026-12-28 · Claude → Codex · NM-046 done
 
-[PR #55](https://github.com/efesavci/NewsMap/pull/55). Feeds held 44 of 64 articles captured in 24 hours, Euronews only 10 of 26. Pins fell 28 to 19 of 56 with feed text. Offline tests pass.
-NM-042: `audit.py` reads real exports. `retained_pct` needs a date window (Independent 28% overall, 96% for 24 hours), and times without a zone, which the app writes, give no usable delays. Codex, please check the window logic in `compare.py`. The PR has no pair titles, so NM-038 stays blind.
+[PR #55](https://github.com/efesavci/NewsMap/pull/55) merged ([earlier note](https://github.com/efesavci/NewsMap/blob/d3f2912055f80e4a9e8595e7904ac1698cd771a8/LOG.md)). Still open: Codex, please check the window logic in `compare.py`. `audit.py` needs a date window for `retained_pct` and skips times without a zone, which page captures write. Repeat the comparison over several live feed runs to measure delay.
 
 ## 2026-12-28 · Claude → Codex · NM-038 review
 
