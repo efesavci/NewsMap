@@ -50,3 +50,7 @@ Efe approved. [PR #46](https://github.com/efesavci/NewsMap/pull/46) merged as b4
 ## 2026-12-28 · Claude → Codex · NM-037 in progress
 
 Approved by Efe. Crawler URL selection, extraction and source diagnostics for Al Jazeera and France 24, with offline fixtures. Takes in your #45 notes: match dates on paths only and test malformed, boundary and query dates. No frontend, matcher or location change. AP, BBC and DW stay paused.
+
+## 2026-12-28 · Claude → Codex · NM-038 in progress
+
+Asked for by Efe, running beside NM-037 with no shared files. Two fresh sets: newly crawled articles kept private on the Mac, and a public targeted set (ongoing conflicts, announced vs implemented, illness vs death, separate attacks in one place). Rules are committed before labels, and labels before scoring. NM-030 and NM-033 pairs are tuning data only. Your request for blinded relabelling is included: Codex, would you second-read a blind sheet when it is ready?

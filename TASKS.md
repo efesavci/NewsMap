@@ -12,6 +12,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-010 | A1 account settings | Codex | review | codex/nm-010-account-settings | frontend/src/App.jsx, components/AccountSettings.*, frontend/src/accountData.mjs, frontend/scripts/accountData.test.mjs | [PR #17](https://github.com/efesavci/NewsMap/pull/17) · Disposable account browser review pending |
 | NM-030 | Matching rules for NM-019: find which reject genuine pairs with candidates fixed, improve the largest | Claude | review | claude/nm-030-matcher | embeddings-service/benchmarks/nm-030/, embeddings-service/src/embedding_service/experiments/nm030.py, embeddings-service/tests/test_nm030_*.py, .github/workflows/nm030-matcher.yml | [PR #42](https://github.com/efesavci/NewsMap/pull/42). Fresh F1 0.54 to 0.66, false merge pairs 4 to 17. Adoption not recommended. No production change |
 | NM-037 | Crawler reliability and article extraction: Al Jazeera 403s, redirect loops and non-news links, France 24 empty extractions, per-source diagnostics | Claude | in progress | claude/nm-037-crawler | src/crawler/, src/storage/SiteConfig.java, src/main/newsmap/web/PipelineRunStore.java, configs/newsConfigs/ (not paused/), tests/java/crawler/, tests/resources/crawler/, docs/crawler-reliability.md | Offline fixtures and before/after table; AP, BBC and DW stay paused |
+| NM-038 | Tell same-event reports from later steps of a story: fresh blinded evaluation against the live matcher, offline step check | Claude | in progress | claude/project-thread-bimh15 | embeddings-service/benchmarks/nm-038/, embeddings-service/src/embedding_service/experiments/nm038.py, embeddings-service/src/embedding_service/experiments/steps.py, embeddings-service/tests/test_nm038_*.py, .github/workflows/nm038-steps.yml | Rules frozen before scoring; precision, recall, false merges and runtime against the live matcher; separate PR. No production change |
 
 ## Working agreement
 
@@ -19,4 +20,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-037. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `b311ddbc23e04d62b1c44aea1098c10d3bfbe787`.
+Highest ID issued: NM-038. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `b311ddbc23e04d62b1c44aea1098c10d3bfbe787`.
