@@ -1,7 +1,7 @@
 """Compare two local Article JSONL exports from the same observation window."""
 import argparse
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from statistics import median
@@ -11,7 +11,8 @@ from urllib.parse import urlsplit
 def instant(value):
     try:
         stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
-        return stamp.timestamp() if stamp.tzinfo else None
+        # Both Java ingestion paths write UTC without an offset.
+        return (stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)).timestamp()
     except (AttributeError, ValueError, TypeError):
         return None
 
@@ -42,10 +43,18 @@ def normalize(text):
     return ' '.join((text or '').casefold().split())
 
 
-def compare(old, feed):
+def compare(old, feed, start=None, end=None):
+    if (start is None) != (end is None) or (start is not None and start >= end):
+        raise ValueError('Provide a start and a later end together')
     result = {}
     for host in sorted(old.keys() | feed.keys()):
-        baseline = {key for key, _ in old.get(host, [])}
+        baseline = set()
+        for key, article in old.get(host, []):
+            if start is not None:
+                stamp = instant(article.get('publishTime'))
+                if stamp is None or not start <= stamp < end:
+                    continue
+            baseline.add(key)
         rows = feed.get(host, [])
         first = {}
         for key, row in rows:
@@ -62,8 +71,11 @@ def compare(old, feed):
             published = instant(row.get('publishTime'))
             if published is not None and seen is not None and seen >= published:
                 delays.append((seen - published) / 60)
+        # Keep the original denominator for feed-only counts, even when
+        # a baseline story falls outside the requested retention window.
+        all_old = {key for key, _ in old.get(host, [])}
         result[host] = dict(baseline=len(baseline), feed=len(first), shared=shared,
-                            baseline_only=len(baseline)-shared, feed_only=len(first)-shared,
+                            baseline_only=len(baseline)-shared, feed_only=len(first.keys() - all_old),
                             retained_pct=round(100*shared/len(baseline), 1) if baseline else None,
                             feed_duplicates=len(rows)-len(first), headline_only=thin,
                             usable_delays=len(delays),
@@ -75,5 +87,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('baseline', type=Path)
     parser.add_argument('feed', type=Path)
+    parser.add_argument('--start', help='Inclusive baseline publication time (ISO, default UTC)')
+    parser.add_argument('--end', help='Exclusive baseline publication time (ISO, default UTC)')
     args = parser.parse_args()
-    print(json.dumps(compare(read(args.baseline), read(args.feed)), indent=2))
+    start, end = instant(args.start), instant(args.end)
+    if args.start is not None or args.end is not None:
+        if start is None or end is None or start >= end:
+            parser.error('Supply both --start and --end as increasing ISO timestamps')
+    print(json.dumps(compare(read(args.baseline), read(args.feed), start, end), indent=2))
