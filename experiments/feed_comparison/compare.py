@@ -13,9 +13,9 @@ from statistics import median
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-# Paused publishers and France 24, whose terms are under review, are never read into the comparison.
+# Paused publishers, and France 24 and UN News whose terms are under review, are never compared.
 HOSTS = {"guardian": "www.theguardian.com", "euronews": "www.euronews.com",
-         "independent": "www.independent.co.uk", "un": "news.un.org"}
+         "independent": "www.independent.co.uk"}
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 WINDOWS = {"24h": 24, "72h": 72}
 
