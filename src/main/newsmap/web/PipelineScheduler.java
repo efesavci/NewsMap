@@ -98,9 +98,8 @@ public class PipelineScheduler {
             }
             if (failure != null) throw failure;
             if (completed == 0) {
-                if (!System.getenv().getOrDefault("NEWSMAP_LOCAL_MODEL", "").isBlank()) {
-                    analysis.EventLocationEnricher.enrichAndSave();
-                }
+                // No articles, no models: events still waiting for a local model placement
+                // are picked up by the next run that has new articles.
                 pipelineRuns.finish(runId, "NO_CHANGES", crawlResult, eventSnapshot(), null);
                 return;
             }
