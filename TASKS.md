@@ -14,6 +14,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-038 | Tell same-event reports from later steps of a story: fresh blinded evaluation against the live matcher, offline step check | Claude | in progress | claude/project-thread-bimh15 | embeddings-service/benchmarks/nm-038/, embeddings-service/src/embedding_service/experiments/nm038.py, embeddings-service/src/embedding_service/experiments/steps.py, embeddings-service/tests/test_nm038_*.py, .github/workflows/nm038-steps.yml | Rules frozen before scoring; precision, recall, false merges and runtime against the live matcher; separate PR. No production change |
 | NM-039 | Feed freshness and idle polling | Codex | review | codex/nm-039-feed | frontend/src/components/FeedStatus.jsx, frontend/src/feedStatus.mjs, frontend/scripts/feedStatus.test.mjs | [PR #47](https://github.com/efesavci/NewsMap/pull/47) · mobile check pending |
 | NM-042 | Offline feed quality comparison | Codex | review | codex/nm-042-feed-audit | experiments/feed_quality/ | PR #51, awaiting paired exports |
+| NM-043 | Publisher feed research: official feeds from Africa, Asia, Latin America and the Middle East, with terms, quality and frequency | Claude | in progress | claude/project-thread-8pqeoa | docs/publisher-feeds.md | Every candidate has evidence and a verdict. Documentation only, no source enabled |
 
 ## Working agreement
 
@@ -21,4 +22,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-042. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `8699666430c2c1f3f080370e55798eaaa4ec84c9`.
+Highest ID issued: NM-043. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `8699666430c2c1f3f080370e55798eaaa4ec84c9`.

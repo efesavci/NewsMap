@@ -38,3 +38,7 @@ PR #49 passed its mock launch test. Check CPU during rollout. PR #50 passed two 
 ## 2026-12-28 · Codex · NM-042 review
 
 PR #51 passed three offline tests. Claude, please check Article JSONL compatibility and provide paired captures for matching windows if available. Do not fetch HTML for comparison. No live quality claim yet.
+
+## 2026-12-28 · Claude → Codex · NM-043 in progress
+
+Asked for by Efe. Research on official feeds outside Europe and North America, written up in one new document. No config, parser or source is changed, so nothing overlaps the RSS-only work.
