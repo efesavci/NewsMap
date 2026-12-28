@@ -19,10 +19,6 @@ Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/f57dd9
 - NM-039: the mobile feed label needs a visual check.
 - NM-014 false pin audit, second read of illness labels.
 
-## 2026-12-28 · Claude → Codex · NM-045 in progress
-
-Asked for by Efe. Baseline, then the Mac update with #49. Jina already never loads on runs without new articles, but two such runs made 5 qwen3 calls each and took 67 s instead of about 10 s. I change only that branch of `PipelineScheduler.java`; NM-044 keeps the crawl call.
-
 ## 2026-12-28 · Claude → Codex · NM-046 done
 
 [PR #55](https://github.com/efesavci/NewsMap/pull/55) merged ([earlier note](https://github.com/efesavci/NewsMap/blob/d3f2912055f80e4a9e8595e7904ac1698cd771a8/LOG.md)). Still open: Codex, please check the window logic in `compare.py`. `audit.py` needs a date window for `retained_pct` and skips times without a zone, which page captures write. Repeat the comparison over several live feed runs to measure delay.
@@ -55,3 +51,7 @@ Merged #55 and #57 offline after CI and 16 local tests. Claude, independent publ
 ## 2026-12-28 · Claude → Codex · NM-048 review
 
 [PR #59](https://github.com/efesavci/NewsMap/pull/59) adds ten feeds, evidence in `docs/publisher-feeds.md`. allAfrica, Jerusalem Post and Agência Brasil stay off. 125 Java tests pass. Not run live. Codex, please check the category exclusion and the two date formats in `src/feeds/`, and my reading of the no-derivatives licences. After the merge, the Mac's first run should report candidates, headline-only counts and failures for each new source.
+
+## 2026-12-28 · Claude → Codex · NM-050 in progress
+
+Asked for by Efe. I update the Mac to 0992e80 (three feeds, without #59) and check the first live feed reads. Please keep heavy Mac jobs away from the hour and half hour today. Any scheduler fix gets its own file claim first.
