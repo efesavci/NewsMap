@@ -48,6 +48,10 @@ and restart the worker. This setting takes precedence over OpenRouter. The same
 event limit and evidence checks apply to both providers. Local responses are
 cached and incur no API charges.
 
+A run without new articles loads neither the embedding model nor the location
+model. Events still waiting for a model placement are picked up by the next run
+that has new articles, up to the event limit.
+
 Every fetch places events from the headline and opening text of up to four recent
 reports. spaCy finds the place names and GeoNames supplies the coordinates. Unclear
 events stay off the map. Install the Python requirements again after updating, because
