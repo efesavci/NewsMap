@@ -33,3 +33,20 @@ class AuditTest(unittest.TestCase):
     def test_bad_url(self):
         with self.assertRaises(ValueError):
             self.export(dict(url='/relative'))
+
+    def test_java_utc_and_retention_window(self):
+        from audit import instant
+        rows = [dict(url=f'https://a.example/{i}', publishTime=t)
+                for i, t in enumerate(['2026-01-01 00:00:00', '2026-01-01 23:59:59',
+                                       '2026-01-02 00:00:00', None])]
+        old = self.export(*rows)
+        feed = self.export(dict(rows[0], publishTime='2025-12-31 23:59:00',
+                                crawledAt='2026-01-01T01:02:00+01:00'), rows[2])
+        start, end = instant('2026-01-01T00:00:00Z'), instant('2026-01-02')
+        data = compare(old, feed, start, end)['a.example']
+        self.assertEqual((data['baseline'], data['shared'], data['retained_pct']), (2, 1, 50))
+        self.assertEqual((data['feed_only'], data['median_minutes']), (0, 3))
+        self.assertEqual(compare(old, feed)['a.example']['baseline'], 4)
+        for limits in [(None, end), (start, None), (end, start), (start, start)]:
+            with self.assertRaises(ValueError):
+                compare(old, feed, *limits)
