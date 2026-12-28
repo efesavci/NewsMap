@@ -1,0 +1,245 @@
+{
+ "fresh": {
+  "any": {
+   "aspect": 147,
+   "entity": 32,
+   "event-type": 7,
+   "place": 7
+  },
+  "only": {
+   "aspect": 123,
+   "entity": 13,
+   "event-type": 3
+  },
+  "passing": 140,
+  "pairs": 305,
+  "gate": {
+   "genuine": 305,
+   "rejected": 147,
+   "readAsRelated": 133,
+   "closeOthers": 51,
+   "closeOthersPassing": 9,
+   "medianHoursApart": {
+    "accepted": 0.1,
+    "rejected": 24.0
+   },
+   "acceptedByHours": {
+    "0 to 1 h": [
+     94,
+     96
+    ],
+    "1 to 12 h": [
+     54,
+     86
+    ],
+    "12 to 24 h": [
+     8,
+     47
+    ],
+    "24 to 48 h": [
+     2,
+     68
+    ],
+    "48 h or more": [
+     0,
+     8
+    ]
+   },
+   "groups": {
+    "publication gap alone": {
+     "rescued": 106,
+     "closeOthersPassing": 41
+    },
+    "general": {
+     "rescued": 6,
+     "closeOthersPassing": 8
+    },
+    "action": {
+     "rescued": 4,
+     "closeOthersPassing": 9
+    },
+    "location": {
+     "rescued": 3,
+     "closeOthersPassing": 8
+    },
+    "quantities": {
+     "rescued": 9,
+     "closeOthersPassing": 14
+    },
+    "actors18": {
+     "rescued": 10,
+     "closeOthersPassing": 3
+    },
+    "time18": {
+     "rescued": 135,
+     "closeOthersPassing": 46
+    }
+   }
+  },
+  "replay": {
+   "NM-019 candidates": {
+    "precision": 1.0,
+    "recall": 0.4721,
+    "f1": 0.6414,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 161,
+    "eventsJoined": [],
+    "stops": {
+     "aspect": 82,
+     "never proposed": 62,
+     "event-type": 10,
+     "place": 6,
+     "entity": 1
+    }
+   },
+   "every pair": {
+    "precision": 1.0,
+    "recall": 0.5213,
+    "f1": 0.6853,
+    "falseMergePairs": 0,
+    "falseSplitPairs": 146,
+    "eventsJoined": [],
+    "stops": {
+     "aspect": 118,
+     "entity": 10,
+     "event-type": 10,
+     "place": 7,
+     "never proposed": 1
+    }
+   }
+  }
+ },
+ "nm026-fresh": {
+  "any": {
+   "aspect": 154,
+   "entity": 44,
+   "event-type": 11,
+   "place": 3,
+   "time": 5
+  },
+  "only": {
+   "aspect": 107,
+   "entity": 6,
+   "event-type": 4,
+   "place": 1
+  },
+  "passing": 117,
+  "pairs": 283,
+  "gate": {
+   "genuine": 283,
+   "rejected": 154,
+   "readAsRelated": 128,
+   "closeOthers": 176,
+   "closeOthersPassing": 26,
+   "medianHoursApart": {
+    "accepted": 0.0,
+    "rejected": 24.0
+   },
+   "acceptedByHours": {
+    "0 to 1 h": [
+     72,
+     77
+    ],
+    "1 to 12 h": [
+     48,
+     73
+    ],
+    "12 to 24 h": [
+     6,
+     19
+    ],
+    "24 to 48 h": [
+     2,
+     69
+    ],
+    "48 h or more": [
+     1,
+     45
+    ]
+   },
+   "groups": {
+    "publication gap alone": {
+     "rescued": 86,
+     "closeOthersPassing": 111
+    },
+    "general": {
+     "rescued": 12,
+     "closeOthersPassing": 24
+    },
+    "action": {
+     "rescued": 4,
+     "closeOthersPassing": 25
+    },
+    "location": {
+     "rescued": 4,
+     "closeOthersPassing": 26
+    },
+    "quantities": {
+     "rescued": 17,
+     "closeOthersPassing": 24
+    },
+    "actors18": {
+     "rescued": 11,
+     "closeOthersPassing": 25
+    },
+    "time18": {
+     "rescued": 142,
+     "closeOthersPassing": 173
+    }
+   }
+  },
+  "replay": {
+   "NM-019 candidates": {
+    "precision": 0.88,
+    "recall": 0.3887,
+    "f1": 0.5392,
+    "falseMergePairs": 15,
+    "falseSplitPairs": 173,
+    "eventsJoined": [
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant"
+    ],
+    "stops": {
+     "never proposed": 93,
+     "aspect": 60,
+     "time": 12,
+     "entity": 6,
+     "place": 2
+    }
+   },
+   "every pair": {
+    "precision": 0.7654,
+    "recall": 0.4841,
+    "f1": 0.5931,
+    "falseMergePairs": 42,
+    "falseSplitPairs": 146,
+    "eventsJoined": [
+     "crimea-missile-system+kyiv-sep04",
+     "crimea-missile-system+sterlitamak-plants",
+     "dammam-oct11+riyadh-oct10",
+     "dammam-oct11+riyadh-oct11",
+     "jordan-syria-strikes+karak-raid",
+     "karak-attack+trappes-shootings",
+     "kyiv-sep04+sterlitamak-plants",
+     "novorossiysk-sep09+sochi-sep10",
+     "riyadh-oct10+riyadh-oct11",
+     "saratov-sep11+volgograd-plant",
+     "yahodyn-fuel+yahodyn-train"
+    ],
+    "stops": {
+     "aspect": 102,
+     "entity": 20,
+     "time": 12,
+     "aspect and event-type": 4,
+     "event-type": 4,
+     "aspect and entity": 2,
+     "place": 2
+    }
+   }
+  }
+ }
+}
