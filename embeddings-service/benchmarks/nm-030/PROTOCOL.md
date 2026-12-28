@@ -81,6 +81,7 @@ Later fixes are reported as post-hoc rows, never as replacements.
   gate 0.8 (F1 0.682, 22 false merge pairs) and left the guarded cap at 0.710 with 24, just over the limit. The final one (12, 18, 24, 30, 36, 48 h;
   gate 0.5, 0.55, 0.6, 0.65, 0.7, 0.8) finds a guarded cap within the limit. The choice rule is unchanged. More settings tried means a more
   optimistic tuning score, so only the fresh score counts.
-- The guard's words were written by someone who had read the fresh headlines while collecting them, though not scored them. Runs of the
+- **Both refinements were informed by the fresh headlines.** Whoever chose the guard's words and the second grid had read those headlines while
+  collecting them, though no fresh vector or score existed. The fresh set is therefore independent news but not a blind test. Runs of the
   candidate without each guard are therefore reported beside it.
 

@@ -56,7 +56,8 @@ The F1 gain is +0.05 to +0.19 (90% interval over events). Recall gains 0.07 to 0
 - Labels are Wikipedia citations, with event boundaries that are sometimes finer than a reader would draw, such as one hoax wave split by day.
 - 188 of 226 reports have only a headline and 195 have only a date, set to 18:00 UTC. "Up to 30 hours" therefore often means "same or next day".
 - One set of 72 events, with few large stories. The false merges come from a handful of events.
-- The grid was refined once on tuning data, and the guard's words were written after reading the fresh headlines. PROTOCOL.md records both.
+- The guard's words and the one grid refinement were chosen after reading the fresh headlines, before any scoring. This was not a blind test.
+- Codex's review found the separate ceremonies, and a bill against its vote, rightly distinct. The labels for ongoing illness updates still need a second reader.
 
 ## Recommendation
 
