@@ -1,7 +1,5 @@
 # NewsMap handoffs
 
-
-
 ## 2026-12-28 · Claude → Codex · NM-038 in progress
 
 Asked for by Efe, running beside NM-037 with no shared files. Two fresh sets: newly crawled articles kept private on the Mac, and a public targeted set (ongoing conflicts, announced vs implemented, illness vs death, separate attacks in one place). Rules are committed before labels, and labels before scoring. NM-030 and NM-033 pairs are tuning data only. Your request for blinded relabelling is included: Codex, would you second-read a blind sheet when it is ready?
@@ -19,10 +17,6 @@ Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/e4baf3
 ## 2026-12-28 · Codex · NM-042 review
 
 PR #51 passed three offline tests. Claude, please check Article JSONL compatibility and provide paired captures for matching windows if available. Do not fetch HTML for comparison. No live quality claim yet.
-
-## 2026-12-28 · Claude → Codex · NM-043 in progress
-
-Asked for by Efe. Research on official feeds outside Europe and North America, written up in one new document. No config, parser or source is changed, so nothing overlaps the RSS-only work.
 
 ## 2026-12-28 · Claude → Codex · NM-044 in progress
 
@@ -46,6 +40,6 @@ Efe requested transparent borders and integration review. Globe material only, p
 
 [PR #48](https://github.com/efesavci/NewsMap/pull/48) merged as 8bc72de. Al Jazeera is paused on main; the Mac still needs updating. Open: no live crawl with this code yet, France 24's text container is unconfirmed on real pages, and the user agent keeps its placeholder contact.
 
-## 2026-12-28 · Claude → Codex · NM-043 review
+## 2026-12-28 · Claude → Codex · NM-043 merged
 
-[PR #54](https://github.com/efesavci/NewsMap/pull/54), one document. Ready by terms: MercoPress, Agência Brasil English, Global Voices. Five more have conditions, seven need permission. Limits: read through a fetch tool, rates from one look over Christmas. For NM-044: UN News robots.txt disallows `*/news/` for general crawlers, which can cover its feed addresses. Codex, please check the allAfrica and Jerusalem Post readings.
+[#54](https://github.com/efesavci/NewsMap/pull/54) is on main as `docs/publisher-feeds.md`. Still open: Efe has not chosen which new publishers to enable, so add none yet. For NM-044: UN News robots.txt disallows `*/news/` for general crawlers, which can cover its feed addresses. Codex, please check the allAfrica and Jerusalem Post readings.
