@@ -30,6 +30,10 @@ public class PipelineScheduler {
     @Value("${newsmap.pipeline.max-articles-per-source:100}")
     private int maxArticlesPerSource;
 
+    /** "rss" reads publishers' feeds and never a report's page. "html" is the older page crawler. */
+    @Value("${newsmap.pipeline.mode:rss}")
+    private String mode;
+
     public PipelineScheduler(NotificationService notifications, PipelineRunStore pipelineRuns) {
         this.notifications = notifications;
         this.pipelineRuns = pipelineRuns;
@@ -77,8 +81,7 @@ public class PipelineScheduler {
             queue.capture();
             Exception failure = null;
             try {
-                CrawlerBuilder builder = new CrawlerBuilder(maxArticlesPerSource, true);
-                crawlResult = builder.startCrawl();
+                crawlResult = collect(mode, maxArticlesPerSource);
             } catch (Exception crawlFailure) {
                 failure = crawlFailure;
                 System.err.println("[Pipeline] Crawl failed; processing retained input anyway: " + crawlFailure.getMessage());
@@ -114,6 +117,14 @@ public class PipelineScheduler {
                 System.err.println("[Pipeline] Could not record failed run: " + recordError.getMessage());
             }
         }
+    }
+
+    static CrawlResult collect(String mode, int maxArticlesPerSource) throws IOException {
+        return switch (mode) {
+            case "rss" -> feeds.FeedIngest.standard(maxArticlesPerSource).run();
+            case "html" -> new CrawlerBuilder(maxArticlesPerSource, true).startCrawl();
+            default -> throw new IllegalArgumentException("newsmap.pipeline.mode must be rss or html, not " + mode);
+        };
     }
 
     private void processBatch(ArticleBatchQueue.Batch batch) throws Exception {

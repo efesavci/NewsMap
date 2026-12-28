@@ -1,0 +1,5 @@
+{
+  "host": "www.france24.com",
+  "feeds": ["https://www.france24.com/en/rss"],
+  "excludedPaths": ["^/en/(?:video|sponsored-content)/", "/\\d{8}-in-pictures-"]
+}

@@ -5,13 +5,13 @@ echo "======================================"
 echo "🚀 Starting NewsMap Data Pipeline..."
 echo "======================================"
 
-# 1. Run Java Crawler
+# 1. Read publisher feeds
 echo ""
-echo "📰 [1/4] Running Crawler..."
+echo "📰 [1/4] Reading Publisher Feeds..."
 echo "Cleaning old articles..."
 rm -rf data/articles/*
 ./mvnw clean compile
-./mvnw exec:java -Dexec.mainClass="crawler.CrawlerTester" -Dexec.classpathScope=compile
+./mvnw exec:java -Dexec.mainClass="feeds.FeedIngest" -Dexec.classpathScope=compile
 
 # 2. Setup Python Environment (if needed)
 echo ""

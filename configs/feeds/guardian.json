@@ -1,0 +1,5 @@
+{
+  "host": "www.theguardian.com",
+  "feeds": ["https://www.theguardian.com/world/rss"],
+  "excludedPaths": ["/(?:video|gallery|audio|picture|live)/20\\d{2}/"]
+}

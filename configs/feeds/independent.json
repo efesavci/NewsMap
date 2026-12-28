@@ -1,0 +1,5 @@
+{
+  "host": "www.independent.co.uk",
+  "feeds": ["https://www.independent.co.uk/news/world/rss"],
+  "excludedPaths": ["^/(?!news/world/)"]
+}

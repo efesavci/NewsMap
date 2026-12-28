@@ -1,0 +1,8 @@
+{
+  "host": "www.euronews.com",
+  "feeds": [
+    "https://www.euronews.com/rss",
+    "https://www.euronews.com/rss?level=theme&name=news"
+  ],
+  "excludedPaths": ["^/video/"]
+}

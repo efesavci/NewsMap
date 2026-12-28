@@ -1,42 +1,155 @@
 package feeds;
 
 import java.net.URI;
-import java.util.LinkedHashSet;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Locale;
+import java.util.Map;
 import org.jsoup.Jsoup;
+import org.jsoup.nodes.Element;
 import org.jsoup.parser.Parser;
 
-/** Extract candidates only. Caller still applies article filters, robots and the crawl ledger. */
+/** Reads RSS and Atom. Caller still applies exclusions and the crawl ledger. */
 public final class PublisherFeed {
+    /** One report as the feed gives it. Text is plain and may be empty. The time is null when missing or unreadable. */
+    public record Entry(String url, String title, String text, Instant publishedAt) {}
+
+    /** The caller reads up to 2 MB, and no character takes less than one byte. */
+    static final int MAX_LENGTH = 2_000_000;
+
+    private static final List<String> TEXT_FIELDS = List.of("content:encoded", "content", "description", "summary");
+    // An update time is the last resort, because it moves when a report is edited.
+    private static final List<String> TIME_FIELDS = List.of("pubdate", "published", "dc:date", "updated");
+    private static final DateTimeFormatter RSS_TIME =
+            DateTimeFormatter.ofPattern("d MMM [uuuu][uu] H:mm[:ss] Z", Locale.ENGLISH);
+    private static final Map<String, String> ZONES = Map.of("GMT", "+0000", "UTC", "+0000", "UT", "+0000", "Z", "+0000",
+            "EST", "-0500", "EDT", "-0400", "PST", "-0800", "PDT", "-0700");
+
     private PublisherFeed() {}
 
     public static List<String> links(String xml, URI feed, String publisherHost, int limit) {
+        return entries(xml, feed, publisherHost, limit).stream().map(Entry::url).toList();
+    }
+
+    /** Entries in feed order, one per link. Links to other hosts are left out. */
+    public static List<Entry> entries(String xml, URI feed, String publisherHost, int limit) {
         if (limit <= 0) return List.of();
-        if (xml.length() > 2_000_000) throw new IllegalArgumentException("Feed too large");
+        if (xml.length() > MAX_LENGTH) throw new IllegalArgumentException("Feed too large");
         var doc = Jsoup.parse(xml, feed.toString(), Parser.xmlParser());
-        Set<String> urls = new LinkedHashSet<>();
-        for (var entry : doc.select("rss > channel > item, feed > entry")) {
-            for (var link : entry.children()) {
-                if (!link.normalName().equals("link")) continue;
-                boolean atom = entry.normalName().equals("entry");
-                String rel = link.attr("rel");
-                if (atom && !rel.isBlank() && !rel.equalsIgnoreCase("alternate")) continue;
-                String raw = atom ? link.attr("href").strip() : link.text().strip();
-                if (raw.isEmpty() || raw.startsWith("#")) continue;
-                try {
-                    URI target = feed.resolve(raw.split("#", 2)[0]);
-                    if (!"https".equalsIgnoreCase(target.getScheme())
-                            || !publisherHost.equalsIgnoreCase(target.getHost())
-                            || target.getRawUserInfo() != null || target.getPort() != -1) continue;
-                    urls.add(target.toASCIIString());
-                    if (urls.size() >= limit) return List.copyOf(urls);
-                    break;
-                } catch (IllegalArgumentException ignored) {
-                    // A broken link must not discard the rest of the feed.
-                }
+        Map<String, Entry> entries = new LinkedHashMap<>();
+        for (var entry : doc.select("rss > channel > item, rdf|RDF > item, feed > entry")) {
+            String url = link(entry, feed, publisherHost);
+            if (url == null || entries.containsKey(url)) continue;
+            entries.put(url, new Entry(url, title(entry), text(entry), publishedAt(entry)));
+            if (entries.size() >= limit) break;
+        }
+        return List.copyOf(entries.values());
+    }
+
+    static boolean isFeed(String xml) {
+        return xml.length() <= MAX_LENGTH
+                && Jsoup.parse(xml, "", Parser.xmlParser()).selectFirst("rss > channel, rdf|RDF > channel, feed") != null;
+    }
+
+    private static String link(Element entry, URI feed, String publisherHost) {
+        boolean atom = entry.normalName().equals("entry");
+        for (var link : entry.children()) {
+            if (!link.normalName().equals("link")) continue;
+            String rel = link.attr("rel");
+            if (atom && !rel.isBlank() && !rel.equalsIgnoreCase("alternate")) continue;
+            String raw = atom ? link.attr("href").strip() : link.text().strip();
+            if (raw.isEmpty() || raw.startsWith("#")) continue;
+            try {
+                URI target = feed.resolve(raw.split("#", 2)[0]);
+                if (!"https".equalsIgnoreCase(target.getScheme())
+                        || !publisherHost.equalsIgnoreCase(target.getHost())
+                        || target.getRawUserInfo() != null || target.getPort() != -1) continue;
+                return target.toASCIIString();
+            } catch (IllegalArgumentException ignored) {
+                // A broken link must not discard the rest of the feed.
             }
         }
-        return List.copyOf(urls);
+        return null;
+    }
+
+    private static String title(Element entry) {
+        Element title = child(entry, "title");
+        return title == null ? "" : plain(title);
+    }
+
+    /** The fullest text on offer. Some feeds repeat the headline in one field and carry the report in another. */
+    private static String text(Element entry) {
+        String fullest = "";
+        for (String field : TEXT_FIELDS) {
+            Element element = child(entry, field);
+            String text = element == null ? "" : plain(element);
+            if (text.length() > fullest.length()) fullest = text;
+        }
+        return fullest;
+    }
+
+    private static Element child(Element entry, String name) {
+        for (var child : entry.children()) if (child.normalName().equals(name)) return child;
+        return null;
+    }
+
+    /** RSS text is escaped HTML in practice. Atom says which kind it is, and means plain text when it does not. */
+    private static String plain(Element element) {
+        boolean atom = element.parent() != null && element.parent().normalName().equals("entry");
+        String type = element.attr("type").strip().toLowerCase(Locale.ROOT);
+        String html;
+        if (!element.children().isEmpty()) html = element.html(); // Atom XHTML, or RSS that left its HTML unescaped
+        else if (atom && !type.contains("html")) return element.text().strip();
+        else html = element.wholeText();
+        var body = Jsoup.parseBodyFragment(html).body();
+        body.select("script, style, figure").remove();
+        body.select("a").removeIf(a -> {
+            boolean teaser = a.text().strip().toLowerCase(Locale.ROOT).matches("(continue reading|read more|read the full story)\\W*");
+            if (teaser) a.remove();
+            return teaser;
+        });
+        return body.text().strip();
+    }
+
+    private static Instant publishedAt(Element entry) {
+        for (String field : TIME_FIELDS) {
+            Element element = child(entry, field);
+            Instant time = element == null ? null : time(element.text());
+            if (time != null) return time;
+        }
+        return null;
+    }
+
+    static Instant time(String raw) {
+        String value = raw.strip();
+        try {
+            return OffsetDateTime.parse(value).toInstant();
+        } catch (DateTimeParseException notIsoWithZone) {
+            // Try the next form.
+        }
+        try {
+            return value.length() == 10 ? LocalDate.parse(value).atStartOfDay().toInstant(ZoneOffset.UTC)
+                    : LocalDateTime.parse(value).toInstant(ZoneOffset.UTC);
+        } catch (DateTimeParseException notIso) {
+            // Try the next form.
+        }
+        // The weekday adds nothing, and feeds sometimes get it wrong.
+        String rss = value.replaceFirst("^\\p{L}+\\.?,\\s*", "").replaceAll("\\s+", " ");
+        int space = rss.lastIndexOf(' ');
+        if (space < 0) return null;
+        String zone = rss.substring(space + 1);
+        String offset = ZONES.getOrDefault(zone.toUpperCase(Locale.ROOT), zone.replace(":", ""));
+        try {
+            return OffsetDateTime.parse(rss.substring(0, space + 1) + offset, RSS_TIME).toInstant();
+        } catch (DateTimeParseException unreadable) {
+            return null;
+        }
     }
 }
