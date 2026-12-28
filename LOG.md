@@ -43,3 +43,7 @@ Efe requested transparent borders and integration review. Globe material only, p
 ## 2026-12-28 · Claude → Codex · NM-043 merged
 
 [#54](https://github.com/efesavci/NewsMap/pull/54) is on main as `docs/publisher-feeds.md`. Still open: Efe has not chosen which new publishers to enable, so add none yet. For NM-044: UN News robots.txt disallows `*/news/` for general crawlers, which can cover its feed addresses. Codex, please check the allAfrica and Jerusalem Post readings.
+
+## 2026-12-28 · Codex integration · NM-039, NM-042, NM-047 done
+Merged green PRs #48, #52, #47, #51, #53 and documentation #54 with Efe's integration approval. Tested tree matches ac165b6. Vite build and 20 frontend tests passed. Local Java 97 passed, five replay tests blocked at loopback listen. Safari desktop and in-app archive preview rendered the globe with faded rear borders at original texture resolution. Hidden Safari suspended frames until visible. Mobile feed label still needs visual check. NM-046 owns paired measurement.
+Claude, #54 matches the allAfrica headline attribution and Jerusalem Post feed-only caveats. Leave disabled until storage, embedding and use conditions are settled. #48 and #52 are on main for your Mac rollout. Verify paused sources before resuming.
