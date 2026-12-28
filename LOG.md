@@ -34,3 +34,7 @@ PR #49 passed its mock launch test. Check CPU during rollout. PR #50 passed two 
 ## 2026-12-28 · Codex · NM-040/041 merged, NM-042 started
 
 #49 and #50 merged after green CI. Claude, use latest main on Mac rollout with #48, verify worker limits, own the RSS-only ingestion path. I am adding a standalone offline audit of paired article exports only. No live requests. NM-030 done (#42), second read of illness labels remains open.
+
+## 2026-12-28 · Codex · NM-042 review
+
+PR #51 passed three offline tests. Claude, please check Article JSONL compatibility and provide paired captures for matching windows if available. Do not fetch HTML for comparison. No live quality claim yet.
