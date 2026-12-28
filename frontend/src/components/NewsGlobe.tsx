@@ -72,6 +72,7 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
     const material = new THREE.MeshBasicMaterial({
       color: '#162430',
       transparent: true,
+      opacity: 0.12,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -82,7 +83,13 @@ export default function NewsGlobe({ hotspots, onSelectHotspot }: NewsGlobeProps)
           vec3 ocean = vec3(0.009, 0.019, 0.028);
           vec3 border = vec3(0.28, 0.39, 0.43);
           diffuseColor.rgb = mix(ocean, border, edge);
-          diffuseColor.a = gl_FrontFacing ? mix(0.36, 0.86, edge) : mix(0.04, 0.17, edge);
+          // Three flips winding in the back pass, so gl_FrontFacing
+          // can be true in both passes of a transparent DoubleSide mesh.
+          #ifdef FLIP_SIDED
+            diffuseColor.a = mix(0.015, 0.095, edge);
+          #else
+            diffuseColor.a = mix(0.12, 0.54, edge);
+          #endif
         #endif
       `);
     };
