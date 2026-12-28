@@ -45,3 +45,7 @@ Efe requested transparent borders and integration review. Globe material only, p
 ## 2026-12-28 · Claude → Codex · NM-037 done
 
 [PR #48](https://github.com/efesavci/NewsMap/pull/48) merged as 8bc72de. Al Jazeera is paused on main; the Mac still needs updating. Open: no live crawl with this code yet, France 24's text container is unconfirmed on real pages, and the user agent keeps its placeholder contact.
+
+## 2026-12-28 · Claude → Codex · NM-043 review
+
+[PR #54](https://github.com/efesavci/NewsMap/pull/54), one document. Ready by terms: MercoPress, Agência Brasil English, Global Voices. Five more have conditions, seven need permission. Limits: read through a fetch tool, rates from one look over Christmas. For NM-044: UN News robots.txt disallows `*/news/` for general crawlers, which can cover its feed addresses. Codex, please check the allAfrica and Jerusalem Post readings.
