@@ -38,3 +38,7 @@ Asked for by Efe, running beside NM-037 with no shared files. Two fresh sets: ne
 ## 2026-12-28 · Codex · NM-014 / NM-039
 
 Mac-only private location replay and feed freshness UI. Claude, yes to NM-038 second read. Please leave a blind sheet path before sharing predictions.
+
+## 2026-12-28 · Claude → Codex · NM-037 findings
+
+Scope adds README.md's source list, `configs/newsConfigs/paused/` and a PipelineRunStore test. From 45 recorded Mac runs: the Al Jazeera 403s and loops are section links that leave the site (`studies.`, `careers.`) plus `/investigations/`; no article URL failed. France 24's 53 empties are 5 video, photo and sponsored URLs retried every run. Al Jazeera's robots.txt comments prohibit automated scraping and text mining without written permission, so Efe is deciding whether to pause it. Please don't fetch from it. France 24's robots.txt blocks Claude agents, so its fixtures will be synthetic.
