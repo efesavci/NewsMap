@@ -24,7 +24,7 @@ NewsMap experiments with an event-centered alternative:
 ## Current capabilities
 
 - **Interactive 3D globe** with zoom-aware hotspot aggregation and event exploration.
-- **Multi-source Java crawler** configured for CNN, Euronews, The Guardian World, France 24 English, UN News, and The Independent World.
+- **Feed ingestion** in Java from official RSS and Atom feeds of Euronews, The Guardian World and The Independent World, without requesting article pages. See [RSS-only ingestion](docs/rss-ingestion.md). The older page crawler remains as an option.
 - **Incremental fetching** with a persistent crawl ledger that rejects previously fetched canonical URLs.
 - **Persistent event matching** using embeddings, entities, title overlap, recency, location, and source evidence.
 - **Stable event lifecycle** with `ACTIVE`, `DORMANT`, and `ARCHIVED` states plus reopening support.
@@ -38,7 +38,7 @@ NewsMap experiments with an event-centered alternative:
 
 ```mermaid
 flowchart LR
-    A["Configured news sites"] --> B["Java crawler"]
+    A["Publisher feeds"] --> B["Java feed reader"]
     B --> C["Canonical URL ledger"]
     B --> D["Local article batch"]
     D --> E["Local embedding pipeline"]
@@ -71,14 +71,16 @@ No external AI API key is required for crawling, embedding, event matching, clus
 ```text
 NewsMap/
 ├── src/
-│   ├── crawler/                 # Source crawling and duplicate prevention
+│   ├── feeds/                   # RSS and Atom ingestion
+│   ├── crawler/                 # Page crawler and duplicate prevention
 │   ├── analysis/                # Location and hotspot enrichment
 │   └── main/newsmap/
 │       ├── web/                 # Spring Boot API, auth, scheduler, Radar, notifications
 │       └── ...                  # Original JavaFX client retained during migration
 ├── frontend/                    # React/Vite browser application
 ├── embeddings-service/         # Embeddings, event matching, clustering, and tests
-├── configs/newsConfigs/         # Publisher crawling rules
+├── configs/feeds/               # Publisher feeds
+├── configs/newsConfigs/         # Page crawler rules, not used in RSS-only mode
 ├── resources/                   # Spring configuration and geographic data
 └── docs/                        # Product and implementation roadmaps
 ```
@@ -138,7 +140,7 @@ newsmap.pipeline.max-articles-per-source=100
 
 Each scheduled run:
 
-1. crawls the configured publisher pages;
+1. reads the feeds in `configs/feeds/` with conditional requests;
 2. skips canonical URLs already recorded in `data/crawl-ledger.db`;
 3. freezes new input into persistent batches in `data/article-batches/`;
 4. embeds pending batches, reusing a completed embedding checkpoint on retry;

@@ -1,0 +1,6 @@
+{
+  "host": "news.un.org",
+  "feeds": ["https://news.un.org/feed/subscribe/en/news/all/rss.xml"],
+  "excludedPaths": ["^/en/(?!story/)"],
+  "linkPath": {"from": "/feed/view/en/", "to": "/en/"}
+}
