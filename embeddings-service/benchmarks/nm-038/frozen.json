@@ -1,0 +1,380 @@
+{
+ "settings": {
+  "phase": 12,
+  "repeat": 6,
+  "day": 2,
+  "toll": null,
+  "wave": 36,
+  "lone": false,
+  "share": 1.0
+ },
+ "stepsSha256": "38316882e6fb3206c9b3f2967091765615d1c969fbb6e83645333a1376d19453",
+ "gridSize": 898,
+ "eligible": 564,
+ "tuning": {
+  "nm-020": {
+   "live matcher": {
+    "tp": 28,
+    "nextStep": 9,
+    "different": 0,
+    "unclear": 0,
+    "same": 56.0,
+    "unlabelled": 0,
+    "precision": 0.757,
+    "recall": 0.5,
+    "f1": 0.602,
+    "falseMerges": 9
+   },
+   "live matcher with step check": {
+    "tp": 28,
+    "nextStep": 2,
+    "different": 0,
+    "unclear": 0,
+    "same": 56.0,
+    "unlabelled": 0,
+    "precision": 0.933,
+    "recall": 0.5,
+    "f1": 0.651,
+    "falseMerges": 2
+   }
+  },
+  "nm-021": {
+   "live matcher": {
+    "tp": 48,
+    "nextStep": 3,
+    "different": 0,
+    "unclear": 0,
+    "same": 305.0,
+    "unlabelled": 0,
+    "precision": 0.941,
+    "recall": 0.157,
+    "f1": 0.27,
+    "falseMerges": 3
+   },
+   "live matcher with step check": {
+    "tp": 48,
+    "nextStep": 1,
+    "different": 0,
+    "unclear": 0,
+    "same": 305.0,
+    "unlabelled": 0,
+    "precision": 0.98,
+    "recall": 0.157,
+    "f1": 0.271,
+    "falseMerges": 1
+   }
+  },
+  "nm-026": {
+   "live matcher": {
+    "tp": 43,
+    "nextStep": 5,
+    "different": 1,
+    "unclear": 0,
+    "same": 283.0,
+    "unlabelled": 0,
+    "precision": 0.878,
+    "recall": 0.152,
+    "f1": 0.259,
+    "falseMerges": 6
+   },
+   "live matcher with step check": {
+    "tp": 43,
+    "nextStep": 3,
+    "different": 1,
+    "unclear": 0,
+    "same": 283.0,
+    "unlabelled": 0,
+    "precision": 0.915,
+    "recall": 0.152,
+    "f1": 0.261,
+    "falseMerges": 4
+   }
+  },
+  "nm-030": {
+   "live matcher": {
+    "tp": 98,
+    "nextStep": 16,
+    "different": 0,
+    "unclear": 0,
+    "same": 480.0,
+    "unlabelled": 0,
+    "precision": 0.86,
+    "recall": 0.204,
+    "f1": 0.33,
+    "falseMerges": 16
+   },
+   "live matcher with step check": {
+    "tp": 98,
+    "nextStep": 12,
+    "different": 0,
+    "unclear": 0,
+    "same": 480.0,
+    "unlabelled": 0,
+    "precision": 0.891,
+    "recall": 0.204,
+    "f1": 0.332,
+    "falseMerges": 12
+   }
+  },
+  "nm-011": {
+   "live matcher": {
+    "tp": 19,
+    "nextStep": 0,
+    "different": 1,
+    "unclear": 0,
+    "same": 36.0,
+    "unlabelled": 0,
+    "precision": 0.95,
+    "recall": 0.528,
+    "f1": 0.679,
+    "falseMerges": 1
+   },
+   "live matcher with step check": {
+    "tp": 19,
+    "nextStep": 0,
+    "different": 1,
+    "unclear": 0,
+    "same": 36.0,
+    "unlabelled": 0,
+    "precision": 0.95,
+    "recall": 0.528,
+    "f1": 0.679,
+    "falseMerges": 1
+   }
+  },
+  "nm-013": {
+   "live matcher": {
+    "tp": 20,
+    "nextStep": 0,
+    "different": 14,
+    "unclear": 0,
+    "same": 46.0,
+    "unlabelled": 0,
+    "precision": 0.588,
+    "recall": 0.435,
+    "f1": 0.5,
+    "falseMerges": 14
+   },
+   "live matcher with step check": {
+    "tp": 20,
+    "nextStep": 0,
+    "different": 14,
+    "unclear": 0,
+    "same": 46.0,
+    "unlabelled": 0,
+    "precision": 0.588,
+    "recall": 0.435,
+    "f1": 0.5,
+    "falseMerges": 14
+   }
+  },
+  "nm-017 tuning": {
+   "live matcher": {
+    "tp": 21,
+    "nextStep": 18,
+    "different": 0,
+    "unclear": 0,
+    "same": 36.0,
+    "unlabelled": 0,
+    "precision": 0.538,
+    "recall": 0.583,
+    "f1": 0.56,
+    "falseMerges": 18
+   },
+   "live matcher with step check": {
+    "tp": 22,
+    "nextStep": 16,
+    "different": 0,
+    "unclear": 0,
+    "same": 36.0,
+    "unlabelled": 0,
+    "precision": 0.579,
+    "recall": 0.611,
+    "f1": 0.595,
+    "falseMerges": 16
+   }
+  },
+  "nm-017 held out": {
+   "live matcher": {
+    "tp": 13,
+    "nextStep": 17,
+    "different": 0,
+    "unclear": 0,
+    "same": 38.0,
+    "unlabelled": 0,
+    "precision": 0.433,
+    "recall": 0.342,
+    "f1": 0.382,
+    "falseMerges": 17
+   },
+   "live matcher with step check": {
+    "tp": 13,
+    "nextStep": 17,
+    "different": 0,
+    "unclear": 0,
+    "same": 38.0,
+    "unlabelled": 0,
+    "precision": 0.433,
+    "recall": 0.342,
+    "f1": 0.382,
+    "falseMerges": 17
+   }
+  },
+  "nm-018 dev": {
+   "live matcher": {
+    "tp": 2,
+    "nextStep": 2,
+    "different": 0,
+    "unclear": 0,
+    "same": 8.0,
+    "unlabelled": 0,
+    "precision": 0.5,
+    "recall": 0.25,
+    "f1": 0.333,
+    "falseMerges": 2
+   },
+   "live matcher with step check": {
+    "tp": 2,
+    "nextStep": 1,
+    "different": 0,
+    "unclear": 0,
+    "same": 8.0,
+    "unlabelled": 0,
+    "precision": 0.667,
+    "recall": 0.25,
+    "f1": 0.364,
+    "falseMerges": 1
+   }
+  },
+  "nm-018 held out": {
+   "live matcher": {
+    "tp": 8,
+    "nextStep": 20,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.286,
+    "recall": 0.296,
+    "f1": 0.291,
+    "falseMerges": 20
+   },
+   "live matcher with step check": {
+    "tp": 8,
+    "nextStep": 20,
+    "different": 0,
+    "unclear": 0,
+    "same": 27.0,
+    "unlabelled": 0,
+    "precision": 0.286,
+    "recall": 0.296,
+    "f1": 0.291,
+    "falseMerges": 20
+   }
+  },
+  "nm-019 tuning": {
+   "live matcher": {
+    "tp": 6,
+    "nextStep": 4,
+    "different": 0,
+    "unclear": 0,
+    "same": 29.0,
+    "unlabelled": 0,
+    "precision": 0.6,
+    "recall": 0.207,
+    "f1": 0.308,
+    "falseMerges": 4
+   },
+   "live matcher with step check": {
+    "tp": 6,
+    "nextStep": 2,
+    "different": 0,
+    "unclear": 0,
+    "same": 29.0,
+    "unlabelled": 0,
+    "precision": 0.75,
+    "recall": 0.207,
+    "f1": 0.324,
+    "falseMerges": 2
+   }
+  },
+  "nm-019 held out": {
+   "live matcher": {
+    "tp": 9,
+    "nextStep": 7,
+    "different": 0,
+    "unclear": 0,
+    "same": 39.0,
+    "unlabelled": 0,
+    "precision": 0.562,
+    "recall": 0.231,
+    "f1": 0.327,
+    "falseMerges": 7
+   },
+   "live matcher with step check": {
+    "tp": 7,
+    "nextStep": 6,
+    "different": 0,
+    "unclear": 0,
+    "same": 39.0,
+    "unlabelled": 0,
+    "precision": 0.538,
+    "recall": 0.179,
+    "f1": 0.269,
+    "falseMerges": 6
+   }
+  },
+  "nm-033": {
+   "live matcher": {
+    "tp": 95,
+    "nextStep": 81,
+    "different": 9,
+    "unclear": 0,
+    "same": 126.0,
+    "unlabelled": 0,
+    "precision": 0.514,
+    "recall": 0.754,
+    "f1": 0.611,
+    "falseMerges": 90
+   },
+   "live matcher with step check": {
+    "tp": 92,
+    "nextStep": 60,
+    "different": 8,
+    "unclear": 0,
+    "same": 126.0,
+    "unlabelled": 0,
+    "precision": 0.575,
+    "recall": 0.73,
+    "f1": 0.643,
+    "falseMerges": 68
+   }
+  }
+ },
+ "pooledReal": {
+  "live matcher": {
+   "tp": 312,
+   "nextStep": 114,
+   "different": 10,
+   "unclear": 0,
+   "same": 1250.0,
+   "unlabelled": 0,
+   "precision": 0.716,
+   "recall": 0.25,
+   "f1": 0.37,
+   "falseMerges": 124
+  },
+  "live matcher with step check": {
+   "tp": 309,
+   "nextStep": 78,
+   "different": 9,
+   "unclear": 0,
+   "same": 1250.0,
+   "unlabelled": 0,
+   "precision": 0.78,
+   "recall": 0.247,
+   "f1": 0.375,
+   "falseMerges": 87
+  }
+ }
+}

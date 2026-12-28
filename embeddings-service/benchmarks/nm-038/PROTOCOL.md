@@ -63,3 +63,12 @@ targeted set also per hard case. Differences carry a 90% interval from resamplin
 
 The check is recommended for a reviewed live trial only if, on **both** fresh sets, it removes at least 25% of false merge pairs, lowers recall by at most 0.05 and does not lower F1. Otherwise it stays an experiment.
 Each set is scored once. Later fixes are reported as post-hoc and never replace these scores.
+
+## Amendments
+
+Made with the freeze of `frozen.json`, before any fresh report was labelled, embedded by an arm or scored:
+
+- **Al Jazeera is left out of the crawled set**, because the terms in its robots.txt prohibit scraping and text and data mining without permission. France 24 is left out of later crawls.
+  Its first-crawl articles stay, since its robots.txt allows NewsMap's crawler.
+- One web search for stories ran before the freeze by mistake. It returned only "deaths of the year" lists, and nothing from it was used.
+- The settings grid was run once. Before that, the word lists were revised once, after reading errors on the public seen sets. The NM-033 tuning run returned counts only.
