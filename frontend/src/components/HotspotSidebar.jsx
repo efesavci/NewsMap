@@ -1,3 +1,4 @@
+import { byTime, matchText, reportTime } from '../reportText.mjs';
 import AreaFollow from './AreaFollow';
 import { coverage } from '../coverage.mjs';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ function confidenceLabel(value = 0) {
 }
 
 function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedback, onSave, savedIds }) {
-  const reports = [...(group.articles || [])].sort((a, b) => a.timestamp - b.timestamp);
+  const reports = byTime(group.articles);
   const notes = coverage(reports);
   const sources = [...new Set(reports.map(article => cleanSource(article.source)))];
   const latestBySource = new Map(reports.map(article => [cleanSource(article.source), article]));
@@ -69,6 +70,8 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
         </details>
       )}
 
+      {group.savedAt && <p className="coverage-note">Saved copy from {reportTime(group.savedAt).label}. It keeps the reports from that moment and doesn't get new ones.</p>}
+
       <div className="event-overview">
         <div className="event-stat">
           <strong>{reports.length}</strong>
@@ -94,7 +97,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
                 <i />
                 <span>
                   <strong>{change.summary}</strong>
-                  <small>{new Date(change.createdAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</small>
+                  <small title={reportTime(change.createdAt).full}>{reportTime(change.createdAt).label}</small>
                 </span>
               </div>
             ))}
@@ -156,32 +159,31 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
       </details>
       {radarFeedback && <p className="radar-tuning-status" role="status">{radarFeedback}</p>}
 
-      <div className="event-section-label timeline-heading">Event timeline</div>
+      <div className="event-section-label timeline-heading">Event timeline · your local time</div>
       <div className="event-timeline">
         {reports.map((article, index) => {
           const signals = article.matchSignals || {};
-          const isSeed = signals.seed === 1;
+          const match = matchText(article);
+          // Without a score there is no match to explain or review either.
+          const isSeed = signals.seed === 1 || !match;
+          const time = reportTime(article.publishTime);
           return (
             <article className="timeline-item" key={article.articleId || `${article.url}-${index}`}>
               <span className="timeline-dot" aria-hidden="true" />
               <div className="timeline-card">
                 <div className="timeline-topline">
-                  <span>{index === 0 ? 'EARLIEST SHOWN' : notes[index].first ? 'NEW PUBLISHER' : 'FOLLOW-UP'}</span>
-                  <time dateTime={article.publishTime}>
-                    {new Date(article.timestamp).toLocaleString([], {
-                      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-                    })}
-                  </time>
+                  <span>{!time.full ? 'REPORT' : index === 0 ? 'EARLIEST SHOWN' : notes[index].first ? 'NEW PUBLISHER' : 'FOLLOW-UP'}</span>
+                  <time dateTime={time.full && article.publishTime} title={time.full}>{time.label}</time>
                 </div>
                 {notes[index].similar && <p className="coverage-note">Possible reprint · Wording overlaps with {notes[index].similar}</p>}
                 <h4 className="article-title">
-                  <a href={article.url} target="_blank" rel="noopener noreferrer">
-                    {article.title}
-                  </a>
+                  {article.url ? <a href={article.url} target="_blank" rel="noopener noreferrer">
+                    {article.title || 'Open the report'}&nbsp;↗
+                  </a> : article.title || 'Headline not available'}
                 </h4>
                 <div className="article-meta">
                   <span className="article-source">{cleanSource(article.source)}</span>
-                  <span>{isSeed ? 'Initial cluster report' : `${percent(article.matchScore)} event match`}</span>
+                  <span>{match}</span>
                 </div>
                 {!isSeed && (
                   <>
@@ -191,11 +193,11 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
                       {signals.entities > 0 && <span>Entities {percent(signals.entities)}</span>}
                       <span>Recency {percent(signals.time)}</span>
                     </div>
-                    <div className="match-review" aria-label="Review event match">
+                    {!group.savedAt && <div className="match-review" aria-label="Review event match">
                       <span>Same event?</span>
                       <button className={reviewed[article.articleId] === 'SAME_EVENT' ? 'active' : ''} onClick={() => review(article.articleId, 'SAME_EVENT')}>Yes</button>
                       <button className={reviewed[article.articleId] === 'WRONG_EVENT' ? 'active warn' : ''} onClick={() => review(article.articleId, 'WRONG_EVENT')}>No</button>
-                    </div>
+                    </div>}
                   </>
                 )}
               </div>

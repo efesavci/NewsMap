@@ -31,3 +31,4 @@
   .inbox-brief { flex-wrap: wrap; }
   .inbox-brief button { width: 100%; }
 }
+.notification-notice { margin: 0; padding: 12px 18px; color: #f3c3b4; font-size: 13px; line-height: 1.5; }

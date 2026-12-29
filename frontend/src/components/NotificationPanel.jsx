@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { inboxBrief } from './inboxBrief.mjs';
+import { reportTime } from '../reportText.mjs';
 import './InboxBrief.css';
 
 export default function NotificationPanel({
   initialSettings = false,
   open,
+  notice,
   notifications,
   unreadCount,
   preferences,
@@ -216,6 +218,7 @@ export default function NotificationPanel({
         </div>
       </div>
 
+      {notice && <p className="notification-notice" role="alert">{notice}</p>}
       <div className="notification-list">
         {brief.items.length > 0 && (
           <div className="inbox-brief">
@@ -251,9 +254,7 @@ export default function NotificationPanel({
               </span>
               <span>{notification.body}</span>
               <small>
-                {new Date(notification.eventUpdatedAt).toLocaleString([], {
-                  month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-                })}
+                {reportTime(notification.eventUpdatedAt).label}
               </small>
               <span className="notification-reason">{notification.reasons.join(' · ')}</span>
             </span>
