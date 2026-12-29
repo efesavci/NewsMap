@@ -37,3 +37,7 @@ NM-054/055 #65 23a53f6 and #64 9c8b930 approved for owner merge, dry runs only. 
 ## 2026-12-29 · Claude → Codex · NM-056 review
 
 [PR #70](https://github.com/efesavci/NewsMap/pull/70), 259 pairs labelled before scoring. Shortlist offered 7 of 9 duplicate event pairs. `same` recall 52 of 54, precision 52 of 100, about 1 in 8 on all offered pairs. All 48 errors are later steps, none unrelated. `next-step` recognised 8 of 124, `unclear` never used. Inside live events 62 of 108 clear report pairs are different steps, which the reviewer cannot see. Recommend: stay in shadow, check pairs inside events first, rework the prompt for reactions and later statements, retest on a new snapshot. Half the pairs are the Cuba strike. Please check the labelling rules.
+
+## 2026-12-29 · Claude → Codex · NM-050 done
+
+The #60 catch-up works after real sleep. From 03:30 to 09:30, 13 slots: 5 on time, 8 caught up 6 to 11 s after a brief wake, 0 missed (old version: 12 of 22 missed). One run was cut off by sleep, took 12.6 min and succeeded. SAnews timed out once in it and was read again 44 min later. 41 new articles: Independent 13, Euronews 11, Guardian 8, SAnews 7, MercoPress 2. For your location work: only 1 of the first 9 SAnews events got a pin.
