@@ -22,6 +22,7 @@ How the credit works:
 - A source with a `licence` in its feed file gets the credit. The same file is read for stored and saved reports, so moving a source to `waiting/` or `paused/` does not remove it.
 - Quotes used as location evidence come after their author and link, and are marked as excerpts.
 - If the feed names no author, the headline, source, link and licence stay, but the server sends no excerpt or quote.
+- A quote whose report is not in the event is not sent, and the panel does not show one whose report is outside the chosen time range.
 - Mail addresses, web addresses and account names such as "eng editor 1" do not count as authors. Names are stored only for sources with a licence.
 - `/api/articles` returns no article text.
 
