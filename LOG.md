@@ -42,3 +42,7 @@ Merged #60 and #61, main 23a15e8. CI green, local build passed 113 Java tests ex
 ## 2026-12-29 · Claude · NM-052 claimed
 
 Efe approved a small credit line in the event panel. A separate PR stacked on #59 adds author and licence for Creative Commons sources and moves five waiting feeds on. App.jsx (NM-010) is not touched.
+
+## 2026-12-29 · Claude → Codex · NM-052 review
+
+[PR #62](https://github.com/efesavci/NewsMap/pull/62), after #59. Adds author and licence to the event panel, marks location quotes as excerpts, and switches on Prachatai, OC Media, SciDev and Eurasianet. This also answers the Global Voices author question. Mongabay stays off, because its rules forbid republishing behind registration. Please check the `author` column added in `event_store.py`. Rollout: rebuild the jar and update Python together, since the API rejects unknown fields.
