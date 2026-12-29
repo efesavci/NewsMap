@@ -40,12 +40,27 @@ class FeedSourceTest {
         assertEquals(1, FeedSource.load(folder, List.of(paused)).size());
     }
 
-    @Test void addedPublishersKeepNewsAndLeaveOutPaidContent() throws IOException {
+    @Test void waitingPublishersAreValidButNotRead() throws IOException {
+        var on = FeedSource.load(FeedSource.FOLDER, FeedSource.PAUSED_FOLDERS).stream().map(FeedSource::host).toList();
+        var waiting = FeedSource.load(FeedSource.FOLDER.resolve("waiting"), FeedSource.PAUSED_FOLDERS);
+        assertFalse(waiting.isEmpty());
+        for (var source : waiting) assertFalse(on.contains(source.host()), source.host());
+    }
+
+    @Test void addedPublishersKeepOnlyWhatTheirTermsCover() throws IOException {
         var mapper = new ObjectMapper();
-        var scidev = mapper.readValue(Path.of("configs/feeds/scidev.json").toFile(), FeedSource.class);
+        var justice = mapper.readValue(Path.of("configs/feeds/justiceinfo.json").toFile(), FeedSource.class);
+        assertTrue(justice.excludesCategory(List.of("AFP News Feed")));
+        for (String wire : List.of("AFP", "afp", "JusticeInfo.net with AFP", "Agence France-Presse")) {
+            assertTrue(justice.excludesAuthor(List.of(wire)), wire);
+        }
+        assertFalse(justice.excludesAuthor(List.of("Hannah El-Hitami")));
+        var scidev = mapper.readValue(Path.of("configs/feeds/waiting/scidev.json").toFile(), FeedSource.class);
         assertFalse(scidev.excludes("https://www.scidev.net/global/news/a-report"));
         assertTrue(scidev.excludes("https://www.scidev.net/global/supported-content/an-advert"));
-        var oc = mapper.readValue(Path.of("configs/feeds/oc-media.json").toFile(), FeedSource.class);
+        assertTrue(scidev.excludes("https://www.scidev.net/asia-pacific/news/a-report"));
+        assertFalse(scidev.excludes("https://www.scidev.net/global/features/a-report"));
+        var oc = mapper.readValue(Path.of("configs/feeds/waiting/oc-media.json").toFile(), FeedSource.class);
         assertFalse(oc.excludesCategory(List.of("Georgia", "#Main Hot Topic")));
         assertTrue(oc.excludesCategory(List.of("#main-paid-content")));
     }

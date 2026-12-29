@@ -1,6 +1,6 @@
 # Publisher feeds outside Europe and North America
 
-NM-043 and NM-048, checked on 28 December 2026. The sources under "Enabled" have a file in `configs/feeds/`. No other source here is read.
+NM-043 and NM-048, checked on 28 and 29 December 2026. Only the sources under "Enabled" are read.
 
 ## What was checked
 
@@ -15,28 +15,35 @@ Each source was judged against what NewsMap does: poll a feed automatically, sto
 
 ## Enabled
 
-Permissions were checked again before these were switched on. Each publisher offers the feed itself, its terms allow the use, and robots.txt allows the feed address.
+Each publisher offers the feed itself, robots.txt allows the feed address, and its terms are met by what the event panel shows today: the headline, the source and a link to the original.
 
 | Source | Region | Terms | Feed | Rate seen |
 | --- | --- | --- | --- | --- |
 | MercoPress | South America, South Atlantic | [Feeds page](https://en.mercopress.com/feeds) welcomes webmasters to include its news if the link to the original is kept | Descriptions of about 100 to 450 characters | 3 to 4 a day |
 | SAnews | South Africa | [User policy](https://www.sanews.gov.za/content/user-policy): "All media are welcome to utilise SA Government News Agency's content" with credit | Full text. Government agency, so official news only | 2 to 4 a day |
-| Global Voices | Worldwide | [CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/). [Feeds page](https://globalvoices.org/feeds/) allows the feeds on other websites | Full text. Features more than breaking news | About 1 a day |
+| Global Voices | Worldwide | [Feeds page](https://globalvoices.org/feeds/) welcomes embedding its feeds on other websites. Republished posts also need the author named ([CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/)) | Full text. Features more than breaking news | About 1 a day |
+| JusticeInfo | Worldwide, war crimes and transitional justice | [Terms](https://www.justiceinfo.net/en/terms-and-conditions) allow free republishing with the source named and a link, not for commercial use and not for AFP dispatches. Those carry the byline "AFP" and the category "AFP News Feed", and both are filtered out | Full text. Specialist, often about past events | 5 in 7 days |
+
+JusticeInfo forbids commercial use. Switch it off before adding ads, payments or paid access. Global Voices rests on its invitation to embed the feeds. If full posts or excerpts are ever shown, name the author and the licence too.
+
+## Ready, waiting for a condition
+
+These have a file in `configs/feeds/waiting/`, which is not read. The first five are Creative Commons sources. Their licences ask for the author, the licence with a link, and a note when the text is an excerpt. The event panel shows none of these, so they wait for a credit line there, which is a frontend change.
+
+| Source | Region | Terms | Feed | Rate seen |
+| --- | --- | --- | --- | --- |
 | Prachatai English | Thailand, Myanmar | [CC BY-NC](https://prachataienglish.com/about) in the footer | Full text, with byline and tags at the end | About 10 in 6 days |
 | OC Media | Georgia, Armenia, Azerbaijan | [CC BY-NC 4.0](https://oc-media.org/pages/terms-of-use), feed linked from the same page | Full text. Paid content, podcasts, opinion and the daily brief are left out by category | About 8 news reports on 25 December |
-| JusticeInfo | Worldwide, war crimes and transitional justice | [Terms](https://www.justiceinfo.net/en/terms-and-conditions) allow free republishing with a link, not for commercial use and not for AFP items | Full text. Specialist, often about past events | 5 in 7 days |
 | SciDev.Net | Africa, Asia, Latin America | [CC BY 2.0](https://www.scidev.net/global/media) | 18 of 20 entries have 62 to 247 characters. Only news and features are kept | About 2 to 3 a week |
 | Mongabay | Asia, Africa, Latin America | [CC BY-ND 4.0](https://news.mongabay.com/copyright/creative-commons/). Its [general terms](https://news.mongabay.com/terms/) are stricter, but only where no licence is stated | Long excerpts. Environment only, and some entries have no single place | About 10 a day |
 | Eurasianet | Central Asia, Caucasus | [CC BY-ND 4.0](https://www.eurasianet.org/about/reposting). [robots.txt](https://eurasianet.org/robots.txt) allows reference use and forbids AI training | Descriptions of only 24 to 69 characters, so close to headline-only | About 1 a day |
-| The New Humanitarian | Africa, Asia, Middle East | [CC BY-NC-ND 4.0](https://www.thenewhumanitarian.org/republish-article/262937) for most articles. [robots.txt](https://www.thenewhumanitarian.org/robots.txt) as for Eurasianet | Descriptions of 61 to 137 characters. Crisis analysis | About 1 a day |
+| The New Humanitarian | Africa, Asia, Middle East | [CC BY-NC-ND 4.0](https://www.thenewhumanitarian.org/republish-article/262937), only for stories with a "republish this article" link, mostly from 2023 on. The feed does not show which have it. The rules also ask for a tracking pixel, so ask for permission. [robots.txt](https://www.thenewhumanitarian.org/robots.txt) as for Eurasianet | Descriptions of 61 to 137 characters. Crisis analysis | About 1 a day |
 
-Three things these permissions depend on:
+Once they are on:
 
-- **NewsMap stays non-commercial.** Prachatai, OC Media, JusticeInfo and The New Humanitarian forbid commercial use. Switch them off before adding ads, payments or paid access.
-- **Text is shown unchanged and in part.** Mongabay, Eurasianet and The New Humanitarian forbid adaptations. NewsMap keeps an exact excerpt of at most 800 characters with the link. Creative Commons says an unchanged excerpt [is usually not an adaptation](https://creativecommons.org/faq/). Do not add generated summaries or translations of these sources.
-- **No training.** NewsMap runs a finished embedding model and does not train on articles. Any fine-tuning on stored text must leave out Eurasianet and The New Humanitarian.
-
-The map shows the source and the link, not the author or licence. Both are on the linked page. Showing them in the event panel would be a better credit and needs a frontend change.
+- **Stay non-commercial.** Prachatai, OC Media and The New Humanitarian forbid commercial use.
+- **Show text unchanged.** Mongabay, Eurasianet and The New Humanitarian forbid adaptations. Creative Commons says an unchanged excerpt [is usually not an adaptation](https://creativecommons.org/faq/). Do not add generated summaries or translations.
+- **Do not train on it.** NewsMap runs a finished embedding model. Any fine-tuning on stored text must leave out Eurasianet and The New Humanitarian.
 
 ## Off, waiting for a decision or a check
 
@@ -49,6 +56,10 @@ The map shows the source and the link, not the author or licence. Both are on th
 | Dialogue Earth | Asia, Latin America | [CC BY-NC-ND 4.0](https://dialogue.earth/en/republishing/), with a two-day wait and a request for readership figures |
 | China Digital Times | China | [Allows excerpts](https://chinadigitaltimes.net/?p=149373) with credit and a link, but its robots.txt gives conflicting rules for `/feed/` |
 | Taiwan foreign ministry | Taiwan | [Open Government Data License](https://data.gov.tw/en/datasets/86238) and a working feed. Press releases rather than reporting, and robots.txt could not be read |
+| Africanews | Africa | Its [widgets page](https://www.africanews.com/page/widgets/) offers the feed free, and robots.txt allows it, but its [terms](https://www.africanews.com/page/terms), shared with Euronews, limit material to personal use and forbid storing quantities in a database. 50 entries in 4 days with 80 to 290 character summaries. The best candidate for daily Africa news |
+| MENAFN | Middle East | Its [feeds page](https://menafn.com/Rss) encourages use with credit and without full text, but its [terms](https://menafn.com/MF/Mf_Terms) forbid automated downloading and public display without permission. Mixes agency reports with many press releases. About 100 entries in half a day |
+| Korea.net | South Korea | Government news with [working feeds](https://www.korea.net/Others/Subscribe-to-Koreanet/RSS-Service), about 1 a day in the policy feed. No reuse terms found |
+| Press Information Bureau | India | [Copyright policy](https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?reg=3&lang=1) allows free reproduction with the source named. Press releases only. robots.txt could not be read and only Hindi feeds were seen |
 | PARI | India | [CC BY-NC-ND 4.0](https://ruralindiaonline.org/pages/copyright). Long features, not news. Feed not checked |
 
 ## Ask for permission first
@@ -85,6 +96,8 @@ These would fill the largest gaps, but the terms are silent or the feed is block
 | +972 Magazine | [Terms](https://www.972mag.com/terms-of-service/) forbid scraping and say nothing about feeds |
 | Philippine News Agency | [Terms](https://www.pna.gov.ph/terms-of-use): personal use, up to 50 articles a day |
 | IWPR | [Written permission](https://iwpr.net/engage/republishing) needed first |
+| Ynetnews | [Feed terms](https://www.ynetnews.com/articles/0,7340,L-3124381,00.html): private use, and no page between the feed and the article |
+| All India Radio | [Copyright policy](https://www.newsonair.gov.in/copyright-policy): written permission needed |
 | News24 | robots.txt refused the check of its terms |
 
 Usable terms were not found for Yonhap, The Hindu, Dawn, SCMP, Rappler, The Straits Times, Times of India, Anadolu, Arab News, Daily Maverick or Nation Africa. They stay unassessed.
@@ -95,11 +108,11 @@ Paused in `configs/feeds/paused/`, because its [robots.txt](https://news.un.org/
 
 ## Coverage and next steps
 
-With Euronews, The Guardian and The Independent, 13 sources are on. The target is 15 to 20.
+With Euronews, The Guardian and The Independent, 7 sources are on. A credit line in the event panel would bring that to 12. The target is 15 to 20, so the rest needs permissions.
 
-- **Middle East:** the largest gap. No daily source with clear permission was found. The New Arab and Enab Baladi are worth asking.
+- **Middle East:** the largest gap. No daily source with clear permission was found. The New Arab, MENAFN and Enab Baladi are worth asking.
 - **East Asia:** nothing daily. Focus Taiwan is worth asking.
-- **South Asia:** only what Mongabay, Global Voices and SciDev.Net bring.
-- **Africa outside South Africa:** allAfrica would fill this once its terms are settled.
+- **South Asia:** only what Global Voices brings.
+- **Africa outside South Africa:** Africanews or allAfrica would fill this once the terms are settled.
 
 `Constants.USER_AGENT` still has a placeholder contact address. Publishers need a real one, above all before a permission request.

@@ -97,7 +97,13 @@ public final class FeedIngest {
                     FeedFetcher.Response response = fetcher.fetch(feed, state);
                     boolean complete = true;
                     if (response.xml() == null) count("feed_not_modified");
-                    else complete = save(PublisherFeed.entries(response.xml(), URI.create(feed), source.host(), MAX_ENTRIES));
+                    else {
+                        // One more than is read, to notice a feed that is cut off.
+                        var entries = PublisherFeed.entries(response.xml(), URI.create(feed), source.host(), MAX_ENTRIES + 1);
+                        boolean cutOff = entries.size() > MAX_ENTRIES;
+                        if (cutOff) count("feed_too_long");
+                        complete = save(cutOff ? entries.subList(0, MAX_ENTRIES) : entries) && !cutOff;
+                    }
                     // Without validators the next run gets the whole feed again, and with it the reports left over.
                     states.succeeded(feed, complete ? response.etag() : null, complete ? response.lastModified() : null, now);
                 } catch (FeedFetcher.FeedException e) {
@@ -164,6 +170,7 @@ public final class FeedIngest {
         private String skipReason(PublisherFeed.Entry entry, String url) {
             if (source.excludes(url)) return "link_excluded";
             if (source.excludesCategory(entry.categories())) return "category_excluded";
+            if (source.excludesAuthor(entry.authors())) return "author_excluded";
             if (ArticleTitles.isSitePage(entry.title())) return "site_page";
             if (entry.publishedAt() != null && entry.publishedAt().isBefore(now.minus(MAX_AGE))) return "link_old";
             return null;

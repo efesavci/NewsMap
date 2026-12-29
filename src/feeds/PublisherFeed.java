@@ -8,6 +8,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -19,9 +20,10 @@ import org.jsoup.parser.Parser;
 /** Reads RSS and Atom. Caller still applies exclusions and the crawl ledger. */
 public final class PublisherFeed {
     /** One report as the feed gives it. Text is plain and may be empty. The time is null when missing or unreadable. */
-    public record Entry(String url, String title, String text, Instant publishedAt, List<String> categories) {
+    public record Entry(String url, String title, String text, Instant publishedAt,
+                        List<String> categories, List<String> authors) {
         public Entry(String url, String title, String text, Instant publishedAt) {
-            this(url, title, text, publishedAt, List.of());
+            this(url, title, text, publishedAt, List.of(), List.of());
         }
     }
 
@@ -34,7 +36,8 @@ public final class PublisherFeed {
     private static final DateTimeFormatter RSS_TIME =
             DateTimeFormatter.ofPattern("d MMM [uuuu][uu] H:mm[:ss] Z", Locale.ENGLISH);
     /** Eurasianet gives a day without a time, such as "Dec 22, 2026". */
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.ENGLISH);
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.ENGLISH)
+            .withResolverStyle(ResolverStyle.STRICT);
     private static final Map<String, String> ZONES = Map.of("GMT", "+0000", "UTC", "+0000", "UT", "+0000", "Z", "+0000",
             "EST", "-0500", "EDT", "-0400", "PST", "-0800", "PDT", "-0700");
 
@@ -53,7 +56,8 @@ public final class PublisherFeed {
         for (var entry : doc.select("rss > channel > item, rdf|RDF > item, feed > entry")) {
             String url = link(entry, feed, publisherHost);
             if (url == null || entries.containsKey(url)) continue;
-            entries.put(url, new Entry(url, title(entry), text(entry), publishedAt(entry), categories(entry)));
+            entries.put(url, new Entry(url, title(entry), text(entry), publishedAt(entry),
+                    categories(entry), authors(entry)));
             if (entries.size() >= limit) break;
         }
         return List.copyOf(entries.values());
@@ -90,6 +94,13 @@ public final class PublisherFeed {
         return entry.children().stream().filter(child -> child.normalName().equals("category"))
                 .map(child -> child.hasAttr("term") ? child.attr("term").strip() : child.text().strip())
                 .filter(name -> !name.isEmpty()).toList();
+    }
+
+    /** RSS gives a name in dc:creator or author, Atom inside author. */
+    private static List<String> authors(Element entry) {
+        return entry.children().stream()
+                .filter(child -> child.normalName().equals("dc:creator") || child.normalName().equals("author"))
+                .map(child -> child.text().strip()).filter(name -> !name.isEmpty()).toList();
     }
 
     private static String title(Element entry) {

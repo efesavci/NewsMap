@@ -75,6 +75,7 @@ class PublisherFeedTest {
         }
         assertEquals(Instant.parse("2026-12-27T00:00:00Z"), PublisherFeed.time("2026-12-27"));
         assertEquals(Instant.parse("2026-12-02T00:00:00Z"), PublisherFeed.time("Dec 2, 2026"));
+        assertNull(PublisherFeed.time("Feb 30, 2026"));
         assertNull(PublisherFeed.time("yesterday"));
         assertNull(PublisherFeed.time("31 Foo 2026 10:00 GMT"));
     }

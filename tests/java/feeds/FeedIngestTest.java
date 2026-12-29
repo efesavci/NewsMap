@@ -95,7 +95,7 @@ class FeedIngestTest {
 
     private CrawlStats run(int limit, String... feeds) {
         var source = new FeedSource("localhost", List.of(feeds).stream().map(feed -> base() + feed).toList(),
-                List.of("^/video/"), List.of("Paid content"), null);
+                List.of("^/video/"), List.of("Paid content"), List.of("(?i)\\bAFP\\b"), null);
         return new FeedIngest(List.of(source), folder.resolve("ledger.db"), folder.resolve("articles"), limit, 2_000, 0)
                 .run().sources().getFirst();
     }
@@ -167,7 +167,7 @@ class FeedIngestTest {
     }
 
     @Test void fetcherRefusesEveryAddressThatIsNotAConfiguredFeed() {
-        var source = new FeedSource("localhost", List.of(base() + "/feed"), null, null, null);
+        var source = new FeedSource("localhost", List.of(base() + "/feed"), null, null, null, null);
         var fetcher = new FeedFetcher(List.of(source), 1_000, 0);
         assertThrows(IllegalArgumentException.class, () -> fetcher.fetch(base() + "/news/one", FeedStateStore.State.NEW));
         assertTrue(requests.isEmpty());
@@ -217,11 +217,12 @@ class FeedIngestTest {
         new CrawlLedger(folder.resolve("ledger.db")).record(new storage.Article("id", known, "Known", "Text", "localhost", "", ""));
         pages.put("/feed/a", rss(item("/news/known", "Known", "Text", NOW), item("/news/one", "One", "Text", NOW),
                 item("/news/old", "Old", "Text", NOW.minus(Duration.ofDays(8))), item("/video/x", "Video", "Text", NOW),
-                item("/news/ad", "Ad", "Text", NOW).replace("</item>", "<category>News</category><category><![CDATA[paid content]]></category></item>")));
+                item("/news/ad", "Ad", "Text", NOW).replace("</item>", "<category>News</category><category><![CDATA[paid content]]></category></item>"),
+                item("/news/wire", "Wire", "Text", NOW).replace("</item>", "<dc:creator><![CDATA[AFP]]></dc:creator></item>")));
         pages.put("/feed/b", rss(item("/news/one#top", "One", "Text", NOW)));
         CrawlStats stats = run(100, "/feed/a", "/feed/b");
         assertEquals(List.of(3, 1, 2), List.of(stats.candidates(), stats.fetched(), stats.skippedKnown()));
-        assertEquals(Map.of("link_old", 1, "link_excluded", 1, "category_excluded", 1), stats.reasons());
+        assertEquals(Map.of("link_old", 1, "link_excluded", 1, "category_excluded", 1, "author_excluded", 1), stats.reasons());
         assertEquals(1, articles().size());
     }
 
@@ -231,6 +232,19 @@ class FeedIngestTest {
         assertEquals(1, run(2, "/feed").fetched());
         assertEquals(1, run(2, "/feed").reasons().get("feed_not_modified"));
         assertEquals(3, articles().size());
+    }
+
+    @Test void aFeedCutOffAtTheEntryLimitIsReadWholeAgain() throws Exception {
+        for (int size : new int[] {1_001, 1_000}) {
+            etag = "\"" + size + "\"";
+            pages.put("/feed", rss(java.util.stream.IntStream.range(0, size)
+                    .mapToObj(i -> item("/news/" + i, "Report " + i, "Text", NOW)).toArray(String[]::new)));
+            CrawlStats stats = run(2_000, "/feed");
+            assertEquals(1_000, stats.candidates());
+            assertEquals(size > 1_000 ? 1 : null, stats.reasons().get("feed_too_long"));
+            var state = new FeedStateStore(folder.resolve("ledger.db")).get(base() + "/feed");
+            assertEquals(size > 1_000 ? null : etag, state.etag());
+        }
     }
 
     @Test void aFailedSaveIsTriedAgain() throws Exception {

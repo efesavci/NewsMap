@@ -18,10 +18,11 @@ import java.util.regex.Pattern;
  * @param host          the only host whose reports are kept, also stored as the article's source
  * @param excludedPaths regular expressions for report addresses that are not news, optional
  * @param excludedCategories feed categories that are not news, such as paid content, in any letter case, optional
+ * @param excludedAuthors regular expressions for bylines whose reports the publisher may not pass on, optional
  * @param linkPath      replaces the start of a report's path when the feed links through another address, optional
  */
 public record FeedSource(String host, List<String> feeds, List<String> excludedPaths,
-                         List<String> excludedCategories, LinkPath linkPath) {
+                         List<String> excludedCategories, List<String> excludedAuthors, LinkPath linkPath) {
     public record LinkPath(String from, String to) {}
 
     public static final Path FOLDER = Path.of("configs/feeds");
@@ -31,10 +32,16 @@ public record FeedSource(String host, List<String> feeds, List<String> excludedP
         feeds = feeds == null ? List.of() : List.copyOf(feeds);
         excludedPaths = excludedPaths == null ? List.of() : List.copyOf(excludedPaths);
         excludedCategories = excludedCategories == null ? List.of() : List.copyOf(excludedCategories);
+        excludedAuthors = excludedAuthors == null ? List.of() : List.copyOf(excludedAuthors);
     }
 
     boolean excludesCategory(List<String> categories) {
         return categories.stream().anyMatch(category -> excludedCategories.stream().anyMatch(category::equalsIgnoreCase));
+    }
+
+    boolean excludesAuthor(List<String> authors) {
+        return excludedAuthors.stream().map(Pattern::compile)
+                .anyMatch(expression -> authors.stream().anyMatch(author -> expression.matcher(author).find()));
     }
 
     boolean excludes(String url) {
