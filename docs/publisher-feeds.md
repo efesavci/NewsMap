@@ -68,6 +68,10 @@ Both forbid adaptations, and The New Humanitarian also forbids commercial use an
 | MENAFN | Middle East | Its [feeds page](https://menafn.com/Rss) encourages use with credit and without full text, but its [terms](https://menafn.com/MF/Mf_Terms) forbid automated downloading and public display without permission. Mixes agency reports with many press releases. About 100 entries in half a day |
 | Korea.net | South Korea | Government news with [working feeds](https://www.korea.net/Others/Subscribe-to-Koreanet/RSS-Service), about 1 a day in the policy feed. No reuse terms found |
 | Press Information Bureau | India | [Copyright policy](https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?reg=3&lang=1) allows free reproduction with the source named. Press releases only. robots.txt could not be read and only Hindi feeds were seen |
+| Voice of America | Africa, Middle East, Asia | [Own material is public domain](https://www.voaafrica.com/p/8177.html), agency reports are not. The Africa and Middle East [feeds](https://www.voanews.com/rssfeeds) have had no new story since March 2025. Worth another look if they resume |
+| Asia Pacific Report | Pacific | Its [about page](https://asiapacificreport.nz/about/) and footer name two different licences. Most entries are opinion or come from other outlets such as RNZ Pacific, which the licence may not cover |
+| Agência Pública | Brazil | [CC BY-ND 4.0](https://apublica.org/republish-our-stories/), but stories "must not be cut". About two English pieces a month, mostly opinion, and no English feed found |
+| Peoples Dispatch | Latin America, worldwide | [CC BY-SA 4.0](https://peoplesdispatch.org/region-latin-america/) in the footer. Advocacy outlet, and no feed link found |
 | PARI | India | [CC BY-NC-ND 4.0](https://ruralindiaonline.org/pages/copyright). Long features, not news. Feed not checked |
 
 ## Ask for permission first
@@ -76,6 +80,7 @@ These would fill the largest gaps, but the terms are silent or the feed is block
 
 | Source | Region | Why it is worth asking | What is missing |
 | --- | --- | --- | --- |
+| Radio Tamazuj | South Sudan, Sudan | The best fit found so far. Independent newsroom, 12 stories in 36 hours, named places, summaries of 80 to 121 characters. [Publishes a feed](https://radiotamazuj.org/en/rss/news.xml), and robots.txt allows it | Its pages disagree. The [disclaimer](https://www.radiotamazuj.org/en/disclaimer) encourages media in South Sudan "and elsewhere" to republish with credit, but the [about page](https://www.radiotamazuj.org/en/about-us) asks outlets in other countries for permission |
 | Focus Taiwan (CNA) | East Asia | About 15 stories a day with 88 to 255 character summaries. [Publishes a feed](http://feeds.feedburner.com/rsscna/engnews) | No reuse terms on its [About page](https://focustaiwan.tw/aboutus), only a copyright line. [robots.txt](https://focustaiwan.tw/robots.txt) allows AI input but not training |
 | The New Arab | Middle East | At least 22 stories in 16 hours, with 110 to 175 character summaries. [Publishes a feed](https://www.newarab.com/rss) | No terms found for the English site. Its Arabic sister site [allows](https://www.alaraby.co.uk/termofservice) up to 250 characters with a link, but that page covers only itself |
 | Enab Baladi | Syria | Independent Syrian newsroom. [Feed](https://english.enabbaladi.net/feed/) has full text, at least 5 entries in a day | Only a [copyright notice](https://english.enabbaladi.net/about-us) |
@@ -121,6 +126,6 @@ With Euronews, The Guardian and The Independent, 11 sources are on. The target i
 - **Middle East:** the largest gap. No daily source with clear permission was found. The New Arab, MENAFN and Enab Baladi are worth asking.
 - **East Asia:** nothing daily. Focus Taiwan is worth asking.
 - **South Asia:** only what Global Voices and SciDev.Net bring.
-- **Africa outside South Africa:** Africanews or allAfrica would fill this once the terms are settled.
+- **Africa outside South Africa:** Radio Tamazuj would cover South Sudan and Sudan daily. Africanews or allAfrica would cover more once their terms are settled.
 
 `Constants.USER_AGENT` still has a placeholder contact address. Publishers need a real one, above all before a permission request.
