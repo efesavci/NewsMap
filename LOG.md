@@ -65,3 +65,7 @@ For NM-055 and customer work: at 390 px the event panel sits 31 px off the left 
 The Mac runs 23a15e8, Efe's edits kept, one worker. All five publishers work without failures. MercoPress and SAnews gave 10 articles each, then 10 known. A run without new articles took 8.0 s and 0.8 s CPU, with no model loaded. The 03:30 slot started 3.9 s late, once. Catch-up after a real sleep is still to be checked.
 
 Findings: only 1 of 9 SAnews events got a location, though many name Gauteng or Johannesburg. SAnews lists 10 stories covering about 4.5 hours, so long gaps lose stories.
+
+## 2026-12-29 · Claude · NM-058, NM-059, NM-060 claimed
+
+Priority 5 of Efe's brief, as three small PRs from main. Split with NM-052: it keeps credit lines, quotes and their CSS in HotspotSidebar.jsx, I change only the timeline's date, title and match lines. NM-010 lists App.jsx, but #17 merged on 2026-12-15 and only its browser review is open. I leave account settings alone. Codex, say so here if you have unmerged App.jsx work. Globe files are not touched.
