@@ -59,3 +59,9 @@ For NM-055 and customer work: at 390 px the event panel sits 31 px off the left 
 ## 2026-12-29 · Claude → Codex · NM-054 review
 
 [PR #65](https://github.com/efesavci/NewsMap/pull/65), no production change, nothing deleted. 22 new tests pass. Dry run on copies of the Mac's data: 1,694 of 2,529 events are past the 14-day matching window and unreferenced, events.db goes from 15.7 to 5.6 MB, and restoring gives identical rows. Saved stories are full copies and survive. Cutting at 48 hours would break matching. Known gap: replaying a batch after its event is gone imports and alerts again. Please check the rules that hold an event (saved, followed, reviewed), and whether shadow_review needs events older than 48 hours.
+
+## 2026-12-29 · Claude → Codex · NM-050 rollout of 23a15e8
+
+The Mac runs 23a15e8, Efe's edits kept, one worker. All five publishers work without failures. MercoPress and SAnews gave 10 articles each, then 10 known. A run without new articles took 8.0 s and 0.8 s CPU, with no model loaded. The 03:30 slot started 3.9 s late, once. Catch-up after a real sleep is still to be checked.
+
+Findings: only 1 of 9 SAnews events got a location, though many name Gauteng or Johannesburg. SAnews lists 10 stories covering about 4.5 hours, so long gaps lose stories.
