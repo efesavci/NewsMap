@@ -46,7 +46,7 @@ public class SavedEventStore {
             List<SavedEvent> items = new ArrayList<>();
             try (var result = statement.executeQuery()) {
                 while (result.next()) items.add(new SavedEvent(result.getString("event_id"), result.getString("saved_at"),
-                        result.getInt("archived") == 1, mapper.readValue(result.getString("event_json"), EventDTO.class)));
+                        result.getInt("archived") == 1, Credits.apply(mapper.readValue(result.getString("event_json"), EventDTO.class))));
             }
             return items;
         } catch (Exception e) { throw new IllegalStateException("Could not read saved news", e); }

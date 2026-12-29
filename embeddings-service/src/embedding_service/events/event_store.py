@@ -349,7 +349,8 @@ class EventStore:
                     "url": article["url"],
                     "publishTime": article["publish_time"],
                     "excerpt": article["excerpt"],
-                    "author": article["author"],
+                    # Only when known, so a service from before this field can still read the file.
+                    **({"author": article["author"]} if article["author"] else {}),
                     "matchScore": round(float(article["match_score"]), 6),
                     "matchSignals": json.loads(article["match_signals"]),
                 } for article in article_rows],

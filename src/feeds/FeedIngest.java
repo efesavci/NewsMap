@@ -171,6 +171,7 @@ public final class FeedIngest {
             if (source.excludes(url)) return "link_excluded";
             if (source.excludesCategory(entry.categories())) return "category_excluded";
             if (source.excludesAuthor(entry.authors())) return "author_excluded";
+            if (source.excludesText(entry.title(), entry.text())) return "text_excluded";
             if (ArticleTitles.isSitePage(entry.title())) return "site_page";
             if (entry.publishedAt() != null && entry.publishedAt().isBefore(now.minus(MAX_AGE))) return "link_old";
             return null;
@@ -187,7 +188,9 @@ public final class FeedIngest {
                 body = entry.title();
             }
             return new Article(DigestUtils.sha256Hex(url), url, entry.title(), body, source.host(),
-                    timeStampFormatter.format(published), timeStampFormatter.format(now), entry.byline());
+                    timeStampFormatter.format(published), timeStampFormatter.format(now),
+                    // Names are kept only where a licence needs them.
+                    source.licence() == null ? "" : entry.byline());
         }
 
         private void append(List<Article> found) throws IOException {

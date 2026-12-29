@@ -15,18 +15,26 @@ Each source was judged against what NewsMap does: poll a feed automatically, sto
 
 ## Enabled
 
-Each publisher offers the feed itself, robots.txt allows the feed address, and its terms are met by what the event panel shows today: the headline, the source and a link to the original. For Creative Commons sources it also shows the author, when the feed names one, and the licence. Quotes used as location evidence are marked as excerpts. The licences are listed in `frontend/src/credits.mjs`, so a new Creative Commons source needs an entry there before it is switched on.
+Each publisher offers the feed itself, robots.txt allows the feed address, and its terms are met by what the event panel shows today: the headline, the source and a link to the original. For Creative Commons sources it also shows the author and the licence.
+
+How the credit works:
+
+- A source with a `licence` in its feed file gets the credit. The same file is read for stored and saved reports, so moving a source to `waiting/` or `paused/` does not remove it.
+- Quotes used as location evidence come after their author and link, and are marked as excerpts.
+- If the feed names no author, the headline, source, link and licence stay, but the server sends no excerpt or quote.
+- Mail addresses, web addresses and account names such as "eng editor 1" do not count as authors. Names are stored only for sources with a licence.
+- `/api/articles` returns no article text.
 
 | Source | Region | Terms | Feed | Rate seen |
 | --- | --- | --- | --- | --- |
 | MercoPress | South America, South Atlantic | [Feeds page](https://en.mercopress.com/feeds) welcomes webmasters to include its news if the link to the original is kept | Descriptions of about 100 to 450 characters | 3 to 4 a day |
 | SAnews | South Africa | [User policy](https://www.sanews.gov.za/content/user-policy): "All media are welcome to utilise SA Government News Agency's content" with credit | Full text. Government agency, so official news only | 2 to 4 a day |
-| Global Voices | Worldwide | [Feeds page](https://globalvoices.org/feeds/) welcomes embedding its feeds on other websites. Republished posts also need the author named ([CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/)) | Full text. Features more than breaking news | About 1 a day |
+| Global Voices | Worldwide | [Feeds page](https://globalvoices.org/feeds/) welcomes embedding its feeds on other websites. Republished posts also need the author named ([CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/)) | Full text. Features more than breaking news. "Guest Contributor" does not count as an author | About 1 a day |
 | JusticeInfo | Worldwide, war crimes and transitional justice | [Terms](https://www.justiceinfo.net/en/terms-and-conditions) allow free republishing with the source named and a link, not for commercial use and not for AFP dispatches. Those carry the byline "AFP" and the category "AFP News Feed", and both are filtered out | Full text. Specialist, often about past events | 5 in 7 days |
-| Prachatai English | Thailand, Myanmar | [CC BY-NC](https://prachataienglish.com/about) in the footer | Full text, with byline and tags at the end | About 10 in 6 days |
-| OC Media | Georgia, Armenia, Azerbaijan | [CC BY-NC 4.0](https://oc-media.org/pages/terms-of-use), feed linked from the same page | Full text. Paid content, podcasts, opinion and the daily brief are left out by category | About 8 news reports on 25 December |
+| Prachatai English | Thailand, Myanmar | [CC BY-NC](https://prachataienglish.com/about) in the footer | Full text. The feed names an account ("eng editor 1"), not a person, so excerpts are never shown | About 10 in 6 days |
+| OC Media | Georgia, Armenia, Azerbaijan | [CC BY-NC 4.0](https://oc-media.org/pages/terms-of-use), feed linked from the same page | Full text. Paid content, podcasts, opinion and the daily brief are left out by category, and paid content also by its byline | About 8 news reports on 25 December |
 | SciDev.Net | Africa, Asia, Latin America | [CC BY 2.0](https://www.scidev.net/global/media) | 18 of 20 entries have 62 to 247 characters. Only news and features are kept | About 2 to 3 a week |
-| Eurasianet | Central Asia, Caucasus | [CC BY-ND 4.0](https://www.eurasianet.org/about/reposting). [robots.txt](https://eurasianet.org/robots.txt) allows reference use and forbids AI training | Descriptions of only 24 to 69 characters, so close to headline-only | About 1 a day |
+| Eurasianet | Central Asia, Caucasus | [CC BY-ND 4.0](https://www.eurasianet.org/about/reposting). [robots.txt](https://eurasianet.org/robots.txt) allows reference use and forbids AI training | Descriptions of only 24 to 69 characters, so close to headline-only. About half name no author. Partner posts and the China-Central Asia Monitor are left out, because the licence may not cover them | About 1 a day |
 
 These permissions depend on three things:
 

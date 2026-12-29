@@ -1,5 +1,7 @@
 {
   "host": "oc-media.org",
   "feeds": ["https://oc-media.org/feed/"],
-  "excludedCategories": ["#main-paid-content", "Podcasts", "Daily Brief", "Opinion and Editorial"]
+  "excludedCategories": ["#main-paid-content", "Podcasts", "Daily Brief", "Opinion and Editorial"],
+  "excludedAuthors": ["(?i)^OC FORGE$"],
+  "licence": {"name": "CC BY-NC 4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/"}
 }

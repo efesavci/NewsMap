@@ -35,7 +35,9 @@ public class ArticleController {
                     .toList();
         }
 
-        return articles.stream().limit(limit).toList();
+        // The full text stays on the server. The map shows a headline and a link.
+        return articles.stream().limit(limit).map(a -> new Article(a.id(), a.url(), a.title(), "", a.source(),
+                a.publishTime(), a.crawledAt(), a.author())).toList();
     }
 
     /**

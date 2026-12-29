@@ -13,6 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
@@ -27,13 +28,22 @@ public final class PublisherFeed {
             this(url, title, text, publishedAt, List.of(), List.of());
         }
 
-        /** Names only, for a credit. RSS may give "mail@example.org (Name)" or just an address, which is not shown. */
+        /**
+         * Names only, for a credit. Mail and web addresses are dropped, and so are names of accounts rather than people,
+         * such as "eng editor 1" on Prachatai or "Guest Contributor" on Global Voices.
+         */
         public String byline() {
             return authors.stream()
-                    .map(author -> author.replaceFirst("^\\S+@\\S+\\s*\\((.+)\\)$", "$1").replaceAll("\\S+@\\S+", "").strip())
-                    .filter(name -> !name.isEmpty()).distinct().collect(Collectors.joining(", "));
+                    .map(author -> author.replaceFirst("^\\S+@\\S+\\s*\\((.+)\\)$", "$1")
+                            .replaceAll("<[^>]*>|\\S+@\\S+|https?://\\S+|\\S*\\s*[\\[(]at[\\])]\\s*\\S*", " ")
+                            .replaceAll("[\\p{Cntrl}\\s]+", " ").replaceAll("^[\\s,;()-]+|[\\s,;(-]+$", "").strip())
+                    .filter(name -> !name.isEmpty() && !ACCOUNT.matcher(name).matches())
+                    .distinct().collect(Collectors.joining(", "));
         }
     }
+
+    private static final Pattern ACCOUNT = Pattern.compile(
+            "(?i)(?:\\w+[ _-])?(?:editor|admin|administrator|staff|webmaster|user|guest(?: contributor| author)?)[ _-]?\\d*");
 
     /** The caller reads up to 2 MB, and no character takes less than one byte. */
     static final int MAX_LENGTH = 2_000_000;

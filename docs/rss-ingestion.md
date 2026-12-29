@@ -17,7 +17,7 @@ Details worth knowing:
 - A missing or future publication time becomes the fetch time.
 - Validators are saved only after every new report is on disk. If a feed has more than the per-source limit, the rest arrive in the next run. Only the first 1,000 entries of a feed are read. A longer feed counts as `feed_too_long` and is fetched whole every time.
 - An edited report is not read again.
-- The author named in the feed is stored as `author` and shown for Creative Commons sources. Mail addresses are dropped.
+- For sources with a `licence`, the author named in the feed is stored as `author`. Mail addresses and account names are dropped.
 
 ## Failures
 
@@ -58,7 +58,13 @@ To add a publisher, add a file such as:
 }
 ```
 
-`host` is the only host whose reports are kept. `excludedCategories` leaves out entries by feed category, such as paid content. `excludedAuthors` does the same by byline, for agency reports the publisher may not pass on. `linkPath` with `from` and `to` is for feeds that link through another path.
+`host` is the only host whose reports are kept. `excludedCategories` leaves out entries by feed category, such as paid content. `excludedAuthors` does the same by byline, for agency reports the publisher may not pass on. `excludedText` matches the headline or text, for posts from partner outlets. `licence` turns on the credit described in `docs/publisher-feeds.md`. `linkPath` with `from` and `to` is for feeds that link through another path.
+
+## Updating
+
+Stop the worker, update the checkout, rebuild the jar, then start it. A jar from before NM-048 refuses feed files with settings it does not know, so its runs fail until it is replaced. Nothing is lost, the next run catches up.
+
+The Python part adds the `author` column to `outputs/events.db` by itself, once, and keeps existing rows. It writes `author` only when there is one. After going back to a jar from before NM-052, event files and saved stories that hold a credited report cannot be read. Later versions ignore fields they do not know.
 
 ## Not verified
 

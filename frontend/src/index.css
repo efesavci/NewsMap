@@ -1683,6 +1683,7 @@ body {
 .app-container .article-source { color: #a6aaa6; font-weight: 520; }
 
 .article-credit { margin: 6px 0 0; color: #8d938f; font-size: 0.7rem; line-height: 1.4; }
+.location-evidence .article-credit { margin: 0 0 4px; }
 .article-credit a { color: inherit; text-decoration: underline; }
 
 .app-container .match-evidence {

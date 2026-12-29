@@ -1,4 +1,5 @@
 {
   "host": "prachataienglish.com",
-  "feeds": ["https://prachataienglish.com/rss.xml"]
+  "feeds": ["https://prachataienglish.com/rss.xml"],
+  "licence": {"name": "CC BY-NC", "url": "https://prachataienglish.com/about"}
 }

@@ -83,7 +83,11 @@ class PublisherFeedTest {
     @Test void bylinesKeepNamesAndDropAddresses() {
         String rss = "<rss><channel><item><title>A</title><link>https://news.example/a</link>%s</item></channel></rss>";
         for (var pair : java.util.Map.of("<dc:creator><![CDATA[Ana Ruiz]]></dc:creator><dc:creator>Bo Li</dc:creator>", "Ana Ruiz, Bo Li",
-                "<author>desk@news.example (Ana Ruiz)</author>", "Ana Ruiz", "<author>desk@news.example</author>", "", "", "").entrySet()) {
+                "<author>desk@news.example (Ana Ruiz)</author>", "Ana Ruiz", "<author>desk@news.example</author>", "", "", "",
+                "<dc:creator><![CDATA[Ana Ruiz <a.ruiz@news.example>]]></dc:creator>", "Ana Ruiz",
+                "<dc:creator>Ana Ruiz, mailto:a@news.example, https://news.example/ana</dc:creator>", "Ana Ruiz",
+                "<dc:creator>ana [at] news.example</dc:creator>", "",
+                "<dc:creator>eng editor 1</dc:creator>", "", "<dc:creator>Guest Contributor</dc:creator>", "").entrySet()) {
             assertEquals(pair.getValue(), PublisherFeed.entries(rss.formatted(pair.getKey()), FEED, "news.example", 1).get(0).byline(), pair.getKey());
         }
         String atom = "<feed><entry><title>A</title><link href=\"https://news.example/a\"/><author><name>Ana Ruiz</name><email>a@news.example</email></author></entry></feed>";
