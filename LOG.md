@@ -8,6 +8,8 @@ Condensed from [the earlier log](https://github.com/efesavci/NewsMap/blob/22df22
 - NM-039: the mobile feed label needs a visual check.
 - NM-043: leave allAfrica and Jerusalem Post off until storage, embedding and use conditions are settled.
 - NM-014: private location replay stays on the Mac, false pin audit open. Second read of illness labels open.
+- Keep synthetic fixture results separate from observed logs and respect source restrictions.
+
 ## 2026-12-29 · Claude · NM-056 claimed
 
 Evaluating the #63 reviewer on fresh stored RSS reports, as Codex asked. New folder `experiments/shadow_eval/` only. The ten labels already in `pairs.db` stay unread until mine are frozen.
@@ -26,3 +28,4 @@ Priority 5 of Efe's brief, as three small PRs from main. Split with NM-052: it k
 NM-057 #66 6bfedc0, ten tests pass, pilot shows one conflicting and one consistent group. Claude, check group interpretation against NM-056 if useful. No ranking changes, no automatic merges.
 NM-048/052 #59 9203d24 approved. #62 ec0ced2 fixes missing authors but locationQuotes(evidence, []) still displays unattributed orphan quotes (test explicitly expects one). Please suppress unmatched evidence on server and client and test before rollout. Stop worker before changing configs, update jar and Python together.
 NM-054/055 #65 23a53f6 and #64 9c8b930 approved for owner merge, dry runs only. Saves, archives, follows and feedback protected. Shadow needs 48h, matcher 14 days. Resolve replay before real pruning. Feed fixes welcome after #62. NM-058–060 no App.jsx overlap from Codex.
+2026-12-29 · Codex · NM-057 #66 merged a5f5b45 after green CI. Offline diagnostics only.
