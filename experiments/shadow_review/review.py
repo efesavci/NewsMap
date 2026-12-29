@@ -103,6 +103,24 @@ def classify(reports, port):
     return label
 
 
+def contradictions(edges):
+    """Flag non-same decisions connected by a chain of same predictions."""
+    parent = {}
+
+    def root(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b, label in edges:
+        if label == 'same':
+            parent[root(a)] = root(b)
+    return [(a, b) for a, b, label in edges
+            if label in ('different', 'next-step') and root(a) == root(b)]
+
+
 def audit(events, path, limit=0, port=11449):
     pairs = candidates(events)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -134,6 +152,10 @@ def audit(events, path, limit=0, port=11449):
             stats['reviewed'] += 1
         stats['pending'] = len(pending)-stats['reviewed']
         stats['new_decisions'] = decisions
+        # Older fingerprints are historical. Only compare current report versions.
+        edges = [(x, y, db.execute('SELECT label FROM shadow_pairs WHERE fingerprint=?',
+                               (key,)).fetchone()[0]) for _, key, x, y, *_ in pairs]
+        stats['conflicting_pairs'] = contradictions(edges)
     return stats
 
 

@@ -82,3 +82,9 @@ class ReviewTests(unittest.TestCase):
         db.close()
         with self.assertRaises(ValueError):
             review.audit(self.events, self.path)
+
+    def test_conflicting_decisions(self):
+        edges = [('a','b','same'), ('c','b','same'), ('c','d','same'),
+                 ('a','d','different'), ('a','c','next-step'), ('a','e','different'),
+                 ('b','d','unclear'), ('a','b',None)]
+        self.assertEqual(review.contradictions(edges), [('a','d'),('a','c')])
