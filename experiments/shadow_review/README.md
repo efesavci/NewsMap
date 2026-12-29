@@ -28,3 +28,5 @@ embeddings-service/venv/bin/python experiments/shadow_review/review.py --limit 5
 Evaluate a blinded stratified sample across publishers, similarity bands, languages, and short descriptions. Include negative controls below the shortlist threshold. Report same-event precision, recall, incorrect joins of later developments, abstention rate, elapsed time and queue growth. Audit location separately. A short top-ranked run is a smoke test only.
 
 The output lists conflicting_pairs by local event ID. A different or next-step verdict inside a chain of same verdicts needs manual review. This compares only current input fingerprints and never writes to the event store.
+
+The groups field summarizes connected same-event predictions. A different or next-step edge inside a group flags the entire group as conflict. Incomplete groups lack direct same evidence for at least one pair, including unclear or unexamined links. Unsupported counts all pairs without direct same evidence. Consistent means all pairs agree, with no guarantee of correctness. These diagnostics never trigger a merge.

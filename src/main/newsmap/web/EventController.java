@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/events")
@@ -17,6 +18,7 @@ import java.util.List;
 public class EventController {
 
     private static final Path EVENTS_FILE = Path.of("embeddings-service/outputs/events.json");
+    private static final Path EVENTS_DATABASE = Path.of("embeddings-service/outputs/events.db");
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     @GetMapping
@@ -35,10 +37,13 @@ public class EventController {
 
     @GetMapping("/{eventId}")
     public EventDTO getEvent(@PathVariable String eventId) {
-        return readFeed().events().stream()
-                .filter(event -> event.id().equals(eventId))
-                .findFirst()
-                .orElseThrow(EventNotFoundException::new);
+        return find(eventId).orElseThrow(EventNotFoundException::new);
+    }
+
+    /** A live event, or else one that has left the live file but is still in the engine's database. */
+    static Optional<EventDTO> find(String eventId) {
+        return readFeed().events().stream().filter(event -> event.id().equals(eventId)).findFirst()
+                .or(() -> EventArchive.find(EVENTS_DATABASE, eventId).map(Credits::apply));
     }
 
     static EventFeedDTO readFeed() {

@@ -7,7 +7,7 @@ import sqlite3
 import os
 import tempfile
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -307,12 +307,26 @@ class EventStore:
         self.connection.commit()
         return counts
 
-    def export_json(self, path: str, engine_version: str = "persistent-events-v1") -> dict:
+    def export_json(
+        self,
+        path: str,
+        engine_version: str = "persistent-events-v1",
+        archived_hours: float | None = None,
+        now: datetime | None = None,
+    ) -> dict:
+        """Write the projection. With `archived_hours`, events archived longer ago stay in the database only.
+
+        The wait lets followers of an event still get the alert that it was archived.
+        """
+        since = "" if archived_hours is None else (
+            (now or datetime.now(timezone.utc)).astimezone(timezone.utc) - timedelta(hours=archived_hours)).isoformat()
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
         events = []
         for row in self.connection.execute(
-            "SELECT * FROM events ORDER BY last_published_at DESC, event_id"
+            "SELECT * FROM events WHERE status != 'ARCHIVED' OR updated_at >= ? "
+            "ORDER BY last_published_at DESC, event_id",
+            (since,),
         ).fetchall():
             article_rows = self.connection.execute(
                 "SELECT * FROM event_articles WHERE event_id = ? ORDER BY publish_time, article_id",

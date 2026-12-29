@@ -16,6 +16,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-json", default="outputs/events.json")
     parser.add_argument("--threshold", type=float, default=0.82)
     parser.add_argument("--active-window-hours", type=int, default=336)
+    parser.add_argument("--archived-hours", type=float, default=48,
+                        help="how long an archived event stays in the output; a very large number keeps them all")
     parser.add_argument("--log-level", default="INFO")
     return parser
 
@@ -29,6 +31,7 @@ def main() -> None:
         output_json=args.output_json,
         threshold=args.threshold,
         active_window_hours=args.active_window_hours,
+        archived_hours=args.archived_hours,
     )
     print(json.dumps(result, indent=2))
 
