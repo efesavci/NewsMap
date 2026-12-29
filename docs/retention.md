@@ -118,9 +118,20 @@ One saved story takes 2.3 KB on average, 21 KB at most. A thousand saves are abo
 
 ## Proposed order
 
-1. Leave events older than 14 days out of `events.json`, unless held. Nothing is deleted, it can be undone, and it removes the cost that grows. Opening an old alert then needs a lookup in `events.db` or a plain "no longer available".
+1. Leave old events out of `events.json`. Efe approved this on 2026-12-29, see below.
 2. Rotate the worker log.
 3. Add the list of retired report ids, then move old events to a separate file, with a backup first and by hand.
 4. Only then decide whether moved-out files are ever deleted.
 
-Steps 1 and 3 touch `event_store.py`, so they wait for #62. None of this is enabled.
+Steps 2 to 4 are not started.
+
+## The smaller live file (NM-061)
+
+The matching command now leaves an event out of `events.json` once it has been archived for 48 hours. An event is archived 14 days after its last report, so every event a new report can join stays in. The 48 hours let its followers still get the alert that it was archived.
+
+- Nothing is deleted. All events and reports stay in `events.db`.
+- Opening an old alert, or saving the story from it, reads the event from `events.db`. It has no map position there, because that was only in `events.json`. Credit rules apply as usual.
+- Expected effect on the data above, worked out from the measured shares: 1,737 fewer events and about 60% less, from 7.0 MB to roughly 2.7 MB. To be measured on the Mac after rollout.
+- The run history counts events in the live file, so it shows one large drop on the first run.
+- To undo it, set the default of `--archived-hours` in `match_events.py` to a very large number. The next run with new reports writes all events again. Positions made by a model for old events come back only from a copy of the earlier `events.json`, so keep one before rollout.
+- Update the jar and Python together. Python alone would leave old alerts with nothing to open.

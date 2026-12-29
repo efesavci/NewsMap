@@ -25,8 +25,8 @@ public class SavedEventController {
     public List<SavedEventStore.SavedEvent> save(@PathVariable String userId, @PathVariable String eventId, Principal principal) {
         AccountAccess.requireOwner(principal, userId);
         // Resolve on the server: clients cannot forge saved reporting or external links.
-        var event = EventController.readFeed().events().stream().filter(item -> item.id().equals(eventId))
-                .findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
+        var event = EventController.find(eventId).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
         store.save(userId, event);
         return store.list(userId);
     }

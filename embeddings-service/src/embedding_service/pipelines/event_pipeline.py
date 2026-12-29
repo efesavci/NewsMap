@@ -32,6 +32,7 @@ def run_event_pipeline(
     threshold: float = 0.82,
     active_window_hours: int = 336,
     now: datetime | None = None,
+    archived_hours: float | None = None,
 ) -> dict:
     now = now or datetime.now(timezone.utc)
     now = now.replace(tzinfo=now.tzinfo or timezone.utc)
@@ -88,11 +89,13 @@ def run_event_pipeline(
             index.update(store.matching_event(decision.event_id if decision.accepted else stable_event_id(article_id)))
 
         lifecycle = store.refresh_lifecycle(reference_time=reference_time)
-        projection = store.export_json(output_json, engine_version="persistent-events-v2")
+        projection = store.export_json(output_json, engine_version="persistent-events-v2",
+                                       archived_hours=archived_hours, now=now)
 
     result = {
         "articlesSeen": len(records),
-        "events": len(projection["events"]),
+        "events": sum(lifecycle[status] for status in ("active", "dormant", "archived")),
+        "exported": len(projection["events"]),
         "created": created,
         "matched": matched,
         "skipped": skipped,
