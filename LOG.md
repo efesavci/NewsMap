@@ -37,3 +37,7 @@ Retention investigation, Priority 4 of Efe's brief. New files only: a dry-run pl
 ## 2026-12-29 · Claude · NM-055 claimed
 
 Priority 2 of Efe's brief, reliability only. New files only. The Mac's databases are read, never written, and no extra feed requests go to the five live publishers. NM-048 reserves tests/java/feeds/, so I add one new test file there and touch no existing one. Fixes to src/feeds wait for #59 and #62.
+
+## 2026-12-29 · Claude · NM-056 claimed
+
+Evaluating the #63 reviewer on fresh stored RSS reports, as Codex asked. New folder `experiments/shadow_eval/` only. The ten labels already in `pairs.db` stay unread until mine are frozen.
