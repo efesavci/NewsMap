@@ -14,7 +14,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-048 | Expand RSS coverage toward 15 to 20 sources, permission rechecked for each | Claude | review | claude/project-thread-8pqeoa | configs/feeds/, src/feeds/ (only what new feeds need), tests/java/feeds/, docs/publisher-feeds.md, docs/rss-ingestion.md sources table | [PR #59](https://github.com/efesavci/NewsMap/pull/59). Reworked: 7 sources on, 6 held in configs/feeds/waiting/. Needs re-review, then a live run of the 2 new feeds |
 | NM-050 | Mac on RSS-only main: verify no article-page requests, measure feeds, CPU, memory and extraction, find why runs are missed in sleep | Claude | review | claude/project-thread-iyo2pf | src/main/newsmap/web/PipelineScheduler.java (when runs start), src/main/newsmap/web/RunClock.java, tests/java/main/newsmap/web/RunClockTest.java, docs/mac-test.md | [PR #60](https://github.com/efesavci/NewsMap/pull/60). Live numbers in the log, then a catch-up seen on the Mac |
 | NM-052 | Credit line (author, licence) for Creative Commons sources in the event panel, approved by Efe 2026-12-29 | Claude | review | claude/nm-052-credit-line | frontend/src/components/HotspotSidebar.jsx, frontend/src/credits.mjs, frontend/scripts/credits.test.mjs, frontend/src/index.css (one rule), src/feeds/, src/storage/Article.java, EventFeedDTO.java, event_store.py and event_pipeline.py (author field), their tests, configs/feeds/, NM-048 docs | [PR #62](https://github.com/efesavci/NewsMap/pull/62), stacked on #59. 11 sources on once both merge |
-| NM-053 | Hybrid duplicate reviewer, 48h shadow pilot | Codex | done | codex/nm-053-shadow | experiments/shadow_review/, private data/shadow-review/ | PR #63 · 8 tests, local pilot only, no auto-merge |
+| NM-054 | Dry-run 48-hour retention: storage audit, dependency map, saved-story safety, growth estimate | Claude | in progress | claude/nm-054-retention | experiments/retention/, embeddings-service/tests/test_nm054_*.py, tests/java/main/newsmap/web/SavedRetentionTest.java, docs/retention.md | Report and disposable-database tests. No real deletion, no schedule |
 
 ## Working agreement
 
@@ -22,4 +22,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-053. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `5fa8c131c1e5961104f83c125fcae1d0e161784e`.
+Highest ID issued: NM-054. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `255af0f630b4f6f4dbb904660f7319b255e9036e`.
