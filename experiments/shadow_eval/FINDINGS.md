@@ -1,7 +1,7 @@
 # NM-056 findings
 
 **The reviewer is not ready to merge anything, and its `same` label should not be read as "duplicate" yet.** It never joined unrelated stories, but it calls many later steps and reactions `same`.
-Data: 246 reports from five publishers, 27 to 29 December 2026, and 259 labelled pairs.
+Data: 246 stored reports of the five publishers whose feeds are on, 27 to 29 December 2026 (112 from RSS, 134 from the earlier page crawler), and 259 labelled pairs.
 
 ## Shortlist
 
@@ -51,5 +51,6 @@ It compares events, using one report from each. Wrong joins **inside** an event 
   The 35 pairs added later were known to be coded `same`.
 - 131 of the 259 pairs are Cuba reports from one day. The results without that story are the better guide to an ordinary day.
 - There are repeated attacks, an election, disasters and diplomatic statements, but **no sporting event**: the stored RSS reports had no two reports of one match.
-- 70 of the 246 reports were saved by the page crawler before the switch to RSS and have longer text.
+- Only 112 of the 246 reports came from RSS. The other 134 were saved by the page crawler before the switch at 14:02 UTC on 28 December and have longer text.
+  Pairs of two RSS reports score `same` precision 8 of 27 and recall 8 of 8, but 58 of those 80 pairs are Cuba reports.
 - The model is Qwen3-8B Q4_K_M (sha256 120307ba...). The Mac's file may differ. Five sheet pairs also appear in Codex's ten pilot answers, and all five got the same label.

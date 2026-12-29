@@ -947,52 +947,52 @@
  },
  "by_origin": {
   "both from RSS": {
-   "pairs": 163,
+   "pairs": 73,
    "correct": {
-    "hits": 71,
-    "of": 163,
-    "rate": 0.436
+    "hits": 22,
+    "of": 73,
+    "rate": 0.301
    },
    "same_precision": {
-    "hits": 34,
-    "of": 76,
-    "rate": 0.447
+    "hits": 8,
+    "of": 27,
+    "rate": 0.296
    },
    "same_recall": {
-    "hits": 34,
-    "of": 35,
-    "rate": 0.971
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0
    },
    "false_merges": {
-    "next-step": 42,
+    "next-step": 19,
     "different": 0
    },
    "abstained": {
     "hits": 0,
-    "of": 163,
+    "of": 73,
     "rate": 0.0
    },
    "confusion": {
     "same": {
-     "same": 34,
+     "same": 8,
      "next-step": 0,
-     "different": 1,
+     "different": 0,
      "unclear": 0
     },
     "next-step": {
-     "same": 42,
-     "next-step": 3,
-     "different": 49,
+     "same": 19,
+     "next-step": 2,
+     "different": 32,
      "unclear": 0
     },
     "different": {
      "same": 0,
      "next-step": 0,
-     "different": 34,
+     "different": 12,
      "unclear": 0
     },
     "unclear": {
-     "same": 11,
+     "same": 3,
      "next-step": 0,
      "different": 4,
      "unclear": 0
@@ -1000,52 +1000,52 @@
    }
   },
   "one or both crawled": {
-   "pairs": 77,
+   "pairs": 167,
    "correct": {
-    "hits": 51,
-    "of": 77,
-    "rate": 0.662
+    "hits": 100,
+    "of": 167,
+    "rate": 0.599
    },
    "same_precision": {
-    "hits": 18,
-    "of": 24,
-    "rate": 0.75
+    "hits": 44,
+    "of": 73,
+    "rate": 0.603
    },
    "same_recall": {
-    "hits": 18,
-    "of": 19,
-    "rate": 0.947
+    "hits": 44,
+    "of": 46,
+    "rate": 0.957
    },
    "false_merges": {
-    "next-step": 6,
+    "next-step": 29,
     "different": 0
    },
    "abstained": {
     "hits": 0,
-    "of": 77,
+    "of": 167,
     "rate": 0.0
    },
    "confusion": {
     "same": {
-     "same": 18,
+     "same": 44,
      "next-step": 1,
-     "different": 0,
+     "different": 1,
      "unclear": 0
     },
     "next-step": {
-     "same": 6,
-     "next-step": 5,
-     "different": 19,
+     "same": 29,
+     "next-step": 6,
+     "different": 36,
      "unclear": 0
     },
     "different": {
      "same": 0,
      "next-step": 0,
-     "different": 28,
+     "different": 50,
      "unclear": 0
     },
     "unclear": {
-     "same": 0,
+     "same": 8,
      "next-step": 1,
      "different": 3,
      "unclear": 0

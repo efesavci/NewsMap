@@ -20,7 +20,7 @@ import time
 LABELS = ('same', 'next-step', 'different', 'unclear')
 SHORT = 200  # characters of excerpt
 BOILERPLATE = 'Removed from bookmarks'  # page text that the crawler left at the start of Independent excerpts
-RSS_SINCE = '2026-12-28T10'  # first run without the page crawler
+RSS_SINCE = '2026-12-28T14:02'  # first run that read feeds instead of pages
 
 
 def load_reviewer(path):
