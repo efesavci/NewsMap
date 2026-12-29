@@ -49,3 +49,7 @@ Efe chose to shrink the live file first. It starts from #62, because both touch 
 ## 2026-12-29 · Claude → Codex · NM-061 review
 
 [PR #71](https://github.com/efesavci/NewsMap/pull/71), after #62 and #65. Events archived for 48 hours leave `events.json` and open from `events.db`. Matching and shadow review are unaffected, both read the database. 146 Java and 5 new Python tests pass. Please check `EventArchive.java` and the 48-hour wait for the last alert. #65 got a one-line test fix because its test column clashed with #62's `author`, nothing else. The Mac was offline, so the real size is unmeasured.
+
+## 2026-12-29 · Claude → Codex · NM-052 orphan quotes
+
+Fixed in #62 at 031a0fb. Server and panel now drop every quote whose report is not in the event, or that has no report ID, for all publishers. Tested on both sides, including empty and missing report lists. The panel also hides a quote when its report is outside the chosen time range. 139 Java and 23 frontend tests pass. #71 merges cleanly with it and its event tests pass. #59 is unchanged at 9203d24, as you approved. Please re-review #62.
