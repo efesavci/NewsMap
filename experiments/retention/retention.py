@@ -77,11 +77,11 @@ def make_plan(events, personalization, quality, now, match_hours=MATCH_HOURS):
     """Sort whole events into live, matching, held and expired. Reports are never split off their event."""
     held = references(personalization, quality)
     clock = reference_clock(events, now)
-    newest = {}
+    newest, on_map = {}, set()
     for event_id, *times in events.execute("""
             SELECT e.event_id, e.last_published_at, a.publish_time, a.matched_at
             FROM events e LEFT JOIN event_articles a USING (event_id)"""):
-        for value in times:
+        for column, value in enumerate(times):
             if value is None:
                 continue
             try:
@@ -89,10 +89,12 @@ def make_plan(events, personalization, quality, now, match_hours=MATCH_HOURS):
             except ValueError:
                 stamp = datetime.max.replace(tzinfo=timezone.utc)  # Unreadable, so never old enough.
             newest[event_id] = max(newest.get(event_id, stamp), stamp)
-    # A report's arrival counts as activity too, so a late backfill gets a full window.
+            # The map goes by publication. Keeping goes by arrival too, so a late backfill gets a full window.
+            if column < 2 and stamp >= clock - timedelta(hours=LIVE_HOURS):
+                on_map.add(event_id)
     groups = {'live': set(), 'matching': set(), 'held': set(), 'expired': set()}
     for event_id, stamp in newest.items():
-        if stamp >= clock - timedelta(hours=LIVE_HOURS):
+        if event_id in on_map:
             groups['live'].add(event_id)
         elif stamp >= clock - timedelta(hours=match_hours):
             groups['matching'].add(event_id)
@@ -113,11 +115,15 @@ def alert_links(personalization, expired):
 
 
 def late_matches(events, hours):
-    """Replay arrivals: how many reports joined an event that this window would have retired before they came?"""
+    """Replay arrivals: how many reports joined an event that this window would have retired before they came?
+
+    `published_after_window` compares publication times alone. A bulk import brings old and new
+    reports at once, so it hides losses that a worker running all day would have.
+    """
     rows = [(when(matched), when(published), event_id) for event_id, published, matched in events.execute(
         'SELECT event_id, publish_time, matched_at FROM event_articles')]
-    activity, clock, previous = {}, None, None
-    retired, late, joined = set(), 0, 0
+    activity, newest, clock, previous = {}, {}, None, None
+    retired, late, joined, distant = set(), 0, 0, 0
     for matched, published, event_id in sorted(rows):
         # Reports of one run are stored seconds apart. Retention would run between runs.
         if previous is not None and matched - previous > timedelta(minutes=5):
@@ -126,10 +132,12 @@ def late_matches(events, hours):
         if event_id in activity:
             joined += 1
             late += event_id in retired
+            distant += published - newest[event_id] > timedelta(hours=hours)
+        newest[event_id] = max(newest.get(event_id, published), published)
         activity[event_id] = max(activity.get(event_id, matched), matched, published)
         clock = published if clock is None else max(clock, published)
         previous = matched
-    return late, joined
+    return {'joined_reports': joined, 'joined_after_window': late, 'published_after_window': distant}
 
 
 def columns(db, table, schema='main'):
@@ -231,12 +239,11 @@ def rehearse(events, plan):
 def report(events, personalization, quality, now, match_hours=MATCH_HOURS):
     """Counts and sizes only: no titles, addresses, event ids or user ids."""
     plan = make_plan(events, personalization, quality, now, match_hours)
-    late, joined = late_matches(events, match_hours)
     return {'dry_run': True, 'clock': plan['clock'], 'match_hours': match_hours,
             'events': {name: len(ids) for name, ids in plan['groups'].items()},
             'held_by': dict(Counter(reason for reasons in plan['held_reasons'].values() for reason in reasons)),
             'links_lost': alert_links(personalization, plan['groups']['expired']),
-            'late_matches_seen': {'later_than_window': late, 'all_joined_reports': joined},
+            'late_matches': late_matches(events, match_hours),
             'rehearsal': rehearse(events, plan)}
 
 

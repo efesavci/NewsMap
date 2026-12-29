@@ -141,7 +141,9 @@ class RetentionTest(unittest.TestCase):
     def test_late_backfill_gets_a_full_window_after_arrival(self):
         self.three_ages()
         self.sql(self.events, "UPDATE event_articles SET matched_at = ? WHERE article_id = 'old'", NOW.isoformat())
-        self.assertEqual(self.groups()["expired"], set())
+        groups = self.groups()
+        self.assertEqual(groups["expired"], set())
+        self.assertEqual(groups["matching"], {stable_event_id("old"), stable_event_id("middle")})  # Kept, yet off the map.
 
     def test_unreadable_time_is_never_old_enough(self):
         self.three_ages()
@@ -271,8 +273,8 @@ class RetentionTest(unittest.TestCase):
         self.age_arrivals()
         self.ingest([("follow-up", 0, 0)], name="next")
         with closing(retention.snapshot(self.events)) as events:
-            self.assertEqual(retention.late_matches(events, 48), (1, 1))
-            self.assertEqual(retention.late_matches(events, 336), (0, 1))
+            self.assertEqual(retention.late_matches(events, 48), {"joined_reports": 1, "joined_after_window": 1, "published_after_window": 1})
+            self.assertEqual(retention.late_matches(events, 336), {"joined_reports": 1, "joined_after_window": 0, "published_after_window": 0})
 
 
 if __name__ == "__main__":
