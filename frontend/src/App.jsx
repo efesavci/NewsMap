@@ -59,6 +59,8 @@ function App() {
   const [feedTime, setFeedTime] = useState(null);
   const [now, setNow] = useState(Date.now);
   const [libraryError, setLibraryError] = useState('');
+  const [savedLoaded, setSavedLoaded] = useState(false);
+  const [inboxNotice, setInboxNotice] = useState('');
   const [account, setAccount] = useState(undefined);
   const [feed, setFeed] = useState(null);
   const [selectedHotspot, setSelectedHotspot] = useState(null);
@@ -185,6 +187,7 @@ function App() {
     try {
       const response = await axios.get(`/api/users/${encodeURIComponent(userId)}/saved-events`);
       setSavedEvents(response.data);
+      setSavedLoaded(true);
       setLibraryError('');
     } catch { setLibraryError('Could not load saved news. Reopen your library to retry.'); }
   }, [userId]);
@@ -274,25 +277,35 @@ function App() {
   }, []);
 
   const openNotification = useCallback(async notification => {
+    setInboxNotice('');
     const response = await axios.post(
       `${API_BASE}/api/notifications/${notification.notificationId}/read?userId=${encodeURIComponent(userId)}`
     );
     setNotifications(response.data.notifications || []);
     setUnreadCount(response.data.unreadCount || 0);
-    setInboxOpen(false);
 
     const visible = allHotspots.find(event => event.eventId === notification.eventId);
     if (visible) {
       setSelectedHotspot(visible);
+      setInboxOpen(false);
       return;
     }
     try {
       const eventResponse = await axios.get(`${API_BASE}/api/events/${notification.eventId}`);
       setSelectedHotspot(eventToHotspot(eventResponse.data));
+      setInboxOpen(false);
     } catch (error) {
-      console.error('Could not open notification event:', error);
+      const saved = savedEvents.find(item => item.eventId === notification.eventId);
+      if (saved) {
+        setSelectedHotspot({ ...eventToHotspot(saved.event), savedAt: saved.savedAt });
+        setInboxOpen(false);
+        return;
+      }
+      setInboxNotice(error.response?.status === 404
+        ? `“${notification.title}” is no longer kept. Save a story to read it later.`
+        : 'Could not open this story. Please try again.');
     }
-  }, [allHotspots, userId]);
+  }, [allHotspots, savedEvents, userId]);
 
   const markAllRead = useCallback(async () => {
     const response = await axios.post(`${API_BASE}/api/notifications/read-all?userId=${encodeURIComponent(userId)}`);
@@ -310,6 +323,8 @@ function App() {
     setFeed(null);
     setNotificationPreferences(null);
     setSavedEvents([]);
+    setSavedLoaded(false);
+    setInboxNotice('');
     setLibraryOpen(false);
     setProfile(null);
     setNotifications([]);
@@ -408,7 +423,7 @@ function App() {
         </button>
         <button
           className={`notification-trigger ${inboxOpen ? 'active' : ''}`}
-          onClick={() => {setAlertSettings(0); setInboxOpen(open => !open);}}
+          onClick={() => {setAlertSettings(0); setInboxNotice(''); setInboxOpen(open => !open);}}
           aria-label={`${unreadCount} unread notifications`}
         >
           <span className="notification-label">Updates</span>
@@ -433,8 +448,8 @@ function App() {
       {briefOpen && <Brief since={visits[viewMode]} stories={filteredHotspots} hours={hoursRange} radar={viewMode === 'RADAR'}
         isMapped={hasMapLocation} onClose={() => setBriefOpen(false)}
         onPick={story => {setBriefOpen(false); setSelectedHotspot(story);}} />}
-      {libraryOpen && <SavedLibrary items={savedEvents} onClose={() => setLibraryOpen(false)}
-        onOpen={event => { setSelectedHotspot(eventToHotspot(event)); setLibraryOpen(false); }}
+      {libraryOpen && <SavedLibrary items={savedEvents} loaded={savedLoaded} onClose={() => setLibraryOpen(false)}
+        onOpen={item => { setSelectedHotspot({ ...eventToHotspot(item.event), savedAt: item.savedAt }); setLibraryOpen(false); }}
         onArchive={archiveEvent} onRemove={removeSavedEvent} />}
       {libraryOpen && libraryError && <div role="alert" className="library-load-error">{libraryError}</div>}
 
@@ -442,6 +457,7 @@ function App() {
 
       <NotificationPanel key={userId + String(alertSettings)} initialSettings={!!alertSettings}
         open={inboxOpen}
+        notice={inboxNotice}
         notifications={notifications}
         unreadCount={unreadCount}
         preferences={notificationPreferences}

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { previewMode } from '../previewApi';
+import { reportTime } from '../reportText.mjs';
 import './SavedLibrary.css';
 
-export default function SavedLibrary({ items, onClose, onOpen, onArchive, onRemove }) {
+export default function SavedLibrary({ items, loaded, onClose, onOpen, onArchive, onRemove }) {
   const [archived, setArchived] = useState(false);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -21,11 +22,11 @@ export default function SavedLibrary({ items, onClose, onOpen, onArchive, onRemo
       <button className={archived ? 'active' : ''} onClick={() => setArchived(true)}>Archive · {items.filter(i => i.archived).length}</button>
     </nav>
     {error && <p role="alert">{error}</p>}
-    {!visible.length && <div className="library-empty">{archived ? 'Your archive is empty.' : 'Open an event on the globe and choose Save story.'}</div>}
+    {loaded && !visible.length && <div className="library-empty">{archived ? 'Your archive is empty.' : 'Nothing saved yet. Open a story and choose Save story.'}</div>}
     {visible.map(item => <article key={item.eventId}>
-      <small>{item.event.category} · {item.event.location}</small>
-      <button className="library-title" onClick={() => onOpen(item.event)}>{item.event.title}</button>
-      <p>{item.event.articles?.length || 0} reports · Saved {new Date(item.savedAt).toLocaleDateString()}</p>
+      <small>{[item.event.category, item.event.location].filter(Boolean).join(' · ')}</small>
+      <button className="library-title" onClick={() => onOpen(item)}>{item.event.title || 'Untitled story'}</button>
+      <p>{item.event.articles?.length || 0} {item.event.articles?.length === 1 ? 'report' : 'reports'} · Saved {reportTime(item.savedAt).label}</p>
       <div className="library-actions">
         <button disabled={busy === item.eventId} onClick={() => act(item.eventId, () => onArchive(item.eventId, !archived))}>{archived ? 'Restore to saved' : 'Archive'}</button>
         <button disabled={busy === item.eventId} onClick={() => act(item.eventId, () => onRemove(item.eventId))}>Unsave</button>
