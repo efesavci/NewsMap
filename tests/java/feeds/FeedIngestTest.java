@@ -95,7 +95,8 @@ class FeedIngestTest {
 
     private CrawlStats run(int limit, String... feeds) {
         var source = new FeedSource("localhost", List.of(feeds).stream().map(feed -> base() + feed).toList(),
-                List.of("^/video/"), List.of("Paid content"), List.of("(?i)\\bAFP\\b"), null);
+                List.of("^/video/"), List.of("Paid content"), List.of("(?i)\\bAFP\\b"), List.of("(?i)partner post"),
+                new FeedSource.Licence("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), null);
         return new FeedIngest(List.of(source), folder.resolve("ledger.db"), folder.resolve("articles"), limit, 2_000, 0)
                 .run().sources().getFirst();
     }
@@ -167,7 +168,7 @@ class FeedIngestTest {
     }
 
     @Test void fetcherRefusesEveryAddressThatIsNotAConfiguredFeed() {
-        var source = new FeedSource("localhost", List.of(base() + "/feed"), null, null, null, null);
+        var source = new FeedSource("localhost", List.of(base() + "/feed"), null, null, null, null, null, null);
         var fetcher = new FeedFetcher(List.of(source), 1_000, 0);
         assertThrows(IllegalArgumentException.class, () -> fetcher.fetch(base() + "/news/one", FeedStateStore.State.NEW));
         assertTrue(requests.isEmpty());
@@ -175,7 +176,8 @@ class FeedIngestTest {
 
     @Test void savesTheSameRecordAsThePageCrawler() throws Exception {
         Instant published = NOW.minus(Duration.ofHours(3)).truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
-        pages.put("/feed", rss(item("/news/one?utm_source=rss", "One", "&lt;p&gt;Text &amp;amp; more&lt;/p&gt;", published),
+        pages.put("/feed", rss(item("/news/one?utm_source=rss", "One", "&lt;p&gt;Text &amp;amp; more&lt;/p&gt;", published)
+                        .replace("</item>", "<dc:creator><![CDATA[Ana Ruiz]]></dc:creator></item>"),
                 item("/news/bare", "Bare headline", "", NOW.plus(Duration.ofDays(2)))));
         CrawlStats stats = run(100, "/feed");
 
@@ -188,9 +190,18 @@ class FeedIngestTest {
         assertEquals("Text & more", one.path("body").asText());
         assertEquals("localhost", one.path("source").asText());
         assertEquals(global.Constants.timeStampFormatter.format(published), one.path("publishTime").asText());
+        assertEquals("Ana Ruiz", one.path("author").asText());
         JsonNode bare = articles().get(1);
+        assertFalse(bare.has("author"));
         assertEquals("Bare headline", bare.path("body").asText());
         assertEquals(bare.path("crawledAt").asText(), bare.path("publishTime").asText(), "a future time is not believed");
+    }
+
+    @Test void namesAreNotStoredWithoutALicenceThatNeedsThem() throws Exception {
+        pages.put("/feed", rss(item("/news/one", "One", "Text", NOW).replace("</item>", "<dc:creator>Ana Ruiz</dc:creator></item>")));
+        var source = new FeedSource("localhost", List.of(base() + "/feed"), null, null, null, null, null, null);
+        new FeedIngest(List.of(source), folder.resolve("ledger.db"), folder.resolve("articles"), 10, 2_000, 0).run();
+        assertFalse(articles().getFirst().has("author"));
     }
 
     @Test void sendsValidatorsAndSavesNothingWhenUnchanged() throws Exception {
@@ -218,11 +229,12 @@ class FeedIngestTest {
         pages.put("/feed/a", rss(item("/news/known", "Known", "Text", NOW), item("/news/one", "One", "Text", NOW),
                 item("/news/old", "Old", "Text", NOW.minus(Duration.ofDays(8))), item("/video/x", "Video", "Text", NOW),
                 item("/news/ad", "Ad", "Text", NOW).replace("</item>", "<category>News</category><category><![CDATA[paid content]]></category></item>"),
-                item("/news/wire", "Wire", "Text", NOW).replace("</item>", "<dc:creator><![CDATA[AFP]]></dc:creator></item>")));
+                item("/news/wire", "Wire", "Text", NOW).replace("</item>", "<dc:creator><![CDATA[AFP]]></dc:creator></item>"),
+                item("/news/partner", "Partner", "Example partner post from Another Outlet", NOW)));
         pages.put("/feed/b", rss(item("/news/one#top", "One", "Text", NOW)));
         CrawlStats stats = run(100, "/feed/a", "/feed/b");
         assertEquals(List.of(3, 1, 2), List.of(stats.candidates(), stats.fetched(), stats.skippedKnown()));
-        assertEquals(Map.of("link_old", 1, "link_excluded", 1, "category_excluded", 1, "author_excluded", 1), stats.reasons());
+        assertEquals(Map.of("link_old", 1, "link_excluded", 1, "category_excluded", 1, "author_excluded", 1, "text_excluded", 1), stats.reasons());
         assertEquals(1, articles().size());
     }
 

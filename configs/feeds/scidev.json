@@ -1,0 +1,6 @@
+{
+  "host": "www.scidev.net",
+  "feeds": ["https://www.scidev.net/global/global_rss.xml"],
+  "excludedPaths": ["^/(?!global/(?:news|features)/)"],
+  "licence": {"name": "CC BY 2.0", "url": "https://creativecommons.org/licenses/by/2.0/"}
+}

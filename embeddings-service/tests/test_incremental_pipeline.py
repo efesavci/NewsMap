@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -124,13 +125,34 @@ class IncrementalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'article.jsonl').write_text(json.dumps({'id':'excerpt-test', 'body':'evidence ' * 500,
-                'title':'Flooding in Valencia, Spain', 'publishTime':'2026-11-05T12:00:00Z'})+'\n')
+                'title':'Flooding in Valencia, Spain', 'author':'Ana Ruiz', 'publishTime':'2026-11-05T12:00:00Z'})+'\n')
             articles=load_articles(directory)
             self.assertEqual(len(articles[0].metadata['excerpt']),800)
             save_embeddings_h5(str(root/'batch.h5'),articles,np.array([[1.,0.]]))
             run_event_pipeline(input_h5=str(root/'batch.h5'),state_db=str(root/'events.db'),output_json=str(root/'events.json'))
             projection=json.loads((root/'events.json').read_text())
             self.assertEqual(projection['events'][0]['articles'][0]['excerpt'], articles[0].metadata['excerpt'])
+            self.assertEqual(projection['events'][0]['articles'][0]['author'], 'Ana Ruiz')
+
+    def test_a_database_from_before_the_author_field_keeps_its_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'article.jsonl').write_text(json.dumps({'id':'old', 'body':'Old evidence', 'title':'Old report',
+                'publishTime':'2026-11-05T12:00:00Z'})+'\n')
+            articles = load_articles(directory)
+            save_embeddings_h5(str(root/'batch.h5'), articles, np.array([[1., 0.]]))
+            run = lambda: run_event_pipeline(input_h5=str(root/'batch.h5'), state_db=str(root/'events.db'),
+                output_json=str(root/'events.json'))
+            run()
+            with sqlite3.connect(root/'events.db') as connection:
+                connection.execute('ALTER TABLE event_articles DROP COLUMN author')
+                before = connection.execute('SELECT * FROM event_articles').fetchall()
+            for _ in range(2):
+                run()
+                with sqlite3.connect(root/'events.db') as connection:
+                    after = connection.execute('SELECT * FROM event_articles').fetchall()
+                self.assertEqual(after, [row + ('',) for row in before])
+            self.assertNotIn('author', json.loads((root/'events.json').read_text())['events'][0]['articles'][0])
 
     def test_failed_artifact_write_preserves_previous_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory:

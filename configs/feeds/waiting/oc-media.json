@@ -1,5 +1,0 @@
-{
-  "host": "oc-media.org",
-  "feeds": ["https://oc-media.org/feed/"],
-  "excludedCategories": ["#main-paid-content", "Podcasts", "Daily Brief", "Opinion and Editorial"]
-}

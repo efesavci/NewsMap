@@ -1,0 +1,6 @@
+{
+  "host": "eurasianet.org",
+  "feeds": ["https://eurasianet.org/rss"],
+  "excludedText": ["(?i)partner post|China-Central Asia Monitor"],
+  "licence": {"name": "CC BY-ND 4.0", "url": "https://creativecommons.org/licenses/by-nd/4.0/"}
+}

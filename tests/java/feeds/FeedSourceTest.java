@@ -55,14 +55,29 @@ class FeedSourceTest {
             assertTrue(justice.excludesAuthor(List.of(wire)), wire);
         }
         assertFalse(justice.excludesAuthor(List.of("Hannah El-Hitami")));
-        var scidev = mapper.readValue(Path.of("configs/feeds/waiting/scidev.json").toFile(), FeedSource.class);
+        var scidev = mapper.readValue(Path.of("configs/feeds/scidev.json").toFile(), FeedSource.class);
         assertFalse(scidev.excludes("https://www.scidev.net/global/news/a-report"));
         assertTrue(scidev.excludes("https://www.scidev.net/global/supported-content/an-advert"));
         assertTrue(scidev.excludes("https://www.scidev.net/asia-pacific/news/a-report"));
         assertFalse(scidev.excludes("https://www.scidev.net/global/features/a-report"));
-        var oc = mapper.readValue(Path.of("configs/feeds/waiting/oc-media.json").toFile(), FeedSource.class);
+        var oc = mapper.readValue(Path.of("configs/feeds/oc-media.json").toFile(), FeedSource.class);
         assertFalse(oc.excludesCategory(List.of("Georgia", "#Main Hot Topic")));
         assertTrue(oc.excludesCategory(List.of("#main-paid-content")));
+        assertTrue(oc.excludesAuthor(List.of("OC FORGE")));
+        assertFalse(oc.excludesAuthor(List.of("OC Media")));
+        var eurasianet = mapper.readValue(Path.of("configs/feeds/eurasianet.json").toFile(), FeedSource.class);
+        assertTrue(eurasianet.excludesText("China expands its role", "Eurasianet partner post from Central Asia-Caucasus Analyst"));
+        assertTrue(eurasianet.excludesText("A railway", "China-Central Asia Monitor."));
+        assertFalse(eurasianet.excludesText("Energy crisis looms for Central Asia", "Emergency measures to bolster supplies."));
+    }
+
+    @Test void licencesCoverEverySourceThatNeedsACredit() throws IOException {
+        var licences = FeedSource.licences();
+        assertEquals(java.util.Set.of("globalvoices.org", "prachataienglish.com", "oc-media.org", "scidev.net", "eurasianet.org",
+                "news.mongabay.com", "thenewhumanitarian.org"), licences.keySet());
+        Files.writeString(folder.resolve("a.json"), """
+            {"host": "a.example", "feeds": ["https://a.example/rss"], "licence": {"name": "CC BY 4.0", "url": "http://a.example"}}""");
+        assertThrows(IOException.class, () -> FeedSource.load(folder, List.of()));
     }
 
     @Test void refusesPlainHttpAndIncompleteConfigs() throws IOException {

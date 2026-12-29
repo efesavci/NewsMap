@@ -1,5 +1,7 @@
 package storage;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -11,6 +13,8 @@ import global.Constants.*;
 
 import static global.Constants.ARTICLE_DIR;
 
+/** Unknown fields are ignored, so files from a newer version stay readable. */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record Article(
         String id,
         String url,
@@ -18,7 +22,13 @@ public record Article(
         String body,
         String source,
         String publishTime,
-        String crawledAt)  {
+        String crawledAt,
+        /** Byline as the publisher gives it, for the credit its licence asks for. Empty when unknown. */
+        @JsonInclude(JsonInclude.Include.NON_EMPTY) String author)  {
+
+    public Article(String id, String url, String title, String body, String source, String publishTime, String crawledAt) {
+        this(id, url, title, body, source, publishTime, crawledAt, "");
+    }
 
     public static final File OUT_DIR = new File(ARTICLE_DIR);
     public static final ObjectMapper MAPPER = new ObjectMapper();

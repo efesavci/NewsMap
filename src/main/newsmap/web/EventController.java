@@ -46,7 +46,9 @@ public class EventController {
             return new EventFeedDTO(null, null, "persistent-events-v2", List.of());
         }
         try {
-            return MAPPER.readValue(EVENTS_FILE.toFile(), EventFeedDTO.class);
+            EventFeedDTO feed = MAPPER.readValue(EVENTS_FILE.toFile(), EventFeedDTO.class);
+            return new EventFeedDTO(feed.generatedAt(), feed.locationGeneratedAt(), feed.engineVersion(),
+                    feed.events().stream().map(Credits::apply).toList());
         } catch (IOException e) {
             throw new IllegalStateException("Could not read persistent event projection", e);
         }
