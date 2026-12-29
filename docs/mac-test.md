@@ -4,6 +4,8 @@ The Mac test runs a login agent with the Java worker and the live web app at
 http://127.0.0.1:8080/. Spring runs a fetch at startup and every 30 minutes on
 the hour and half-hour. macOS keeps the process running after you close the
 terminal. The Mac needs to be awake and logged in for the schedule to run.
+Runs missed during sleep are caught up with one run a few seconds after the next
+wake, including the short wakes macOS makes by itself on power.
 
 ```sh
 python3 deploy/macos_worker.py status

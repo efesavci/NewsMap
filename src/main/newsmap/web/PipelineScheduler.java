@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import crawler.CrawlerBuilder.CrawlResult;
@@ -26,6 +27,13 @@ public class PipelineScheduler {
     private final NotificationService notifications;
     private final PipelineRunStore pipelineRuns;
     private volatile boolean isRunning = false;
+    private volatile RunClock clock;
+
+    @Value("${newsmap.pipeline.cron:0 */30 * * * *}")
+    private String cron;
+
+    @Value("${newsmap.pipeline.zone:UTC}")
+    private String zone;
 
     @Value("${newsmap.pipeline.max-articles-per-source:100}")
     private int maxArticlesPerSource;
@@ -43,11 +51,15 @@ public class PipelineScheduler {
     public void onStartup() {
         // Resume pending input on restart even if no new URLs can be fetched.
         pipelineRuns.recoverInterruptedRuns();
+        clock = new RunClock(cron, zone, Instant.now());
         runPipelineAsync("STARTUP");
     }
 
-    @Scheduled(cron = "${newsmap.pipeline.cron:0 */30 * * * *}", zone = "${newsmap.pipeline.zone:UTC}")
+    /** Checks the wall clock often, because a timer for the next run would stand still during sleep. */
+    @Scheduled(fixedDelay = 5_000)
     public void runScheduled() {
+        RunClock current = clock;
+        if (current == null || !current.due(Instant.now())) return;
         System.out.println("[PipelineScheduler] Running scheduled incremental news gathering pipeline...");
         runPipelineAsync("SCHEDULED");
     }
