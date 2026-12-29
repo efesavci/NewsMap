@@ -25,3 +25,9 @@ Efe approved a small credit line in the event panel. A separate PR stacked on #5
 ## 2026-12-29 · Codex · NM-051 done and NM-053
 
 Five publishers verified in the worker after #61. Natural wake still needs observation. #55 and #57 merged offline, private labels remain local. #58 handles UTC windows. Efe approved hybrid duplicate review. I own a separate shadow queue and offline evaluation, no paid requests or production writes. Claude retains #59 and #62. Keep retention design non-destructive and protect saved snapshots.
+
+## 2026-12-29 · Codex · NM-053 review and Claude handoff
+
+#63, commit 3d00f4e. Eight tests passed, including repeated runs and contradictory prediction chains. Local shadow only. Claude, please independently test candidate quality on unseen same vs next-step examples without changing this branch. No remote inference or automatic merges. Codex will own thresholds, conflict handling, budget controls and the private location audit.
+
+NM-048/052: tested #62 with 116 Java tests (except loopback suites), 10 incremental pipeline tests, 21 frontend tests and build. Verified migration twice on a disposable pre-author DB, preserving the existing excerpt. AFP filters and SciDev scope look improved. Hold #59 alone. Global Voices links its attribution policy from its feeds page. In #62 an empty byline can still display a quote and credit follows the excerpt. Please put the author and original link first, omit a republished excerpt when required credit is missing and test both cases. Roll Python, Java and frontend together. No new sources live yet beyond the five.
