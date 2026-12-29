@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
 import Brief from './components/Brief';
 import FeedStatus from './components/FeedStatus';
+import { watchFeed } from './feedStatus.mjs';
 import MapSurface from './components/MapSurface';
 import HotspotSidebar from './components/HotspotSidebar';
 import TimelineSlider from './components/TimelineSlider';
@@ -115,14 +116,15 @@ function App() {
       });
   }, [login]);
 
-  const loadInbox = useCallback(async () => {
+  const loadInbox = useCallback(async signal => {
     if (!userId) return;
     try {
-      const response = await axios.get(`${API_BASE}/api/notifications?userId=${encodeURIComponent(userId)}`);
+      const response = await axios.get(`${API_BASE}/api/notifications?userId=${encodeURIComponent(userId)}`, { signal });
+      if (signal?.aborted) return;
       setNotifications(response.data.notifications || []);
       setUnreadCount(response.data.unreadCount || 0);
     } catch (error) {
-      console.error('Error fetching notifications:', error);
+      if (!signal?.aborted) console.error('Error fetching notifications:', error);
     }
   }, [userId]);
 
@@ -148,8 +150,7 @@ function App() {
 
   useEffect(() => {
     if (!userId) return;
-    const controller = new AbortController();
-    const loadEvents = async () => {
+    const loadEvents = async signal => {
       const requestedAt = Date.now();
       setNow(requestedAt);
       const radar = viewMode === 'RADAR';
@@ -157,27 +158,23 @@ function App() {
         ? `${API_BASE}/api/radar?userId=${encodeURIComponent(userId)}&limit=250`
         : `${API_BASE}/api/events?status=ACTIVE&minArticles=1`;
       try {
-        const { data } = await axios.get(url, { signal: controller.signal, timeout: 15000 });
-        if (controller.signal.aborted) return;
+        const { data } = await axios.get(url, { signal, timeout: 15000 });
+        if (signal.aborted) return;
         const events = radar
           ? data.items.map(item => eventToHotspot(item.event, item))
           : data.events.map(event => eventToHotspot(event));
         setFeedTime(data.generatedAt || null);
         setFeed({ scope, events, failed: false, requestedAt });
       } catch {
-        if (controller.signal.aborted) return;
+        if (signal.aborted) return;
         setFeed(previous => ({
           scope, failed: true,
           events: previous?.scope === scope ? previous.events : EMPTY_EVENTS,
         }));
       }
     };
-    loadEvents();
-    const interval = window.setInterval(loadEvents, 60_000);
-    return () => {
-      controller.abort();
-      window.clearInterval(interval);
-    };
+    // Every minute while the tab is visible, and at once when the reader comes back to it.
+    return watchFeed(document, window, loadEvents);
   }, [scope, viewMode, userId, refreshKey]);
 
   const loadSaved = useCallback(async () => {
@@ -208,14 +205,13 @@ function App() {
   useEffect(() => {
     if (!userId) return undefined;
     const initialLoad = window.setTimeout(() => {
-      loadInbox();
       loadNotificationPreferences();
       loadProfile();
     }, 0);
-    const interval = window.setInterval(loadInbox, 60_000);
+    const stopInbox = watchFeed(document, window, loadInbox);
     return () => {
       window.clearTimeout(initialLoad);
-      window.clearInterval(interval);
+      stopInbox();
     };
   }, [loadInbox, loadNotificationPreferences, loadProfile, userId]);
 
