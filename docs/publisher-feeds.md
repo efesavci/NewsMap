@@ -21,17 +21,17 @@ Each publisher offers the feed itself, robots.txt allows the feed address, and i
 | --- | --- | --- | --- | --- |
 | MercoPress | South America, South Atlantic | [Feeds page](https://en.mercopress.com/feeds) welcomes webmasters to include its news if the link to the original is kept | Descriptions of about 100 to 450 characters | 3 to 4 a day |
 | SAnews | South Africa | [User policy](https://www.sanews.gov.za/content/user-policy): "All media are welcome to utilise SA Government News Agency's content" with credit | Full text. Government agency, so official news only | 2 to 4 a day |
-| Global Voices | Worldwide | [Feeds page](https://globalvoices.org/feeds/) welcomes embedding its feeds on other websites. Republished posts also need the author named ([CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/)) | Full text. Features more than breaking news | About 1 a day |
 | JusticeInfo | Worldwide, war crimes and transitional justice | [Terms](https://www.justiceinfo.net/en/terms-and-conditions) allow free republishing with the source named and a link, not for commercial use and not for AFP dispatches. Those carry the byline "AFP" and the category "AFP News Feed", and both are filtered out | Full text. Specialist, often about past events | 5 in 7 days |
 
-JusticeInfo forbids commercial use. Switch it off before adding ads, payments or paid access. Global Voices rests on its invitation to embed the feeds. If full posts or excerpts are ever shown, name the author and the licence too.
+JusticeInfo forbids commercial use. Switch it off before adding ads, payments or paid access.
 
 ## Ready, waiting for a condition
 
-These have a file in `configs/feeds/waiting/`, which is not read. The first five are Creative Commons sources. Their licences ask for the author, the licence with a link, and a note when the text is an excerpt. The event panel shows none of these, so they wait for a credit line there, which is a frontend change.
+These have a file in `configs/feeds/waiting/`, which is not read. The first six are Creative Commons sources. Their licences ask for the author, the licence with a link, and a note when the text is an excerpt. The event panel shows none of these, so they wait for a credit line there, which is a frontend change.
 
 | Source | Region | Terms | Feed | Rate seen |
 | --- | --- | --- | --- | --- |
+| Global Voices | Worldwide | [Feeds page](https://globalvoices.org/feeds/) welcomes embedding its feeds on other websites. Republished posts also need the author named ([CC BY 3.0](https://globalvoices.org/about/global-voices-attribution-policy/)) | Full text. Features more than breaking news | About 1 a day |
 | Prachatai English | Thailand, Myanmar | [CC BY-NC](https://prachataienglish.com/about) in the footer | Full text, with byline and tags at the end | About 10 in 6 days |
 | OC Media | Georgia, Armenia, Azerbaijan | [CC BY-NC 4.0](https://oc-media.org/pages/terms-of-use), feed linked from the same page | Full text. Paid content, podcasts, opinion and the daily brief are left out by category | About 8 news reports on 25 December |
 | SciDev.Net | Africa, Asia, Latin America | [CC BY 2.0](https://www.scidev.net/global/media) | 18 of 20 entries have 62 to 247 characters. Only news and features are kept | About 2 to 3 a week |
@@ -108,11 +108,11 @@ Paused in `configs/feeds/paused/`, because its [robots.txt](https://news.un.org/
 
 ## Coverage and next steps
 
-With Euronews, The Guardian and The Independent, 7 sources are on. A credit line in the event panel would bring that to 12. The target is 15 to 20, so the rest needs permissions.
+With Euronews, The Guardian and The Independent, 6 sources are on. A credit line in the event panel would bring that to about 11. The target is 15 to 20, so the rest needs permissions.
 
 - **Middle East:** the largest gap. No daily source with clear permission was found. The New Arab, MENAFN and Enab Baladi are worth asking.
 - **East Asia:** nothing daily. Focus Taiwan is worth asking.
-- **South Asia:** only what Global Voices brings.
+- **South Asia:** nothing yet.
 - **Africa outside South Africa:** Africanews or allAfrica would fill this once the terms are settled.
 
 `Constants.USER_AGENT` still has a placeholder contact address. Publishers need a real one, above all before a permission request.

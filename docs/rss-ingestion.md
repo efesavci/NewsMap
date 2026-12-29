@@ -39,8 +39,8 @@ A longer `Retry-After` wins, up to a week. Other feeds carry on. `/api/pipeline/
 | The Guardian | `/world/rss` | On. Held 12 of 15. Terms not checked, because the site blocks the tool used here |
 | The Independent | `/news/world/rss` | On. Held 22 of 23, but reaches back only 19 hours, so a longer outage loses reports. Terms not checked. Only `/news/world/` reports are kept |
 | MercoPress, SAnews | One each | On since NM-051. Terms are in `docs/publisher-feeds.md` |
-| Global Voices, JusticeInfo | One each | On since NM-048. Terms are in `docs/publisher-feeds.md`. AFP dispatches on JusticeInfo are left out. Not yet seen in a live run |
-| Prachatai English, OC Media, SciDev.Net, Mongabay, Eurasianet, The New Humanitarian | One each | Off, see `configs/feeds/waiting/README.md` |
+| JusticeInfo | One | On since NM-048. Terms are in `docs/publisher-feeds.md`. AFP dispatches are left out. Not yet seen in a live run |
+| Global Voices, Prachatai English, OC Media, SciDev.Net, Mongabay, Eurasianet, The New Humanitarian | One each | Off, see `configs/feeds/waiting/README.md` |
 | CNN | None | Left out. Its feeds have [had no new stories since 2024](https://feeder.co/knowledge-base/rss-content/cnn-rss-feeds/) |
 | France 24, UN News | | Paused, see `configs/feeds/paused/README.md` |
 | AP, BBC, DW, Al Jazeera | None | Paused in `configs/newsConfigs/paused/` |
