@@ -3,6 +3,7 @@ import { defaults, previousVisit, save } from './desk.mjs';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
 import Brief from './components/Brief';
+import { emptyReason } from './briefState.mjs';
 import FeedStatus from './components/FeedStatus';
 import MapSurface from './components/MapSurface';
 import HotspotSidebar from './components/HotspotSidebar';
@@ -60,6 +61,8 @@ function App() {
   const [now, setNow] = useState(Date.now);
   const [libraryError, setLibraryError] = useState('');
   const [account, setAccount] = useState(undefined);
+  const [startFailed, setStartFailed] = useState(false);
+  const [profileFailed, setProfileFailed] = useState(false);
   const [feed, setFeed] = useState(null);
   const [selectedHotspot, setSelectedHotspot] = useState(null);
   const [hoursRange, setHoursRange] = useState(48);
@@ -102,7 +105,7 @@ function App() {
   const scope = JSON.stringify([userId, viewMode]);
   const allHotspots = feed?.scope === scope ? feed.events : EMPTY_EVENTS;
 
-  useEffect(() => {
+  const restoreSession = useCallback(() => {
     axios.get(`${API_BASE}/api/auth/csrf`)
       .then(response => {
         axios.defaults.headers.common[response.data.headerName] = response.data.token;
@@ -110,10 +113,13 @@ function App() {
       })
       .then(response => login(response.data))
       .catch(error => {
-        if (error.response?.status !== 401) console.error('Error restoring account session:', error);
-        setAccount(null);
+        if (error.response?.status === 401) { setAccount(null); return; }
+        // Not signed out, only unreachable. A sign-up form here would look like a lost account.
+        console.error('Error restoring account session:', error);
+        setStartFailed(true);
       });
   }, [login]);
+  useEffect(() => { restoreSession(); }, [restoreSession]);
 
   const loadInbox = useCallback(async () => {
     if (!userId) return;
@@ -141,8 +147,10 @@ function App() {
     try {
       const response = await axios.get(`${API_BASE}/api/users/${encodeURIComponent(userId)}`);
       setProfile(response.data);
+      setProfileFailed(false);
     } catch (error) {
       console.error('Error fetching profile:', error);
+      setProfileFailed(true);
     }
   }, [userId]);
 
@@ -362,7 +370,19 @@ function App() {
     return () => document.removeEventListener('visibilitychange', remember);
   }, [ready, userId, viewMode, feed]);
 
+  const feedStatus = feed?.scope !== scope ? 'loading' : feed.failed ? 'failed' : 'ready';
+  const empty = emptyReason({ status: feedStatus, total: allHotspots.length, radar: viewMode === 'RADAR',
+    follows: profile?.follows?.length, hours: hoursRange, category: selectedCategory });
+
   const mapped = useMemo(() => filteredHotspots.filter(hasMapLocation), [filteredHotspots]);
+
+  if (startFailed || (account && profile === null && profileFailed)) {
+    return <main className="auth-loading-screen" role="alert"><i /><span>Could not reach NewsMap</span>
+      <button type="button" onClick={() => {
+        if (startFailed) { setStartFailed(false); restoreSession(); }
+        else { setProfileFailed(false); loadProfile(); }
+      }}>Try again</button></main>;
+  }
 
   if (account === undefined) {
     return <main className="auth-loading-screen"><i /><span>Resolving your NewsMap</span></main>;
@@ -392,7 +412,7 @@ function App() {
             : <FeedStatus failed={feed?.scope === scope && feed.failed} />}
           <span className="app-logo">NEWSMAP</span>
           <span className="header-scope">
-            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {mapped.length} signals
+            {viewMode === 'RADAR' ? 'Personal radar' : 'World desk'} · {feedStatus === 'loading' ? 'Loading…' : `${mapped.length} ${mapped.length === 1 ? 'signal' : 'signals'}`}
           </span>
         </div>
         <div className="view-switch" aria-label="Map view">
@@ -404,7 +424,7 @@ function App() {
           </button>
         </div>
         <button className="brief-open" onClick={() => {setSelectedHotspot(null); setBriefOpen(true);}}>
-          The briefing <span>{filteredHotspots.length} ↗</span>
+          The briefing <span>{feedStatus === 'loading' ? '…' : filteredHotspots.length} ↗</span>
         </button>
         <button
           className={`notification-trigger ${inboxOpen ? 'active' : ''}`}
@@ -430,7 +450,7 @@ function App() {
         </button>}
       </div>
 
-      {briefOpen && <Brief since={visits[viewMode]} stories={filteredHotspots} hours={hoursRange} radar={viewMode === 'RADAR'}
+      {briefOpen && <Brief since={visits[viewMode]} stories={filteredHotspots} empty={empty} stale={feedStatus === 'failed' && allHotspots.length > 0} hours={hoursRange} radar={viewMode === 'RADAR'}
         isMapped={hasMapLocation} onClose={() => setBriefOpen(false)}
         onPick={story => {setBriefOpen(false); setSelectedHotspot(story);}} />}
       {libraryOpen && <SavedLibrary items={savedEvents} onClose={() => setLibraryOpen(false)}
@@ -470,6 +490,8 @@ function App() {
         hotspots={mapped}
         onSelectHotspot={setSelectedHotspot}
       />
+
+      {!filteredHotspots.length && <p className="map-empty" role="status">{empty}</p>}
 
       <TimelineSlider 
         hoursRange={hoursRange} 

@@ -18,7 +18,7 @@ function matches(story, terms) {
   return terms.every(term => text.includes(term));
 }
 
-export default function Brief({ since, stories, onPick, onClose, radar, hours, isMapped }) {
+export default function Brief({ since, stories, empty, stale, onPick, onClose, radar, hours, isMapped }) {
   const [limit, setLimit] = useState(PAGE);
   const panel = useRef(null);
   const [query, setQuery] = useState('');
@@ -56,7 +56,8 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
       </button>}
       <label><Search size={16}/><input type="search" aria-label="Search stories" placeholder="Search stories, places or sources"
         value={query} onChange={e => {setQuery(e.target.value); setLimit(PAGE);}}/></label>
-      <div className="brief-tools"><span aria-live="polite">{visible.length > limit ? `Showing ${limit} of ${visible.length}` : `${visible.length} ${visible.length === 1 ? "story" : "stories"}`}</span>
+      {stale && <p className="brief-stale" role="status">The latest refresh failed. These stories may be out of date.</p>}
+      <div className="brief-tools"><span aria-live="polite">{!stories.length ? '' : visible.length > limit ? `Showing ${limit} of ${visible.length}` : `${visible.length} ${visible.length === 1 ? "story" : "stories"}`}</span>
         <button aria-pressed={multiple} onClick={() => {setMultiple(!multiple); setLimit(PAGE);}}>2+ publishers</button>
         <button aria-pressed={unmapped} onClick={() => {setUnmapped(!unmapped); setLimit(PAGE);}}>Off the map only</button></div>
       <div className="brief-list" key={JSON.stringify([query, unmapped, away, multiple])}>
@@ -77,7 +78,7 @@ export default function Brief({ since, stories, onPick, onClose, radar, hours, i
         {visible.length > limit && <button className="more-stories" onClick={() => setLimit(n => n + PAGE)}>
           Show {Math.min(PAGE, visible.length - limit)} more stories
         </button>}
-        {!visible.length && <p>{radar && !stories.length ? 'Follow a story from World to see it here.' : 'No stories match. Try a wider time window or clear your filters.'}</p>}
+        {!visible.length && <p role="status">{stories.length ? 'No stories match your search or filters.' : empty}</p>}
       </div>
     </div>
   </dialog>;

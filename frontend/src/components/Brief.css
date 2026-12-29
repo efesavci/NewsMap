@@ -40,3 +40,4 @@
 .publisher-review a:hover { text-decoration: underline; }
 .publisher-review small { display: block; margin-bottom: 5px; font: 12px system-ui; color: #b9d98b; }
 .app-container .sidebar .event-location { color: #b2b9b6; font-size: 12px; line-height: 1.5; }
+.brief-stale { margin: 14px 0 0; color: #f3c3b4; font-size: 13px; }
