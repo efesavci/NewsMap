@@ -217,12 +217,12 @@ class RetentionTest(unittest.TestCase):
 
     def test_new_columns_travel_with_the_row(self):
         self.three_ages()
-        self.sql(self.events, "ALTER TABLE event_articles ADD COLUMN author TEXT NOT NULL DEFAULT ''")
-        self.sql(self.events, "UPDATE event_articles SET author = 'A. Writer' WHERE article_id = 'old'")
+        self.sql(self.events, "ALTER TABLE event_articles ADD COLUMN added_later TEXT NOT NULL DEFAULT ''")
+        self.sql(self.events, "UPDATE event_articles SET added_later = 'A. Writer' WHERE article_id = 'old'")
         retired = self.retire()
-        self.assertEqual(self.sql(retired, "SELECT author FROM event_articles"), [("A. Writer",)])
+        self.assertEqual(self.sql(retired, "SELECT added_later FROM event_articles"), [("A. Writer",)])
         retention.put_back(self.events, retired)
-        self.assertEqual(self.sql(self.events, "SELECT author FROM event_articles WHERE article_id = 'old'"), [("A. Writer",)])
+        self.assertEqual(self.sql(self.events, "SELECT added_later FROM event_articles WHERE article_id = 'old'"), [("A. Writer",)])
 
     def test_stop_between_copy_and_delete_loses_nothing(self):
         self.three_ages()
