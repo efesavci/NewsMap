@@ -1,0 +1,6 @@
+{
+  "host": "www.justiceinfo.net",
+  "feeds": ["https://www.justiceinfo.net/en/feed"],
+  "excludedCategories": ["AFP News Feed"],
+  "excludedAuthors": ["(?i)\\bAFP\\b|France[- ]Presse"]
+}

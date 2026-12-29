@@ -69,11 +69,13 @@ class PublisherFeedTest {
 
     @Test void readsTheTimesFeedsUse() {
         var expected = Instant.parse("2026-12-27T21:17:00Z");
-        for (String raw : List.of("Sun, 27 Dec 2026 21:17:00 GMT", "Mon, 27 Dec 2026 21:17:00 GMT", "27 Dec 2026 21:17 UT", "Sun, 27 Dec 26 21:17:00 +0000",
+        for (String raw : List.of("Sun, 27 Dec 2026 21:17:00 GMT", "Mon, 27 Dec 2026 21:17:00 GMT", "27 Dec 2026 21:17 UT", "Sun, 27 Dec 26 21:17:00 +0000", "Sun, 27 Dec 2026 21:17:00 GMT+0000",
                 "Sun, 27 Dec 2026 16:17:00 EST", "Sun, 27 Dec 2026 22:17:00 +01:00", "2026-12-27T22:17:00+01:00", "2026-12-27T21:17:00")) {
             assertEquals(expected, PublisherFeed.time(raw), raw);
         }
         assertEquals(Instant.parse("2026-12-27T00:00:00Z"), PublisherFeed.time("2026-12-27"));
+        assertEquals(Instant.parse("2026-12-02T00:00:00Z"), PublisherFeed.time("Dec 2, 2026"));
+        assertNull(PublisherFeed.time("Feb 30, 2026"));
         assertNull(PublisherFeed.time("yesterday"));
         assertNull(PublisherFeed.time("31 Foo 2026 10:00 GMT"));
     }
