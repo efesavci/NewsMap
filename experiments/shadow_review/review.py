@@ -103,7 +103,7 @@ def classify(reports, port):
     return label
 
 
-def contradictions(edges):
+def group_audit(edges):
     """Flag non-same decisions connected by a chain of same predictions."""
     parent = {}
 
@@ -117,8 +117,36 @@ def contradictions(edges):
     for a, b, label in edges:
         if label == 'same':
             parent[root(a)] = root(b)
-    return [(a, b) for a, b, label in edges
-            if label in ('different', 'next-step') and root(a) == root(b)]
+    groups = {}
+    support = {}
+    conflicts = []
+    blocked = set()
+    for node in parent:
+        groups.setdefault(root(node), []).append(node)
+    for a, b, label in edges:
+        if a not in parent or b not in parent or root(a) != root(b):
+            continue
+        key = root(a)
+        if label == 'same' and a != b:
+            support.setdefault(key, set()).add(frozenset((a, b)))
+        elif label in ('different', 'next-step'):
+            conflicts.append((a, b))
+            blocked.add(key)
+
+    # Count missing links without enumerating every possible pair.
+    results = []
+    for key, nodes in groups.items():
+        n = len(nodes)
+        if n < 2:
+            continue
+        unsupported = n * (n - 1) // 2 - len(support[key])
+        status = 'conflict' if key in blocked else 'incomplete' if unsupported else 'consistent'
+        results.append(dict(ids=sorted(nodes), status=status, unsupported=unsupported))
+    return conflicts, sorted(results, key=lambda group: group['ids'])
+
+
+def contradictions(edges):
+    return group_audit(edges)[0]
 
 
 def audit(events, path, limit=0, port=11449):
@@ -155,7 +183,7 @@ def audit(events, path, limit=0, port=11449):
         # Older fingerprints are historical. Only compare current report versions.
         edges = [(x, y, db.execute('SELECT label FROM shadow_pairs WHERE fingerprint=?',
                                (key,)).fetchone()[0]) for _, key, x, y, *_ in pairs]
-        stats['conflicting_pairs'] = contradictions(edges)
+        stats['conflicting_pairs'], stats['groups'] = group_audit(edges)
     return stats
 
 

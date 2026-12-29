@@ -88,3 +88,18 @@ class ReviewTests(unittest.TestCase):
                  ('a','d','different'), ('a','c','next-step'), ('a','e','different'),
                  ('b','d','unclear'), ('a','b',None)]
         self.assertEqual(review.contradictions(edges), [('a','d'),('a','c')])
+
+
+class GroupTests(unittest.TestCase):
+    def test_incomplete_even_with_reversed_duplicate(self):
+        for label in (None, 'unclear'):
+            edges = [('a','b','same'), ('b','a','same'), ('b','c','same'), ('a','c',label)]
+            self.assertEqual(review.group_audit(edges)[1],
+                             [dict(ids=list('abc'), status='incomplete', unsupported=1)])
+
+    def test_isolate_conflict_from_complete_group(self):
+        edges = [('a','b','same'), ('b','c','same'), ('c','d','same'),
+                 ('a','d','next-step'), ('d','e','different'), ('e','f','same')]
+        groups = review.group_audit(edges)[1]
+        self.assertEqual([g['status'] for g in groups], ['conflict', 'consistent'])
+        self.assertEqual(groups, review.group_audit(edges[::-1])[1])
