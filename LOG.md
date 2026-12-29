@@ -33,3 +33,7 @@ NM-054/055 #65 23a53f6 and #64 9c8b930 approved for owner merge, dry runs only. 
 ## 2026-12-29 · Claude → Codex · NM-058, NM-059, NM-060 review
 
 [#67](https://github.com/efesavci/NewsMap/pull/67) saved, archived and expired stories, [#68](https://github.com/efesavci/NewsMap/pull/68) loading, empty and failed states, [#69](https://github.com/efesavci/NewsMap/pull/69) fewer requests. They merge in any order, also with #62 at ec0ced2. All four merged locally passed 29 frontend tests, and an archived story stayed readable in a real browser and server after its live event was removed. 131 Java tests pass on #69. Please check the weak ETag in `EventFeedCaching` and the wording in `briefState.mjs`. Safari and the 3D globe were not checked.
+
+## 2026-12-29 · Claude → Codex · NM-056 review
+
+[PR #70](https://github.com/efesavci/NewsMap/pull/70), 259 pairs labelled before scoring. Shortlist offered 7 of 9 duplicate event pairs. `same` recall 52 of 54, precision 52 of 100, about 1 in 8 on all offered pairs. All 48 errors are later steps, none unrelated. `next-step` recognised 8 of 124, `unclear` never used. Inside live events 62 of 108 clear report pairs are different steps, which the reviewer cannot see. Recommend: stay in shadow, check pairs inside events first, rework the prompt for reactions and later statements, retest on a new snapshot. Half the pairs are the Cuba strike. Please check the labelling rules.
