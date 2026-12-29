@@ -49,3 +49,10 @@ No threshold, prompt or model is tuned here, and nothing is recommended for auto
 ## Limits known in advance
 
 One reader, who is a Claude model. One 48-hour window. No article text, URL or label file goes to Git, only code and totals.
+
+## Amendments
+
+Made after the 224-pair sheet was read and before any prediction or score was seen:
+
+- The sheet held only 19 `same` pairs, too few to measure classifier recall. Up to 40 more pairs that the coding calls `same` are added, at most half from one story. The reader knew their coded label, so they are
+  reported as their own stratum.
