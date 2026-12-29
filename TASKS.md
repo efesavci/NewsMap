@@ -15,6 +15,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-050 | Mac on RSS-only main: verify no article-page requests, measure feeds, CPU, memory and extraction, find why runs are missed in sleep | Claude | review | claude/project-thread-iyo2pf | src/main/newsmap/web/PipelineScheduler.java (when runs start), src/main/newsmap/web/RunClock.java, tests/java/main/newsmap/web/RunClockTest.java, docs/mac-test.md | [PR #60](https://github.com/efesavci/NewsMap/pull/60). Live numbers in the log, then a catch-up seen on the Mac |
 | NM-052 | Credit line (author, licence) for Creative Commons sources in the event panel, approved by Efe 2026-12-29 | Claude | review | claude/nm-052-credit-line | frontend/src/components/HotspotSidebar.jsx, frontend/src/credits.mjs, frontend/scripts/credits.test.mjs, frontend/src/index.css (one rule), src/feeds/, src/storage/Article.java, EventFeedDTO.java, event_store.py and event_pipeline.py (author field), their tests, configs/feeds/, NM-048 docs | [PR #62](https://github.com/efesavci/NewsMap/pull/62), stacked on #59. 11 sources on once both merge |
 | NM-054 | Dry-run 48-hour retention: storage audit, dependency map, saved-story safety, growth estimate | Claude | in progress | claude/nm-054-retention | experiments/retention/, embeddings-service/tests/test_nm054_*.py, tests/java/main/newsmap/web/SavedRetentionTest.java, docs/retention.md | Report and disposable-database tests. No real deletion, no schedule |
+| NM-055 | Feed reliability audit of the five live sources: freshness, duplicates, dates, new per day without backfill, silent failures, request and CPU cost | Claude | in progress | claude/project-thread-whr85q | experiments/feed_health/, tests/java/feeds/FeedReliabilityTest.java (new file only), docs/feed-reliability.md | Report from recorded runs, read-only tool, fault tests against a local server. No src/feeds change while #59 and #62 are open |
 
 ## Working agreement
 
@@ -22,4 +23,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-054. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `255af0f630b4f6f4dbb904660f7319b255e9036e`.
+Highest ID issued: NM-055. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `255af0f630b4f6f4dbb904660f7319b255e9036e`.
