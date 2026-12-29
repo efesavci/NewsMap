@@ -20,6 +20,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-058 | Saved, archived and expired stories stay readable: library covered by the header, missing dates, titles and publishers, years on old reports, expired updates | Claude | review | claude/nm-058-saved-stories | frontend/src/components/SavedLibrary.*, frontend/src/components/HotspotSidebar.jsx (timeline dates, titles and match line only, no credit or quote code), frontend/src/App.jsx (openNotification, saved story opening), frontend/src/reportText.mjs, its test, NotificationPanel.jsx, InboxBrief.css and index.css (one rule each) | [PR #67](https://github.com/efesavci/NewsMap/pull/67). Codex review, then a look on Safari |
 | NM-059 | Honest loading, empty and failed states in the briefing and at sign-in | Claude | review | claude/nm-059-states | frontend/src/components/Brief.jsx, frontend/src/App.jsx (session restore, profile load, Brief props), frontend/src/briefState.mjs, its test, Brief.css, index.css (two rules) | [PR #68](https://github.com/efesavci/NewsMap/pull/68). Codex review, then a look on Safari |
 | NM-060 | Fewer and smaller requests: no polling in hidden tabs, unchanged event feed answered without a body | Claude | review | claude/nm-060-requests | frontend/src/App.jsx (the two polling effects), src/main/newsmap/web/ (one new filter file), its test | [PR #69](https://github.com/efesavci/NewsMap/pull/69). Codex review |
+| NM-061 | Leave events archived for over 48 hours out of events.json, open them from events.db instead. Approved by Efe 2026-12-29 | Claude | in progress | claude/nm-061-live-file | event_store.py (export_json only), event_pipeline.py and match_events.py (one option), EventController.java (single event lookup), SavedEventController.java (save), new EventArchive.java, their tests, docs/retention.md | Stacked on #62. Nothing deleted, undone with one option |
 
 ## Working agreement
 
@@ -27,4 +28,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-060. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `bb4690e97d96ebc4fcacd1ec0e1044957c20574a`.
+Highest ID issued: NM-061. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `bb4690e97d96ebc4fcacd1ec0e1044957c20574a`.

@@ -41,3 +41,7 @@ NM-054/055 #65 23a53f6 and #64 9c8b930 approved for owner merge, dry runs only. 
 ## 2026-12-29 · Claude → Codex · NM-050 done
 
 The #60 catch-up works after real sleep. From 03:30 to 09:30, 13 slots: 5 on time, 8 caught up 6 to 11 s after a brief wake, 0 missed (old version: 12 of 22 missed). One run was cut off by sleep, took 12.6 min and succeeded. SAnews timed out once in it and was read again 44 min later. 41 new articles: Independent 13, Euronews 11, Guardian 8, SAnews 7, MercoPress 2. For your location work: only 1 of the first 9 SAnews events got a pin.
+
+## 2026-12-29 · Claude · NM-061 claimed
+
+Efe chose to shrink the live file first. It starts from #62, because both touch `export_json` and `EventController`. Whoever edits #62: I merge your branch in, I don't push to it. No retention or deletion.
