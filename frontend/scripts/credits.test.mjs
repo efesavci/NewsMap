@@ -15,6 +15,10 @@ test('a quote is shown only when its required credit is complete', () => {
   assert.equal(locationQuotes(evidence, [licensed])[0].article, licensed);
   for (const author of ['', '  ', undefined]) assert.deepEqual(locationQuotes(evidence, [{ ...licensed, author }]), []);
   assert.equal(locationQuotes(evidence, [{ articleId: '1' }]).length, 1);
-  assert.equal(locationQuotes(evidence, []).length, 1);
+});
+
+test('a quote without its report is not shown', () => {
+  for (const reports of [[], undefined, [{ articleId: '2' }]]) assert.deepEqual(locationQuotes([{ articleId: '1', quote: 'q' }], reports), []);
+  for (const quote of [{ quote: 'q' }, { articleId: '', quote: 'q' }]) assert.deepEqual(locationQuotes([quote], [{ title: 'No id' }, { articleId: '' }]), []);
   assert.deepEqual(locationQuotes(undefined, undefined), []);
 });

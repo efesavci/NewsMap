@@ -32,6 +32,17 @@ class CreditsTest {
         }
     }
 
+    @Test void hidesQuotesWhoseReportIsNotInTheEvent() throws Exception {
+        String evidence = "\"locationEvidence\":[{\"articleId\":\"gone\",\"quote\":\"1\"},{\"quote\":\"2\"},{\"articleId\":\"here\",\"quote\":\"3\"}]";
+        String report = "{\"articleId\":\"here\",\"source\":\"www.theguardian.com\",\"matchScore\":1.0}";
+        String noId = "{\"source\":\"www.theguardian.com\",\"matchScore\":1.0}";
+        for (var row : java.util.Map.of("[" + report + "," + noId + "]", List.of("3"), "[]", List.of(), "null", List.of()).entrySet()) {
+            EventDTO event = Credits.apply(new ObjectMapper().readValue(
+                    "{\"id\":\"e\",\"articles\":" + row.getKey() + "," + evidence + "}", EventDTO.class));
+            assertEquals(row.getValue(), event.locationEvidence().stream().map(quote -> quote.get("quote")).toList());
+        }
+    }
+
     @Test void savedStoriesFromOlderAndNewerVersionsStayReadable() throws Exception {
         Path database = folder.resolve("saved.db");
         var store = new SavedEventStore(database);
