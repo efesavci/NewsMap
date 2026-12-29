@@ -17,6 +17,7 @@ Details worth knowing:
 - A missing or future publication time becomes the fetch time.
 - Validators are saved only after every new report is on disk. If a feed has more than the per-source limit, the rest arrive in the next run. Only the first 1,000 entries of a feed are read. A longer feed counts as `feed_too_long` and is fetched whole every time.
 - An edited report is not read again.
+- The author named in the feed is stored as `author` and shown for Creative Commons sources. Mail addresses are dropped.
 
 ## Failures
 
@@ -39,8 +40,8 @@ A longer `Retry-After` wins, up to a week. Other feeds carry on. `/api/pipeline/
 | The Guardian | `/world/rss` | On. Held 12 of 15. Terms not checked, because the site blocks the tool used here |
 | The Independent | `/news/world/rss` | On. Held 22 of 23, but reaches back only 19 hours, so a longer outage loses reports. Terms not checked. Only `/news/world/` reports are kept |
 | MercoPress, SAnews | One each | On since NM-051. Terms are in `docs/publisher-feeds.md` |
-| Global Voices, JusticeInfo | One each | On since NM-048. Terms are in `docs/publisher-feeds.md`. AFP dispatches on JusticeInfo are left out. Not yet seen in a live run |
-| Prachatai English, OC Media, SciDev.Net, Mongabay, Eurasianet, The New Humanitarian | One each | Off, see `configs/feeds/waiting/README.md` |
+| Global Voices, JusticeInfo, Prachatai English, OC Media, SciDev.Net, Eurasianet | One each | On since NM-048 and NM-052. Terms are in `docs/publisher-feeds.md`. AFP dispatches on JusticeInfo are left out. Not yet seen in a live run |
+| Mongabay, The New Humanitarian | One each | Off, see `configs/feeds/waiting/README.md` |
 | CNN | None | Left out. Its feeds have [had no new stories since 2024](https://feeder.co/knowledge-base/rss-content/cnn-rss-feeds/) |
 | France 24, UN News | | Paused, see `configs/feeds/paused/README.md` |
 | AP, BBC, DW, Al Jazeera | None | Paused in `configs/newsConfigs/paused/` |

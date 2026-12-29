@@ -187,7 +187,7 @@ public final class FeedIngest {
                 body = entry.title();
             }
             return new Article(DigestUtils.sha256Hex(url), url, entry.title(), body, source.host(),
-                    timeStampFormatter.format(published), timeStampFormatter.format(now));
+                    timeStampFormatter.format(published), timeStampFormatter.format(now), entry.byline());
         }
 
         private void append(List<Article> found) throws IOException {

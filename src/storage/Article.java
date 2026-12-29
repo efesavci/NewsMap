@@ -18,7 +18,13 @@ public record Article(
         String body,
         String source,
         String publishTime,
-        String crawledAt)  {
+        String crawledAt,
+        /** Byline as the publisher gives it, for the credit its licence asks for. Empty when unknown. */
+        String author)  {
+
+    public Article(String id, String url, String title, String body, String source, String publishTime, String crawledAt) {
+        this(id, url, title, body, source, publishTime, crawledAt, "");
+    }
 
     public static final File OUT_DIR = new File(ARTICLE_DIR);
     public static final ObjectMapper MAPPER = new ObjectMapper();

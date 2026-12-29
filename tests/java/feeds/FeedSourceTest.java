@@ -55,12 +55,12 @@ class FeedSourceTest {
             assertTrue(justice.excludesAuthor(List.of(wire)), wire);
         }
         assertFalse(justice.excludesAuthor(List.of("Hannah El-Hitami")));
-        var scidev = mapper.readValue(Path.of("configs/feeds/waiting/scidev.json").toFile(), FeedSource.class);
+        var scidev = mapper.readValue(Path.of("configs/feeds/scidev.json").toFile(), FeedSource.class);
         assertFalse(scidev.excludes("https://www.scidev.net/global/news/a-report"));
         assertTrue(scidev.excludes("https://www.scidev.net/global/supported-content/an-advert"));
         assertTrue(scidev.excludes("https://www.scidev.net/asia-pacific/news/a-report"));
         assertFalse(scidev.excludes("https://www.scidev.net/global/features/a-report"));
-        var oc = mapper.readValue(Path.of("configs/feeds/waiting/oc-media.json").toFile(), FeedSource.class);
+        var oc = mapper.readValue(Path.of("configs/feeds/oc-media.json").toFile(), FeedSource.class);
         assertFalse(oc.excludesCategory(List.of("Georgia", "#Main Hot Topic")));
         assertTrue(oc.excludesCategory(List.of("#main-paid-content")));
     }

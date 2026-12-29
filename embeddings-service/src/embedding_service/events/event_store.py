@@ -100,9 +100,10 @@ class EventStore:
         self.connection.row_factory = sqlite3.Row
         self.connection.executescript(SCHEMA)
         columns = {row[1] for row in self.connection.execute("PRAGMA table_info(event_articles)")}
-        if "excerpt" not in columns:
-            self.connection.execute("ALTER TABLE event_articles ADD COLUMN excerpt TEXT NOT NULL DEFAULT ''")
-            self.connection.commit()
+        for column in ("excerpt", "author"):
+            if column not in columns:
+                self.connection.execute(f"ALTER TABLE event_articles ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
+                self.connection.commit()
 
     def close(self) -> None:
         self.connection.close()
@@ -348,6 +349,7 @@ class EventStore:
                     "url": article["url"],
                     "publishTime": article["publish_time"],
                     "excerpt": article["excerpt"],
+                    "author": article["author"],
                     "matchScore": round(float(article["match_score"]), 6),
                     "matchSignals": json.loads(article["match_signals"]),
                 } for article in article_rows],
@@ -392,11 +394,12 @@ class EventStore:
     ) -> None:
         self.connection.execute(
             """INSERT INTO event_articles (
-                article_id, event_id, title, source, url, publish_time, matched_at, match_score, match_signals, excerpt
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                article_id, event_id, title, source, url, publish_time, matched_at, match_score, match_signals, excerpt, author
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 article["article_id"], event_id, article["title"], article["source"], article.get("url"),
                 article["publish_time"], utc_now(), score, json.dumps(signals, sort_keys=True), article.get("excerpt", "")[:800],
+                article.get("author", ""),
             ),
         )
 

@@ -13,6 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.jsoup.parser.Parser;
@@ -24,6 +25,13 @@ public final class PublisherFeed {
                         List<String> categories, List<String> authors) {
         public Entry(String url, String title, String text, Instant publishedAt) {
             this(url, title, text, publishedAt, List.of(), List.of());
+        }
+
+        /** Names only, for a credit. RSS may give "mail@example.org (Name)" or just an address, which is not shown. */
+        public String byline() {
+            return authors.stream()
+                    .map(author -> author.replaceFirst("^\\S+@\\S+\\s*\\((.+)\\)$", "$1").replaceAll("\\S+@\\S+", "").strip())
+                    .filter(name -> !name.isEmpty()).distinct().collect(Collectors.joining(", "));
         }
     }
 
@@ -100,7 +108,8 @@ public final class PublisherFeed {
     private static List<String> authors(Element entry) {
         return entry.children().stream()
                 .filter(child -> child.normalName().equals("dc:creator") || child.normalName().equals("author"))
-                .map(child -> child.text().strip()).filter(name -> !name.isEmpty()).toList();
+                .map(child -> child(child, "name") == null ? child.text().strip() : child(child, "name").text().strip())
+                .filter(name -> !name.isEmpty()).toList();
     }
 
     private static String title(Element entry) {

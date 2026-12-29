@@ -61,6 +61,7 @@ def run_event_pipeline(
                 "url": str(raw.get("url") or ""),
                 "publish_time": published_at.isoformat(),
                 "excerpt": str(raw.get("excerpt") or "")[:800],
+                "author": str(raw.get("author") or "")[:200],
             }
             candidates = index.shortlist(vector, published_at, active_window_hours)
             comparisons += len(candidates)

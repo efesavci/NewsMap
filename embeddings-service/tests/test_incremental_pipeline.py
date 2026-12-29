@@ -124,13 +124,14 @@ class IncrementalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'article.jsonl').write_text(json.dumps({'id':'excerpt-test', 'body':'evidence ' * 500,
-                'title':'Flooding in Valencia, Spain', 'publishTime':'2026-11-05T12:00:00Z'})+'\n')
+                'title':'Flooding in Valencia, Spain', 'author':'Ana Ruiz', 'publishTime':'2026-11-05T12:00:00Z'})+'\n')
             articles=load_articles(directory)
             self.assertEqual(len(articles[0].metadata['excerpt']),800)
             save_embeddings_h5(str(root/'batch.h5'),articles,np.array([[1.,0.]]))
             run_event_pipeline(input_h5=str(root/'batch.h5'),state_db=str(root/'events.db'),output_json=str(root/'events.json'))
             projection=json.loads((root/'events.json').read_text())
             self.assertEqual(projection['events'][0]['articles'][0]['excerpt'], articles[0].metadata['excerpt'])
+            self.assertEqual(projection['events'][0]['articles'][0]['author'], 'Ana Ruiz')
 
     def test_failed_artifact_write_preserves_previous_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,5 +1,6 @@
 import AreaFollow from './AreaFollow';
 import { coverage } from '../coverage.mjs';
+import { credit } from '../credits.mjs';
 import { useState } from 'react';
 
 const percent = value => `${Math.round((value || 0) * 100)}%`;
@@ -23,6 +24,16 @@ function confidenceLabel(value = 0) {
   if (value >= 0.9) return 'High confidence';
   if (value >= 0.82) return 'Good confidence';
   return 'Review suggested';
+}
+
+function Credit({ article, excerpt = false }) {
+  const { author, licence, url } = credit(article) || {};
+  if (!licence) return null;
+  return <p className="article-credit">
+    {excerpt && <>Excerpt from <a href={article.url} target="_blank" rel="noopener noreferrer">{cleanSource(article.source)}</a> · </>}
+    {author && `By ${author} · `}
+    <a href={url} target="_blank" rel="license noopener noreferrer">{licence}</a>
+  </p>;
 }
 
 function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedback, onSave, savedIds }) {
@@ -110,6 +121,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
         <div className="event-section-label">Location evidence</div>
         {group.locationEvidence.map((item, index) => <blockquote className="location-evidence" key={`${item.articleId}-${index}`}>
           {item.quote}
+          <Credit article={reports.find(article => article.articleId === item.articleId)} excerpt />
         </blockquote>)}
       </>}
       {sources.length > 1 && <details className="publisher-review">
@@ -183,6 +195,7 @@ function EventGroup({ group, stacked, onFollow, onRadarFeedback, onQualityFeedba
                   <span className="article-source">{cleanSource(article.source)}</span>
                   <span>{isSeed ? 'Initial cluster report' : `${percent(article.matchScore)} event match`}</span>
                 </div>
+                <Credit article={article} />
                 {!isSeed && (
                   <>
                     <div className="match-evidence" aria-label="Event match evidence">

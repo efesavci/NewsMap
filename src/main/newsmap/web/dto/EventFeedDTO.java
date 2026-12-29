@@ -52,6 +52,7 @@ public record EventFeedDTO(
             String publishTime,
             double matchScore,
             Map<String, Double> matchSignals,
-            String excerpt
+            String excerpt,
+            String author
     ) {}
 }

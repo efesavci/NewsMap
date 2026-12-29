@@ -175,7 +175,8 @@ class FeedIngestTest {
 
     @Test void savesTheSameRecordAsThePageCrawler() throws Exception {
         Instant published = NOW.minus(Duration.ofHours(3)).truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
-        pages.put("/feed", rss(item("/news/one?utm_source=rss", "One", "&lt;p&gt;Text &amp;amp; more&lt;/p&gt;", published),
+        pages.put("/feed", rss(item("/news/one?utm_source=rss", "One", "&lt;p&gt;Text &amp;amp; more&lt;/p&gt;", published)
+                        .replace("</item>", "<dc:creator><![CDATA[Ana Ruiz]]></dc:creator></item>"),
                 item("/news/bare", "Bare headline", "", NOW.plus(Duration.ofDays(2)))));
         CrawlStats stats = run(100, "/feed");
 
@@ -188,7 +189,9 @@ class FeedIngestTest {
         assertEquals("Text & more", one.path("body").asText());
         assertEquals("localhost", one.path("source").asText());
         assertEquals(global.Constants.timeStampFormatter.format(published), one.path("publishTime").asText());
+        assertEquals("Ana Ruiz", one.path("author").asText());
         JsonNode bare = articles().get(1);
+        assertEquals("", bare.path("author").asText());
         assertEquals("Bare headline", bare.path("body").asText());
         assertEquals(bare.path("crawledAt").asText(), bare.path("publishTime").asText(), "a future time is not believed");
     }
