@@ -19,6 +19,8 @@ import time
 
 LABELS = ('same', 'next-step', 'different', 'unclear')
 SHORT = 200  # characters of excerpt
+BOILERPLATE = 'Removed from bookmarks'  # page text that the crawler left at the start of Independent excerpts
+RSS_SINCE = '2026-12-28T10'  # first run without the page crawler
 
 
 def load_reviewer(path):
@@ -134,6 +136,24 @@ def classifier_scores(rows):
                 confusion={t: {p: sum(r['truth'] == t and r['predicted'] == p for r in rows) for p in LABELS} for t in LABELS})
 
 
+def joined_labels(items, codes, labels):
+    """Labels of the report pairs that the live matcher already holds in one event. The reviewer never sees these."""
+    return Counter(labels.get(a + '|' + b, coded_label(codes[a], codes[b]))
+                   for a, b in itertools.combinations(sorted(codes), 2) if items[a]['event'] == items[b]['event'])
+
+
+def shortlist_estimate(pairs, rows, largest):
+    """Expected number of offered pairs per (truth, answer), weighting the sampled ones by story size group."""
+    inside = lambda r: r['story'] == largest and r['coded'] != 'different'
+    total = Counter()
+    for group in (True, False):
+        offered = sum(p['reason'] == 'shortlisted' and inside(p) == group for p in pairs)
+        read = [r for r in rows if r['stratum'] == 'shortlisted' and inside(r) == group]
+        for r in read:
+            total[r['truth'] + ' answered ' + r['predicted']] += offered / len(read)
+    return {k: round(v, 1) for k, v in sorted(total.items())}
+
+
 def score(pairs, rows, items):
     def group(key):
         found = defaultdict(list)
@@ -148,14 +168,28 @@ def score(pairs, rows, items):
 
     largest = Counter(p['story'] for p in pairs if p['truth'] in ('same', 'next-step')).most_common(1)[0][0]
     completeness = lambda r: 'short' if min(len(items[r[k]]['excerpt']) for k in 'ab') < SHORT else 'full'
+    origin = lambda r: 'both from RSS' if min(items[r[k]]['stored'] for k in 'ab') >= RSS_SINCE else 'one or both crawled'
+    noise = lambda r: 'page text in excerpt' if any(BOILERPLATE in items[r[k]]['sent']['excerpt'] for k in 'ab') else 'clean'
     publishers = lambda r: 'one publisher' if items[r['a']]['source'] == items[r['b']]['source'] else 'two publishers'
     result = dict(shortlist=shortlist(pairs), shortlist_without_largest=shortlist([p for p in pairs if p['story'] != largest or p['truth'] == 'different']))
     if rows and all('predicted' in r for r in rows):
-        result.update(classifier=classifier_scores(rows),
+        predicted = {(r['a'], r['b']): r['predicted'] for r in rows}
+        same = [p for p in pairs if p['truth'] == 'same']
+        result['end_to_end'] = rate(sum(p['reason'] == 'shortlisted' and predicted.get((p['a'], p['b'])) == 'same' for p in same), len(same))
+        result['end_to_end_unread'] = sum(p['reason'] == 'shortlisted' and (p['a'], p['b']) not in predicted for p in same)
+        steps = defaultdict(list)
+        for r in rows:
+            if r['truth'] == 'next-step':
+                steps[('largest story' if r['story'] == largest else 'other stories') + ', ' + completeness(r)].append(r['predicted'] == 'same')
+        result.update(largest_story_pairs=sum(r['story'] == largest and r['truth'] != 'different' for r in rows),
+                      shortlist_estimate=shortlist_estimate(pairs, rows, largest),
+                      next_step_called_same={k: rate(sum(v), len(v)) for k, v in sorted(steps.items())},
+                      classifier=classifier_scores(rows),
                       without_largest=classifier_scores([r for r in rows if r['story'] != largest or r['truth'] == 'different']),
                       unclear_as_same=classifier_scores([dict(r, truth='same' if r['truth'] == 'unclear' else r['truth']) for r in rows]),
                       unclear_as_next_step=classifier_scores([dict(r, truth='next-step' if r['truth'] == 'unclear' else r['truth']) for r in rows]),
                       by_stratum=group(lambda r: r['stratum']), by_completeness=group(completeness), by_publishers=group(publishers),
+                      by_origin=group(origin), by_noise=group(noise),
                       by_publisher={s: classifier_scores([r for r in rows if s in (items[r['a']]['source'], items[r['b']]['source'])])
                                     for s in sorted({items[r[k]]['source'] for r in rows for k in 'ab'})})
     return result
@@ -205,6 +239,7 @@ def main():
                                   sources=Counter(items[k]['source'] for k in codes),
                                   labels=Counter(r['truth'] for r in sheet), strata=Counter(r['stratum'] for r in sheet),
                                   changed_from_coding=sum(r['truth'] != r['coded'] for r in sheet)),
+                  joined_by_live_matcher=joined_labels(items, codes, labels),
                   labels_sha256=hashlib.sha256((work / 'labels.json').read_bytes()).hexdigest(), **score(pairs, sheet, items))
     if done:
         result['seconds_per_pair'] = round(sum(d['seconds'] for d in done.values()) / len(done), 2)

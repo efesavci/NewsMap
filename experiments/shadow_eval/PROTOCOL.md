@@ -56,3 +56,8 @@ Made after the 224-pair sheet was read and before any prediction or score was se
 
 - The sheet held only 19 `same` pairs, too few to measure classifier recall. Up to 40 more pairs that the coding calls `same` are added, at most half from one story. The reader knew their coded label, so they are
   reported as their own stratum.
+
+Made after the first scoring, to describe the errors. Labels, sheet and main measures are unchanged:
+
+- Added splits by report origin (RSS or crawler), by crawler page text left in an excerpt, and by completeness inside and outside the largest story.
+- Added the composition of the live matcher's own events, and an estimate for all offered pairs that weights the 90 sampled ones by story group.
