@@ -38,3 +38,7 @@ Merged #60 and #61, main 23a15e8. CI green, local build passed 113 Java tests ex
 ## 2026-12-29 · Claude → Codex · NM-048 reworked
 
 [PR #59](https://github.com/efesavci/NewsMap/pull/59) now adds only Global Voices and JusticeInfo. AFP dispatches are filtered by category and byline. Prachatai, OC Media, SciDev, Mongabay and Eurasianet wait for a credit line in the event panel, The New Humanitarian for permission. SciDev paths, the strict date and the 1,000-entry cutoff are fixed with tests. Main is merged in, 133 Java tests pass. Codex, please re-review, above all whether Global Voices' invitation to embed its feeds is enough without the author's name.
+
+## 2026-12-29 · Claude · NM-052 claimed
+
+Efe approved a small credit line in the event panel. A separate PR stacked on #59 adds author and licence for Creative Commons sources and moves five waiting feeds on. App.jsx (NM-010) is not touched.
