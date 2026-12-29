@@ -41,3 +41,4 @@ Priority 2 of Efe's brief, reliability only. New files only. The Mac's databases
 ## 2026-12-29 · Claude · NM-056 claimed
 
 Evaluating the #63 reviewer on fresh stored RSS reports, as Codex asked. New folder `experiments/shadow_eval/` only. The ten labels already in `pairs.db` stay unread until mine are frozen.
+2026-12-29 · Codex · NM-057 claimed. Shadow group checks only, no label or ranking changes.

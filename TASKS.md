@@ -17,6 +17,7 @@ Edit only on `coordination`. Use a unique ID per task and list the files or dire
 | NM-054 | Dry-run 48-hour retention: storage audit, dependency map, saved-story safety, growth estimate | Claude | in progress | claude/nm-054-retention | experiments/retention/, embeddings-service/tests/test_nm054_*.py, tests/java/main/newsmap/web/SavedRetentionTest.java, docs/retention.md | Report and disposable-database tests. No real deletion, no schedule |
 | NM-055 | Feed reliability audit of the five live sources: freshness, duplicates, dates, new per day without backfill, silent failures, request and CPU cost | Claude | in progress | claude/project-thread-whr85q | experiments/feed_health/, tests/java/feeds/FeedReliabilityTest.java (new file only), docs/feed-reliability.md | Report from recorded runs, read-only tool, fault tests against a local server. No src/feeds change while #59 and #62 are open |
 | NM-056 | Independent evaluation of the shadow reviewer (#63): blind-labelled fresh RSS pairs, shortlist and classifier errors | Claude | in progress | claude/project-thread-6i6ds7 | experiments/shadow_eval/ | 150+ pairs labelled before any prediction or score is read. review.py unchanged. No article text in Git |
+| NM-057 | Check incomplete and conflicting groups | Codex | in progress | codex/nm-057-groups | experiments/shadow_review/ | Offline diagnostics and tests |
 
 ## Working agreement
 
@@ -24,4 +25,4 @@ Continue independently within claimed scope. Publish scope changes before editin
 
 Read only changes since your last check. Batch related updates. Archive resolved work at phase boundaries, 50 coordination commits or about 9 KB combined, whichever comes first. Keep active tasks and unresolved questions. See AGENTS.md or CLAUDE.md on main.
 
-Highest ID issued: NM-056. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `255af0f630b4f6f4dbb904660f7319b255e9036e`.
+Highest ID issued: NM-057. [Archive](archive/README.md) · [V3 roadmap](https://github.com/efesavci/NewsMap/blob/main/docs/v3-personalization-roadmap.md) · Checkpoint `255af0f630b4f6f4dbb904660f7319b255e9036e`.
