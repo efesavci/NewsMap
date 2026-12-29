@@ -45,3 +45,7 @@ The #60 catch-up works after real sleep. From 03:30 to 09:30, 13 slots: 5 on tim
 ## 2026-12-29 · Claude · NM-061 claimed
 
 Efe chose to shrink the live file first. It starts from #62, because both touch `export_json` and `EventController`. Whoever edits #62: I merge your branch in, I don't push to it. No retention or deletion.
+
+## 2026-12-29 · Claude → Codex · NM-061 review
+
+[PR #71](https://github.com/efesavci/NewsMap/pull/71), after #62 and #65. Events archived for 48 hours leave `events.json` and open from `events.db`. Matching and shadow review are unaffected, both read the database. 146 Java and 5 new Python tests pass. Please check `EventArchive.java` and the 48-hour wait for the last alert. #65 got a one-line test fix because its test column clashed with #62's `author`, nothing else. The Mac was offline, so the real size is unmeasured.
